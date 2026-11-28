@@ -19,12 +19,27 @@ function secText(sec) {
   return sec.raw != null ? `${b} (${sec.raw}${sec.total ? '/' + sec.total : ''})` : b;
 }
 
+function BundlePicker({ mocks, value, onChange }) {
+  if (!mocks.length) return <div style={{ fontSize: 12.5, color: 'var(--text-muted)' }}>No mock bundles yet — create one under Mock Bundles.</div>;
+  const toggle = id => onChange(value.includes(id) ? value.filter(x => x !== id) : [...value, id]);
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 6, maxHeight: 170, overflowY: 'auto' }}>
+      {mocks.map(m => (
+        <label key={m.id} style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13.5, cursor: 'pointer' }}>
+          <input type="checkbox" checked={value.includes(m.id)} onChange={() => toggle(m.id)} />
+          {m.title}
+        </label>
+      ))}
+    </div>
+  );
+}
+
 export default function AdminSheets() {
   const [sheets, setSheets] = useState([]);
   const [mocks, setMocks] = useState([]);
   const [selectedId, setSelectedId] = useState(null);
   const [detail, setDetail] = useState(null); // { sheet, rows }
-  const [create, setCreate] = useState({ title: '', exam_date: todayISO(), mock_id: '', reading_variant: 'academic' });
+  const [create, setCreate] = useState({ title: '', exam_date: todayISO(), mock_ids: [], filter_by_date: false, reading_variant: 'academic' });
   const [row, setRow] = useState(EMPTY_ROW);
   const [bulk, setBulk] = useState('');
   const [editing, setEditing] = useState(null); // paper row being edited
@@ -41,8 +56,8 @@ export default function AdminSheets() {
   async function createSheet(e) {
     e.preventDefault();
     if (!create.title.trim()) return;
-    const s = await api.createSheet({ ...create, mock_id: create.mock_id || null, exam_date: create.exam_date || null });
-    setCreate({ title: '', exam_date: todayISO(), mock_id: '', reading_variant: 'academic' });
+    const s = await api.createSheet({ ...create, exam_date: create.exam_date || null });
+    setCreate({ title: '', exam_date: todayISO(), mock_ids: [], filter_by_date: false, reading_variant: 'academic' });
     refreshList();
     setSelectedId(s.id);
   }
@@ -128,14 +143,16 @@ export default function AdminSheets() {
           <form onSubmit={createSheet}>
             <div className="field"><label>Title</label>
               <input className="input" value={create.title} onChange={e => setCreate({ ...create, title: e.target.value })} placeholder="e.g. Mock Test — 12 August" /></div>
-            <div className="field"><label>Test date</label>
+            <div className="field"><label>Test date (shown on the page)</label>
               <input className="input" type="date" value={create.exam_date} onChange={e => setCreate({ ...create, exam_date: e.target.value })} />
-              <div style={{ fontSize: 12, color: 'var(--text-muted)', marginTop: 4 }}>CDI attempts submitted on this day (Tashkent time) are included. Clear it to include every day.</div></div>
-            <div className="field"><label>CDI mock bundle (platform students)</label>
-              <select className="input" value={create.mock_id} onChange={e => setCreate({ ...create, mock_id: e.target.value })}>
-                <option value="">— None (paper only) —</option>
-                {mocks.map(m => <option key={m.id} value={m.id}>{m.title}</option>)}
-              </select></div>
+              <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 12.5, marginTop: 6, cursor: 'pointer' }}>
+                <input type="checkbox" checked={create.filter_by_date} onChange={e => setCreate({ ...create, filter_by_date: e.target.checked })} />
+                Only include CDI students who submitted on this exact day
+              </label>
+              <div style={{ fontSize: 12, color: 'var(--text-muted)', marginTop: 4 }}>Leave unticked to include everyone who took the ticked bundles, whichever day they submitted.</div></div>
+            <div className="field"><label>CDI mock bundles to include (platform students)</label>
+              <BundlePicker mocks={mocks} value={create.mock_ids} onChange={ids => setCreate({ ...create, mock_ids: ids })} />
+              <div style={{ fontSize: 12, color: 'var(--text-muted)', marginTop: 4 }}>Tick one or more. Leave empty for a paper-only sheet.</div></div>
             <div className="field"><label>Paper reading type</label>
               <select className="input" value={create.reading_variant} onChange={e => setCreate({ ...create, reading_variant: e.target.value })}>
                 <option value="academic">Academic</option>
@@ -151,7 +168,7 @@ export default function AdminSheets() {
               style={{ cursor: 'pointer', padding: '10px 12px', borderRadius: 8, marginBottom: 8, border: '1px solid ' + (s.id === selectedId ? 'var(--accent)' : 'var(--border)') }}>
               <strong>{s.title}</strong>
               <div style={{ fontSize: 12.5, color: 'var(--text-muted)' }}>
-                {s.exam_date ? String(s.exam_date).slice(0, 10) : 'Any date'} · {s.mock_title || 'No CDI bundle'} · {s.paper_count} paper · {s.is_public ? 'Link on' : 'Link off'}
+                {s.exam_date ? String(s.exam_date).slice(0, 10) : 'Any date'} · {s.mock_titles && s.mock_titles.length ? s.mock_titles.join(' + ') : 'No CDI bundle'} · {s.paper_count} paper · {s.is_public ? 'Link on' : 'Link off'}
               </div>
             </div>
           ))}
@@ -175,13 +192,14 @@ export default function AdminSheets() {
               {msg && <div style={{ fontSize: 12.5, color: 'var(--ok)', wordBreak: 'break-all' }}>{msg}</div>}
 
               <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', margin: '14px 0' }}>
-                <div className="field" style={{ margin: 0 }}><label>CDI bundle</label>
-                  <select className="input" value={sheet.mock_id || ''} onChange={e => updateSetting({ mock_id: e.target.value || null })}>
-                    <option value="">— None —</option>
-                    {mocks.map(m => <option key={m.id} value={m.id}>{m.title}</option>)}
-                  </select></div>
-                <div className="field" style={{ margin: 0 }}><label>Date</label>
-                  <input className="input" type="date" value={sheet.exam_date ? String(sheet.exam_date).slice(0, 10) : ''} onChange={e => updateSetting({ exam_date: e.target.value || null })} /></div>
+                <div className="field" style={{ margin: 0, minWidth: 200 }}><label>CDI bundles included</label>
+                  <BundlePicker mocks={mocks} value={sheet.mock_ids || []} onChange={ids => updateSetting({ mock_ids: ids })} /></div>
+                <div className="field" style={{ margin: 0 }}><label>Date (shown)</label>
+                  <input className="input" type="date" value={sheet.exam_date ? String(sheet.exam_date).slice(0, 10) : ''} onChange={e => updateSetting({ exam_date: e.target.value || null })} />
+                  <label style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 12, marginTop: 4, cursor: 'pointer' }}>
+                    <input type="checkbox" checked={!!sheet.filter_by_date} disabled={!sheet.exam_date} onChange={e => updateSetting({ filter_by_date: e.target.checked })} />
+                    Only that day’s CDI submissions
+                  </label></div>
                 <div className="field" style={{ margin: 0 }}><label>Paper reading</label>
                   <select className="input" value={sheet.reading_variant} onChange={e => updateSetting({ reading_variant: e.target.value })}>
                     <option value="academic">Academic</option>

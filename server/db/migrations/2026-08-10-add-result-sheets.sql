@@ -14,6 +14,21 @@ CREATE TABLE IF NOT EXISTS result_sheets (
   created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
+-- A sheet can include several CDI mock bundles.
+CREATE TABLE IF NOT EXISTS result_sheet_mocks (
+  sheet_id INTEGER NOT NULL REFERENCES result_sheets(id) ON DELETE CASCADE,
+  mock_id INTEGER NOT NULL REFERENCES mocks(id) ON DELETE CASCADE,
+  PRIMARY KEY (sheet_id, mock_id)
+);
+-- Carry over any single bundle chosen before multi-bundle support existed.
+INSERT INTO result_sheet_mocks (sheet_id, mock_id)
+  SELECT id, mock_id FROM result_sheets WHERE mock_id IS NOT NULL
+  ON CONFLICT DO NOTHING;
+
+-- exam_date is just a label by default. Only when this is true are CDI attempts
+-- limited to the ones submitted on that day.
+ALTER TABLE result_sheets ADD COLUMN IF NOT EXISTS filter_by_date BOOLEAN NOT NULL DEFAULT false;
+
 CREATE TABLE IF NOT EXISTS paper_results (
   id SERIAL PRIMARY KEY,
   sheet_id INTEGER NOT NULL REFERENCES result_sheets(id) ON DELETE CASCADE,

@@ -16,6 +16,21 @@ function numOrNull(v, min, max) {
   return n;
 }
 
+async function getMockIds(sheetId) {
+  const { rows } = await query('SELECT mock_id FROM result_sheet_mocks WHERE sheet_id = $1 ORDER BY mock_id', [sheetId]);
+  return rows.map(x => x.mock_id);
+}
+
+// Replaces the set of CDI mock bundles included in a sheet.
+async function setMockIds(sheetId, ids) {
+  const clean = [...new Set((Array.isArray(ids) ? ids : []).map(n => parseInt(n, 10)).filter(n => Number.isInteger(n)))];
+  await query('DELETE FROM result_sheet_mocks WHERE sheet_id = $1', [sheetId]);
+  for (const id of clean) {
+    await query('INSERT INTO result_sheet_mocks (sheet_id, mock_id) VALUES ($1, $2) ON CONFLICT DO NOTHING', [sheetId, id]);
+  }
+  return clean;
+}
+
 // Builds the combined table for a sheet: platform (CDI) students pulled live
 // from attempts, plus the paper rows typed in by the teacher.
 // CDI rows only show a section once the teacher has released it (status is
@@ -23,14 +38,15 @@ function numOrNull(v, min, max) {
 async function buildRows(sheet, { forAdmin = false } = {}) {
   const rows = [];
 
-  if (sheet.mock_id) {
+  const mockIds = await getMockIds(sheet.id);
+  if (mockIds.length) {
     const { rows: attempts } = await query(
       `SELECT a.id, a.user_id, a.test_type, a.score_raw, a.score_total, a.band_estimate, a.band_final, a.status, a.finished_at, u.name
        FROM attempts a JOIN users u ON u.id = a.user_id
-       WHERE a.mock_id = $1
+       WHERE a.mock_id = ANY($1::int[])
          AND ($2::date IS NULL OR (a.finished_at AT TIME ZONE 'Asia/Tashkent')::date = $2::date)
        ORDER BY a.finished_at ASC`,
-      [sheet.mock_id, sheet.exam_date]
+      [mockIds, sheet.filter_by_date ? sheet.exam_date : null]
     );
 
     const byUser = new Map();
@@ -125,43 +141,50 @@ router.get('/public/:token', async (req, res) => {
 // ---------- ADMIN ----------
 router.get('/', requireAuth, requireRole('admin'), async (req, res) => {
   const { rows } = await query(
-    `SELECT s.*, m.title AS mock_title,
+    `SELECT s.*,
+            COALESCE(array_agg(m.id ORDER BY m.id) FILTER (WHERE m.id IS NOT NULL), '{}') AS mock_ids,
+            COALESCE(array_agg(m.title ORDER BY m.id) FILTER (WHERE m.id IS NOT NULL), '{}') AS mock_titles,
             (SELECT COUNT(*) FROM paper_results p WHERE p.sheet_id = s.id)::int AS paper_count
-     FROM result_sheets s LEFT JOIN mocks m ON m.id = s.mock_id
+     FROM result_sheets s
+     LEFT JOIN result_sheet_mocks sm ON sm.sheet_id = s.id
+     LEFT JOIN mocks m ON m.id = sm.mock_id
+     GROUP BY s.id
      ORDER BY COALESCE(s.exam_date, s.created_at::date) DESC, s.id DESC`
   );
   res.json(rows);
 });
 
 router.post('/', requireAuth, requireRole('admin'), async (req, res) => {
-  const { title, exam_date, mock_id, reading_variant } = req.body || {};
+  const { title, exam_date, mock_ids, reading_variant, filter_by_date } = req.body || {};
   if (!title || !title.trim()) return res.status(400).json({ error: 'title required' });
   const variant = reading_variant === 'general' ? 'general' : 'academic';
   const { rows } = await query(
-    `INSERT INTO result_sheets (title, exam_date, mock_id, reading_variant, public_token, created_by)
+    `INSERT INTO result_sheets (title, exam_date, reading_variant, public_token, created_by, filter_by_date)
      VALUES ($1, $2, $3, $4, $5, $6) RETURNING *`,
-    [title.trim(), exam_date || null, mock_id || null, variant, newToken(), req.user.userId]
+    [title.trim(), exam_date || null, variant, newToken(), req.user.userId, !!filter_by_date && !!exam_date]
   );
-  res.status(201).json(rows[0]);
+  const ids = await setMockIds(rows[0].id, mock_ids);
+  res.status(201).json({ ...rows[0], mock_ids: ids });
 });
 
 router.put('/:id', requireAuth, requireRole('admin'), async (req, res) => {
-  const { title, exam_date, mock_id, reading_variant, is_public } = req.body || {};
+  const { title, exam_date, mock_ids, reading_variant, is_public, filter_by_date } = req.body || {};
   const { rows: cur } = await query('SELECT * FROM result_sheets WHERE id = $1', [req.params.id]);
   if (!cur[0]) return res.status(404).json({ error: 'Not found' });
   const s = cur[0];
   const { rows } = await query(
-    `UPDATE result_sheets SET title = $1, exam_date = $2, mock_id = $3, reading_variant = $4, is_public = $5 WHERE id = $6 RETURNING *`,
+    `UPDATE result_sheets SET title = $1, exam_date = $2, reading_variant = $3, is_public = $4, filter_by_date = $5 WHERE id = $6 RETURNING *`,
     [
       title !== undefined ? title : s.title,
       exam_date !== undefined ? (exam_date || null) : s.exam_date,
-      mock_id !== undefined ? (mock_id || null) : s.mock_id,
       reading_variant !== undefined ? (reading_variant === 'general' ? 'general' : 'academic') : s.reading_variant,
       is_public !== undefined ? !!is_public : s.is_public,
+      filter_by_date !== undefined ? !!filter_by_date : s.filter_by_date,
       req.params.id
     ]
   );
-  res.json(rows[0]);
+  const ids = mock_ids !== undefined ? await setMockIds(s.id, mock_ids) : await getMockIds(s.id);
+  res.json({ ...rows[0], mock_ids: ids });
 });
 
 router.delete('/:id', requireAuth, requireRole('admin'), async (req, res) => {
@@ -175,7 +198,7 @@ router.delete('/:id', requireAuth, requireRole('admin'), async (req, res) => {
 router.get('/:id', requireAuth, requireRole('admin'), async (req, res) => {
   const { rows } = await query('SELECT * FROM result_sheets WHERE id = $1', [req.params.id]);
   if (!rows[0]) return res.status(404).json({ error: 'Not found' });
-  res.json({ sheet: rows[0], rows: await buildRows(rows[0], { forAdmin: true }) });
+  res.json({ sheet: { ...rows[0], mock_ids: await getMockIds(rows[0].id) }, rows: await buildRows(rows[0], { forAdmin: true }) });
 });
 
 // POST /api/sheets/:id/paper  { rows: [{ student_name, listening_raw, reading_raw, writing_band, speaking_band }] }
