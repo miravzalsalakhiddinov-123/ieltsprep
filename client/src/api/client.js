@@ -56,6 +56,17 @@ export const api = {
   resetAttempt: (id) => request(`/attempts/${id}`, { method: 'DELETE' }),
   postSpeakingScore: (student_id, band_final, mock_id) => request('/attempts/speaking', { method: 'POST', body: JSON.stringify({ student_id, band_final, mock_id }) }),
 
+  // result sheets (shareable per-day results table: CDI + paper)
+  listSheets: () => request('/sheets'),
+  createSheet: (data) => request('/sheets', { method: 'POST', body: JSON.stringify(data) }),
+  updateSheet: (id, data) => request(`/sheets/${id}`, { method: 'PUT', body: JSON.stringify(data) }),
+  deleteSheet: (id) => request(`/sheets/${id}`, { method: 'DELETE' }),
+  getSheet: (id) => request(`/sheets/${id}`),
+  addPaperRows: (id, rows) => request(`/sheets/${id}/paper`, { method: 'POST', body: JSON.stringify({ rows }) }),
+  updatePaperRow: (rid, data) => request(`/sheets/paper/${rid}`, { method: 'PUT', body: JSON.stringify(data) }),
+  deletePaperRow: (rid) => request(`/sheets/paper/${rid}`, { method: 'DELETE' }),
+  publicSheet: (token) => request(`/sheets/public/${encodeURIComponent(token)}`),
+
   // leaderboard
   leaderboard: () => request('/attempts/leaderboard'),
 

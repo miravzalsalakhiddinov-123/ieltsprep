@@ -31,6 +31,8 @@ import AdminGrading from './pages/admin/AdminGrading';
 import AdminMessages from './pages/admin/AdminMessages';
 import AdminMotivation from './pages/admin/AdminMotivation';
 import AdminBlog from './pages/admin/AdminBlog';
+import AdminSheets from './pages/admin/AdminSheets';
+import PublicResults from './pages/PublicResults';
 
 // 'full' (default, single combined deploy) | 'admin' | 'student' — set via the
 // VITE_APP_MODE build-time env var when deploying admin and student panels as
@@ -43,6 +45,9 @@ export default function App() {
   return (
     <Routes>
       <Route path="/login" element={<Login />} />
+
+      {/* Public results table — no login, available in every deploy mode */}
+      <Route path="/results/:token" element={<PublicResults />} />
       {SHOW_STUDENT && <Route path="/signup" element={<Signup />} />}
       {SHOW_STUDENT && <Route path="/verify-email" element={<VerifyEmail />} />}
 
@@ -84,6 +89,7 @@ export default function App() {
           <Route path="vocabulary" element={<AdminVocabulary />} />
           <Route path="mocks" element={<AdminMocks />} />
           <Route path="results" element={<AdminResults />} />
+          <Route path="sheets" element={<AdminSheets />} />
           <Route path="grading" element={<AdminGrading />} />
           <Route path="messages" element={<AdminMessages />} />
           <Route path="motivation" element={<AdminMotivation />} />
