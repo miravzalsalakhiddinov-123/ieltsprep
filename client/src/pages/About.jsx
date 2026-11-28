@@ -39,6 +39,15 @@ export default function About() {
         </div>
       </div>
 
+      <div className="card" style={{ marginBottom: 16 }}>
+        <h3>Created by</h3>
+        <p style={{ fontSize: 15, fontWeight: 700, margin: '6px 0 2px' }}>Miravzal Salakhiddinov</p>
+        <p style={{ fontSize: 13.5, color: 'var(--text-muted)', margin: '0 0 8px' }}>IELTS 8.5</p>
+        <a href="https://t.me/miravzalsalakhiddinov" target="_blank" rel="noopener noreferrer" style={{ fontSize: 13.5 }}>
+          https://t.me/miravzalsalakhiddinov
+        </a>
+      </div>
+
       <div className="card">
         <h3>Need help?</h3>
         <p style={{ fontSize: 13.5, color: 'var(--text-muted)' }}>
