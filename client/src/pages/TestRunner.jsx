@@ -445,6 +445,8 @@ export default function TestRunner({ reviewMode = false }) {
   const [timeLeft, setTimeLeft] = useState(null); // seconds, null = no limit / not started
   const [masked, setMasked] = useState(false); // instantly covers the iframe the moment a mock section is submitted
   const [submitError, setSubmitError] = useState(null); // set if saving the attempt to the server fails
+  const [autoReason, setAutoReason] = useState(null); // set if the section was auto-submitted because the student left the test window
+  const forceSubmitRef = useRef(null); // always points at the latest forceSubmit (avoids stale answers in event listeners)
   const pendingSubmitRef = useRef(null); // { payload, rForDisplay } — lets the Retry button resend the exact same submission
   const injectedRef = useRef(false);
   const submittedRef = useRef(false);
@@ -517,6 +519,7 @@ export default function TestRunner({ reviewMode = false }) {
     setReady(false);
     setMasked(false);
     setSubmitError(null);
+    setAutoReason(null);
     pendingSubmitRef.current = null;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [testId]);
@@ -747,6 +750,45 @@ export default function TestRunner({ reviewMode = false }) {
     }
   }
 
+  forceSubmitRef.current = forceSubmit;
+
+  // ---- Anti-cheat: leaving the test window auto-submits ----
+  // Opening a new tab, switching tabs, minimising, or alt-tabbing to another
+  // app immediately submits whatever the student has done so far — same path
+  // as the countdown hitting zero. Only active while a test is genuinely in
+  // progress (not on the ready screen, not in review mode, not once submitted).
+  useEffect(() => {
+    if (reviewMode || !contentReady) return;
+    let armed = false;
+    // Short grace period so the fullscreen transition / iframe load right
+    // after clicking Start can't trigger a false positive.
+    const armTimer = setTimeout(() => { armed = true; }, 2000);
+
+    function trip(reason) {
+      if (!armed || submittedRef.current) return;
+      setAutoReason(reason);
+      forceSubmitRef.current && forceSubmitRef.current();
+    }
+    function onVisibility() {
+      if (document.hidden) trip('You switched to another tab or minimised the window.');
+    }
+    function onBlur() {
+      // Clicking inside the test iframe also blurs the parent window, but
+      // document.hasFocus() stays true when focus is inside a child frame.
+      // So wait a tick and only trip if focus has really left the page.
+      setTimeout(() => {
+        if (!document.hasFocus()) trip('You switched to another window or application.');
+      }, 150);
+    }
+    document.addEventListener('visibilitychange', onVisibility);
+    window.addEventListener('blur', onBlur);
+    return () => {
+      clearTimeout(armTimer);
+      document.removeEventListener('visibilitychange', onVisibility);
+      window.removeEventListener('blur', onBlur);
+    };
+  }, [reviewMode, contentReady, testId]);
+
   function submitWriting() {
     if (submittedRef.current) return;
     submittedRef.current = true;
@@ -890,6 +932,7 @@ export default function TestRunner({ reviewMode = false }) {
         <div className="results-overlay">
           <div className="results-modal">
             <h2>Test complete</h2>
+            {autoReason && <p style={{ color: 'var(--danger, #c0392b)', fontSize: 14 }}>Your test was submitted automatically: {autoReason}</p>}
             {result.score_total != null ? (
               <p>Score: <strong>{result.score_raw}/{result.score_total}</strong> · Estimated band: <strong>{result.band_estimate ?? '—'}</strong></p>
             ) : (
@@ -921,6 +964,11 @@ export default function TestRunner({ reviewMode = false }) {
               <div style={{ fontSize: 32 }}>✅</div>
               <div style={{ fontWeight: 600 }}>Submitting your answers…</div>
               <div style={{ fontSize: 13, color: 'var(--text-muted)' }}>Moving to the next section</div>
+              {autoReason && (
+                <div style={{ fontSize: 13, color: 'var(--danger, #c0392b)', maxWidth: 340, textAlign: 'center' }}>
+                  Auto-submitted: {autoReason}
+                </div>
+              )}
             </>
           )}
         </div>
@@ -960,7 +1008,10 @@ function ReadyGate({ type, meta, onReady, onExit }) {
               Time limit: <strong>{meta.duration_minutes} minutes</strong>, starting the moment you click Start.
             </p>
           )}
-          <p style={{ color: 'var(--text-muted)', marginBottom: 24 }}>{SECTION_NOTES[type] || ''}</p>
+          <p style={{ color: 'var(--text-muted)', marginBottom: 12 }}>{SECTION_NOTES[type] || ''}</p>
+          <p style={{ color: 'var(--danger, #c0392b)', fontSize: 14, fontWeight: 600, marginBottom: 24 }}>
+            ⚠️ Do not switch tabs, open a new tab, or leave this window. Your test will be submitted automatically.
+          </p>
           <button className="btn" onClick={onReady}>I'm ready — Start {label}</button>
         </div>
       </div>
