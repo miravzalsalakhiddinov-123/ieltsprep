@@ -23,6 +23,10 @@ function ensureSchema() {
         updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
         PRIMARY KEY (sheet_id, user_id)
       )`);
+      // Per-sheet display name for a platform (CDI) student; NULL = use the account name.
+      await query('ALTER TABLE sheet_overrides ADD COLUMN IF NOT EXISTS display_name TEXT');
+      // hidden = teacher removed this platform student from this sheet (their attempts are untouched).
+      await query('ALTER TABLE sheet_overrides ADD COLUMN IF NOT EXISTS hidden BOOLEAN NOT NULL DEFAULT false');
     })().catch(err => { schemaReady = null; throw err; }); // retry next request if it failed
   }
   return schemaReady;
@@ -112,7 +116,7 @@ async function buildRows(sheet, { forAdmin = false } = {}) {
   // Teacher overrides: replace a CDI student's Listening/Reading raw score on
   // this sheet, or add a CDI student who never submitted anything.
   const { rows: overrides } = await query(
-    `SELECT o.user_id, o.listening_raw, o.reading_raw, u.name
+    `SELECT o.user_id, o.listening_raw, o.reading_raw, o.display_name, o.hidden, u.name
      FROM sheet_overrides o JOIN users u ON u.id = o.user_id WHERE o.sheet_id = $1`,
     [sheet.id]
   );
@@ -121,7 +125,9 @@ async function buildRows(sheet, { forAdmin = false } = {}) {
     byUser.get(o.user_id).override = o;
   }
 
+  const hiddenCdi = [];
   for (const [userId, u] of byUser) {
+    if (u.override && u.override.hidden) { hiddenCdi.push({ user_id: userId, name: u.override.display_name || u.name }); continue; }
     const sec = (type, withRaw) => {
       const a = u.sections[type];
       if (!a) return null;
@@ -135,7 +141,7 @@ async function buildRows(sheet, { forAdmin = false } = {}) {
     const forced = (raw, kind) => ({ raw, total: 40, band: rawToBand(raw, kind) });
     const row = {
       user_id: userId,
-      name: u.name,
+      name: (ov && ov.display_name) || u.name,
       source: 'cdi',
       listening: ov && ov.listening_raw != null ? forced(ov.listening_raw, 'listening') : sec('listening', true),
       reading: ov && ov.reading_raw != null ? forced(ov.reading_raw, sheet.reading_variant) : sec('reading', true),
@@ -143,7 +149,12 @@ async function buildRows(sheet, { forAdmin = false } = {}) {
       speaking: sec('speaking', false)
     };
     if (forAdmin) {
-      row.override = ov ? { listening_raw: ov.listening_raw, reading_raw: ov.reading_raw } : null;
+      row.override = ov ? { listening_raw: ov.listening_raw, reading_raw: ov.reading_raw, display_name: ov.display_name || null } : null;
+      row.account_name = u.name;
+      row.own = {
+        listening_raw: u.sections.listening && u.sections.listening.status !== 'pending_review' && u.sections.listening.score_raw != null ? Number(u.sections.listening.score_raw) : null,
+        reading_raw: u.sections.reading && u.sections.reading.status !== 'pending_review' && u.sections.reading.score_raw != null ? Number(u.sections.reading.score_raw) : null
+      };
       row.has_attempt = Object.keys(u.sections).length > 0;
     }
     rows.push(row);
@@ -196,6 +207,7 @@ async function buildRows(sheet, { forAdmin = false } = {}) {
 
   // user_id / paper_id are internal: only the admin view keeps them.
   if (!forAdmin) for (const r of rows) { delete r.user_id; delete r.paper_id; }
+  rows.hiddenCdi = hiddenCdi; // admin-only (a property on the array is not serialised by res.json)
   return rows;
 }
 
@@ -294,7 +306,8 @@ router.delete('/:id', requireAuth, requireRole('admin'), async (req, res) => {
 router.get('/:id', requireAuth, requireRole('admin'), async (req, res) => {
   const { rows } = await query('SELECT * FROM result_sheets WHERE id = $1', [req.params.id]);
   if (!rows[0]) return res.status(404).json({ error: 'Not found' });
-  res.json({ sheet: { ...rows[0], mock_ids: await getMockIds(rows[0].id) }, rows: await buildRows(rows[0], { forAdmin: true }) });
+  const tbl = await buildRows(rows[0], { forAdmin: true });
+  res.json({ sheet: { ...rows[0], mock_ids: await getMockIds(rows[0].id) }, rows: tbl, hidden: tbl.hiddenCdi });
 });
 
 // POST /api/sheets/:id/paper  { rows: [{ student_name, listening_raw, reading_raw, writing_band, speaking_band }] }
@@ -366,17 +379,38 @@ router.put('/:id/override', requireAuth, requireRole('admin'), async (req, res) 
   const rd = numOrNull(req.body?.reading_raw, 0, 40);
   if (l === undefined) return res.status(400).json({ error: 'Listening must be 0–40' });
   if (rd === undefined) return res.status(400).json({ error: 'Reading must be 0–40' });
-  if (l == null && rd == null) {
+  // Optional per-sheet display name (the student's account name is untouched).
+  const dn = typeof req.body?.display_name === 'string' ? req.body.display_name.trim().slice(0, 120) : '';
+  const displayName = dn || null;
+  if (l == null && rd == null && !displayName) {
     await query('DELETE FROM sheet_overrides WHERE sheet_id = $1 AND user_id = $2', [req.params.id, userId]);
     return res.json({ ok: true, cleared: true });
   }
   await query(
-    `INSERT INTO sheet_overrides (sheet_id, user_id, listening_raw, reading_raw)
-     VALUES ($1, $2, $3, $4)
+    `INSERT INTO sheet_overrides (sheet_id, user_id, listening_raw, reading_raw, display_name)
+     VALUES ($1, $2, $3, $4, $5)
      ON CONFLICT (sheet_id, user_id) DO UPDATE
-       SET listening_raw = EXCLUDED.listening_raw, reading_raw = EXCLUDED.reading_raw, updated_at = now()`,
-    [req.params.id, userId, l, rd]
+       SET listening_raw = EXCLUDED.listening_raw, reading_raw = EXCLUDED.reading_raw,
+           display_name = EXCLUDED.display_name, hidden = false, updated_at = now()`,
+    [req.params.id, userId, l, rd, displayName]
   );
+  res.json({ ok: true });
+});
+
+// PUT /api/sheets/:id/override/:userId/hidden  { hidden: true|false } — remove a platform
+// student from this sheet's table (or bring them back). Only affects this sheet.
+router.put('/:id/override/:userId/hidden', requireAuth, requireRole('admin'), async (req, res) => {
+  const hidden = !!req.body?.hidden;
+  await query(
+    `INSERT INTO sheet_overrides (sheet_id, user_id, hidden) VALUES ($1, $2, $3)
+     ON CONFLICT (sheet_id, user_id) DO UPDATE SET hidden = EXCLUDED.hidden, updated_at = now()`,
+    [req.params.id, req.params.userId, hidden]
+  );
+  if (!hidden) { // nothing else customised -> drop the now-empty override row
+    await query(`DELETE FROM sheet_overrides WHERE sheet_id = $1 AND user_id = $2
+                 AND listening_raw IS NULL AND reading_raw IS NULL AND display_name IS NULL AND hidden = false`,
+                [req.params.id, req.params.userId]);
+  }
   res.json({ ok: true });
 });
 

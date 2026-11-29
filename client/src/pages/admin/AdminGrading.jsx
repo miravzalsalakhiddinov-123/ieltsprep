@@ -3,6 +3,7 @@ import { api } from '../../api/client';
 
 const TYPE_ICON = { reading: '📖', listening: '🎧', writing: '✍️' };
 
+const fmtAns = v => v == null ? '' : (typeof v === 'object' ? JSON.stringify(v) : String(v));
 const isDesktop = () => typeof window !== 'undefined' && window.matchMedia('(min-width: 1001px)').matches;
 
 export default function AdminGrading() {
@@ -11,6 +12,7 @@ export default function AdminGrading() {
   const [band, setBand] = useState('');
   const [feedback, setFeedback] = useState('');
   const [saving, setSaving] = useState(false);
+  const [wrongOnly, setWrongOnly] = useState(false);
   const [loaded, setLoaded] = useState(false);
 
   const openAttempt = useCallback((a) => {
@@ -76,6 +78,7 @@ export default function AdminGrading() {
   // Calling JSON.parse on it threw and crashed this whole page before.
   const detail = open?.detail_json || null;
   const isWriting = open?.test_type === 'writing';
+  const breakdown = detail?.breakdown || [];
   const isScored = open?.test_type === 'reading' || open?.test_type === 'listening';
 
   return (
@@ -127,17 +130,29 @@ export default function AdminGrading() {
                   <p style={{ marginBottom: 10, color: 'var(--text-muted)', fontSize: 13 }}>
                     Auto-estimated band: <strong>{open.band_estimate ?? '—'}</strong> (from the answer key — adjust below if needed)
                   </p>
-                  <details>
-                    <summary style={{ cursor: 'pointer', fontSize: 13, color: 'var(--text-muted)' }}>View question-by-question breakdown</summary>
-                    <div style={{ marginTop: 8, fontSize: 12.5 }}>
-                      {(detail?.breakdown || []).map(row => (
-                        <div key={row.q} style={{ display: 'flex', justifyContent: 'space-between', padding: '3px 0', borderBottom: '1px solid var(--border)' }}>
-                          <span>Q{row.q} ({row.part})</span>
-                          <span>{row.answer || '—'} {row.correct ? '✅' : `❌ (ans: ${row.correctAnswer ?? '—'})`}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </details>
+                  <div className="answers-head">
+                    <strong>Student's answers</strong>
+                    <label className="answers-filter">
+                      <input type="checkbox" checked={wrongOnly} onChange={e => setWrongOnly(e.target.checked)} /> Wrong / blank only
+                    </label>
+                  </div>
+                  {breakdown.length === 0 ? (
+                    <div style={{ fontSize: 13, color: 'var(--text-muted)' }}>No per-question answers were saved for this attempt.</div>
+                  ) : (
+                    <table className="answers-table">
+                      <thead><tr><th>Q</th><th>Student answered</th><th>Correct answer</th><th></th></tr></thead>
+                      <tbody>
+                        {breakdown.filter(r => !wrongOnly || !r.correct).map(row => (
+                          <tr key={`${row.part}-${row.q}`} className={row.correct ? 'ok' : 'bad'}>
+                            <td>{row.q}{row.part ? <span className="answers-part"> {row.part}</span> : null}</td>
+                            <td>{fmtAns(row.answer) || <em className="answers-blank">blank</em>}</td>
+                            <td>{fmtAns(row.correctAnswer) || '—'}</td>
+                            <td>{row.correct ? '✅' : '❌'}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  )}
                 </div>
               )}
 

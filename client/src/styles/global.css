@@ -1275,3 +1275,14 @@ mark.vocab-highlight { background: var(--accent-soft); color: var(--accent); pad
   .review-hint { display: none; }
   .review-actions .btn { flex: 1; justify-content: center; }
 }
+
+/* ---- Student answers table (AdminGrading) ---- */
+.answers-head { display: flex; align-items: center; justify-content: space-between; margin: 4px 0 8px; font-size: 14px; }
+.answers-filter { font-size: 12.5px; color: var(--text-muted); display: flex; align-items: center; gap: 6px; cursor: pointer; }
+.answers-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.answers-table th { text-align: left; font-size: 11.5px; color: var(--text-muted); font-weight: 700; padding: 6px 8px; border-bottom: 1px solid var(--border); position: sticky; top: 0; background: var(--surface); }
+.answers-table td { padding: 6px 8px; border-bottom: 1px solid var(--border); vertical-align: top; word-break: break-word; }
+.answers-table tr.bad td { background: rgba(200, 60, 50, 0.08); }
+.answers-table tr.bad td:nth-child(2) { font-weight: 700; }
+.answers-part { font-size: 11px; color: var(--text-muted); }
+.answers-blank { color: var(--text-muted); }

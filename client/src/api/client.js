@@ -68,6 +68,7 @@ export const api = {
   publicSheet: (token) => request(`/sheets/public/${encodeURIComponent(token)}`),
   mySheetCode: (token) => request(`/sheets/public/${encodeURIComponent(token)}/mine`),
   setSheetOverride: (id, data) => request(`/sheets/${id}/override`, { method: 'PUT', body: JSON.stringify(data) }),
+  setSheetCdiHidden: (id, userId, hidden) => request(`/sheets/${id}/override/${userId}/hidden`, { method: 'PUT', body: JSON.stringify({ hidden }) }),
   deleteSheetOverride: (id, userId) => request(`/sheets/${id}/override/${userId}`, { method: 'DELETE' }),
 
   // leaderboard

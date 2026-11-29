@@ -125,10 +125,15 @@ export default function AdminSheets() {
 
   async function saveCdiEdit() {
     try {
+      const own = editingCdi.own || {};
+      const same = (v, o) => v === '' || v == null || (o != null && Number(v) === o);
+      const nm = (editingCdi.display_name || '').trim();
       await api.setSheetOverride(selectedId, {
         user_id: editingCdi.user_id,
-        listening_raw: editingCdi.listening_raw,
-        reading_raw: editingCdi.reading_raw
+        // Unchanged scores are not saved as overrides, so renaming alone keeps the student's own score
+        listening_raw: same(editingCdi.listening_raw, own.listening_raw) ? '' : editingCdi.listening_raw,
+        reading_raw: same(editingCdi.reading_raw, own.reading_raw) ? '' : editingCdi.reading_raw,
+        display_name: nm === editingCdi.account_name ? '' : nm
       });
       setEditingCdi(null); refreshDetail();
     } catch (err) { alert(err.message); }
@@ -138,6 +143,20 @@ export default function AdminSheets() {
     if (!confirm(`Go back to ${r.name}'s own submitted scores on this sheet?` + (r.has_attempt ? '' : ' (They have no attempt, so they will be removed from the sheet.)'))) return;
     await api.deleteSheetOverride(selectedId, r.user_id);
     refreshDetail();
+  }
+
+  async function removeCdi(r) {
+    if (!confirm(`Remove ${r.name} from this sheet? Their attempts and account are not affected, and you can restore them below the table.`)) return;
+    try {
+      if (r.override && !r.has_attempt) await api.deleteSheetOverride(selectedId, r.user_id);
+      else await api.setSheetCdiHidden(selectedId, r.user_id, true);
+      refreshDetail();
+    } catch (err) { alert(err.message); }
+  }
+
+  async function restoreCdi(h) {
+    try { await api.setSheetCdiHidden(selectedId, h.user_id, false); refreshDetail(); }
+    catch (err) { alert(err.message); }
   }
 
   async function addCdiStudent(e) {
@@ -335,12 +354,12 @@ export default function AdminSheets() {
                   </tr>
                 ) : editingCdi && r.user_id && editingCdi.user_id === r.user_id ? (
                   <tr key={i}>
-                    <td>{r.name}</td>
+                    <td><input className="input" value={editingCdi.display_name ?? ''} placeholder={editingCdi.account_name} onChange={e => setEditingCdi({ ...editingCdi, display_name: e.target.value })} /></td>
                     {sheet.anonymous && <td style={{ fontFamily: 'monospace' }}>{r.code}</td>}
                     <td>CDI</td>
                     <td><input className="input" type="number" min="0" max="40" style={{ width: 70 }} placeholder="/40" value={editingCdi.listening_raw ?? ''} onChange={e => setEditingCdi({ ...editingCdi, listening_raw: e.target.value })} /></td>
                     <td><input className="input" type="number" min="0" max="40" style={{ width: 70 }} placeholder="/40" value={editingCdi.reading_raw ?? ''} onChange={e => setEditingCdi({ ...editingCdi, reading_raw: e.target.value })} /></td>
-                    <td colSpan={3} style={{ fontSize: 12, color: 'var(--text-muted)' }}>Raw correct answers; band is worked out automatically. Empty = use the student’s own score.</td>
+                    <td colSpan={3} style={{ fontSize: 12, color: 'var(--text-muted)' }}>Name shows on this sheet only (empty = account name). Raw correct answers; band is worked out automatically. Empty = use the student’s own score.</td>
                     <td style={{ whiteSpace: 'nowrap' }}>
                       <button className="btn" style={{ fontSize: 12, padding: '4px 10px' }} onClick={saveCdiEdit}>Save</button>{' '}
                       <button className="btn secondary" style={{ fontSize: 12, padding: '4px 10px' }} onClick={() => setEditingCdi(null)}>Cancel</button>
@@ -366,8 +385,9 @@ export default function AdminSheets() {
                       {r.user_id && (
                         <>
                           <button className="btn secondary" style={{ fontSize: 12, padding: '4px 10px' }}
-                            onClick={() => setEditingCdi({ user_id: r.user_id, listening_raw: r.override?.listening_raw ?? r.listening?.raw ?? '', reading_raw: r.override?.reading_raw ?? r.reading?.raw ?? '' })}>Edit scores</button>
-                          {r.override && <>{' '}<button className="btn danger" style={{ fontSize: 12, padding: '4px 10px' }} onClick={() => resetCdi(r)}>{r.has_attempt ? 'Reset' : 'Remove'}</button></>}
+                            onClick={() => setEditingCdi({ user_id: r.user_id, display_name: r.name, account_name: r.account_name, own: r.own, listening_raw: r.override?.listening_raw ?? r.listening?.raw ?? '', reading_raw: r.override?.reading_raw ?? r.reading?.raw ?? '' })}>Edit</button>
+                          {r.override && r.has_attempt && <>{' '}<button className="btn secondary" style={{ fontSize: 12, padding: '4px 10px' }} onClick={() => resetCdi(r)}>Reset</button></>}{' '}
+                          <button className="btn danger" style={{ fontSize: 12, padding: '4px 10px' }} onClick={() => removeCdi(r)}>Remove</button>
                         </>
                       )}
                     </td>
@@ -377,6 +397,16 @@ export default function AdminSheets() {
               {detail.rows.length === 0 && <tr><td colSpan={9} style={{ color: 'var(--text-muted)' }}>No students yet.</td></tr>}
             </tbody>
           </table>
+          {detail.hidden && detail.hidden.length > 0 && (
+            <div style={{ marginTop: 14, fontSize: 13 }}>
+              <strong>Removed from this sheet:</strong>{' '}
+              {detail.hidden.map(h => (
+                <span key={h.user_id} style={{ marginRight: 10 }}>
+                  {h.name} <button className="btn secondary" style={{ fontSize: 11.5, padding: '2px 8px' }} onClick={() => restoreCdi(h)}>Restore</button>
+                </span>
+              ))}
+            </div>
+          )}
         </div>
       )}
     </div>
