@@ -22,7 +22,7 @@ const NAV_GROUPS = [
     items: [
       { to: '/admin/students', label: 'Students', icon: Users },
       { to: '/admin/results', label: 'Results', icon: BarChart3 },
-      { ownerOnly: true, to: '/admin/sheets', label: 'Result Sheets', icon: Share2 },
+      { to: '/admin/sheets', label: 'Result Sheets', icon: Share2 },
       { to: '/admin/grading', label: 'Writing Queue', icon: PenSquare },
       { to: '/admin/messages', label: 'Messages', icon: MessageSquare },
       { ownerOnly: true, to: '/admin/motivation', label: 'Daily Boost', icon: Zap }

@@ -92,7 +92,7 @@ export default function AdminStudents() {
           <div className="card">
             <h3>Add an assistant</h3>
             <p style={{ fontSize: 12.5, color: 'var(--text-muted)', marginTop: -6 }}>
-              Assistants log in at the same admin login and can use Students, Review Queue, Results and Messages. They cannot add/remove tests, create mocks, edit lessons or delete students.
+              Assistants log in at the same admin login and can use Students, Review Queue, Results, Result Sheets and Messages. They cannot add/remove tests, create mocks, edit lessons or delete students.
             </p>
             {aError && <div className="error-text">{aError}</div>}
             <form onSubmit={createAssistant}>

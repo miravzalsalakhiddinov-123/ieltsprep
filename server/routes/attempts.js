@@ -1,6 +1,7 @@
 const express = require('express');
 const { query } = require('../db/db');
 const { requireAuth, requireRole } = require('../middleware/auth');
+const { rawToBand } = require('../lib/bands');
 const wrapRouter = require('../lib/wrapRouter');
 const { downloadTestFile } = require('../lib/supabaseStorage');
 const { classifyTestHtml } = require('../lib/classifyQuestions');
@@ -307,6 +308,14 @@ router.get('/queue/pending', requireAuth, requireRole('admin', 'assistant'), asy
     WHERE a.status = 'pending_review'
     ORDER BY a.finished_at ASC
   `);
+  // Re-derive the auto-estimate from the raw score with the current chart, so
+  // attempts submitted before a table fix still show the right suggestion.
+  for (const a of rows) {
+    if ((a.test_type === 'reading' || a.test_type === 'listening') && a.score_raw != null && a.score_total) {
+      const scaled = Math.round((Number(a.score_raw) / Number(a.score_total)) * 40);
+      a.band_estimate = rawToBand(scaled, a.test_type === 'listening' ? 'listening' : 'academic');
+    }
+  }
   res.json(rows);
 });
 
@@ -336,9 +345,26 @@ router.put('/:id/grade', requireAuth, requireRole('admin', 'assistant'), async (
 // the lock; the student sees the section as "not attempted" again the next
 // time they open Mock Center. Standalone practice attempts can be reset the
 // same way too, though those already allow unlimited retakes on their own.
+// Deleting a result removes it everywhere the student sees it (dashboard,
+// analytics, mock results, result sheets) — and the inbox note that was sent
+// when it was graded, so no orphaned "Your result is ready" message is left.
+async function deleteAttempts(ids) {
+  await query('DELETE FROM messages WHERE attempt_id = ANY($1::int[])', [ids]);
+  const { rows } = await query('DELETE FROM attempts WHERE id = ANY($1::int[]) RETURNING id', [ids]);
+  return rows.length;
+}
+
+// POST /api/attempts/bulk-delete  { ids: [..] }
+router.post('/bulk-delete', requireAuth, requireRole('admin', 'assistant'), async (req, res) => {
+  const ids = [...new Set((Array.isArray(req.body?.ids) ? req.body.ids : []).map(n => parseInt(n, 10)).filter(Number.isInteger))];
+  if (!ids.length) return res.status(400).json({ error: 'No results selected' });
+  if (ids.length > 500) return res.status(400).json({ error: 'Select at most 500 at a time' });
+  res.json({ deleted: await deleteAttempts(ids) });
+});
+
 router.delete('/:id', requireAuth, requireRole('admin', 'assistant'), async (req, res) => {
-  const { rows } = await query('DELETE FROM attempts WHERE id = $1 RETURNING id', [req.params.id]);
-  if (!rows[0]) return res.status(404).json({ error: 'Not found' });
+  const id = parseInt(req.params.id, 10);
+  if (!Number.isInteger(id) || !(await deleteAttempts([id]))) return res.status(404).json({ error: 'Not found' });
   res.status(204).send();
 });
 

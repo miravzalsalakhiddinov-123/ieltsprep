@@ -246,7 +246,7 @@ router.get('/public/:token/mine', requireAuth, async (req, res) => {
 });
 
 // ---------- ADMIN ----------
-router.get('/', requireAuth, requireRole('admin'), async (req, res) => {
+router.get('/', requireAuth, requireRole('admin', 'assistant'), async (req, res) => {
   const { rows } = await query(
     `SELECT s.*,
             COALESCE(array_agg(m.id ORDER BY m.id) FILTER (WHERE m.id IS NOT NULL), '{}') AS mock_ids,
@@ -261,7 +261,7 @@ router.get('/', requireAuth, requireRole('admin'), async (req, res) => {
   res.json(rows);
 });
 
-router.post('/', requireAuth, requireRole('admin'), async (req, res) => {
+router.post('/', requireAuth, requireRole('admin', 'assistant'), async (req, res) => {
   const { title, exam_date, mock_ids, reading_variant, filter_by_date, anonymous } = req.body || {};
   if (!title || !title.trim()) return res.status(400).json({ error: 'title required' });
   const variant = reading_variant === 'general' ? 'general' : 'academic';
@@ -274,7 +274,7 @@ router.post('/', requireAuth, requireRole('admin'), async (req, res) => {
   res.status(201).json({ ...rows[0], mock_ids: ids });
 });
 
-router.put('/:id', requireAuth, requireRole('admin'), async (req, res) => {
+router.put('/:id', requireAuth, requireRole('admin', 'assistant'), async (req, res) => {
   const { title, exam_date, mock_ids, reading_variant, is_public, filter_by_date, anonymous } = req.body || {};
   const { rows: cur } = await query('SELECT * FROM result_sheets WHERE id = $1', [req.params.id]);
   if (!cur[0]) return res.status(404).json({ error: 'Not found' });
@@ -295,7 +295,7 @@ router.put('/:id', requireAuth, requireRole('admin'), async (req, res) => {
   res.json({ ...rows[0], mock_ids: ids });
 });
 
-router.delete('/:id', requireAuth, requireRole('admin'), async (req, res) => {
+router.delete('/:id', requireAuth, requireRole('admin', 'assistant'), async (req, res) => {
   const { rows } = await query('DELETE FROM result_sheets WHERE id = $1 RETURNING id', [req.params.id]);
   if (!rows[0]) return res.status(404).json({ error: 'Not found' });
   res.status(204).send();
@@ -303,7 +303,7 @@ router.delete('/:id', requireAuth, requireRole('admin'), async (req, res) => {
 
 // GET /api/sheets/:id — admin view of the combined table (same data the
 // public page shows, plus ids so paper rows can be edited/deleted).
-router.get('/:id', requireAuth, requireRole('admin'), async (req, res) => {
+router.get('/:id', requireAuth, requireRole('admin', 'assistant'), async (req, res) => {
   const { rows } = await query('SELECT * FROM result_sheets WHERE id = $1', [req.params.id]);
   if (!rows[0]) return res.status(404).json({ error: 'Not found' });
   const tbl = await buildRows(rows[0], { forAdmin: true });
@@ -311,7 +311,7 @@ router.get('/:id', requireAuth, requireRole('admin'), async (req, res) => {
 });
 
 // POST /api/sheets/:id/paper  { rows: [{ student_name, listening_raw, reading_raw, writing_band, speaking_band }] }
-router.post('/:id/paper', requireAuth, requireRole('admin'), async (req, res) => {
+router.post('/:id/paper', requireAuth, requireRole('admin', 'assistant'), async (req, res) => {
   const { rows: found } = await query('SELECT id FROM result_sheets WHERE id = $1', [req.params.id]);
   if (!found[0]) return res.status(404).json({ error: 'Not found' });
   const input = Array.isArray(req.body?.rows) ? req.body.rows : [];
@@ -341,7 +341,7 @@ router.post('/:id/paper', requireAuth, requireRole('admin'), async (req, res) =>
   res.status(201).json({ added: clean.length });
 });
 
-router.put('/paper/:rid', requireAuth, requireRole('admin'), async (req, res) => {
+router.put('/paper/:rid', requireAuth, requireRole('admin', 'assistant'), async (req, res) => {
   const b = req.body || {};
   const name = (b.student_name || '').trim();
   if (!name) return res.status(400).json({ error: 'name required' });
@@ -357,7 +357,7 @@ router.put('/paper/:rid', requireAuth, requireRole('admin'), async (req, res) =>
   res.json({ ok: true });
 });
 
-router.delete('/paper/:rid', requireAuth, requireRole('admin'), async (req, res) => {
+router.delete('/paper/:rid', requireAuth, requireRole('admin', 'assistant'), async (req, res) => {
   const { rows } = await query('DELETE FROM paper_results WHERE id = $1 RETURNING id', [req.params.rid]);
   if (!rows[0]) return res.status(404).json({ error: 'Not found' });
   res.status(204).send();
@@ -368,7 +368,7 @@ router.delete('/paper/:rid', requireAuth, requireRole('admin'), async (req, res)
 // platform student on THIS sheet only. Also how you add a CDI student who
 // never submitted: pick them, type their scores. The student's own attempts
 // and their personal results page are not changed.
-router.put('/:id/override', requireAuth, requireRole('admin'), async (req, res) => {
+router.put('/:id/override', requireAuth, requireRole('admin', 'assistant'), async (req, res) => {
   const { rows: found } = await query('SELECT id FROM result_sheets WHERE id = $1', [req.params.id]);
   if (!found[0]) return res.status(404).json({ error: 'Not found' });
   const userId = parseInt(req.body?.user_id, 10);
@@ -399,7 +399,7 @@ router.put('/:id/override', requireAuth, requireRole('admin'), async (req, res) 
 
 // PUT /api/sheets/:id/override/:userId/hidden  { hidden: true|false } — remove a platform
 // student from this sheet's table (or bring them back). Only affects this sheet.
-router.put('/:id/override/:userId/hidden', requireAuth, requireRole('admin'), async (req, res) => {
+router.put('/:id/override/:userId/hidden', requireAuth, requireRole('admin', 'assistant'), async (req, res) => {
   const hidden = !!req.body?.hidden;
   await query(
     `INSERT INTO sheet_overrides (sheet_id, user_id, hidden) VALUES ($1, $2, $3)
@@ -416,7 +416,7 @@ router.put('/:id/override/:userId/hidden', requireAuth, requireRole('admin'), as
 
 // DELETE /api/sheets/:id/override/:userId — drop the override (a student who
 // only existed because of it disappears from the sheet again).
-router.delete('/:id/override/:userId', requireAuth, requireRole('admin'), async (req, res) => {
+router.delete('/:id/override/:userId', requireAuth, requireRole('admin', 'assistant'), async (req, res) => {
   await query('DELETE FROM sheet_overrides WHERE sheet_id = $1 AND user_id = $2', [req.params.id, req.params.userId]);
   res.status(204).send();
 });

@@ -26,6 +26,7 @@ export default function AdminResults() {
   const [search, setSearch] = useState('');
   const [resettingId, setResettingId] = useState(null);
   const [expandedId, setExpandedId] = useState(null);
+  const [selected, setSelected] = useState(() => new Set());
 
   function refresh() {
     setLoading(true);
@@ -35,16 +36,28 @@ export default function AdminResults() {
 
   async function resetAttempt(a) {
     const label = `${a.student_name} · ${TYPE_META[a.test_type]?.label || a.test_type} · ${a.test_title || ''}`;
-    if (!confirm(`Delete this attempt so the student can retake it?\n\n${label}\n\nThis permanently removes their submitted answers and score for this attempt.`)) return;
+    if (!confirm(`Delete this result?\n\n${label}\n\nIt is removed from the student's account too (dashboard, analytics, mock results, result sheets, and the inbox note about it). For a mock section this also lets the student retake it. This cannot be undone.`)) return;
     setResettingId(a.id);
     try {
       await api.resetAttempt(a.id);
+      setSelected(prev => { const n = new Set(prev); n.delete(a.id); return n; });
       refresh();
     } catch (err) {
-      alert(err.message || 'Could not reset this attempt.');
+      alert(err.message || 'Could not delete this result.');
     } finally {
       setResettingId(null);
     }
+  }
+
+  async function deleteSelected() {
+    const ids = [...selected];
+    if (!ids.length) return;
+    if (!confirm(`Delete ${ids.length} result${ids.length === 1 ? '' : 's'}?\n\nThey are removed from the students' accounts too (dashboard, analytics, mock results, result sheets, inbox notes). For mock sections this also lets the students retake them. This cannot be undone.`)) return;
+    try {
+      await api.bulkDeleteAttempts(ids);
+      setSelected(new Set());
+      refresh();
+    } catch (err) { alert(err.message || 'Could not delete the selected results.'); }
   }
 
   const filtered = useMemo(() => {
@@ -58,6 +71,11 @@ export default function AdminResults() {
       return true;
     });
   }, [results, type, search]);
+
+  const toggle = id => setSelected(prev => { const n = new Set(prev); n.has(id) ? n.delete(id) : n.add(id); return n; });
+  const allShown = filtered.length > 0 && filtered.every(a => selected.has(a.id));
+  const toggleAll = () => setSelected(allShown ? new Set() : new Set(filtered.map(a => a.id)));
+  const zeroIds = filtered.filter(a => a.score_total != null && Number(a.score_raw) === 0).map(a => a.id);
 
   return (
     <div>
@@ -88,9 +106,23 @@ export default function AdminResults() {
           />
         </div>
 
+        <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center', marginBottom: 12, fontSize: 13 }}>
+          <button type="button" className="btn secondary" style={{ fontSize: 12.5, padding: '5px 12px' }}
+            disabled={!zeroIds.length} onClick={() => setSelected(new Set(zeroIds))}>
+            Select all 0-score results ({zeroIds.length})
+          </button>
+          {selected.size > 0 && (
+            <>
+              <span style={{ color: 'var(--text-muted)' }}>{selected.size} selected</span>
+              <button type="button" className="btn danger" style={{ fontSize: 12.5, padding: '5px 12px' }} onClick={deleteSelected}>Delete selected</button>
+              <button type="button" className="btn secondary" style={{ fontSize: 12.5, padding: '5px 12px' }} onClick={() => setSelected(new Set())}>Clear</button>
+            </>
+          )}
+        </div>
+
         <table className="simple-table">
           <thead>
-            <tr><th>Student</th><th>Test</th><th>Type</th><th>Score</th><th>Band</th><th>Status</th><th>Submitted</th><th></th></tr>
+            <tr><th style={{ width: 28 }}><input type="checkbox" checked={allShown} onChange={toggleAll} aria-label="Select all shown" /></th><th>Student</th><th>Test</th><th>Type</th><th>Score</th><th>Band</th><th>Status</th><th>Submitted</th><th></th></tr>
           </thead>
           <tbody>
             {filtered.map(a => {
@@ -100,6 +132,7 @@ export default function AdminResults() {
               return (
                 <Fragment key={a.id}>
                   <tr className={isOpen ? 'result-row-open' : ''}>
+                    <td><input type="checkbox" checked={selected.has(a.id)} onChange={() => toggle(a.id)} aria-label="Select result" /></td>
                     <td>{a.student_name}</td>
                     <td>{a.test_title || '—'}</td>
                     <td>{TYPE_META[a.test_type]?.icon} {TYPE_META[a.test_type]?.label || a.test_type}</td>
@@ -115,19 +148,19 @@ export default function AdminResults() {
                         </button>
                       )}
                       <button
-                        className="btn secondary"
+                        className="btn danger"
                         style={{ fontSize: 12, padding: '4px 10px' }}
                         disabled={resettingId === a.id}
-                        title={a.mock_id ? 'Delete this attempt so the student can retake this mock section' : 'Delete this attempt (standalone practice already allows retakes on its own)'}
+                        title="Delete this result (also removes it from the student's account)"
                         onClick={() => resetAttempt(a)}
                       >
-                        {resettingId === a.id ? 'Resetting…' : 'Allow retake'}
+                        {resettingId === a.id ? 'Deleting…' : 'Delete'}
                       </button>
                     </td>
                   </tr>
                   {isOpen && (
                     <tr className="result-detail-row">
-                      <td colSpan={8}>
+                      <td colSpan={9}>
                         {a.test_type === 'writing' ? (
                           ['part1', 'part2'].map(p => d[p] && (
                             <div key={p} style={{ marginBottom: 12 }}>
@@ -145,10 +178,10 @@ export default function AdminResults() {
               );
             })}
             {!loading && filtered.length === 0 && (
-              <tr><td colSpan={8} style={{ color: 'var(--text-muted)' }}>No results yet.</td></tr>
+              <tr><td colSpan={9} style={{ color: 'var(--text-muted)' }}>No results yet.</td></tr>
             )}
             {loading && (
-              <tr><td colSpan={8} style={{ color: 'var(--text-muted)' }}>Loading…</td></tr>
+              <tr><td colSpan={9} style={{ color: 'var(--text-muted)' }}>Loading…</td></tr>
             )}
           </tbody>
         </table>

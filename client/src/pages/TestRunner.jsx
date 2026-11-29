@@ -39,7 +39,7 @@ function readingListeningBridgeScript(kind, isMock) {
   var BAND_TABLES = {
     listening: [
       [39, 9], [37, 8.5], [35, 8], [32, 7.5], [30, 7], [26, 6.5],
-      [23, 6], [18, 5.5], [16, 5], [13, 4.5], [11, 4], [8, 3.5],
+      [23, 6], [18, 5.5], [16, 5], [13, 4.5], [10, 4], [8, 3.5],
       [6, 3], [4, 2.5]
     ],
     academic: [
@@ -164,13 +164,9 @@ function readingListeningBridgeScript(kind, isMock) {
     // Prefer a test file's own estimateBand() if it defines one; otherwise
     // fall back to the built-in IELTS conversion table so every test always
     // gets a band, even if the uploaded file never implemented this itself.
-    var b;
-    if (typeof window.estimateBand === 'function') {
-      b = parseFloat(window.estimateBand(correct, total));
-    }
-    if (b === undefined || isNaN(b)) {
-      b = defaultEstimateBand(correct, total);
-    }
+    // The platform's own conversion table is authoritative: a test file's own
+    // estimateBand() is ignored so every test is scored by the same chart.
+    var b = defaultEstimateBand(correct, total);
     var band = (b === null || b === undefined || isNaN(b)) ? null : b;
     return { score_raw: correct, score_total: total, band_estimate: band, detail: { answered: answered, breakdown: breakdown } };
   }

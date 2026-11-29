@@ -97,7 +97,7 @@ export default function App() {
           <Route path="vocabulary" element={<OwnerOnly><AdminVocabulary /></OwnerOnly>} />
           <Route path="mocks" element={<OwnerOnly><AdminMocks /></OwnerOnly>} />
           <Route path="results" element={<AdminResults />} />
-          <Route path="sheets" element={<OwnerOnly><AdminSheets /></OwnerOnly>} />
+          <Route path="sheets" element={<AdminSheets />} />
           <Route path="grading" element={<AdminGrading />} />
           <Route path="messages" element={<AdminMessages />} />
           <Route path="motivation" element={<OwnerOnly><AdminMotivation /></OwnerOnly>} />
