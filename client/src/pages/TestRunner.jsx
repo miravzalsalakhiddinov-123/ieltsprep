@@ -147,11 +147,18 @@ function readingListeningBridgeScript(kind, isMock) {
       partQs[p].forEach(function(n){
         var ans = window.getUserAnswer(n);
         var hasAns = ans !== null && ans !== '';
-        var ok = window.isCorrect(n, ans);
+        // Test files differ: some expose isCorrect(n, ans), others (like the
+        // mock listening file) only have evaluate(n) returning {ok}.
+        var ok = false;
+        try {
+          if (typeof window.isCorrect === 'function') ok = !!window.isCorrect(n, ans);
+          else if (typeof window.evaluate === 'function') ok = !!window.evaluate(n).ok;
+          else if (typeof window.matches === 'function') ok = !!window.matches(ans, answerKey[n] !== undefined ? answerKey[n] : answerKey['q'+n]);
+        } catch (e) { ok = false; }
         if (hasAns) answered++;
         if (ok) correct++;
         total++;
-        breakdown.push({part:p, q:n, answer:ans, correctAnswer: answerKey['q'+n], correct: ok, qtype: qTypeMap[n] || 'Other'});
+        breakdown.push({part:p, q:n, answer:ans, correctAnswer: (answerKey['q'+n] !== undefined ? answerKey['q'+n] : answerKey[n]), correct: ok, qtype: qTypeMap[n] || 'Other'});
       });
     });
     // Prefer a test file's own estimateBand() if it defines one; otherwise
@@ -171,12 +178,15 @@ function readingListeningBridgeScript(kind, isMock) {
     window.__ieltsBridged = true;
     var original = window.checkAnswers;
     window.checkAnswers = function(){
-      // Mock sections: grade silently FIRST, blank the page, and never run
-      // the file's own checkAnswers() — that is what pops its results modal
-      // and reveals the correct answers. The student only sees "saved".
+      // Mock sections: hide the page FIRST (synchronously, so the browser
+      // never paints anything), then still run the file's own checkAnswers()
+      // so any state it sets up for grading exists, then grade and report.
+      // The result is always posted, even if the original throws.
       if (window.__ieltsMock) {
-        var mockResult = collect();
         try { document.documentElement.style.visibility = 'hidden'; } catch (e) {}
+        try { original.apply(this, arguments); } catch (e) { console.error('checkAnswers failed', e); }
+        var mockResult;
+        try { mockResult = collect(); } catch (e) { console.error('collect failed', e); mockResult = { score_raw: 0, score_total: 0, band_estimate: null, detail: { answered: 0, breakdown: [] } }; }
         window.parent.postMessage({ source: 'ielts-bridge', kind: 'result', result: mockResult }, '*');
         return;
       }
