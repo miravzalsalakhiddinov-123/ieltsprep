@@ -7,6 +7,34 @@ const { rawToBand, roundBand } = require('../lib/bands');
 
 const router = wrapRouter(express.Router());
 
+// Self-applying schema: this project's migrations are run by hand, so make the
+// two additions this file depends on idempotent and apply them once per server
+// process, before any sheets request. A no-op if the migration was already run.
+let schemaReady = null;
+function ensureSchema() {
+  if (!schemaReady) {
+    schemaReady = (async () => {
+      await query('ALTER TABLE result_sheets ADD COLUMN IF NOT EXISTS anonymous BOOLEAN NOT NULL DEFAULT false');
+      await query(`CREATE TABLE IF NOT EXISTS sheet_overrides (
+        sheet_id INTEGER NOT NULL REFERENCES result_sheets(id) ON DELETE CASCADE,
+        user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+        listening_raw INTEGER,
+        reading_raw INTEGER,
+        updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+        PRIMARY KEY (sheet_id, user_id)
+      )`);
+    })().catch(err => { schemaReady = null; throw err; }); // retry next request if it failed
+  }
+  return schemaReady;
+}
+router.use(async (req, res, next) => {
+  try { await ensureSchema(); next(); }
+  catch (err) {
+    console.error('[sheets] schema check failed:', err.message);
+    res.status(500).json({ error: 'Database needs updating: run server/db/migrations/2026-08-12-sheet-overrides-and-anonymous.sql in the Supabase SQL Editor. (' + err.message + ')' });
+  }
+});
+
 function newToken() { return crypto.randomBytes(12).toString('hex'); }
 
 // Anonymous codes: stable per student per sheet, derived from a server secret so
