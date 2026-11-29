@@ -1233,3 +1233,45 @@ mark.vocab-highlight { background: var(--accent-soft); color: var(--accent); pad
 .seg-tab:hover { color: var(--text); }
 .seg-tab.active { background: var(--surface); color: var(--seg-accent, var(--accent)); box-shadow: var(--shadow); }
 @media (max-width: 560px) { .seg-tabs { width: 100%; } .seg-tab { flex: 1; justify-content: center; } }
+
+/* ---- Review queue: master/detail workspace (AdminGrading) ----
+   The page is exactly one screen tall on desktop; the list and the review
+   panel scroll inside themselves, so the Approve bar never leaves the screen.
+   (position: sticky does not work here because .main-content is itself an
+   overflow container.) */
+.main-content > .review-page { height: 100vh; min-height: 0; display: flex; flex-direction: column; overflow: hidden; padding-bottom: 20px; }
+.review-page .topbar-row { flex: 0 0 auto; margin-bottom: 14px; }
+.review-layout { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: minmax(300px, 380px) 1fr; gap: 18px; }
+.review-queue { overflow-y: auto; min-height: 0; }
+.review-empty { color: var(--text-muted); text-align: center; padding: 60px 20px; align-self: start; }
+.test-item.selected { border-color: var(--accent); border-left-color: var(--accent); background: var(--accent-soft); }
+.review-panel { display: flex; flex-direction: column; min-height: 0; padding: 0; overflow: hidden; }
+.review-panel-head { padding: 16px 22px 0; flex: 0 0 auto; }
+.review-panel-head h3 { margin: 0 0 12px; }
+.review-back { display: none; margin-bottom: 10px; }
+.review-panel-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 0 22px 8px; }
+.review-actions {
+  flex: 0 0 auto; display: flex; align-items: flex-end; gap: 12px; flex-wrap: wrap;
+  padding: 12px 22px; border-top: 1px solid var(--border); background: var(--surface);
+}
+.review-band { display: flex; flex-direction: column; gap: 4px; width: 110px; }
+.review-band label { font-size: 12px; color: var(--text-muted); font-weight: 600; }
+.review-actions .btn { padding: 11px 20px; }
+.review-hint { font-size: 12px; color: var(--text-muted); align-self: center; }
+
+@media (max-width: 1000px) {
+  .main-content > .review-page { height: auto; overflow: visible; display: block; }
+  .review-layout { display: block; }
+  .review-queue { overflow: visible; }
+  .review-empty { display: none; }
+  /* On narrow screens the review opens as a full-screen sheet, so the
+     list position / scroll never matters and Approve is always on screen. */
+  .review-panel {
+    position: fixed; inset: 0; z-index: 100; border-radius: 0; border: none;
+  }
+  .review-back { display: inline-flex; }
+  .review-panel-head { padding-top: 12px; }
+  .review-actions { padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
+  .review-hint { display: none; }
+  .review-actions .btn { flex: 1; justify-content: center; }
+}
