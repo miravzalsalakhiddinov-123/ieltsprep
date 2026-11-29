@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { api } from '../api/client';
+import { useAuth } from '../context/AuthContext';
 
 function cell(sec, withRaw = true) {
   if (!sec) return <span style={{ color: 'var(--text-muted)' }}>—</span>;
@@ -24,6 +25,8 @@ export default function PublicResults() {
   const [data, setData] = useState(null);
   const [error, setError] = useState(null);
   const [search, setSearch] = useState('');
+  const [myCode, setMyCode] = useState(null);
+  const { user } = useAuth() || {};
 
   function load() {
     api.publicSheet(token)
@@ -37,11 +40,18 @@ export default function PublicResults() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [token]);
 
+  // Anonymous sheets: a logged-in student can see which code is theirs.
+  useEffect(() => {
+    if (!data?.anonymous || !user) { setMyCode(null); return; }
+    api.mySheetCode(token).then(r => setMyCode(r.code || null)).catch(() => setMyCode(null));
+  }, [data?.anonymous, user, token]);
+
+  const anon = !!data?.anonymous;
   const rows = useMemo(() => {
     if (!data) return [];
     const q = search.trim().toLowerCase();
-    return q ? data.rows.filter(r => r.name.toLowerCase().includes(q)) : data.rows;
-  }, [data, search]);
+    return q ? data.rows.filter(r => (anon ? r.code : r.name).toLowerCase().includes(q)) : data.rows;
+  }, [data, search, anon]);
 
   const shell = { maxWidth: 980, margin: '0 auto', padding: '32px 16px' };
 
@@ -74,22 +84,35 @@ export default function PublicResults() {
         </div>
       </div>
 
+      {anon && (
+        <div className="card" style={{ marginBottom: 14, fontSize: 13.5 }}>
+          {myCode
+            ? <>🔒 Names are hidden. <strong>Your code is <span style={{ fontFamily: 'monospace', letterSpacing: 1 }}>{myCode}</span></strong> — your row is highlighted below.</>
+            : user
+              ? <>🔒 Names are hidden. We couldn’t find a result for your account on this sheet. If you took the paper test, ask your teacher for your code.</>
+              : <>🔒 Names are hidden. <strong>Log in</strong> to see which code is yours, or ask your teacher for your code.</>}
+        </div>
+      )}
+
       <div className="card">
         <input
           className="input"
           style={{ maxWidth: 280, marginBottom: 14 }}
-          placeholder="Search your name…"
+          placeholder={anon ? 'Search your code…' : 'Search your name…'}
           value={search}
           onChange={e => setSearch(e.target.value)}
         />
         <table className="simple-table">
           <thead>
-            <tr><th>Student</th><th>Listening</th><th>Reading</th><th>Writing</th><th>Speaking</th><th>Overall</th><th>Test</th></tr>
+            <tr><th>{anon ? 'Code' : 'Student'}</th><th>Listening</th><th>Reading</th><th>Writing</th><th>Speaking</th><th>Overall</th><th>Test</th></tr>
           </thead>
           <tbody>
             {rows.map((r, i) => (
-              <tr key={i}>
-                <td style={{ fontWeight: 600 }}>{r.name}</td>
+              <tr key={i} style={myCode && r.code === myCode ? { background: 'var(--accent-soft, rgba(79,70,229,.12))' } : undefined}>
+                <td style={{ fontWeight: 600, fontFamily: anon ? 'monospace' : undefined, letterSpacing: anon ? 1 : undefined }}>
+                  {anon ? r.code : r.name}
+                  {myCode && r.code === myCode && <span className="badge" style={{ marginLeft: 8 }}>You</span>}
+                </td>
                 <td>{cell(r.listening)}</td>
                 <td>{cell(r.reading)}</td>
                 <td>{cell(r.writing, false)}</td>
@@ -101,7 +124,7 @@ export default function PublicResults() {
               </tr>
             ))}
             {rows.length === 0 && (
-              <tr><td colSpan={7} style={{ color: 'var(--text-muted)' }}>{data.rows.length ? 'No student matches that name.' : 'No results yet — check back soon.'}</td></tr>
+              <tr><td colSpan={7} style={{ color: 'var(--text-muted)' }}>{data.rows.length ? 'No student matches that.' : 'No results yet — check back soon.'}</td></tr>
             )}
           </tbody>
         </table>

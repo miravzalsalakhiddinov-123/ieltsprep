@@ -39,10 +39,13 @@ export default function AdminSheets() {
   const [mocks, setMocks] = useState([]);
   const [selectedId, setSelectedId] = useState(null);
   const [detail, setDetail] = useState(null); // { sheet, rows }
-  const [create, setCreate] = useState({ title: '', exam_date: todayISO(), mock_ids: [], filter_by_date: false, reading_variant: 'academic' });
+  const [create, setCreate] = useState({ title: '', exam_date: todayISO(), mock_ids: [], filter_by_date: false, reading_variant: 'academic', anonymous: true });
   const [row, setRow] = useState(EMPTY_ROW);
   const [bulk, setBulk] = useState('');
   const [editing, setEditing] = useState(null); // paper row being edited
+  const [editingCdi, setEditingCdi] = useState(null); // CDI row whose L/R scores are being edited
+  const [students, setStudents] = useState([]);
+  const [cdiAdd, setCdiAdd] = useState({ user_id: '', listening_raw: '', reading_raw: '' });
   const [msg, setMsg] = useState('');
 
   function refreshList() { api.listSheets().then(setSheets); }
@@ -50,14 +53,14 @@ export default function AdminSheets() {
     if (!id) return;
     api.getSheet(id).then(setDetail).catch(err => alert(err.message));
   }
-  useEffect(() => { refreshList(); api.listMocks().then(setMocks); }, []);
+  useEffect(() => { refreshList(); api.listMocks().then(setMocks); api.listStudents().then(setStudents).catch(() => {}); }, []);
   useEffect(() => { setDetail(null); setMsg(''); refreshDetail(selectedId); /* eslint-disable-next-line */ }, [selectedId]);
 
   async function createSheet(e) {
     e.preventDefault();
     if (!create.title.trim()) return;
     const s = await api.createSheet({ ...create, exam_date: create.exam_date || null });
-    setCreate({ title: '', exam_date: todayISO(), mock_ids: [], filter_by_date: false, reading_variant: 'academic' });
+    setCreate({ title: '', exam_date: todayISO(), mock_ids: [], filter_by_date: false, reading_variant: 'academic', anonymous: true });
     refreshList();
     setSelectedId(s.id);
   }
@@ -120,6 +123,40 @@ export default function AdminSheets() {
     } catch (err) { alert(err.message); }
   }
 
+  async function saveCdiEdit() {
+    try {
+      await api.setSheetOverride(selectedId, {
+        user_id: editingCdi.user_id,
+        listening_raw: editingCdi.listening_raw,
+        reading_raw: editingCdi.reading_raw
+      });
+      setEditingCdi(null); refreshDetail();
+    } catch (err) { alert(err.message); }
+  }
+
+  async function resetCdi(r) {
+    if (!confirm(`Go back to ${r.name}'s own submitted scores on this sheet?` + (r.has_attempt ? '' : ' (They have no attempt, so they will be removed from the sheet.)'))) return;
+    await api.deleteSheetOverride(selectedId, r.user_id);
+    refreshDetail();
+  }
+
+  async function addCdiStudent(e) {
+    e.preventDefault();
+    if (!cdiAdd.user_id) return;
+    try {
+      await api.setSheetOverride(selectedId, cdiAdd);
+      setCdiAdd({ user_id: '', listening_raw: '', reading_raw: '' });
+      setMsg('Platform student added / updated.');
+      refreshDetail();
+    } catch (err) { alert(err.message); }
+  }
+
+  async function copyCodeList() {
+    const text = detail.rows.map(r => `${r.name}\t${r.code}`).join('\n');
+    try { await navigator.clipboard.writeText(text); setMsg('Name → code list copied. Paste it into Excel / Sheets to hand codes to paper students.'); }
+    catch { window.prompt('Copy this list:', text); }
+  }
+
   async function removeRow(r) {
     if (!confirm(`Remove ${r.name} from this sheet?`)) return;
     await api.deletePaperRow(r.paper_id);
@@ -158,6 +195,10 @@ export default function AdminSheets() {
                 <option value="academic">Academic</option>
                 <option value="general">General Training</option>
               </select></div>
+            <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13.5, margin: '4px 0 12px', cursor: 'pointer' }}>
+              <input type="checkbox" checked={create.anonymous} onChange={e => setCreate({ ...create, anonymous: e.target.checked })} />
+              Anonymous public page (show codes, not names)
+            </label>
             <button className="btn">Create sheet</button>
           </form>
 
@@ -207,6 +248,33 @@ export default function AdminSheets() {
                   </select></div>
               </div>
 
+              <div className="field" style={{ margin: '0 0 14px' }}>
+                <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13.5, cursor: 'pointer' }}>
+                  <input type="checkbox" checked={!!sheet.anonymous} onChange={e => updateSetting({ anonymous: e.target.checked })} />
+                  Anonymous public page — show a code instead of each name
+                </label>
+                <div style={{ fontSize: 12, color: 'var(--text-muted)', marginTop: 4 }}>
+                  Logged-in students see their own code highlighted on the public page. Paper students (no account) get their code from you — use “Copy name → code list” below.
+                </div>
+              </div>
+
+              <h3>Add a platform (CDI) student</h3>
+              <p style={{ fontSize: 12.5, color: 'var(--text-muted)', marginTop: -6 }}>
+                For a student who took the test on the platform but has no Listening/Reading score here (didn’t submit, or it didn’t save). Typing scores sets them for this sheet only; leave a box empty to keep the student’s own score. To fix someone already in the table, use Edit scores on their row.
+              </p>
+              <form onSubmit={addCdiStudent} style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'flex-end', marginBottom: 18 }}>
+                <div className="field" style={{ margin: 0, flex: '2 1 180px' }}><label>Student</label>
+                  <select className="input" value={cdiAdd.user_id} onChange={e => setCdiAdd({ ...cdiAdd, user_id: e.target.value })}>
+                    <option value="">Choose…</option>
+                    {students.map(st => <option key={st.id} value={st.id}>{st.name} ({st.username})</option>)}
+                  </select></div>
+                <div className="field" style={{ margin: 0, width: 82 }}><label>Listening /40</label>
+                  <input className="input" type="number" min="0" max="40" value={cdiAdd.listening_raw} onChange={e => setCdiAdd({ ...cdiAdd, listening_raw: e.target.value })} /></div>
+                <div className="field" style={{ margin: 0, width: 82 }}><label>Reading /40</label>
+                  <input className="input" type="number" min="0" max="40" value={cdiAdd.reading_raw} onChange={e => setCdiAdd({ ...cdiAdd, reading_raw: e.target.value })} /></div>
+                <button className="btn">Add / update</button>
+              </form>
+
               <h3>Add a paper student</h3>
               <p style={{ fontSize: 12.5, color: 'var(--text-muted)', marginTop: -6 }}>
                 Type how many answers they got right (0–40) for Listening and Reading — the band is worked out automatically. Writing/Speaking are bands (e.g. 6.5).
@@ -243,15 +311,17 @@ export default function AdminSheets() {
         <div className="card" style={{ marginTop: 16 }}>
           <h3>Results table ({detail.rows.length})</h3>
           <p style={{ fontSize: 12.5, color: 'var(--text-muted)', marginTop: -6 }}>
-            This is exactly what students see. CDI sections show “Pending” until you grade them in the Writing Queue.
+            {sheet.anonymous ? 'Students see the Code column instead of names.' : 'This is what students see.'} CDI sections show “Pending” until you grade them in the Writing Queue. “edited” marks a score you set by hand.
           </p>
+          {sheet.anonymous && <button className="btn secondary" style={{ fontSize: 12.5, marginBottom: 10 }} onClick={copyCodeList}>Copy name → code list</button>}
           <table className="simple-table">
-            <thead><tr><th>Student</th><th>Test</th><th>Listening</th><th>Reading</th><th>Writing</th><th>Speaking</th><th>Overall</th><th></th></tr></thead>
+            <thead><tr><th>Student</th>{sheet.anonymous && <th>Code</th>}<th>Test</th><th>Listening</th><th>Reading</th><th>Writing</th><th>Speaking</th><th>Overall</th><th></th></tr></thead>
             <tbody>
               {detail.rows.map((r, i) => (
                 editing && r.paper_id && editing.paper_id === r.paper_id ? (
                   <tr key={i}>
                     <td><input className="input" value={editing.student_name ?? editing.name} onChange={e => setEditing({ ...editing, student_name: e.target.value })} /></td>
+                    {sheet.anonymous && <td style={{ fontFamily: 'monospace' }}>{r.code}</td>}
                     <td>Paper</td>
                     <td><input className="input" type="number" min="0" max="40" style={{ width: 70 }} value={editing.listening_raw ?? ''} onChange={e => setEditing({ ...editing, listening_raw: e.target.value })} /></td>
                     <td><input className="input" type="number" min="0" max="40" style={{ width: 70 }} value={editing.reading_raw ?? ''} onChange={e => setEditing({ ...editing, reading_raw: e.target.value })} /></td>
@@ -263,10 +333,24 @@ export default function AdminSheets() {
                       <button className="btn secondary" style={{ fontSize: 12, padding: '4px 10px' }} onClick={() => setEditing(null)}>Cancel</button>
                     </td>
                   </tr>
+                ) : editingCdi && r.user_id && editingCdi.user_id === r.user_id ? (
+                  <tr key={i}>
+                    <td>{r.name}</td>
+                    {sheet.anonymous && <td style={{ fontFamily: 'monospace' }}>{r.code}</td>}
+                    <td>CDI</td>
+                    <td><input className="input" type="number" min="0" max="40" style={{ width: 70 }} placeholder="/40" value={editingCdi.listening_raw ?? ''} onChange={e => setEditingCdi({ ...editingCdi, listening_raw: e.target.value })} /></td>
+                    <td><input className="input" type="number" min="0" max="40" style={{ width: 70 }} placeholder="/40" value={editingCdi.reading_raw ?? ''} onChange={e => setEditingCdi({ ...editingCdi, reading_raw: e.target.value })} /></td>
+                    <td colSpan={3} style={{ fontSize: 12, color: 'var(--text-muted)' }}>Raw correct answers; band is worked out automatically. Empty = use the student’s own score.</td>
+                    <td style={{ whiteSpace: 'nowrap' }}>
+                      <button className="btn" style={{ fontSize: 12, padding: '4px 10px' }} onClick={saveCdiEdit}>Save</button>{' '}
+                      <button className="btn secondary" style={{ fontSize: 12, padding: '4px 10px' }} onClick={() => setEditingCdi(null)}>Cancel</button>
+                    </td>
+                  </tr>
                 ) : (
                   <tr key={i}>
                     <td>{r.name}</td>
-                    <td>{r.source === 'cdi' ? 'CDI' : 'Paper'}</td>
+                    {sheet.anonymous && <td style={{ fontFamily: 'monospace' }}>{r.code}</td>}
+                    <td>{r.source === 'cdi' ? 'CDI' : 'Paper'}{r.override && <span className="badge" style={{ marginLeft: 6 }}>edited</span>}</td>
                     <td>{secText(r.listening)}</td>
                     <td>{secText(r.reading)}</td>
                     <td>{secText(r.writing)}</td>
@@ -279,11 +363,18 @@ export default function AdminSheets() {
                           <button className="btn danger" style={{ fontSize: 12, padding: '4px 10px' }} onClick={() => removeRow(r)}>Remove</button>
                         </>
                       )}
+                      {r.user_id && (
+                        <>
+                          <button className="btn secondary" style={{ fontSize: 12, padding: '4px 10px' }}
+                            onClick={() => setEditingCdi({ user_id: r.user_id, listening_raw: r.override?.listening_raw ?? r.listening?.raw ?? '', reading_raw: r.override?.reading_raw ?? r.reading?.raw ?? '' })}>Edit scores</button>
+                          {r.override && <>{' '}<button className="btn danger" style={{ fontSize: 12, padding: '4px 10px' }} onClick={() => resetCdi(r)}>{r.has_attempt ? 'Reset' : 'Remove'}</button></>}
+                        </>
+                      )}
                     </td>
                   </tr>
                 )
               ))}
-              {detail.rows.length === 0 && <tr><td colSpan={8} style={{ color: 'var(--text-muted)' }}>No students yet.</td></tr>}
+              {detail.rows.length === 0 && <tr><td colSpan={9} style={{ color: 'var(--text-muted)' }}>No students yet.</td></tr>}
             </tbody>
           </table>
         </div>

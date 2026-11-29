@@ -291,3 +291,14 @@ CREATE TABLE IF NOT EXISTS paper_results (
   created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 CREATE INDEX IF NOT EXISTS idx_paper_results_sheet ON paper_results(sheet_id);
+
+-- Result sheets: anonymous public mode + teacher score overrides for CDI students.
+ALTER TABLE result_sheets ADD COLUMN IF NOT EXISTS anonymous BOOLEAN NOT NULL DEFAULT false;
+CREATE TABLE IF NOT EXISTS sheet_overrides (
+  sheet_id INTEGER NOT NULL REFERENCES result_sheets(id) ON DELETE CASCADE,
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  listening_raw INTEGER,
+  reading_raw INTEGER,
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  PRIMARY KEY (sheet_id, user_id)
+);

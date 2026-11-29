@@ -66,6 +66,9 @@ export const api = {
   updatePaperRow: (rid, data) => request(`/sheets/paper/${rid}`, { method: 'PUT', body: JSON.stringify(data) }),
   deletePaperRow: (rid) => request(`/sheets/paper/${rid}`, { method: 'DELETE' }),
   publicSheet: (token) => request(`/sheets/public/${encodeURIComponent(token)}`),
+  mySheetCode: (token) => request(`/sheets/public/${encodeURIComponent(token)}/mine`),
+  setSheetOverride: (id, data) => request(`/sheets/${id}/override`, { method: 'PUT', body: JSON.stringify(data) }),
+  deleteSheetOverride: (id, userId) => request(`/sheets/${id}/override/${userId}`, { method: 'DELETE' }),
 
   // leaderboard
   leaderboard: () => request('/attempts/leaderboard'),
