@@ -263,7 +263,7 @@ router.get('/leaderboard', requireAuth, async (req, res) => {
 // GET /api/attempts — admin-only feed of all attempts (newest first), with
 // the student's name and the test's title joined in so the panel doesn't
 // need a second round trip per row.
-router.get('/', requireAuth, requireRole('admin'), async (req, res) => {
+router.get('/', requireAuth, requireRole('admin', 'assistant'), async (req, res) => {
   const { rows } = await query(`
     SELECT a.*, u.name as student_name, u.username as student_username, t.title as test_title
     FROM attempts a
@@ -279,7 +279,7 @@ router.get('/:id', requireAuth, async (req, res) => {
   const { rows } = await query('SELECT * FROM attempts WHERE id = $1', [req.params.id]);
   const attempt = rows[0];
   if (!attempt) return res.status(404).json({ error: 'Not found' });
-  if (req.user.role !== 'admin' && attempt.user_id !== req.user.userId) {
+  if (!['admin', 'assistant'].includes(req.user.role) && attempt.user_id !== req.user.userId) {
     return res.status(403).json({ error: 'Forbidden' });
   }
   // A still-pending attempt must stay hidden from the student until a
@@ -289,7 +289,7 @@ router.get('/:id', requireAuth, async (req, res) => {
   // teacher approves it (status moves to 'reviewed'), the student can see
   // this attempt's full detail — including its answer-vs-correct-answer
   // breakdown — automatically, with no separate release step.
-  if (req.user.role !== 'admin' && attempt.status === 'pending_review') {
+  if (!['admin', 'assistant'].includes(req.user.role) && attempt.status === 'pending_review') {
     return res.status(403).json({ error: 'pending_review', message: 'This result is awaiting your teacher\u2019s review.' });
   }
   res.json(attempt);
@@ -298,7 +298,7 @@ router.get('/:id', requireAuth, async (req, res) => {
 // ---- Admin: writing review queue ----
 
 // GET /api/attempts/queue/pending — all writing attempts awaiting a human band score
-router.get('/queue/pending', requireAuth, requireRole('admin'), async (req, res) => {
+router.get('/queue/pending', requireAuth, requireRole('admin', 'assistant'), async (req, res) => {
   const { rows } = await query(`
     SELECT a.*, u.name as student_name, u.username as student_username, t.title as test_title
     FROM attempts a
@@ -311,7 +311,7 @@ router.get('/queue/pending', requireAuth, requireRole('admin'), async (req, res)
 });
 
 // PUT /api/attempts/:id/grade  { band_final, feedback }
-router.put('/:id/grade', requireAuth, requireRole('admin'), async (req, res) => {
+router.put('/:id/grade', requireAuth, requireRole('admin', 'assistant'), async (req, res) => {
   const { band_final, feedback } = req.body || {};
   const { rows } = await query('SELECT * FROM attempts WHERE id = $1', [req.params.id]);
   const attempt = rows[0];
@@ -336,7 +336,7 @@ router.put('/:id/grade', requireAuth, requireRole('admin'), async (req, res) => 
 // the lock; the student sees the section as "not attempted" again the next
 // time they open Mock Center. Standalone practice attempts can be reset the
 // same way too, though those already allow unlimited retakes on their own.
-router.delete('/:id', requireAuth, requireRole('admin'), async (req, res) => {
+router.delete('/:id', requireAuth, requireRole('admin', 'assistant'), async (req, res) => {
   const { rows } = await query('DELETE FROM attempts WHERE id = $1 RETURNING id', [req.params.id]);
   if (!rows[0]) return res.status(404).json({ error: 'Not found' });
   res.status(204).send();

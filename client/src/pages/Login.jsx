@@ -45,7 +45,7 @@ export default function Login() {
     setBusy(true);
     try {
       const user = await login(username, password);
-      if (MODE === 'admin' && user.role !== 'admin') {
+      if (MODE === 'admin' && user.role !== 'admin' && user.role !== 'assistant') {
         await logout();
         setError('This is the admin portal. Please use the student site to log in.');
         return;
@@ -55,7 +55,7 @@ export default function Login() {
         setError('This is the student portal. Please use the admin site to log in.');
         return;
       }
-      navigate(user.role === 'admin' ? '/admin/students' : '/dashboard');
+      navigate(user.role === 'admin' || user.role === 'assistant' ? '/admin/students' : '/dashboard');
     } catch (err) {
       setError(err.message || 'Login failed');
       if ((err.message || '').toLowerCase().includes('verify your email')) setUnverified(true);

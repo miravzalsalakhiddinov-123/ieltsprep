@@ -8,7 +8,7 @@ CREATE TABLE IF NOT EXISTS users (
   name TEXT NOT NULL,
   username TEXT NOT NULL UNIQUE,
   password_hash TEXT, -- nullable: Google-signed-in users don't set one
-  role TEXT NOT NULL CHECK (role IN ('admin','student')),
+  role TEXT NOT NULL CHECK (role IN ('admin','assistant','student')),
   created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 

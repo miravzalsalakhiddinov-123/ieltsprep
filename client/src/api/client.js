@@ -26,6 +26,10 @@ export const api = {
   listStudents: () => request('/auth/students'),
   createStudent: (data) => request('/auth/students', { method: 'POST', body: JSON.stringify(data) }),
   resetStudentPassword: (id, password) => request(`/auth/students/${id}/password`, { method: 'PUT', body: JSON.stringify({ password }) }),
+  listAssistants: () => request('/auth/assistants'),
+  createAssistant: (data) => request('/auth/assistants', { method: 'POST', body: JSON.stringify(data) }),
+  resetAssistantPassword: (id, password) => request(`/auth/assistants/${id}/password`, { method: 'PUT', body: JSON.stringify({ password }) }),
+  deleteAssistant: (id) => request(`/auth/assistants/${id}`, { method: 'DELETE' }),
   deleteStudent: (id) => request(`/auth/students/${id}`, { method: 'DELETE' }),
 
   // tests

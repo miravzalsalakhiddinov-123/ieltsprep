@@ -1,5 +1,6 @@
 import { Routes, Route, Navigate } from 'react-router-dom';
 import ProtectedRoute from './components/ProtectedRoute';
+import { useAuth } from './context/AuthContext';
 import StudentLayout from './components/StudentLayout';
 import AdminLayout from './components/AdminLayout';
 
@@ -41,6 +42,13 @@ const MODE = import.meta.env.VITE_APP_MODE || 'full';
 const SHOW_STUDENT = MODE !== 'admin';
 const SHOW_ADMIN = MODE !== 'student';
 
+// Pages only the owner admin may open (an assistant is sent back to Students).
+function OwnerOnly({ children }) {
+  const { user } = useAuth();
+  if (user && user.role !== 'admin') return <Navigate to="/admin/students" replace />;
+  return children;
+}
+
 export default function App() {
   return (
     <Routes>
@@ -81,19 +89,19 @@ export default function App() {
 
       {/* Admin area */}
       {SHOW_ADMIN && (
-        <Route path="/admin" element={<ProtectedRoute role="admin"><AdminLayout /></ProtectedRoute>}>
+        <Route path="/admin" element={<ProtectedRoute roles={['admin', 'assistant']}><AdminLayout /></ProtectedRoute>}>
           <Route index element={<Navigate to="/admin/students" replace />} />
           <Route path="students" element={<AdminStudents />} />
-          <Route path="tests" element={<AdminTests />} />
-          <Route path="lessons" element={<AdminLessons />} />
-          <Route path="vocabulary" element={<AdminVocabulary />} />
-          <Route path="mocks" element={<AdminMocks />} />
+          <Route path="tests" element={<OwnerOnly><AdminTests /></OwnerOnly>} />
+          <Route path="lessons" element={<OwnerOnly><AdminLessons /></OwnerOnly>} />
+          <Route path="vocabulary" element={<OwnerOnly><AdminVocabulary /></OwnerOnly>} />
+          <Route path="mocks" element={<OwnerOnly><AdminMocks /></OwnerOnly>} />
           <Route path="results" element={<AdminResults />} />
-          <Route path="sheets" element={<AdminSheets />} />
+          <Route path="sheets" element={<OwnerOnly><AdminSheets /></OwnerOnly>} />
           <Route path="grading" element={<AdminGrading />} />
           <Route path="messages" element={<AdminMessages />} />
-          <Route path="motivation" element={<AdminMotivation />} />
-          <Route path="blog" element={<AdminBlog />} />
+          <Route path="motivation" element={<OwnerOnly><AdminMotivation /></OwnerOnly>} />
+          <Route path="blog" element={<OwnerOnly><AdminBlog /></OwnerOnly>} />
         </Route>
       )}
 

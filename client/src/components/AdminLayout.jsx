@@ -10,11 +10,11 @@ const NAV_GROUPS = [
   {
     label: 'Content',
     items: [
-      { to: '/admin/tests', label: 'Tests', icon: ClipboardList },
-      { to: '/admin/lessons', label: 'Lessons', icon: GraduationCap },
-      { to: '/admin/vocabulary', label: 'Vocabulary', icon: BookMarked },
-      { to: '/admin/mocks', label: 'Mock Bundles', icon: FileCheck2 },
-      { to: '/admin/blog', label: 'Blog', icon: Newspaper }
+      { ownerOnly: true, to: '/admin/tests', label: 'Tests', icon: ClipboardList },
+      { ownerOnly: true, to: '/admin/lessons', label: 'Lessons', icon: GraduationCap },
+      { ownerOnly: true, to: '/admin/vocabulary', label: 'Vocabulary', icon: BookMarked },
+      { ownerOnly: true, to: '/admin/mocks', label: 'Mock Bundles', icon: FileCheck2 },
+      { ownerOnly: true, to: '/admin/blog', label: 'Blog', icon: Newspaper }
     ]
   },
   {
@@ -22,24 +22,25 @@ const NAV_GROUPS = [
     items: [
       { to: '/admin/students', label: 'Students', icon: Users },
       { to: '/admin/results', label: 'Results', icon: BarChart3 },
-      { to: '/admin/sheets', label: 'Result Sheets', icon: Share2 },
+      { ownerOnly: true, to: '/admin/sheets', label: 'Result Sheets', icon: Share2 },
       { to: '/admin/grading', label: 'Writing Queue', icon: PenSquare },
       { to: '/admin/messages', label: 'Messages', icon: MessageSquare },
-      { to: '/admin/motivation', label: 'Daily Boost', icon: Zap }
+      { ownerOnly: true, to: '/admin/motivation', label: 'Daily Boost', icon: Zap }
     ]
   }
 ];
 
 export default function AdminLayout() {
-  const { logout } = useAuth();
+  const { user, logout } = useAuth();
+  const isOwner = user?.role === 'admin';
   const { dark, toggle } = useTheme();
 
   return (
     <div className="app-shell">
       <aside className="sidebar">
-        <div className="brand"><span className="brand-mark">A</span>Admin Panel</div>
+        <div className="brand"><span className="brand-mark">A</span>{isOwner ? 'Admin Panel' : 'Assistant Panel'}</div>
         <nav>
-          {NAV_GROUPS.map(group => (
+          {NAV_GROUPS.map(g => ({ ...g, items: g.items.filter(i => isOwner || !i.ownerOnly) })).filter(g => g.items.length).map(group => (
             <div className="nav-group" key={group.label}>
               <div className="nav-group-label">{group.label}</div>
               {group.items.map(item => (

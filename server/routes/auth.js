@@ -144,7 +144,7 @@ router.get('/me', requireAuth, async (req, res) => {
 // ---- Admin-only: manage student accounts ----
 
 // GET /api/auth/students
-router.get('/students', requireAuth, requireRole('admin'), async (req, res) => {
+router.get('/students', requireAuth, requireRole('admin', 'assistant'), async (req, res) => {
   const { rows } = await query(
     "SELECT id, name, username, created_at FROM users WHERE role = 'student' ORDER BY name"
   );
@@ -152,7 +152,7 @@ router.get('/students', requireAuth, requireRole('admin'), async (req, res) => {
 });
 
 // POST /api/auth/students  { name, username, password }
-router.post('/students', requireAuth, requireRole('admin'), async (req, res) => {
+router.post('/students', requireAuth, requireRole('admin', 'assistant'), async (req, res) => {
   const { name, username, password } = req.body || {};
   if (!name || !username || !password) {
     return res.status(400).json({ error: 'name, username, password are required' });
@@ -170,7 +170,7 @@ router.post('/students', requireAuth, requireRole('admin'), async (req, res) => 
 });
 
 // PUT /api/auth/students/:id/password  { password }
-router.put('/students/:id/password', requireAuth, requireRole('admin'), async (req, res) => {
+router.put('/students/:id/password', requireAuth, requireRole('admin', 'assistant'), async (req, res) => {
   const { password } = req.body || {};
   if (!password) return res.status(400).json({ error: 'password is required' });
   const hash = bcrypt.hashSync(password, 10);
@@ -190,6 +190,60 @@ router.delete('/students/:id', requireAuth, requireRole('admin'), async (req, re
   } catch (err) {
     res.status(500).json({ error: 'Could not delete student: ' + err.message });
   }
+});
+
+// ---- Admin-only: manage assistant accounts ----
+// An assistant can log in to the admin panel and use Students (list/add/reset
+// password), Review Queue, Results and Messages. They cannot touch tests,
+// lessons, vocabulary, mocks, blog, result sheets, delete students, or manage
+// other staff accounts — those routes still require role 'admin'.
+let roleConstraintReady = null;
+function ensureAssistantRole() {
+  if (!roleConstraintReady) {
+    roleConstraintReady = (async () => {
+      await query('ALTER TABLE users DROP CONSTRAINT IF EXISTS users_role_check');
+      await query("ALTER TABLE users ADD CONSTRAINT users_role_check CHECK (role IN ('admin','assistant','student'))");
+    })().catch(err => { roleConstraintReady = null; throw err; });
+  }
+  return roleConstraintReady;
+}
+
+// GET /api/auth/assistants
+router.get('/assistants', requireAuth, requireRole('admin'), async (req, res) => {
+  const { rows } = await query("SELECT id, name, username, created_at FROM users WHERE role = 'assistant' ORDER BY name");
+  res.json(rows);
+});
+
+// POST /api/auth/assistants  { name, username, password }
+router.post('/assistants', requireAuth, requireRole('admin'), async (req, res) => {
+  const { name, username, password } = req.body || {};
+  if (!name || !username || !password) return res.status(400).json({ error: 'name, username, password are required' });
+  if (String(password).length < 8) return res.status(400).json({ error: 'Use a password of at least 8 characters for an assistant account.' });
+  await ensureAssistantRole();
+  const uname = String(username).trim().toLowerCase();
+  const existing = await query('SELECT id FROM users WHERE username = $1', [uname]);
+  if (existing.rows[0]) return res.status(409).json({ error: 'Username already taken' });
+  const hash = bcrypt.hashSync(password, 10);
+  const { rows } = await query(
+    "INSERT INTO users (name, username, password_hash, role, is_verified) VALUES ($1, $2, $3, 'assistant', true) RETURNING id",
+    [name.trim(), uname, hash]
+  );
+  res.status(201).json({ id: rows[0].id, name: name.trim(), username: uname, role: 'assistant' });
+});
+
+// PUT /api/auth/assistants/:id/password  { password }
+router.put('/assistants/:id/password', requireAuth, requireRole('admin'), async (req, res) => {
+  const { password } = req.body || {};
+  if (!password || String(password).length < 8) return res.status(400).json({ error: 'Password must be at least 8 characters' });
+  await query("UPDATE users SET password_hash = $1 WHERE id = $2 AND role = 'assistant'", [bcrypt.hashSync(password, 10), req.params.id]);
+  res.json({ ok: true });
+});
+
+// DELETE /api/auth/assistants/:id
+router.delete('/assistants/:id', requireAuth, requireRole('admin'), async (req, res) => {
+  const { rows } = await query("DELETE FROM users WHERE id = $1 AND role = 'assistant' RETURNING id", [req.params.id]);
+  if (!rows[0]) return res.status(404).json({ error: 'Assistant not found' });
+  res.json({ ok: true });
 });
 
 // ---- Google sign-in ----

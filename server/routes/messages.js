@@ -38,7 +38,7 @@ router.put('/:id/read', requireAuth, async (req, res) => {
 
 // POST /api/messages — admin sends a message to a student (general note, not tied to an attempt)
 // body: { to_user_id, body }
-router.post('/', requireAuth, requireRole('admin'), async (req, res) => {
+router.post('/', requireAuth, requireRole('admin', 'assistant'), async (req, res) => {
   const { to_user_id, body } = req.body || {};
   if (!to_user_id || !body) return res.status(400).json({ error: 'to_user_id and body required' });
   const { rows } = await query(
