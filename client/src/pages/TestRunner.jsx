@@ -9,7 +9,7 @@ import AudioPlayer from '../components/AudioPlayer';
 // functions the test file already defines, then postMessage the results
 // back to this parent page. Nothing needs to change in the teacher's files.
 
-function readingListeningBridgeScript(kind) {
+function readingListeningBridgeScript(kind, isMock) {
   // kind: 'listening' | 'academic' | 'general' — selects which official-style
   // raw-score (out of 40) -> band conversion table to use. IELTS itself
   // equates each individual test administration slightly differently and
@@ -171,6 +171,15 @@ function readingListeningBridgeScript(kind) {
     window.__ieltsBridged = true;
     var original = window.checkAnswers;
     window.checkAnswers = function(){
+      // Mock sections: grade silently FIRST, blank the page, and never run
+      // the file's own checkAnswers() — that is what pops its results modal
+      // and reveals the correct answers. The student only sees "saved".
+      if (window.__ieltsMock) {
+        var mockResult = collect();
+        try { document.documentElement.style.visibility = 'hidden'; } catch (e) {}
+        window.parent.postMessage({ source: 'ielts-bridge', kind: 'result', result: mockResult }, '*');
+        return;
+      }
       var r = original.apply(this, arguments);
       var result = collect();
       window.parent.postMessage({ source: 'ielts-bridge', kind: 'result', result: result }, '*');
@@ -683,7 +692,7 @@ export default function TestRunner({ reviewMode = false }) {
     try {
       const script = win.document.createElement('script');
       const bandKind = type === 'listening' ? 'listening' : (meta?.reading_variant === 'general' ? 'general' : 'academic');
-      script.textContent = type === 'writing' ? writingBridgeScript() : readingListeningBridgeScript(bandKind);
+      script.textContent = type === 'writing' ? writingBridgeScript() : ((mockId && !reviewMode ? 'window.__ieltsMock = true;\n' : '') + readingListeningBridgeScript(bandKind));
       win.document.body.appendChild(script);
 
       if (reviewMode && reviewAttempt && type !== 'writing') {
