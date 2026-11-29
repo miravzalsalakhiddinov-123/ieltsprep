@@ -1286,3 +1286,7 @@ mark.vocab-highlight { background: var(--accent-soft); color: var(--accent); pad
 .answers-table tr.bad td:nth-child(2) { font-weight: 700; }
 .answers-part { font-size: 11px; color: var(--text-muted); }
 .answers-blank { color: var(--text-muted); }
+
+.result-detail-row > td { background: var(--surface-alt); padding: 14px 18px; }
+.result-row-open > td { border-bottom-color: transparent; }
+.result-detail-row .answers-table th { background: var(--surface-alt); }
