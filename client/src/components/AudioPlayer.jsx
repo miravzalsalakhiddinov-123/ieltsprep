@@ -1,3 +1,4 @@
+import { Play, Pause, RotateCcw, RotateCw } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 
 function fmt(t) {
@@ -137,9 +138,9 @@ export default function AudioPlayer({ src, label = 'Recording', initialTime = nu
 
       {controls ? (
         <>
-          <button className="ap-speed-btn" onClick={() => skip(-10)} aria-label="Back 10 seconds" title="Back 10s">⏪ 10</button>
-          <button className="ap-speed-btn" onClick={togglePlay} aria-label={playing ? 'Pause' : 'Play'} style={{ minWidth: 36 }}>{playing ? '⏸' : '▶'}</button>
-          <button className="ap-speed-btn" onClick={() => skip(10)} aria-label="Forward 10 seconds" title="Forward 10s">10 ⏩</button>
+          <button className="ap-speed-btn" onClick={() => skip(-10)} aria-label="Back 10 seconds" title="Back 10s"><RotateCcw size={13} strokeWidth={2.4} /> 10</button>
+          <button className="ap-speed-btn" onClick={togglePlay} aria-label={playing ? 'Pause' : 'Play'} style={{ minWidth: 36 }}>{playing ? <Pause size={14} strokeWidth={2.4} fill="currentColor" /> : <Play size={14} strokeWidth={2.4} fill="currentColor" />}</button>
+          <button className="ap-speed-btn" onClick={() => skip(10)} aria-label="Forward 10 seconds" title="Forward 10s">10 <RotateCw size={13} strokeWidth={2.4} /></button>
         </>
       ) : (
         <span className="ap-live-dot" aria-hidden="true" />

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { ArrowLeft } from 'lucide-react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { api } from '../api/client';
 import { renderRichText } from '../utils/richtext';
@@ -17,7 +18,17 @@ export default function LessonView() {
 
   useEffect(() => { setLesson(null); api.getLesson(id).then(setLesson); }, [id]);
 
-  if (!lesson) return null;
+  if (!lesson) {
+    return (
+      <div className="lesson-view-page">
+        <div className="page-loading" aria-label="Loading lesson">
+          <div className="test-item-skeleton" style={{ width: 90, height: 34 }} />
+          <div className="test-item-skeleton lg" />
+          <div className="test-item-skeleton block" />
+        </div>
+      </div>
+    );
+  }
 
   const isMiniLesson = lesson.kind === 'mini_lesson';
   // Writing samples get the two-column layout: question (+photo for Task 1,
@@ -27,7 +38,7 @@ export default function LessonView() {
   return (
     <div className="lesson-view-page" style={isWritingSample ? { maxWidth: 1000 } : undefined}>
       <div className="topbar-row">
-        <button className="btn secondary" onClick={() => navigate(-1)}>← Back</button>
+        <button className="btn secondary" onClick={() => navigate(-1)}><ArrowLeft size={14} strokeWidth={2.2} /> Back</button>
       </div>
 
       <div className="lesson-view-article">

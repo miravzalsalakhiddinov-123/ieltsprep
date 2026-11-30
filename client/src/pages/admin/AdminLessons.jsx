@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { api } from '../../api/client';
+import { SectionLabel } from '../../components/SectionIcon';
 import RichTextField from '../../components/RichTextField';
 
 const TASK_BY_SKILL = { writing: ['task1', 'task2'], speaking: ['part1', 'part2', 'part3'] };
@@ -157,7 +158,7 @@ export default function AdminLessons() {
               onChange={setContent}
               rows={10}
               placeholder={kind === 'sample' ? 'Paste or write the full model answer here…' : 'Write the mini-lesson content here…'}
-              hint='Select text and use B / I / U / 🔗 to format. Leave a blank line between paragraphs. Start a line with "## " to make it a subheading.'
+              hint='Select text and use the B / I / U / link buttons to format. Leave a blank line between paragraphs. Start a line with "## " to make it a subheading.'
             />
             <div style={{ display: 'flex', gap: 8 }}>
               <button className="btn" disabled={busy}>{busy ? 'Saving…' : editingId ? 'Save changes' : 'Add'}</button>
@@ -173,14 +174,14 @@ export default function AdminLessons() {
             <tbody>
               {lessons.map(l => (
                 <tr key={l.id}>
-                  <td>{l.title}</td>
-                  <td>{l.kind === 'mini_lesson' ? '💡 Mini-lesson' : '📝 Sample'}</td>
-                  <td>{l.kind === 'mini_lesson' ? '—' : `${l.skill === 'writing' ? '✍️ Writing' : '🗣️ Speaking'} · ${TASK_LABEL[l.task_type]}`}</td>
-                  <td>{l.band_level || '—'}</td>
-                  <td style={{ display: 'flex', gap: 6 }}>
-                    <button className="btn secondary" onClick={() => edit(l)}>Edit</button>
-                    <button className="btn danger" onClick={() => remove(l.id)}>Delete</button>
-                  </td>
+                  <td style={{ fontWeight: 600, minWidth: 160 }}>{l.title}</td>
+                  <td style={{ whiteSpace: 'nowrap' }}>{l.kind === 'mini_lesson' ? 'Mini-lesson' : 'Sample'}</td>
+                  <td>{l.kind === 'mini_lesson' ? '—' : <SectionLabel type={l.skill} label={`${l.skill === 'writing' ? 'Writing' : 'Speaking'} · ${TASK_LABEL[l.task_type]}`} />}</td>
+                  <td style={{ whiteSpace: 'nowrap' }}>{l.band_level || '—'}</td>
+                  <td><div className="row-actions">
+                    <button className="btn secondary sm" onClick={() => edit(l)}>Edit</button>
+                    <button className="btn danger sm" onClick={() => remove(l.id)}>Delete</button>
+                  </div></td>
                 </tr>
               ))}
               {lessons.length === 0 && <tr><td colSpan={5} style={{ color: 'var(--text-muted)' }}>Nothing added yet.</td></tr>}

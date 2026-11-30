@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
+import { Layers, BookOpen, PenLine, HelpCircle, FolderOpen, X, Check, ArrowLeft, ArrowRight, Bookmark, Download, Maximize2 } from 'lucide-react';
 import { api } from '../api/client';
 import VocabFlashcard from '../components/VocabFlashcard';
 import { downloadWeakWordsPdf } from '../utils/vocabPdf';
@@ -7,7 +8,7 @@ import { getStoredVocabLang } from '../utils/vocabLang';
 
 const STAGES = ['flashcards', 'texts', 'recall', 'quiz'];
 const STAGE_LABEL = { flashcards: 'Flashcards', texts: 'Reading', recall: 'Recall', quiz: 'Quiz' };
-const STAGE_ICON = { flashcards: '🗂️', texts: '📖', recall: '✏️', quiz: '❓' };
+const STAGE_ICON = { flashcards: Layers, texts: BookOpen, recall: PenLine, quiz: HelpCircle };
 const LANG_LABEL = { russian: 'Russian', uzbek: 'Uzbek' };
 
 function escapeRegex(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
@@ -125,7 +126,15 @@ export default function VocabularyStudy() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [wordsForLang, translationLang, quizAttempt]);
 
-  if (!set) return null;
+  if (!set) {
+    return (
+      <div className="page-loading" aria-label="Loading">
+        <div className="test-item-skeleton" style={{ width: 150, height: 34 }} />
+        <div className="test-item-skeleton lg" />
+        <div className="test-item-skeleton block" />
+      </div>
+    );
+  }
 
   const stageIndex = STAGES.indexOf(stage);
   const texts = [
@@ -199,7 +208,7 @@ export default function VocabularyStudy() {
     <>
       {!focusMode && (
         <div className="lessons-hero">
-          <span className="lessons-hero-eyebrow">🗂️ {set.category_name}</span>
+          <span className="lessons-hero-eyebrow"><FolderOpen size={12} strokeWidth={2.4} /> {set.category_name}</span>
           <div className="welcome-title">{set.name}</div>
           <div className="welcome-sub">Flashcards, reading, or recall — your choice.</div>
         </div>
@@ -213,7 +222,7 @@ export default function VocabularyStudy() {
             className={`vocab-step${stage === s ? ' active' : ''}${i < stageIndex ? ' done' : ''}`}
             onClick={() => goToStage(s)}
           >
-            <span className={`vocab-step-icon icon-${s}`}>{STAGE_ICON[s]}</span>
+            <span className={`vocab-step-icon icon-${s}`}>{(() => { const I = STAGE_ICON[s]; return <I strokeWidth={2.2} />; })()}</span>
             {STAGE_LABEL[s]}
           </button>
         ))}
@@ -229,7 +238,7 @@ export default function VocabularyStudy() {
               <div className="vocab-progress-row">
                 <span>{cardIndex + 1} / {set.words.length}</span>
                 <div className="vocab-progress-bar"><div className="vocab-progress-fill" style={{ width: `${((cardIndex + 1) / set.words.length) * 100}%` }} /></div>
-                <span className="vocab-weak-pill">✕ Weak: {Object.values(stillLearning).filter(Boolean).length}</span>
+                <span className="vocab-weak-pill icon-text" style={{ gap: 4 }}><X size={12} strokeWidth={2.6} /> Weak: {Object.values(stillLearning).filter(Boolean).length}</span>
               </div>
 
               <div className="vocab-flashcard-stage">
@@ -243,9 +252,9 @@ export default function VocabularyStudy() {
               </div>
 
               <div className="vocab-nav-row">
-                <button className="btn secondary" disabled={cardIndex === 0} onClick={() => stepCard(-1)}>← Prev</button>
-                <button className="btn danger" onClick={markStillLearning}>✕ Still learning</button>
-                <button className="btn secondary" disabled={cardIndex === set.words.length - 1} onClick={() => stepCard(1)}>Next →</button>
+                <button className="btn secondary" disabled={cardIndex === 0} onClick={() => stepCard(-1)}><ArrowLeft size={14} strokeWidth={2.2} /> Prev</button>
+                <button className="btn danger" onClick={markStillLearning}><X size={14} strokeWidth={2.4} /> Still learning</button>
+                <button className="btn secondary" disabled={cardIndex === set.words.length - 1} onClick={() => stepCard(1)}>Next <ArrowRight size={14} strokeWidth={2.2} /></button>
               </div>
             </div>
           )}
@@ -266,13 +275,13 @@ export default function VocabularyStudy() {
                 </div>
               )}
               <div className="vocab-text-card">
-                <div className="vocab-text-title">{texts[textIndex].title}</div>
+                <div className="vocab-text-title"><BookOpen size={17} strokeWidth={2.2} />{texts[textIndex].title}</div>
                 <div className="vocab-text-body">{renderTextBody(texts[textIndex].body, highlighter)}</div>
               </div>
               {texts.length > 1 && (
                 <div className="vocab-nav-row">
-                  <button className="btn secondary" disabled={textIndex === 0} onClick={() => setTextIndex(i => i - 1)}>← Previous text</button>
-                  <button className="btn secondary" disabled={textIndex === texts.length - 1} onClick={() => setTextIndex(i => i + 1)}>Next text →</button>
+                  <button className="btn secondary" disabled={textIndex === 0} onClick={() => setTextIndex(i => i - 1)}><ArrowLeft size={14} strokeWidth={2.2} /> Previous text</button>
+                  <button className="btn secondary" disabled={textIndex === texts.length - 1} onClick={() => setTextIndex(i => i + 1)}>Next text <ArrowRight size={14} strokeWidth={2.2} /></button>
                 </div>
               )}
             </div>
@@ -313,13 +322,15 @@ export default function VocabularyStudy() {
                 />
                 {recallResults[wordsForLang[recallIndex].id] !== undefined && (
                   <div className={`vocab-recall-feedback ${recallResults[wordsForLang[recallIndex].id] ? 'correct' : 'incorrect'}`}>
-                    {recallResults[wordsForLang[recallIndex].id] ? '✓ Correct!' : `✕ Correct answer: ${wordsForLang[recallIndex].english}`}
+                    {recallResults[wordsForLang[recallIndex].id]
+                      ? <><Check size={16} strokeWidth={2.6} /> Correct!</>
+                      : <><X size={16} strokeWidth={2.6} /> Correct answer: {wordsForLang[recallIndex].english}</>}
                   </div>
                 )}
                 <div className="vocab-nav-row">
                   {recallResults[wordsForLang[recallIndex].id] === undefined
                     ? <button className="btn" onClick={checkRecall}>Check</button>
-                    : <button className="btn" onClick={nextRecall}>{recallIndex === wordsForLang.length - 1 ? 'Finish' : 'Next word →'}</button>}
+                    : <button className="btn" onClick={nextRecall}>{recallIndex === wordsForLang.length - 1 ? 'Finish' : <>Next word <ArrowRight size={14} strokeWidth={2.2} /></>}</button>}
                 </div>
               </div>
             </div>
@@ -374,7 +385,7 @@ export default function VocabularyStudy() {
 
                 {quizAnswers[quizQuestions[quizIndex].word.id] !== undefined && (
                   <div className="vocab-nav-row">
-                    <button className="btn" onClick={nextQuiz}>{quizIndex === quizQuestions.length - 1 ? 'Finish' : 'Next question →'}</button>
+                    <button className="btn" onClick={nextQuiz}>{quizIndex === quizQuestions.length - 1 ? 'Finish' : <>Next question <ArrowRight size={14} strokeWidth={2.2} /></>}</button>
                   </div>
                 )}
               </div>
@@ -392,7 +403,7 @@ export default function VocabularyStudy() {
 
       {weakWords.length > 0 && (stage === 'recall' || stage === 'quiz') && (recallDone || quizDone) && (
         <div className="vocab-weak-box" style={{ marginTop: 18 }}>
-          <div className="vocab-weak-box-title">📌 Words to review ({weakWords.length})</div>
+          <div className="vocab-weak-box-title icon-text"><Bookmark size={15} strokeWidth={2.2} style={{ color: 'var(--bad)' }} /> Words to review ({weakWords.length})</div>
           <table className="simple-table">
             <thead><tr><th>English</th><th>{LANG_LABEL[translationLang]}</th></tr></thead>
             <tbody>
@@ -400,7 +411,7 @@ export default function VocabularyStudy() {
             </tbody>
           </table>
           <button className="btn secondary" style={{ marginTop: 12 }} onClick={() => downloadWeakWordsPdf(set.name, weakWords)}>
-            ⬇ Download weak words (PDF)
+            <Download size={14} strokeWidth={2.2} /> Download weak words (PDF)
           </button>
         </div>
       )}
@@ -416,10 +427,10 @@ export default function VocabularyStudy() {
       <div className="vocab-focus-overlay">
         <div className="vocab-focus-topbar">
           <div className="vocab-focus-brand">
-            <span className="vocab-focus-brand-badge">🗂️</span>
+            <span className="vocab-focus-brand-badge"><Layers size={15} strokeWidth={2.2} /></span>
             {set.name}
           </div>
-          <button className="btn vocab-focus-exit" onClick={() => setFocusMode(false)}>✕ Exit focus mode</button>
+          <button className="btn vocab-focus-exit" onClick={() => setFocusMode(false)}><X size={14} strokeWidth={2.4} /> Exit focus mode</button>
         </div>
         <div className="vocab-focus-panel">{studyBody}</div>
       </div>
@@ -429,8 +440,8 @@ export default function VocabularyStudy() {
   return (
     <div>
       <div className="topbar-row">
-        <button className="btn secondary" onClick={() => navigate(`/vocabulary/${set.category_id}`)}>← Back to {set.category_name}</button>
-        <button className="btn secondary" onClick={() => setFocusMode(true)}>⛶ Focus mode</button>
+        <button className="btn secondary" onClick={() => navigate(`/vocabulary/${set.category_id}`)}><ArrowLeft size={14} strokeWidth={2.2} /> Back to {set.category_name}</button>
+        <button className="btn secondary" onClick={() => setFocusMode(true)}><Maximize2 size={14} strokeWidth={2.2} /> Focus mode</button>
       </div>
 
       {studyBody}

@@ -1,3 +1,4 @@
+import { Check, X } from 'lucide-react';
 import { useState } from 'react';
 
 const fmt = v => v == null ? '' : (typeof v === 'object' ? JSON.stringify(v) : String(v));
@@ -25,7 +26,9 @@ export default function AnswersTable({ breakdown = [] }) {
               <td>{row.q}{row.part ? <span className="answers-part"> {row.part}</span> : null}</td>
               <td>{fmt(row.answer) || <em className="answers-blank">blank</em>}</td>
               <td>{fmt(row.correctAnswer) || '—'}</td>
-              <td>{row.correct ? '✅' : '❌'}</td>
+              <td className={row.correct ? 'answers-mark ok' : 'answers-mark bad'} aria-label={row.correct ? 'Correct' : 'Wrong'}>
+                {row.correct ? <Check size={15} strokeWidth={2.6} /> : <X size={15} strokeWidth={2.6} />}
+              </td>
             </tr>
           ))}
         </tbody>

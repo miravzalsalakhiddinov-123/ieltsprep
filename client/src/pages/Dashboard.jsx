@@ -4,7 +4,7 @@ import { AreaChart, Area, YAxis, Tooltip, ResponsiveContainer } from 'recharts';
 import { Bell, Trophy, Flame, Target, CheckCircle2, BookOpen, ArrowUpRight, X } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { api } from '../api/client';
-import { roundBand, displayBand } from '../utils/band';
+import { roundBand, displayBand, formatBand } from '../utils/band';
 
 const SECTION_COLORS = { reading: '#5651c9', listening: '#2e9aa6', writing: '#b97a1f' };
 const SECTIONS = ['reading', 'listening', 'writing', 'speaking'];
@@ -66,7 +66,7 @@ export default function Dashboard() {
   function bandDisplay(a) {
     if (!a) return '–';
     const band = displayBand(a);
-    if (band != null) return band;
+    if (band != null) return formatBand(band);
     return a.status === 'pending_review' ? 'Pending' : '–';
   }
   function overall(l) {
@@ -135,16 +135,16 @@ export default function Dashboard() {
 
       {/* ---- "What should I study next?" — surfaces the weakest scored skill ---- */}
       {focusSection && (
-        <div className="card" style={{ marginBottom: 18, display: 'flex', alignItems: 'center', gap: 16, flexWrap: 'wrap' }}>
+        <div className="card focus-card">
           <div className="hub-card-icon" style={{ '--card-accent': SECTION_COLORS[focusSection.s], width: 44, height: 44, borderRadius: 14, margin: 0, flexShrink: 0 }}>
             <Target size={20} strokeWidth={2} color={SECTION_COLORS[focusSection.s]} />
           </div>
           <div style={{ flex: 1, minWidth: 200 }}>
-            <div style={{ fontWeight: 800, fontSize: 16.5 }}>
+            <div className="focus-card-title">
               Focus next: {focusSection.s[0].toUpperCase() + focusSection.s.slice(1)}
             </div>
-            <div style={{ fontSize: 14, color: 'var(--text-muted)', marginTop: 3 }}>
-              Band {focusSection.band} — your lowest. A little practice here moves your overall band the most.
+            <div className="focus-card-sub">
+              Band {formatBand(focusSection.band)} — your lowest. A little practice here moves your overall band the most.
             </div>
           </div>
           <button className="pill-btn" onClick={() => navigate('/practice')}>Practice {focusSection.s[0].toUpperCase() + focusSection.s.slice(1)}</button>
@@ -186,7 +186,8 @@ export default function Dashboard() {
       {/* ---- Listening trend + completion pie + motivation, deliberately uneven sizes ---- */}
       <div className="dash-bento-row">
         <div className="card listening-card">
-          <h3>Listening</h3>
+          <h3 style={{ marginBottom: 2 }}>Listening</h3>
+          <div className="card-sub" style={{ margin: '0 0 8px' }}>Band trend</div>
           <div style={{ height: 140 }}>
             <ResponsiveContainer>
               <AreaChart data={trend} margin={{ top: 6, right: 6, left: -18, bottom: 0 }}>
@@ -196,8 +197,8 @@ export default function Dashboard() {
                     <stop offset="100%" stopColor={LISTENING_LINE} stopOpacity={0} />
                   </linearGradient>
                 </defs>
-                <YAxis domain={[0, 9]} stroke="var(--text-muted)" fontSize={11} tickLine={false} axisLine={false} />
-                <Tooltip />
+                <YAxis domain={[0, 9]} ticks={[0, 3, 6, 9]} tick={{ fill: 'var(--text-muted)' }} fontSize={11} tickLine={false} axisLine={false} />
+                <Tooltip labelFormatter={l => `Attempt ${l}`} formatter={v => [formatBand(v), 'Listening']} cursor={{ stroke: 'var(--border)' }} />
                 <Area type="monotone" dataKey="listening" stroke={LISTENING_LINE} strokeWidth={2.5}
                   fill="url(#listeningFill)" connectNulls dot={false} activeDot={{ r: 4 }} />
               </AreaChart>
@@ -208,7 +209,7 @@ export default function Dashboard() {
         <div className="card pie-card">
           <h3 style={{ alignSelf: 'flex-start' }}>Completed</h3>
           <div className="pie-wrap">
-            <div className="pie" style={{ background: `conic-gradient(var(--accent) ${pct * 3.6}deg, var(--bad) 0deg)` }} />
+            <div className="pie" style={{ background: `conic-gradient(var(--accent) ${pct * 3.6}deg, var(--accent-soft) 0deg)` }} />
             <div className="pie-badge">
               <div className="pct">{pct}%</div>
               <div className="lbl">done</div>
@@ -227,13 +228,13 @@ export default function Dashboard() {
       {/* ---- Top students: small teaser box, click to see the full leaderboard ---- */}
       <div className="card leaderboard-teaser" onClick={() => setLeaderboardOpen(true)}>
         <div className="leaderboard-teaser-icon"><Trophy size={18} strokeWidth={2} color="var(--warn)" /></div>
-        <div style={{ flex: 1 }}>
-          <div style={{ fontWeight: 800, fontSize: 14.5 }}>Top Students</div>
-          <div style={{ fontSize: 12.5, color: 'var(--text-muted)' }}>
+        <div style={{ flex: 1, minWidth: 0 }}>
+          <div className="leaderboard-teaser-title">Top Students</div>
+          <div className="leaderboard-teaser-sub">
             {leaderboard?.reading?.[0] ? `${leaderboard.reading[0].name} leads Reading` : 'See who\u2019s leading'}
           </div>
         </div>
-        <button className="btn secondary" style={{ padding: '7px 14px', fontSize: 13 }}>View</button>
+        <button className="btn secondary sm">View</button>
       </div>
 
       {leaderboardOpen && (

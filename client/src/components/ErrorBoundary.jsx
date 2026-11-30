@@ -1,4 +1,5 @@
 import { Component } from 'react';
+import { AlertTriangle, RotateCw } from 'lucide-react';
 
 // Without this, any uncaught error anywhere in the tree (a bad response from
 // the test file's own JS, a network hiccup fetching the audio, etc.) took
@@ -25,39 +26,19 @@ export default class ErrorBoundary extends Component {
 
   render() {
     if (this.state.hasError) {
+      // The reassurance about saved answers only applies inside a test.
+      const inTest = /^\/practice\/[^/]+\/[^/]+/.test(window.location.pathname);
       return (
-        <div
-          style={{
-            minHeight: '100vh',
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-            justifyContent: 'center',
-            gap: 12,
-            padding: 24,
-            textAlign: 'center',
-            fontFamily: 'inherit'
-          }}
-        >
-          <div style={{ fontSize: 40 }}>⚠️</div>
-          <h2 style={{ margin: 0 }}>Something went wrong</h2>
-          <p style={{ color: '#666', maxWidth: 420, margin: 0 }}>
-            Your answers, timer, and audio progress are saved automatically, so it's safe to reload.
+        <div className="app-error" role="alert">
+          <div className="auth-icon bad" style={{ margin: 0 }}><AlertTriangle size={24} strokeWidth={2} /></div>
+          <h2>Something went wrong</h2>
+          <p>
+            {inTest
+              ? "Your answers, timer, and audio progress are saved automatically, so it's safe to reload."
+              : 'This page hit an unexpected problem. Reloading usually fixes it.'}
           </p>
-          <button
-            onClick={() => window.location.reload()}
-            style={{
-              padding: '10px 22px',
-              borderRadius: 8,
-              border: 'none',
-              background: '#4f46e5',
-              color: '#fff',
-              cursor: 'pointer',
-              fontWeight: 600,
-              fontSize: 15
-            }}
-          >
-            Reload
+          <button className="btn" onClick={() => window.location.reload()}>
+            <RotateCw size={15} strokeWidth={2.2} /> Reload
           </button>
         </div>
       );

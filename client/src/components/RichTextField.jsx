@@ -1,3 +1,4 @@
+import { Link2 } from 'lucide-react';
 import { useRef } from 'react';
 
 // A plain textarea with a small formatting toolbar above it. Buttons wrap
@@ -40,7 +41,7 @@ export default function RichTextField({ label, value, onChange, rows = 10, place
         <button type="button" title="Bold" onClick={() => wrap('**', '**', 'bold text')}><b>B</b></button>
         <button type="button" title="Italic" onClick={() => wrap('*', '*', 'italic text')}><i>I</i></button>
         <button type="button" title="Underline" onClick={() => wrap('__', '__', 'underlined text')}><u>U</u></button>
-        <button type="button" title="Link" onClick={insertLink}>🔗</button>
+        <button type="button" title="Link" onClick={insertLink}><Link2 size={14} strokeWidth={2.2} /></button>
       </div>
       <textarea ref={ref} className="input" rows={rows} value={value} onChange={e => onChange(e.target.value)} placeholder={placeholder} />
       {hint && <div className="field-hint">{hint}</div>}

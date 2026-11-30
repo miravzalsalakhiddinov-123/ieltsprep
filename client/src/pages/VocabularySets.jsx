@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { FolderOpen } from 'lucide-react';
+import { ArrowLeft, Layers, FolderOpen } from 'lucide-react';
 import { api } from '../api/client';
 import { getStoredVocabLang, setStoredVocabLang } from '../utils/vocabLang';
 
@@ -26,11 +26,11 @@ export default function VocabularySets() {
   return (
     <div>
       <div className="topbar-row">
-        <button className="btn secondary" onClick={() => navigate('/vocabulary')}>← Back to Vocabulary</button>
+        <button className="btn secondary" onClick={() => navigate('/vocabulary')}><ArrowLeft size={14} strokeWidth={2.2} /> Back to Vocabulary</button>
       </div>
 
       <div className="lessons-hero">
-        <span className="lessons-hero-eyebrow">🗂️ {category ? category.name : '…'}</span>
+        <span className="lessons-hero-eyebrow"><FolderOpen size={12} strokeWidth={2.4} /> {category ? category.name : '…'}</span>
         <div className="welcome-title">Choose a set</div>
         <div className="welcome-sub">Choose a set to study.</div>
       </div>
@@ -39,6 +39,8 @@ export default function VocabularySets() {
         <button type="button" className={`vocab-lang-btn${translationLang === 'russian' ? ' active' : ''}`} onClick={() => chooseLang('russian')}>Russian</button>
         <button type="button" className={`vocab-lang-btn${translationLang === 'uzbek' ? ' active' : ''}`} onClick={() => chooseLang('uzbek')}>Uzbek</button>
       </div>
+
+      {sets === null && <div className="vocab-set-grid">{[0, 1, 2].map(i => <div className="test-item-skeleton" key={i} />)}</div>}
 
       {sets && sets.length === 0 && (
         <div className="card">
@@ -52,8 +54,8 @@ export default function VocabularySets() {
 
       <div className="vocab-set-grid">
         {sets && sets.map(s => (
-          <div className="vocab-set-card" key={s.id} onClick={() => navigate(`/vocabulary/set/${s.id}`)}>
-            <span className="vocab-set-card-icon">🗂️</span>
+          <div className="vocab-set-card" key={s.id} role="link" tabIndex={0} onClick={() => navigate(`/vocabulary/set/${s.id}`)} onKeyDown={e => e.key === 'Enter' && navigate(`/vocabulary/set/${s.id}`)}>
+            <span className="vocab-set-card-icon"><Layers strokeWidth={2} /></span>
             <div>
               <div className="vocab-set-card-title">{s.name}</div>
               <div className="vocab-set-card-meta">

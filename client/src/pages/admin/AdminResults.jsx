@@ -1,12 +1,14 @@
 import { Fragment, useEffect, useMemo, useState } from 'react';
 import { api } from '../../api/client';
 import AnswersTable from '../../components/AnswersTable';
+import { SectionLabel, SectionIcon } from '../../components/SectionIcon';
+import { formatBand } from '../../utils/band';
 
 const TYPE_META = {
-  reading: { label: 'Reading', icon: '📖' },
-  listening: { label: 'Listening', icon: '🎧' },
-  writing: { label: 'Writing', icon: '✍️' },
-  speaking: { label: 'Speaking', icon: '🗣️' }
+  reading: { label: 'Reading' },
+  listening: { label: 'Listening' },
+  writing: { label: 'Writing' },
+  speaking: { label: 'Speaking' }
 };
 
 function bandOf(a) {
@@ -93,7 +95,7 @@ export default function AdminResults() {
             <button type="button" className={'type-tab' + (type === 'all' ? ' active' : '')} onClick={() => setType('all')}>All</button>
             {Object.keys(TYPE_META).map(t => (
               <button type="button" key={t} className={'type-tab' + (type === t ? ' active' : '')} onClick={() => setType(t)}>
-                <span className="type-tab-icon">{TYPE_META[t].icon}</span>{TYPE_META[t].label}
+                <span className="type-tab-icon"><SectionIcon type={t} size={15} /></span>{TYPE_META[t].label}
               </button>
             ))}
           </div>
@@ -107,15 +109,15 @@ export default function AdminResults() {
         </div>
 
         <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center', marginBottom: 12, fontSize: 13 }}>
-          <button type="button" className="btn secondary" style={{ fontSize: 12.5, padding: '5px 12px' }}
+          <button type="button" className="btn secondary sm"
             disabled={!zeroIds.length} onClick={() => setSelected(new Set(zeroIds))}>
             Select all 0-score results ({zeroIds.length})
           </button>
           {selected.size > 0 && (
             <>
               <span style={{ color: 'var(--text-muted)' }}>{selected.size} selected</span>
-              <button type="button" className="btn danger" style={{ fontSize: 12.5, padding: '5px 12px' }} onClick={deleteSelected}>Delete selected</button>
-              <button type="button" className="btn secondary" style={{ fontSize: 12.5, padding: '5px 12px' }} onClick={() => setSelected(new Set())}>Clear</button>
+              <button type="button" className="btn danger sm" onClick={deleteSelected}>Delete selected</button>
+              <button type="button" className="btn secondary sm" onClick={() => setSelected(new Set())}>Clear</button>
             </>
           )}
         </div>
@@ -135,21 +137,20 @@ export default function AdminResults() {
                     <td><input type="checkbox" checked={selected.has(a.id)} onChange={() => toggle(a.id)} aria-label="Select result" /></td>
                     <td>{a.student_name}</td>
                     <td>{a.test_title || '—'}</td>
-                    <td>{TYPE_META[a.test_type]?.icon} {TYPE_META[a.test_type]?.label || a.test_type}</td>
-                    <td>{a.score_total != null ? `${a.score_raw}/${a.score_total}` : '—'}</td>
-                    <td style={{ fontWeight: 700, color: 'var(--accent)' }}>{bandOf(a) ?? '—'}</td>
+                    <td><SectionLabel type={a.test_type} label={TYPE_META[a.test_type]?.label} /></td>
+                    <td>{a.score_total != null && a.score_raw != null ? `${a.score_raw}/${a.score_total}` : '—'}</td>
+                    <td style={{ fontWeight: 700, color: 'var(--accent)' }}>{formatBand(bandOf(a)) ?? '—'}</td>
                     <td>{statusBadge(a)}</td>
                     <td style={{ color: 'var(--text-muted)', fontSize: 13 }}>{new Date(a.finished_at).toLocaleString()}</td>
                     <td style={{ whiteSpace: 'nowrap' }}>
                       {canView && (
-                        <button className="btn secondary" style={{ fontSize: 12, padding: '4px 10px', marginRight: 6 }}
+                        <button className="btn secondary sm" style={{ marginRight: 6 }}
                           onClick={() => setExpandedId(isOpen ? null : a.id)}>
                           {isOpen ? 'Hide answers' : 'View answers'}
                         </button>
                       )}
                       <button
-                        className="btn danger"
-                        style={{ fontSize: 12, padding: '4px 10px' }}
+                        className="btn danger sm"
                         disabled={resettingId === a.id}
                         title="Delete this result (also removes it from the student's account)"
                         onClick={() => resetAttempt(a)}

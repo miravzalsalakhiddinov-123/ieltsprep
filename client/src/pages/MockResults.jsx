@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { CheckCircle2, Trophy, BookOpen, Headphones, PenLine, ArrowLeft } from 'lucide-react';
+import { CheckCircle2, Trophy, BookOpen, Headphones, PenLine, ArrowLeft, AlertTriangle, Loader2 } from 'lucide-react';
 import { api } from '../api/client';
-import { roundBand, displayBand, isRevealed } from '../utils/band';
+import { roundBand, displayBand, isRevealed, formatBand } from '../utils/band';
 
 const SECTION_ORDER = ['listening', 'reading', 'writing', 'speaking'];
 const LABEL = { listening: 'Listening', reading: 'Reading', writing: 'Writing', speaking: 'Speaking' };
@@ -51,10 +51,10 @@ export default function MockResults() {
     if (a.status === 'pending_review') return 'Submitted · awaiting review';
     if (a.score_total != null) {
       const band = displayBand(a);
-      return `${a.score_raw}/${a.score_total}${band != null ? ` · Band ${band}` : ''}`;
+      return `${a.score_raw}/${a.score_total}${band != null ? ` · Band ${formatBand(band)}` : ''}`;
     }
     const band = displayBand(a);
-    return band != null ? `Band ${band}` : '—';
+    return band != null ? `Band ${formatBand(band)}` : '—';
   }
 
   const sectionsTaken = results ? SECTION_ORDER.filter(s => results[s]) : [];
@@ -73,7 +73,7 @@ export default function MockResults() {
     return (
       <div className="main-content" style={{ maxWidth: 620, margin: '0 auto' }}>
         <div className="card" style={{ textAlign: 'center', padding: '48px 32px' }}>
-          <div style={{ fontSize: 32, marginBottom: 8 }}>⚠️</div>
+          <div className="auth-icon bad"><AlertTriangle size={24} strokeWidth={2} /></div>
           <h3 style={{ marginBottom: 6 }}>Couldn't load your results</h3>
           <p style={{ color: 'var(--text-muted)', marginBottom: 18 }}>{error}</p>
           <button className="btn" onClick={refresh}>Try again</button>
@@ -86,7 +86,7 @@ export default function MockResults() {
     return (
       <div className="main-content" style={{ maxWidth: 620, margin: '0 auto' }}>
         <div className="card" style={{ textAlign: 'center', padding: '48px 32px', color: 'var(--text-muted)' }}>
-          Loading your results…
+          <Loader2 size={20} strokeWidth={2} className="spin" style={{ verticalAlign: -4, marginRight: 8 }} />Loading your results…
         </div>
       </div>
     );
@@ -158,7 +158,7 @@ export default function MockResults() {
 
       <div className="card">
         <h3>Review a section</h3>
-        <p style={{ fontSize: 13, color: 'var(--text-muted)', marginTop: -6 }}>
+        <p className="card-sub">
           Once your teacher approves a section, you can see your responses alongside the answer key here.
         </p>
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>

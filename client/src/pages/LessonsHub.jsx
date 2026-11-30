@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Library } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { PenSquare, Lightbulb, ArrowRight } from 'lucide-react';
 import { api } from '../api/client';
@@ -19,13 +20,13 @@ export default function LessonsHub() {
   return (
     <div>
       <div className="lessons-hero">
-        <span className="lessons-hero-eyebrow">📚 Study Library</span>
+        <span className="lessons-hero-eyebrow"><Library size={12} strokeWidth={2.4} /> Study Library</span>
         <div className="welcome-title">Lessons</div>
         <div className="welcome-sub">Model answers and short strategy lessons.</div>
       </div>
 
       <div className="grid grid-2" style={{ marginBottom: 24 }}>
-        <div className="card" style={{ cursor: 'pointer' }} onClick={() => navigate('/lessons/samples')}>
+        <div className="card hub-choice" role="link" tabIndex={0} onClick={() => navigate('/lessons/samples')} onKeyDown={e => e.key === 'Enter' && navigate('/lessons/samples')}>
           <div style={{ display: 'flex', alignItems: 'flex-start', gap: 14 }}>
             <div className="hub-card-icon" style={{ '--card-accent': 'var(--accent)', width: 48, height: 48, borderRadius: 14 }}>
               <PenSquare size={20} strokeWidth={2} color="var(--accent)" />
@@ -47,7 +48,7 @@ export default function LessonsHub() {
           </div>
         </div>
 
-        <div className="card" style={{ cursor: 'pointer' }} onClick={() => navigate('/lessons/mini-lessons')}>
+        <div className="card hub-choice" role="link" tabIndex={0} onClick={() => navigate('/lessons/mini-lessons')} onKeyDown={e => e.key === 'Enter' && navigate('/lessons/mini-lessons')}>
           <div style={{ display: 'flex', alignItems: 'flex-start', gap: 14 }}>
             <div className="hub-card-icon" style={{ '--card-accent': 'var(--accent-2)', width: 48, height: 48, borderRadius: 14 }}>
               <Lightbulb size={20} strokeWidth={2} color="var(--accent-2)" />

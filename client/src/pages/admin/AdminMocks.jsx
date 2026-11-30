@@ -43,7 +43,7 @@ export default function AdminMocks() {
       <div className="grid grid-2">
         <div className="card">
           <h3>Create a mock bundle</h3>
-          <p style={{ fontSize: 13, color: 'var(--text-muted)', marginTop: -6 }}>
+          <p className="card-sub">
             Create the bundle first, then go to Tests and upload reading/listening/writing files, attaching each to this bundle.
           </p>
           <form onSubmit={createMock}>
@@ -70,7 +70,7 @@ export default function AdminMocks() {
 
         <div className="card">
           <h3>Enter a speaking score</h3>
-          <p style={{ fontSize: 13, color: 'var(--text-muted)', marginTop: -6 }}>
+          <p className="card-sub">
             Speaking has no test file — enter the band directly after a live session.
           </p>
           <form onSubmit={submitSpeaking}>

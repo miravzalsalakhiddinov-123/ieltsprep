@@ -3,15 +3,17 @@ import { useSearchParams, useNavigate } from 'react-router-dom';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 import { BookOpen, Headphones, PenLine, TrendingUp, Award, ListChecks, Target, Inbox, ChevronDown } from 'lucide-react';
 import { api } from '../api/client';
-import { displayBand, isRevealed, roundBand } from '../utils/band';
+import { displayBand, isRevealed, roundBand, formatBand } from '../utils/band';
 
 const SECTIONS = ['reading', 'listening', 'writing'];
 const SECTION_ICON = { reading: BookOpen, listening: Headphones, writing: PenLine };
-const COLOR = { reading: '#2a6c96', listening: '#3a8a17', writing: '#d97706' };
+// Same section colours as the Practice page tabs, taken from the theme
+// tokens so they also read well in dark mode.
+const COLOR = { reading: 'var(--accent)', listening: 'var(--accent-2)', writing: 'var(--warn)' };
 const COLOR_SOFT = {
-  reading: 'color-mix(in srgb, #2a6c96 15%, transparent)',
-  listening: 'color-mix(in srgb, #3a8a17 15%, transparent)',
-  writing: 'color-mix(in srgb, #d97706 15%, transparent)'
+  reading: 'var(--accent-soft)',
+  listening: 'color-mix(in srgb, var(--accent-2) 15%, transparent)',
+  writing: 'var(--warn-soft)'
 };
 
 // Colour thresholds for the weak-areas breakdown: green when a skill is
@@ -124,14 +126,14 @@ export default function Analytics() {
         <div className="metric-tile" style={{ '--tile-accent': COLOR[section], '--tile-accent-soft': COLOR_SOFT[section] }}>
           <div className="metric-tile-icon"><Award size={18} strokeWidth={2} /></div>
           <div>
-            <div className="metric-tile-value">{summary.best ?? '—'}</div>
+            <div className="metric-tile-value">{summary.best == null ? '—' : isScored ? summary.best : formatBand(summary.best)}</div>
             <div className="metric-tile-label">Highest {isScored ? 'score' : 'band'}</div>
           </div>
         </div>
         <div className="metric-tile" style={{ '--tile-accent': COLOR[section], '--tile-accent-soft': COLOR_SOFT[section] }}>
           <div className="metric-tile-icon"><TrendingUp size={18} strokeWidth={2} /></div>
           <div>
-            <div className="metric-tile-value">{summary.latest ?? '—'}</div>
+            <div className="metric-tile-value">{summary.latest == null ? '—' : isScored ? summary.latest : formatBand(summary.latest)}</div>
             <div className="metric-tile-label">Most recent</div>
           </div>
         </div>
@@ -149,7 +151,7 @@ export default function Analytics() {
           <SectionIcon size={17} strokeWidth={2} color={COLOR[section]} />
           {section[0].toUpperCase() + section.slice(1)} {isScored ? 'score' : 'band'} history
         </h3>
-        <div style={{ color: 'var(--text-muted)', fontSize: 13, marginBottom: 8 }}>
+        <div className="card-sub">
           Full-test attempts only — single passage/part practice isn't plotted here.
         </div>
         {chartData.length === 0 ? (
@@ -162,11 +164,14 @@ export default function Analytics() {
           <div style={{ height: 260 }}>
             <ResponsiveContainer>
               <LineChart data={chartData}>
-                <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" />
-                <XAxis dataKey="name" stroke="var(--text-muted)" fontSize={12} />
-                <YAxis domain={yDomain} stroke="var(--text-muted)" fontSize={12} allowDecimals={!isScored} />
-                <Tooltip labelFormatter={(_, p) => p?.[0]?.payload?.date} />
-                <Line type="monotone" dataKey="value" stroke={COLOR[section]} strokeWidth={2} dot={{ r: 4 }} connectNulls />
+                <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" vertical={false} />
+                <XAxis dataKey="name" stroke="var(--border)" tick={{ fill: 'var(--text-muted)' }} fontSize={12} tickLine={false} />
+                <YAxis domain={yDomain} stroke="var(--border)" tick={{ fill: 'var(--text-muted)' }} fontSize={12} allowDecimals={!isScored} tickLine={false} axisLine={false} width={32} />
+                <Tooltip labelFormatter={(_, p) => p?.[0]?.payload?.date}
+                  formatter={v => [isScored ? `${v}/40` : formatBand(v), isScored ? 'Score' : 'Band']}
+                  cursor={{ stroke: 'var(--border)' }} />
+                <Line type="monotone" dataKey="value" stroke={COLOR[section]} strokeWidth={2.5}
+                  dot={{ r: 3.5, strokeWidth: 2, fill: 'var(--surface)' }} activeDot={{ r: 5 }} connectNulls />
               </LineChart>
             </ResponsiveContainer>
           </div>
@@ -176,7 +181,7 @@ export default function Analytics() {
       {(section === 'reading' || section === 'listening') && (
         <div className="card" style={{ marginBottom: 18 }}>
           <h3>Areas that need the most work</h3>
-          <div style={{ color: 'var(--text-muted)', fontSize: 13, marginBottom: 4 }}>
+          <div className="card-sub">
             Question types are detected automatically from every test you take — no tagging needed. Based on all your {section} attempts so far.
           </div>
           {weakAreas.length === 0 ? (
@@ -227,17 +232,17 @@ export default function Analytics() {
                   <td>{new Date(a.finished_at).toLocaleString()}</td>
                   <td>
                     {a.part_scope === 'part'
-                      ? <span className="badge pending">{section === 'reading' ? `Passage ${a.part_number ?? ''}` : `Part ${a.part_number ?? ''}`}</span>
-                      : <span className="badge reviewed">Full test</span>}
+                      ? <span className="badge neutral">{section === 'reading' ? `Passage ${a.part_number ?? ''}` : `Part ${a.part_number ?? ''}`}</span>
+                      : <span className="badge neutral">Full test</span>}
                   </td>
                   <td>{isRevealed(a) && a.score_raw != null ? `${a.score_raw}/${a.score_total}` : '—'}</td>
-                  <td>{displayBand(a) ?? '—'}</td>
-                  <td>{a.status === 'pending_review' ? <span className="badge pending">Awaiting review</span> : <span className="badge reviewed">{a.status}</span>}</td>
+                  <td style={{ fontWeight: 700 }}>{formatBand(displayBand(a)) ?? '—'}</td>
+                  <td>{a.status === 'pending_review' ? <span className="badge pending">Awaiting review</span> : <span className="badge reviewed">{a.status === 'reviewed' ? 'Reviewed' : 'Completed'}</span>}</td>
                   <td>
                     {a.status === 'pending_review' ? (
-                      <button className="btn secondary" disabled title="Available once your teacher approves this result">Analyze</button>
+                      <button className="btn secondary sm" disabled title="Available once your teacher approves this result">Analyze</button>
                     ) : (
-                      <button className="btn secondary" onClick={() => navigate(`/practice/${section}/${a.test_id}/review/${a.id}`)}>Analyze</button>
+                      <button className="btn secondary sm" onClick={() => navigate(`/practice/${section}/${a.test_id}/review/${a.id}`)}>Analyze</button>
                     )}
                   </td>
                 </tr>

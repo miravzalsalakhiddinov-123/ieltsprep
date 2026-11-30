@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useParams, useNavigate, useSearchParams } from 'react-router-dom';
-import { CheckCircle2, XCircle } from 'lucide-react';
+import { CheckCircle2, XCircle, Loader2, Timer, Maximize2, Minimize2, Headphones, BookOpen, PenLine, FileText, AlertTriangle } from 'lucide-react';
+import { formatBand } from '../utils/band';
 import { api } from '../api/client';
 import AudioPlayer from '../components/AudioPlayer';
 
@@ -973,7 +974,7 @@ function TestRunnerInner({ reviewMode = false }) {
   // (no mock_id) fall through to the full iframe replay below, unchanged.
   if (reviewMode && type !== 'writing') {
     if (!reviewAttempt) {
-      return <div className="main-content" style={{ maxWidth: 760, margin: '0 auto' }}><div className="card">Loading…</div></div>;
+      return <div className="main-content" style={{ maxWidth: 760, margin: '0 auto' }}><div className="card" style={{ color: 'var(--text-muted)' }}><Loader2 size={18} strokeWidth={2} className="spin" style={{ verticalAlign: -4, marginRight: 8 }} />Loading…</div></div>;
     }
     if (reviewAttempt.mock_id) {
       return <AnswerListReview attempt={reviewAttempt} type={type} onExit={exitToPractice} />;
@@ -989,11 +990,11 @@ function TestRunnerInner({ reviewMode = false }) {
   return (
     <div className="fullscreen-runner">
       <div className="runner-topbar">
-        <div style={{ fontWeight: 700 }}>{meta?.title || 'Loading test…'}</div>
-        <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-          {timeLeft != null && <div className={timerClass}>⏱ {formatTime(timeLeft)}</div>}
+        <div className="runner-title">{meta?.title || 'Loading test…'}</div>
+        <div className="runner-actions">
+          {timeLeft != null && <div className={timerClass}><Timer size={14} strokeWidth={2.4} /> {formatTime(timeLeft)}</div>}
           <button className="btn secondary" onClick={toggleFullscreen}>
-            {isFullscreen ? '⤢ Exit fullscreen' : '⛶ Fullscreen'}
+            {isFullscreen ? <><Minimize2 size={14} strokeWidth={2.2} /> Exit fullscreen</> : <><Maximize2 size={14} strokeWidth={2.2} /> Fullscreen</>}
           </button>
           <button className="btn secondary" onClick={exitToPractice}>Exit</button>
         </div>
@@ -1001,7 +1002,7 @@ function TestRunnerInner({ reviewMode = false }) {
 
       {type === 'listening' && meta?.audio_url && (
         <div className="audio-bar">
-          <span className="audio-label">🎧 Recording</span>
+          <span className="audio-label icon-text"><Headphones size={14} strokeWidth={2.2} /> Recording</span>
           <AudioPlayer
             src={
               isGoogleDriveUrl(meta.audio_url) && extractDriveFileId(meta.audio_url)
@@ -1045,11 +1046,11 @@ function TestRunnerInner({ reviewMode = false }) {
         <div className="results-overlay">
           <div className="results-modal">
             <h2>Test complete</h2>
-            {autoReason && <p style={{ color: 'var(--danger, #c0392b)', fontSize: 14 }}>Your test was submitted automatically: {autoReason}</p>}
+            {autoReason && <p style={{ color: 'var(--bad)', fontSize: 14 }}>Your test was submitted automatically: {autoReason}</p>}
             {result.score_total != null ? (
-              <p>Score: <strong>{result.score_raw}/{result.score_total}</strong> · Estimated band: <strong>{result.band_estimate ?? '—'}</strong></p>
+              <p>Score: <strong>{result.score_raw}/{result.score_total}</strong> · Estimated band: <strong>{formatBand(result.band_estimate) ?? '—'}</strong></p>
             ) : (
-              <p>Estimated band: <strong>{result.band_estimate ?? '—'}</strong> (your teacher will confirm the final band and leave feedback)</p>
+              <p>Estimated band: <strong>{formatBand(result.band_estimate) ?? '—'}</strong> (your teacher will confirm the final band and leave feedback)</p>
             )}
             <div className="actions">
               <button className="btn" onClick={goAnalyze} disabled={!savedAttemptId}>Analyze</button>
@@ -1062,23 +1063,23 @@ function TestRunnerInner({ reviewMode = false }) {
       {masked && (
         <div style={{
           position: 'fixed', inset: 0, zIndex: 500,
-          background: 'var(--surface, #fff)',
+          background: 'var(--surface)', color: 'var(--text)', padding: 24,
           display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column', gap: 12
         }}>
           {submitError ? (
             <>
-              <div style={{ fontSize: 32 }}>⚠️</div>
+              <div className="auth-icon bad" style={{ margin: 0 }}><AlertTriangle size={24} strokeWidth={2} /></div>
               <div style={{ fontWeight: 600 }}>Couldn't submit your answers</div>
               <div style={{ fontSize: 13, color: 'var(--text-muted)', maxWidth: 320, textAlign: 'center' }}>{submitError}</div>
               <button className="btn" onClick={retrySubmit}>Try again</button>
             </>
           ) : (
             <>
-              <div style={{ fontSize: 32 }}>✅</div>
+              <div className="auth-icon ok" style={{ margin: 0 }}><Loader2 size={24} strokeWidth={2} className="spin" /></div>
               <div style={{ fontWeight: 600 }}>Submitting your answers…</div>
               <div style={{ fontSize: 13, color: 'var(--text-muted)' }}>Moving to the next section</div>
               {autoReason && (
-                <div style={{ fontSize: 13, color: 'var(--danger, #c0392b)', maxWidth: 340, textAlign: 'center' }}>
+                <div style={{ fontSize: 13, color: 'var(--bad)', maxWidth: 340, textAlign: 'center' }}>
                   Auto-submitted: {autoReason}
                 </div>
               )}
@@ -1095,7 +1096,7 @@ function TestRunnerInner({ reviewMode = false }) {
 // starts until the student actively confirms here. Keeps every section of a
 // full mock deliberately started, the same way the real exam is.
 const SECTION_LABEL = { listening: 'Listening', reading: 'Reading', writing: 'Writing' };
-const SECTION_ICON = { listening: '🎧', reading: '📖', writing: '✍️' };
+const SECTION_ICON = { listening: Headphones, reading: BookOpen, writing: PenLine };
 const SECTION_NOTES = {
   listening: 'The recording will start playing automatically the moment you click Start — there\u2019s no play button, and no pausing, rewinding, or skipping ahead, just like the real exam.',
   reading: 'The passages and questions will load once you start. Manage your own time across the whole section.',
@@ -1112,26 +1113,26 @@ function ReadyGate({ type, meta, onReady, onExit }) {
   return (
     <div className="fullscreen-runner">
       <div className="runner-topbar">
-        <div style={{ fontWeight: 700 }}>{meta?.title || 'Loading test…'}</div>
-        <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+        <div className="runner-title">{meta?.title || 'Loading test…'}</div>
+        <div className="runner-actions">
           <button className="btn secondary" onClick={onExit}>Exit</button>
         </div>
       </div>
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '100%' }}>
-        <div className="card" style={{ maxWidth: 480, textAlign: 'center', padding: '40px 32px' }}>
-          <div style={{ fontSize: 40, marginBottom: 8 }}>{SECTION_ICON[type] || '📝'}</div>
-          <h2 style={{ marginBottom: 6 }}>Ready to start {label}?</h2>
+      <div className="ready-gate">
+        <div className="card ready-gate-card">
+          <div className="auth-icon">{(() => { const I = SECTION_ICON[type] || FileText; return <I size={26} strokeWidth={2} />; })()}</div>
+          <h2 style={{ margin: '0 0 8px' }}>Ready to start {label}?</h2>
           {meta?.duration_minutes && (
             <p style={{ color: 'var(--text-muted)', marginBottom: 10 }}>
               Time limit: <strong>{meta.duration_minutes} minutes</strong>, starting the moment you click Start.
             </p>
           )}
           <p style={{ color: 'var(--text-muted)', marginBottom: 12 }}>{SECTION_NOTES[type] || ''}</p>
-          <p style={{ color: 'var(--danger, #c0392b)', fontSize: 14, fontWeight: 600, marginBottom: 24 }}>
-            ⚠️ Do not switch tabs, open a new tab, or leave this window. Your test will be submitted automatically.
+          <p className="ready-gate-warning">
+            <AlertTriangle size={16} strokeWidth={2.2} /> <span>Do not switch tabs, open a new tab, or leave this window. Your test will be submitted automatically.</span>
           </p>
           {panelOpen && (
-            <p style={{ color: 'var(--danger, #c0392b)', fontSize: 14, fontWeight: 600, marginBottom: 16 }}>
+            <p className="ready-gate-warning">
               A browser side panel (such as Gemini) is open. Close it to start — opening it during the test will submit your answers automatically.
             </p>
           )}
@@ -1205,8 +1206,8 @@ function WritingReview({ attempt, onExit }) {
       </div>
       <div className="card" style={{ marginBottom: 16 }}>
         <h3>Scores</h3>
-        <p>Auto-estimated band: <strong>{attempt.band_estimate ?? '—'}</strong></p>
-        <p>Teacher's final band: <strong>{attempt.band_final ?? 'Awaiting review'}</strong></p>
+        <p>Auto-estimated band: <strong>{formatBand(attempt.band_estimate) ?? '—'}</strong></p>
+        <p>Teacher's final band: <strong>{formatBand(attempt.band_final) ?? 'Awaiting review'}</strong></p>
       </div>
       {['part1', 'part2'].map(p => detail[p] && (
         <div className="card" key={p} style={{ marginBottom: 16 }}>
@@ -1247,7 +1248,7 @@ function AnswerListReview({ attempt, type, onExit }) {
         <h3>Score</h3>
         <p>
           {attempt.score_raw != null ? `${attempt.score_raw}/${attempt.score_total} correct` : '—'}
-          {attempt.band_final != null ? ` · Band ${attempt.band_final}` : ''}
+          {attempt.band_final != null ? ` · Band ${formatBand(attempt.band_final)}` : ''}
         </p>
       </div>
       {breakdown.length === 0 ? (

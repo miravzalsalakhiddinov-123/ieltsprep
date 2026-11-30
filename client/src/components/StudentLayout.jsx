@@ -76,10 +76,10 @@ export default function StudentLayout() {
           ))}
         </nav>
         <div className="bottom-actions">
-          <button className="btn secondary" onClick={toggle} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6 }}>
+          <button className="btn secondary" onClick={toggle}>
             {dark ? <Sun size={15} strokeWidth={2} /> : <Moon size={15} strokeWidth={2} />} {dark ? 'Light mode' : 'Dark mode'}
           </button>
-          <button className="btn secondary" onClick={logout} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6 }}>
+          <button className="btn secondary" onClick={logout}>
             <LogOut size={15} strokeWidth={2} /> Log out
           </button>
         </div>

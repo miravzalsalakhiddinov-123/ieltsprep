@@ -32,7 +32,7 @@ export default function Blog() {
         </div>
       </div>
 
-      {posts === null && <div style={{ color: 'var(--text-muted)', fontSize: 13.5 }}>Loading…</div>}
+      {posts === null && <div className="blog-list">{[0, 1].map(i => <div className="practice-card-skeleton" key={i} style={{ height: 110 }} />)}</div>}
 
       {posts !== null && posts.length === 0 && (
         <div className="card">

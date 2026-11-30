@@ -1,8 +1,10 @@
 import { useEffect, useState, useCallback } from 'react';
+import { ArrowLeft, CheckCircle2, MousePointerClick } from 'lucide-react';
+import { SectionIcon } from '../../components/SectionIcon';
+import { formatBand } from '../../utils/band';
 import { api } from '../../api/client';
 import AnswersTable from '../../components/AnswersTable';
 
-const TYPE_ICON = { reading: '📖', listening: '🎧', writing: '✍️' };
 
 const isDesktop = () => typeof window !== 'undefined' && window.matchMedia('(min-width: 1001px)').matches;
 
@@ -96,23 +98,29 @@ export default function AdminGrading() {
             {queue.map(a => (
               <div className={`test-item${open?.id === a.id ? ' selected' : ''}`} key={a.id} onClick={() => openAttempt(a)}>
                 <div>
-                  <div style={{ fontWeight: 600 }}>{TYPE_ICON[a.test_type] || ''} {a.student_name}</div>
-                  <div style={{ fontSize: 12, color: 'var(--text-muted)' }}>{a.test_title} · {new Date(a.finished_at).toLocaleString()}</div>
+                  <div className="icon-text" style={{ fontWeight: 600 }}><SectionIcon type={a.test_type} style={{ color: 'var(--text-muted)' }} /> {a.student_name}</div>
+                  <div style={{ fontSize: 12, color: 'var(--text-muted)', marginTop: 2 }}>{a.test_title} · {new Date(a.finished_at).toLocaleString()}</div>
                 </div>
                 <span className="badge pending">
-                  {a.score_total != null ? `${a.score_raw}/${a.score_total} · ` : ''}Auto-est. {a.band_estimate ?? '—'}
+                  {a.score_total != null && a.score_raw != null ? `${a.score_raw}/${a.score_total} · ` : ''}Auto-est. {formatBand(a.band_estimate) ?? '—'}
                 </span>
               </div>
             ))}
-            {loaded && queue.length === 0 && <div style={{ color: 'var(--text-muted)' }}>Nothing to review right now. 🎉</div>}
+            {loaded && queue.length === 0 && (
+              <div className="empty-state" style={{ padding: '36px 12px' }}>
+                <div className="empty-state-icon"><CheckCircle2 size={22} strokeWidth={2} /></div>
+                <div className="empty-state-title">All caught up</div>
+                <div className="empty-state-sub">Nothing to review right now.</div>
+              </div>
+            )}
           </div>
         </div>
 
         {open ? (
           <div className="card review-panel">
             <div className="review-panel-head">
-              <button className="btn secondary review-back" onClick={() => setOpen(null)}>← Back</button>
-              <h3>{TYPE_ICON[open.test_type] || ''} {open.student_name}'s {isWriting ? 'essay' : open.test_type}</h3>
+              <button className="btn secondary review-back" onClick={() => setOpen(null)}><ArrowLeft size={14} strokeWidth={2.2} /> Back</button>
+              <h3 className="icon-text" style={{ gap: 8 }}><SectionIcon type={open.test_type} size={17} style={{ color: 'var(--accent)' }} /> {open.student_name}'s {isWriting ? 'essay' : open.test_type}</h3>
             </div>
 
             <div className="review-panel-body">
@@ -127,14 +135,14 @@ export default function AdminGrading() {
                 <div style={{ marginBottom: 14 }}>
                   <p style={{ marginBottom: 4 }}>Raw score: <strong>{open.score_raw}/{open.score_total}</strong></p>
                   <p style={{ marginBottom: 10, color: 'var(--text-muted)', fontSize: 13 }}>
-                    Auto-estimated band: <strong>{open.band_estimate ?? '—'}</strong> (from the answer key — adjust below if needed)
+                    Auto-estimated band: <strong>{formatBand(open.band_estimate) ?? '—'}</strong> (from the answer key — adjust below if needed)
                   </p>
                   <AnswersTable breakdown={breakdown} />
                 </div>
               )}
 
               <div className="field"><label>Feedback (sent to the student's inbox)</label>
-                <textarea rows={4} value={feedback} onChange={e => setFeedback(e.target.value)}
+                <textarea className="input" rows={4} value={feedback} onChange={e => setFeedback(e.target.value)}
                   placeholder={isWriting ? "e.g. Strong task response, but watch article usage in paragraph 2..." : "Optional note to the student"} /></div>
             </div>
 
@@ -151,7 +159,12 @@ export default function AdminGrading() {
             </div>
           </div>
         ) : (
-          <div className="card review-empty">Select a result from the list to review it.</div>
+          <div className="card review-empty">
+            <div className="empty-state" style={{ padding: 0 }}>
+              <div className="empty-state-icon"><MousePointerClick size={22} strokeWidth={2} /></div>
+              <div className="empty-state-sub">Select a result from the list to review it.</div>
+            </div>
+          </div>
         )}
       </div>
     </div>

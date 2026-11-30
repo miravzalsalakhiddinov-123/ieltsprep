@@ -24,3 +24,12 @@ export function displayBand(a) {
   if (!isRevealed(a)) return null;
   return a.band_final ?? a.band_estimate ?? null;
 }
+
+// Bands are always written with one decimal (7 → "7.0", 6.5 → "6.5"), the way
+// IELTS reports them. Returns null for a missing band so callers can choose
+// their own placeholder.
+export function formatBand(v) {
+  if (v == null || v === '') return null;
+  const n = Number(v);
+  return Number.isNaN(n) ? String(v) : n.toFixed(1);
+}

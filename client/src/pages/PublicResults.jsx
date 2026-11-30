@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useParams } from 'react-router-dom';
+import { Lock, Loader2 } from 'lucide-react';
 import { api } from '../api/client';
 import { useAuth } from '../context/AuthContext';
 
@@ -59,7 +60,7 @@ export default function PublicResults() {
     return (
       <div style={shell}>
         <div className="card" style={{ textAlign: 'center', padding: '48px 32px' }}>
-          <div style={{ fontSize: 32, marginBottom: 8 }}>🔒</div>
+          <div className="auth-icon"><Lock size={24} strokeWidth={2} /></div>
           <h3>{error}</h3>
           <p style={{ color: 'var(--text-muted)' }}>Check the link, or ask your teacher for a new one.</p>
         </div>
@@ -67,7 +68,7 @@ export default function PublicResults() {
     );
   }
   if (!data) {
-    return <div style={shell}><div className="card" style={{ textAlign: 'center', padding: 40, color: 'var(--text-muted)' }}>Loading results…</div></div>;
+    return <div style={shell}><div className="card" style={{ textAlign: 'center', padding: 40, color: 'var(--text-muted)' }}><Loader2 size={20} strokeWidth={2} className="spin" style={{ verticalAlign: -4, marginRight: 8 }} />Loading results…</div></div>;
   }
 
   const dateStr = data.exam_date
@@ -85,12 +86,15 @@ export default function PublicResults() {
       </div>
 
       {anon && (
-        <div className="card" style={{ marginBottom: 14, fontSize: 13.5 }}>
+        <div className="card notice-card" style={{ marginBottom: 14 }}>
+          <Lock size={16} strokeWidth={2} className="notice-card-icon" />
+          <div>
           {myCode
-            ? <>🔒 Names are hidden. <strong>Your code is <span style={{ fontFamily: 'monospace', letterSpacing: 1 }}>{myCode}</span></strong> — your row is highlighted below.</>
+            ? <>Names are hidden. <strong>Your code is <span style={{ fontFamily: 'monospace', letterSpacing: 1 }}>{myCode}</span></strong> — your row is highlighted below.</>
             : user
-              ? <>🔒 Names are hidden. We couldn’t find a result for your account on this sheet. If you took the paper test, ask your teacher for your code.</>
-              : <>🔒 Names are hidden. <strong>Log in</strong> to see which code is yours, or ask your teacher for your code.</>}
+              ? <>Names are hidden. We couldn’t find a result for your account on this sheet. If you took the paper test, ask your teacher for your code.</>
+              : <>Names are hidden. <strong>Log in</strong> to see which code is yours, or ask your teacher for your code.</>}
+          </div>
         </div>
       )}
 
@@ -108,10 +112,10 @@ export default function PublicResults() {
           </thead>
           <tbody>
             {rows.map((r, i) => (
-              <tr key={i} style={myCode && r.code === myCode ? { background: 'var(--accent-soft, rgba(79,70,229,.12))' } : undefined}>
+              <tr key={i} style={myCode && r.code === myCode ? { background: 'var(--accent-soft)' } : undefined}>
                 <td style={{ fontWeight: 600, fontFamily: anon ? 'monospace' : undefined, letterSpacing: anon ? 1 : undefined }}>
                   {anon ? r.code : r.name}
-                  {myCode && r.code === myCode && <span className="badge" style={{ marginLeft: 8 }}>You</span>}
+                  {myCode && r.code === myCode && <span className="badge accent" style={{ marginLeft: 8 }}>You</span>}
                 </td>
                 <td>{cell(r.listening)}</td>
                 <td>{cell(r.reading)}</td>

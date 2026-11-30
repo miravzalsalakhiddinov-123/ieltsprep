@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { BookOpen, Headphones, PenLine, Mic, PlayCircle, CheckCircle2, Clock3, FileStack, Eye } from 'lucide-react';
+import { BookOpen, Headphones, PenLine, Mic, PlayCircle, CheckCircle2, Clock3, FileStack, Eye, AlertTriangle, Loader2 } from 'lucide-react';
 import { api } from '../api/client';
 
 const SECTION_ORDER = ['listening', 'reading', 'writing'];
@@ -48,7 +48,7 @@ export default function MockCenter() {
     return (
       <div className="main-content" style={{ maxWidth: 620, margin: '0 auto' }}>
         <div className="card" style={{ textAlign: 'center', padding: '48px 32px' }}>
-          <div style={{ fontSize: 32, marginBottom: 8 }}>⚠️</div>
+          <div className="auth-icon bad"><AlertTriangle size={24} strokeWidth={2} /></div>
           <h3 style={{ marginBottom: 6 }}>Couldn't load Mock Center</h3>
           <p style={{ color: 'var(--text-muted)', marginBottom: 18 }}>{error}</p>
           <button className="btn" onClick={refresh}>Try again</button>
@@ -61,7 +61,7 @@ export default function MockCenter() {
     return (
       <div className="main-content" style={{ maxWidth: 620, margin: '0 auto' }}>
         <div className="card" style={{ textAlign: 'center', padding: '48px 32px', color: 'var(--text-muted)' }}>
-          Loading your mocks…
+          <Loader2 size={20} strokeWidth={2} className="spin" style={{ verticalAlign: -4, marginRight: 8 }} />Loading your mocks…
         </div>
       </div>
     );

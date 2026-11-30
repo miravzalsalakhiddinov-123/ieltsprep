@@ -278,7 +278,7 @@ export default function AdminSheets() {
               </div>
 
               <h3>Add a platform (CDI) student</h3>
-              <p style={{ fontSize: 12.5, color: 'var(--text-muted)', marginTop: -6 }}>
+              <p className="card-sub">
                 For a student who took the test on the platform but has no Listening/Reading score here (didn’t submit, or it didn’t save). Typing scores sets them for this sheet only; leave a box empty to keep the student’s own score. To fix someone already in the table, use Edit scores on their row.
               </p>
               <form onSubmit={addCdiStudent} style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'flex-end', marginBottom: 18 }}>
@@ -295,7 +295,7 @@ export default function AdminSheets() {
               </form>
 
               <h3>Add a paper student</h3>
-              <p style={{ fontSize: 12.5, color: 'var(--text-muted)', marginTop: -6 }}>
+              <p className="card-sub">
                 Type how many answers they got right (0–40) for Listening and Reading — the band is worked out automatically. Writing/Speaking are bands (e.g. 6.5).
               </p>
               <form onSubmit={addRow} style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'flex-end' }}>
@@ -329,7 +329,7 @@ export default function AdminSheets() {
       {sheet && detail && (
         <div className="card" style={{ marginTop: 16 }}>
           <h3>Results table ({detail.rows.length})</h3>
-          <p style={{ fontSize: 12.5, color: 'var(--text-muted)', marginTop: -6 }}>
+          <p className="card-sub">
             {sheet.anonymous ? 'Students see the Code column instead of names.' : 'This is what students see.'} CDI sections show “Pending” until you grade them in the Writing Queue. “edited” marks a score you set by hand.
           </p>
           {sheet.anonymous && <button className="btn secondary" style={{ fontSize: 12.5, marginBottom: 10 }} onClick={copyCodeList}>Copy name → code list</button>}
@@ -348,8 +348,8 @@ export default function AdminSheets() {
                     <td><input className="input" type="number" step="0.5" min="0" max="9" style={{ width: 70 }} value={editing.speaking_band ?? ''} onChange={e => setEditing({ ...editing, speaking_band: e.target.value })} /></td>
                     <td>—</td>
                     <td style={{ whiteSpace: 'nowrap' }}>
-                      <button className="btn" style={{ fontSize: 12, padding: '4px 10px' }} onClick={saveEdit}>Save</button>{' '}
-                      <button className="btn secondary" style={{ fontSize: 12, padding: '4px 10px' }} onClick={() => setEditing(null)}>Cancel</button>
+                      <button className="btn sm" onClick={saveEdit}>Save</button>{' '}
+                      <button className="btn secondary sm" onClick={() => setEditing(null)}>Cancel</button>
                     </td>
                   </tr>
                 ) : editingCdi && r.user_id && editingCdi.user_id === r.user_id ? (
@@ -361,8 +361,8 @@ export default function AdminSheets() {
                     <td><input className="input" type="number" min="0" max="40" style={{ width: 70 }} placeholder="/40" value={editingCdi.reading_raw ?? ''} onChange={e => setEditingCdi({ ...editingCdi, reading_raw: e.target.value })} /></td>
                     <td colSpan={3} style={{ fontSize: 12, color: 'var(--text-muted)' }}>Name shows on this sheet only (empty = account name). Raw correct answers; band is worked out automatically. Empty = use the student’s own score.</td>
                     <td style={{ whiteSpace: 'nowrap' }}>
-                      <button className="btn" style={{ fontSize: 12, padding: '4px 10px' }} onClick={saveCdiEdit}>Save</button>{' '}
-                      <button className="btn secondary" style={{ fontSize: 12, padding: '4px 10px' }} onClick={() => setEditingCdi(null)}>Cancel</button>
+                      <button className="btn sm" onClick={saveCdiEdit}>Save</button>{' '}
+                      <button className="btn secondary sm" onClick={() => setEditingCdi(null)}>Cancel</button>
                     </td>
                   </tr>
                 ) : (
@@ -378,16 +378,16 @@ export default function AdminSheets() {
                     <td style={{ whiteSpace: 'nowrap' }}>
                       {r.paper_id && (
                         <>
-                          <button className="btn secondary" style={{ fontSize: 12, padding: '4px 10px' }} onClick={() => setEditing({ ...r, student_name: r.name })}>Edit</button>{' '}
-                          <button className="btn danger" style={{ fontSize: 12, padding: '4px 10px' }} onClick={() => removeRow(r)}>Remove</button>
+                          <button className="btn secondary sm" onClick={() => setEditing({ ...r, student_name: r.name })}>Edit</button>{' '}
+                          <button className="btn danger sm" onClick={() => removeRow(r)}>Remove</button>
                         </>
                       )}
                       {r.user_id && (
                         <>
-                          <button className="btn secondary" style={{ fontSize: 12, padding: '4px 10px' }}
+                          <button className="btn secondary sm"
                             onClick={() => setEditingCdi({ user_id: r.user_id, display_name: r.name, account_name: r.account_name, own: r.own, listening_raw: r.override?.listening_raw ?? r.listening?.raw ?? '', reading_raw: r.override?.reading_raw ?? r.reading?.raw ?? '' })}>Edit</button>
-                          {r.override && r.has_attempt && <>{' '}<button className="btn secondary" style={{ fontSize: 12, padding: '4px 10px' }} onClick={() => resetCdi(r)}>Reset</button></>}{' '}
-                          <button className="btn danger" style={{ fontSize: 12, padding: '4px 10px' }} onClick={() => removeCdi(r)}>Remove</button>
+                          {r.override && r.has_attempt && <>{' '}<button className="btn secondary sm" onClick={() => resetCdi(r)}>Reset</button></>}{' '}
+                          <button className="btn danger sm" onClick={() => removeCdi(r)}>Remove</button>
                         </>
                       )}
                     </td>
@@ -402,7 +402,7 @@ export default function AdminSheets() {
               <strong>Removed from this sheet:</strong>{' '}
               {detail.hidden.map(h => (
                 <span key={h.user_id} style={{ marginRight: 10 }}>
-                  {h.name} <button className="btn secondary" style={{ fontSize: 11.5, padding: '2px 8px' }} onClick={() => restoreCdi(h)}>Restore</button>
+                  {h.name} <button className="btn secondary sm" onClick={() => restoreCdi(h)}>Restore</button>
                 </span>
               ))}
             </div>

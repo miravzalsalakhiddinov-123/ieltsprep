@@ -48,9 +48,11 @@ export default function AdminBlog() {
 
   return (
     <div>
-      <div className="topbar-row"><div className="welcome-title">📝 Mini-Blog</div></div>
-      <div className="section-head-sub" style={{ marginBottom: 18 }}>
-        Posted here shows up in the student sidebar — daily stories, tips, personal experiences, whatever you like.
+      <div className="topbar-row">
+        <div>
+          <div className="welcome-title">Mini-Blog</div>
+          <div className="welcome-sub">Posted here shows up in the student sidebar — daily stories, tips, personal experiences, whatever you like.</div>
+        </div>
       </div>
 
       <div className="card" style={{ maxWidth: 640, marginBottom: 24 }}>
@@ -80,8 +82,8 @@ export default function AdminBlog() {
                 <div style={{ fontSize: 12.5, color: 'var(--text-muted)', marginTop: 2 }}>{new Date(p.created_at).toLocaleDateString()}</div>
               </div>
               <div style={{ display: 'flex', gap: 6 }}>
-                <button className="btn secondary" style={{ padding: '6px 10px' }} onClick={() => edit(p)}><Pencil size={14} strokeWidth={2} /></button>
-                <button className="btn secondary" style={{ padding: '6px 10px' }} onClick={() => remove(p.id)}><Trash2 size={14} strokeWidth={2} /></button>
+                <button className="btn secondary sm" aria-label="Edit post" title="Edit" onClick={() => edit(p)}><Pencil size={14} strokeWidth={2} /></button>
+                <button className="btn secondary sm" aria-label="Delete post" title="Delete" onClick={() => remove(p.id)}><Trash2 size={14} strokeWidth={2} /></button>
               </div>
             </div>
           ))}

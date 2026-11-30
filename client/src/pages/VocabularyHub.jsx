@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { BookMarked } from 'lucide-react';
+import { BookOpen, Layers, Puzzle, Sprout, Rocket, Target, Type, Building2, Globe2, Briefcase, Languages, BookMarked } from 'lucide-react';
 import { api } from '../api/client';
 
-const ICONS = ['📖', '🗂️', '🧩', '🌱', '🚀', '🎯', '🔤', '🏙️', '🌍', '💼'];
+const ICONS = [BookOpen, Layers, Puzzle, Sprout, Rocket, Target, Type, Building2, Globe2, Briefcase];
 const ACCENTS = ['#7c3aed', '#0ea5c8', '#e0a30a', '#e0403a', '#16a34a', '#db2777'];
 
 export default function VocabularyHub() {
@@ -15,12 +15,12 @@ export default function VocabularyHub() {
   return (
     <div>
       <div className="lessons-hero">
-        <span className="lessons-hero-eyebrow">🗣️ Vocab Trainer</span>
+        <span className="lessons-hero-eyebrow"><Languages size={12} strokeWidth={2.4} /> Vocab Trainer</span>
         <div className="welcome-title">Vocabulary</div>
         <div className="welcome-sub">Pick a category to start.</div>
       </div>
 
-      {categories === null && <div style={{ color: 'var(--text-muted)', fontSize: 13.5 }}>Loading…</div>}
+      {categories === null && <div className="vocab-hub-grid">{[0, 1, 2, 3].map(i => <div className="practice-card-skeleton" key={i} style={{ height: 130 }} />)}</div>}
 
       {categories && categories.length === 0 && (
         <div className="card">
@@ -45,7 +45,7 @@ export default function VocabularyHub() {
             >
               <div className="vocab-hub-card-bar" />
               <div className="vocab-hub-card-body">
-                <div className="vocab-hub-card-icon">{ICONS[i % ICONS.length]}</div>
+                <div className="vocab-hub-card-icon">{(() => { const I = ICONS[i % ICONS.length]; return <I size={16} strokeWidth={2.2} />; })()}</div>
                 <div className="vocab-hub-card-title">{c.name}</div>
                 {c.description && <div className="vocab-hub-card-desc">{c.description}</div>}
                 {empty

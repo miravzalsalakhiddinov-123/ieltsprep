@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
 import { api } from '../../api/client';
+import { SectionIcon, SectionLabel } from '../../components/SectionIcon';
 
 const TYPE_META = {
-  reading: { label: 'Reading', icon: '📖', blurb: 'Upload the HTML file exactly as-is — scored automatically from its built-in answer key.' },
-  listening: { label: 'Listening', icon: '🎧', blurb: 'Upload the HTML file exactly as-is, plus an audio link — scored automatically.' },
-  writing: { label: 'Writing', icon: '✍️', blurb: 'No file needed — just add the task prompt(s) below. Students type their response and it goes to your Writing Queue for grading.' }
+  reading: { label: 'Reading', blurb: 'Upload the HTML file exactly as-is — scored automatically from its built-in answer key.' },
+  listening: { label: 'Listening', blurb: 'Upload the HTML file exactly as-is, plus an audio link — scored automatically.' },
+  writing: { label: 'Writing', blurb: 'No file needed — just add the task prompt(s) below. Students type their response and it goes to your Review Queue for grading.' }
 };
 
 export default function AdminTests() {
@@ -175,7 +176,7 @@ export default function AdminTests() {
           <div className="type-tabs">
             {Object.keys(TYPE_META).map(t => (
               <button type="button" key={t} className={'type-tab' + (type === t ? ' active' : '')} onClick={() => { setType(t); setError(''); setPartScope('full'); setPartNumber(1); }}>
-                <span className="type-tab-icon">{TYPE_META[t].icon}</span>{TYPE_META[t].label}
+                <span className="type-tab-icon"><SectionIcon type={t} size={15} /></span>{TYPE_META[t].label}
               </button>
             ))}
           </div>
@@ -289,15 +290,14 @@ export default function AdminTests() {
             <tbody>
               {tests.map(t => (
                 <tr key={t.id}>
-                  <td>{t.title}</td>
-                  <td>{TYPE_META[t.type]?.icon} {t.type}{t.type === 'reading' && t.reading_variant === 'general' ? ' (GT)' : ''}</td>
+                  <td style={{ minWidth: 160, fontWeight: 600 }}>{t.title}</td>
+                  <td><SectionLabel type={t.type} label={TYPE_META[t.type]?.label + (t.type === 'reading' && t.reading_variant === 'general' ? ' (GT)' : '')} /></td>
                   <td>
                     {t.type === 'writing' ? (
                       t.writing_tasks === 'task1' ? 'Task 1 only' : t.writing_tasks === 'task2' ? 'Task 2 only' : 'Full test'
                     ) : (
                       <select
                         className="input"
-                        style={{ padding: '4px 6px', fontSize: 12.5 }}
                         value={t.part_scope === 'part' ? `part-${t.part_number}` : 'full'}
                         onChange={e => changeScope(t.id, e.target.value)}
                       >
@@ -308,11 +308,10 @@ export default function AdminTests() {
                       </select>
                     )}
                   </td>
-                  <td>{t.duration_minutes ? `${t.duration_minutes} min` : '—'}</td>
+                  <td style={{ whiteSpace: 'nowrap' }}>{t.duration_minutes ? `${t.duration_minutes} min` : '—'}</td>
                   <td>
                     <select
                       className="input"
-                      style={{ padding: '4px 6px', fontSize: 12.5 }}
                       value={t.mock_id || ''}
                       onChange={e => reassignMock(t.id, e.target.value)}
                     >
@@ -320,10 +319,10 @@ export default function AdminTests() {
                       {mocks.map(m => <option key={m.id} value={m.id}>{m.title}</option>)}
                     </select>
                   </td>
-                  <td style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
+                  <td><div className="row-actions">
                     {t.type !== 'writing' && (
                       <label
-                        className="btn secondary"
+                        className="btn secondary sm"
                         style={{ margin: 0, cursor: replacingId === t.id ? 'default' : 'pointer', opacity: replacingId === t.id ? 0.6 : 1 }}
                         title="Upload a new HTML file to replace this test's content — title, mock attachment, timer, and past attempts are kept"
                       >
@@ -337,8 +336,8 @@ export default function AdminTests() {
                         />
                       </label>
                     )}
-                    <button className="btn danger" onClick={() => remove(t.id)}>Delete</button>
-                  </td>
+                    <button className="btn danger sm" onClick={() => remove(t.id)}>Delete</button>
+                  </div></td>
                 </tr>
               ))}
               {tests.length === 0 && <tr><td colSpan={6} style={{ color: 'var(--text-muted)' }}>No tests uploaded yet.</td></tr>}

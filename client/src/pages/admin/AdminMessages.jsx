@@ -23,8 +23,8 @@ export default function AdminMessages() {
       <div className="topbar-row"><div className="welcome-title">Messages</div></div>
       <div className="card" style={{ maxWidth: 480 }}>
         <h3>Send a message</h3>
-        <p style={{ fontSize: 13, color: 'var(--text-muted)', marginTop: -6 }}>
-          Appears in the student's inbox on their dashboard. Writing feedback is sent automatically from the Writing Queue instead.
+        <p className="card-sub">
+          Appears in the student's inbox on their dashboard. Writing feedback is sent automatically from the Review Queue instead.
         </p>
         {sent && <div style={{ color: 'var(--ok)', fontSize: 13, marginBottom: 10 }}>Message sent.</div>}
         <form onSubmit={send}>
@@ -35,7 +35,7 @@ export default function AdminMessages() {
             </select>
           </div>
           <div className="field"><label>Message</label>
-            <textarea rows={5} value={body} onChange={e => setBody(e.target.value)} /></div>
+            <textarea className="input" rows={5} value={body} onChange={e => setBody(e.target.value)} /></div>
           <button className="btn">Send</button>
         </form>
       </div>

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { X } from 'lucide-react';
 import { api } from '../../api/client';
 import RichTextField from '../../components/RichTextField';
 
@@ -187,7 +188,7 @@ export default function AdminVocabulary() {
                 <span className="vocab-admin-list-meta">
                   {c.set_count} set{c.set_count === 1 ? '' : 's'}
                   <button type="button" className="btn secondary vocab-admin-mini-btn" onClick={e => { e.stopPropagation(); editCategory(c); }}>Edit</button>
-                  <button type="button" className="btn danger vocab-admin-mini-btn" onClick={e => { e.stopPropagation(); removeCategory(c.id); }}>✕</button>
+                  <button type="button" className="btn danger vocab-admin-mini-btn" aria-label="Delete category" title="Delete" onClick={e => { e.stopPropagation(); removeCategory(c.id); }}><X size={12} strokeWidth={2.6} /></button>
                 </span>
               </div>
             ))}
@@ -211,7 +212,7 @@ export default function AdminVocabulary() {
                     <span>{s.name}</span>
                     <span className="vocab-admin-list-meta">
                       {s.word_count} word{s.word_count === 1 ? '' : 's'}
-                      <button type="button" className="btn danger vocab-admin-mini-btn" onClick={e => { e.stopPropagation(); removeSet(s.id); }}>✕</button>
+                      <button type="button" className="btn danger vocab-admin-mini-btn" aria-label="Delete set" title="Delete" onClick={e => { e.stopPropagation(); removeSet(s.id); }}><X size={12} strokeWidth={2.6} /></button>
                     </span>
                   </div>
                 ))}
@@ -274,10 +275,10 @@ export default function AdminVocabulary() {
                     <td>{w.english}</td>
                     <td>{w.russian}</td>
                     <td>{w.uzbek || <span style={{ color: 'var(--text-muted)' }}>—</span>}</td>
-                    <td style={{ display: 'flex', gap: 6 }}>
+                    <td><div className="row-actions">
                       <button className="btn secondary vocab-admin-mini-btn" onClick={() => editWord(w)}>Edit</button>
-                      <button className="btn danger vocab-admin-mini-btn" onClick={() => removeWord(w.id)}>✕</button>
-                    </td>
+                      <button className="btn danger vocab-admin-mini-btn" aria-label="Delete word" title="Delete" onClick={() => removeWord(w.id)}><X size={12} strokeWidth={2.6} /></button>
+                    </div></td>
                   </tr>
                 ))}
                 {selectedSet.words.length === 0 && <tr><td colSpan={4} style={{ color: 'var(--text-muted)' }}>No words yet.</td></tr>}

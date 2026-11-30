@@ -73,12 +73,12 @@ export default function AdminStudents() {
             <tbody>
               {students.map(s => (
                 <tr key={s.id}>
-                  <td>{s.name}</td>
+                  <td style={{ fontWeight: 600 }}>{s.name}</td>
                   <td>{s.username}</td>
-                  <td style={{ display: 'flex', gap: 6 }}>
-                    <button className="btn secondary" onClick={() => resetPassword(s.id)}>Reset PW</button>
-                    {isOwner && <button className="btn danger" onClick={() => remove(s.id)}>Delete</button>}
-                  </td>
+                  <td><div className="row-actions">
+                    <button className="btn secondary sm" onClick={() => resetPassword(s.id)}>Reset PW</button>
+                    {isOwner && <button className="btn danger sm" onClick={() => remove(s.id)}>Delete</button>}
+                  </div></td>
                 </tr>
               ))}
               {students.length === 0 && <tr><td colSpan={3} style={{ color: 'var(--text-muted)' }}>No students yet.</td></tr>}
@@ -91,7 +91,7 @@ export default function AdminStudents() {
         <div className="grid grid-2" style={{ marginTop: 18 }}>
           <div className="card">
             <h3>Add an assistant</h3>
-            <p style={{ fontSize: 12.5, color: 'var(--text-muted)', marginTop: -6 }}>
+            <p className="card-sub">
               Assistants log in at the same admin login and can use Students, Review Queue, Results, Result Sheets and Messages. They cannot add/remove tests, create mocks, edit lessons or delete students.
             </p>
             {aError && <div className="error-text">{aError}</div>}
@@ -112,11 +112,11 @@ export default function AdminStudents() {
               <tbody>
                 {assistants.map(a => (
                   <tr key={a.id}>
-                    <td>{a.name}</td><td>{a.username}</td>
-                    <td style={{ display: 'flex', gap: 6 }}>
-                      <button className="btn secondary" onClick={() => resetAssistantPw(a.id)}>Reset PW</button>
-                      <button className="btn danger" onClick={() => removeAssistant(a.id)}>Delete</button>
-                    </td>
+                    <td style={{ fontWeight: 600 }}>{a.name}</td><td>{a.username}</td>
+                    <td><div className="row-actions">
+                      <button className="btn secondary sm" onClick={() => resetAssistantPw(a.id)}>Reset PW</button>
+                      <button className="btn danger sm" onClick={() => removeAssistant(a.id)}>Delete</button>
+                    </div></td>
                   </tr>
                 ))}
                 {assistants.length === 0 && <tr><td colSpan={3} style={{ color: 'var(--text-muted)' }}>No assistants yet.</td></tr>}
