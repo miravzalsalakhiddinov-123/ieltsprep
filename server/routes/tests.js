@@ -45,10 +45,13 @@ router.get('/with-progress', requireAuth, async (req, res) => {
   const { rows } = await query(
     `SELECT t.id, t.type, t.title, t.is_mock, t.mock_id, t.audio_url, t.duration_minutes, t.reading_variant,
             t.part_scope, t.part_number, t.writing_tasks, t.created_at,
-            a.id AS attempt_id
+            a.id AS attempt_id, a.status AS attempt_status,
+            CASE WHEN a.status <> 'pending_review' THEN a.score_raw END AS attempt_score_raw,
+            CASE WHEN a.status <> 'pending_review' THEN a.score_total END AS attempt_score_total,
+            CASE WHEN a.status <> 'pending_review' THEN COALESCE(a.band_final, a.band_estimate) END AS attempt_band
      FROM tests t
      LEFT JOIN LATERAL (
-       SELECT id FROM attempts
+       SELECT id, status, score_raw, score_total, band_final, band_estimate FROM attempts
        WHERE test_id = t.id AND user_id = $2
        ORDER BY finished_at DESC NULLS LAST, id DESC
        LIMIT 1

@@ -1,0 +1,92 @@
+-- Listening dictation, writing correction studio, speaking requests/feedback,
+-- and study-time tracking. Safe to re-run (everything is IF NOT EXISTS).
+-- The server also applies this automatically the first time any of these
+-- features is used (see server/lib/featureSchema.js), so running it by hand
+-- in the Supabase SQL editor is optional.
+
+-- Messages can deep-link to a page in the app (e.g. a corrected essay).
+ALTER TABLE messages ADD COLUMN IF NOT EXISTS link TEXT;
+
+-- ---- Listening dictation ----
+-- transcript: the full text, with every missing word/phrase in [brackets].
+-- Alternatives are separated with |, e.g. [colour|color].
+CREATE TABLE IF NOT EXISTS dictations (
+  id SERIAL PRIMARY KEY,
+  title TEXT NOT NULL,
+  audio_url TEXT NOT NULL,
+  transcript TEXT NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE TABLE IF NOT EXISTS dictation_attempts (
+  id SERIAL PRIMARY KEY,
+  dictation_id INTEGER NOT NULL REFERENCES dictations(id) ON DELETE CASCADE,
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  answers JSONB NOT NULL DEFAULT '[]',
+  score_raw INTEGER NOT NULL,
+  score_total INTEGER NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS idx_dictation_attempts_user ON dictation_attempts(user_id, dictation_id);
+
+-- ---- Writing correction studio ----
+-- One review per writing attempt. tasks JSON:
+--   { "task1": { "criteria": { "ta": 6, "cc": 6.5, "lr": 6, "gra": 5.5 },
+--                "annotations": [ { "id", "start", "end", "kind": "fix"|"comment", "text", "note" } ] },
+--     "task2": { ... } }
+CREATE TABLE IF NOT EXISTS writing_reviews (
+  attempt_id INTEGER PRIMARY KEY REFERENCES attempts(id) ON DELETE CASCADE,
+  reviewer_id INTEGER REFERENCES users(id) ON DELETE SET NULL,
+  tasks JSONB NOT NULL DEFAULT '{}',
+  general_comment TEXT,
+  task1_band REAL,
+  task2_band REAL,
+  overall_band REAL,
+  audio_key TEXT,
+  status TEXT NOT NULL DEFAULT 'draft' CHECK (status IN ('draft','published')),
+  published_at TIMESTAMPTZ,
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+-- ---- Speaking: session requests + feedback ----
+CREATE TABLE IF NOT EXISTS speaking_requests (
+  id SERIAL PRIMARY KEY,
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  preferred_at TIMESTAMPTZ NOT NULL,
+  note TEXT,
+  status TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending','confirmed','declined','completed','cancelled')),
+  scheduled_at TIMESTAMPTZ,
+  admin_note TEXT,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS idx_speaking_requests_user ON speaking_requests(user_id);
+
+CREATE TABLE IF NOT EXISTS speaking_feedback (
+  id SERIAL PRIMARY KEY,
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  request_id INTEGER REFERENCES speaking_requests(id) ON DELETE SET NULL,
+  attempt_id INTEGER REFERENCES attempts(id) ON DELETE SET NULL,
+  reviewer_id INTEGER REFERENCES users(id) ON DELETE SET NULL,
+  fc REAL NOT NULL,
+  lr REAL NOT NULL,
+  gra REAL NOT NULL,
+  pr REAL NOT NULL,
+  overall REAL NOT NULL,
+  comments TEXT,
+  audio_key TEXT,
+  session_date DATE,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS idx_speaking_feedback_user ON speaking_feedback(user_id);
+
+-- ---- Study timer ----
+CREATE TABLE IF NOT EXISTS study_sessions (
+  id SERIAL PRIMARY KEY,
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  skill TEXT NOT NULL CHECK (skill IN ('reading','listening','writing','speaking','vocabulary','other')),
+  seconds INTEGER NOT NULL CHECK (seconds > 0 AND seconds <= 14400),
+  started_at TIMESTAMPTZ NOT NULL,
+  ended_at TIMESTAMPTZ NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS idx_study_sessions_user_time ON study_sessions(user_id, started_at);

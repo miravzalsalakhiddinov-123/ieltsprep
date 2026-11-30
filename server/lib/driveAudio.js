@@ -50,4 +50,14 @@ async function fetchDriveFile(fileId, rangeHeader) {
   return res;
 }
 
-module.exports = { fetchDriveFile };
+// Drive file ID from a /file/d/FILE_ID/ share link or a drive.google.com/...?id=FILE_ID
+// link. Only matches Google Drive URLs. (routes/tests.js keeps its own copy.)
+function extractDriveFileId(url) {
+  if (!url || !/drive\.google\.com|docs\.google\.com/.test(url)) return null;
+  let m = url.match(/\/file\/d\/([^/?#]+)/);
+  if (m) return m[1];
+  m = url.match(/[?&]id=([^&#]+)/);
+  return m ? m[1] : null;
+}
+
+module.exports = { fetchDriveFile, extractDriveFileId };

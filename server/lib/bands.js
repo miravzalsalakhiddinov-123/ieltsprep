@@ -24,3 +24,20 @@ function roundBand(avg) {
 }
 
 module.exports = { rawToBand, roundBand };
+
+// Writing and speaking overall bands are rounded DOWN to the half band below
+// (6.75 -> 6.5, 6.25 -> 6.0), as the school requires. The small epsilon stops
+// floating-point noise (e.g. 6.4999999) from dropping a full half band.
+function floorHalf(avg) {
+  if (avg == null || Number.isNaN(avg)) return null;
+  return Math.floor(avg * 2 + 1e-9) / 2;
+}
+
+// Valid single-criterion band: 0–9 in half steps.
+function isBand(v) {
+  const n = Number(v);
+  return v !== '' && v != null && !Number.isNaN(n) && n >= 0 && n <= 9 && Math.round(n * 2) === n * 2;
+}
+
+module.exports.floorHalf = floorHalf;
+module.exports.isBand = isBand;
