@@ -810,7 +810,14 @@ function TestRunnerInner({ reviewMode = false }) {
     let armed = false;
     // Short grace period so the fullscreen transition / iframe load right
     // after clicking Start can't trigger a false positive.
-    const armTimer = setTimeout(() => { armed = true; }, 2000);
+    // Baselines captured when armed, for the two extra checks below.
+    let baseWidth = window.innerWidth;
+    let baseHeight = window.innerHeight;
+    const armTimer = setTimeout(() => {
+      armed = true;
+      baseWidth = window.innerWidth;
+      baseHeight = window.innerHeight;
+    }, 2000);
 
     function trip(reason) {
       if (!armed || submittedRef.current) return;
@@ -828,12 +835,41 @@ function TestRunnerInner({ reviewMode = false }) {
         if (!document.hasFocus()) trip('You switched to another window or application.');
       }, 150);
     }
+    // Browser-built-in assistants (e.g. Gemini in Chrome) open as a SIDE PANEL
+    // that shrinks the page, and are unavailable in true fullscreen. A web
+    // page cannot detect or disable them directly, so we catch the side
+    // effects instead: the viewport getting
+    // noticeably narrower/shorter than when the test started.
+    // Entering/exiting fullscreen legitimately changes the viewport size, so
+    // pause the resize check during the transition and re-take the baseline.
+    let fsSettling = false;
+    let fsTimer = null;
+    function onFsTransition() {
+      fsSettling = true;
+      clearTimeout(fsTimer);
+      fsTimer = setTimeout(() => {
+        baseWidth = window.innerWidth;
+        baseHeight = window.innerHeight;
+        fsSettling = false;
+      }, 800);
+    }
+    function onResize() {
+      if (!armed || fsSettling) return;
+      if (baseWidth - window.innerWidth > 60 || baseHeight - window.innerHeight > 120) {
+        trip('The window was resized or a browser side panel (e.g. an AI assistant) was opened.');
+      }
+    }
     document.addEventListener('visibilitychange', onVisibility);
     window.addEventListener('blur', onBlur);
+    window.addEventListener('resize', onResize);
+    document.addEventListener('fullscreenchange', onFsTransition);
     return () => {
       clearTimeout(armTimer);
       document.removeEventListener('visibilitychange', onVisibility);
       window.removeEventListener('blur', onBlur);
+      window.removeEventListener('resize', onResize);
+      document.removeEventListener('fullscreenchange', onFsTransition);
+      clearTimeout(fsTimer);
     };
   }, [reviewMode, contentReady, testId]);
 
