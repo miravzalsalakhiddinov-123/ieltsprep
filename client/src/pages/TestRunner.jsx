@@ -328,6 +328,18 @@ function reviewReplayScript(prevAnswersJson) {
 `;
 }
 
+// ---- Side-panel detection (e.g. Gemini in Chrome) ----
+// A browser side panel sits INSIDE the browser window, so the page's viewport
+// (innerWidth) becomes much narrower than the window itself (outerWidth).
+// This needs no "before" baseline, so it also catches a panel that was
+// already open when the section started. Ratio < 0.72 leaves room for normal
+// browser zoom (up to ~140%) without false alarms.
+function sidePanelOpen() {
+  const ow = window.outerWidth, iw = window.innerWidth;
+  if (!ow || !iw) return false;
+  return iw / ow < 0.72;
+}
+
 // ---- Mock-sequence queue helpers ----
 // When a student starts a "Full Mock" from Mock Center, we stash the ordered
 // list of {id, type, title} sections in sessionStorage. Each time a section
@@ -847,14 +859,21 @@ function TestRunnerInner({ reviewMode = false }) {
     function onFsTransition() {
       fsSettling = true;
       clearTimeout(fsTimer);
+      clearInterval(panelTimer);
       fsTimer = setTimeout(() => {
         baseWidth = window.innerWidth;
         baseHeight = window.innerHeight;
         fsSettling = false;
       }, 800);
     }
+    function checkPanel() {
+      if (!armed || fsSettling) return;
+      if (sidePanelOpen()) trip('A browser side panel (e.g. an AI assistant) was opened.');
+    }
+    const panelTimer = setInterval(checkPanel, 1000);
     function onResize() {
       if (!armed || fsSettling) return;
+      checkPanel();
       if (baseWidth - window.innerWidth > 60 || baseHeight - window.innerHeight > 120) {
         trip('The window was resized or a browser side panel (e.g. an AI assistant) was opened.');
       }
@@ -1074,6 +1093,11 @@ const SECTION_NOTES = {
 };
 
 function ReadyGate({ type, meta, onReady, onExit }) {
+  const [panelOpen, setPanelOpen] = useState(sidePanelOpen());
+  useEffect(() => {
+    const id = setInterval(() => setPanelOpen(sidePanelOpen()), 500);
+    return () => clearInterval(id);
+  }, []);
   const label = SECTION_LABEL[type] || (type ? type[0].toUpperCase() + type.slice(1) : 'Section');
   return (
     <div className="fullscreen-runner">
@@ -1096,7 +1120,12 @@ function ReadyGate({ type, meta, onReady, onExit }) {
           <p style={{ color: 'var(--danger, #c0392b)', fontSize: 14, fontWeight: 600, marginBottom: 24 }}>
             ⚠️ Do not switch tabs, open a new tab, or leave this window. Your test will be submitted automatically.
           </p>
-          <button className="btn" onClick={onReady}>I'm ready — Start {label}</button>
+          {panelOpen && (
+            <p style={{ color: 'var(--danger, #c0392b)', fontSize: 14, fontWeight: 600, marginBottom: 16 }}>
+              A browser side panel (such as Gemini) is open. Close it to start — opening it during the test will submit your answers automatically.
+            </p>
+          )}
+          <button className="btn" onClick={onReady} disabled={panelOpen}>I'm ready — Start {label}</button>
         </div>
       </div>
     </div>
