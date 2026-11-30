@@ -444,7 +444,23 @@ function formatTime(totalSeconds) {
   return `${m}:${String(sec).padStart(2, '0')}`;
 }
 
+// Wrapper that gives every section its own fresh TestRunner instance. Moving
+// from Listening -> Reading -> Writing only changes the URL params, so React
+// used to REUSE one component instance across sections, carrying over stale
+// state (submittedRef, the old countdown value, injectedRef, the old iframe,
+// the "submitting" mask...). That is what left a submitted/auto-submitted
+// section stuck instead of moving on. Keying by section forces a clean mount.
+// Fullscreen lives here (not in the keyed child) so advancing never exits it.
 export default function TestRunner({ reviewMode = false }) {
+  const { type, testId, attemptId } = useParams();
+  useEffect(() => {
+    document.documentElement.requestFullscreen?.().catch(() => {});
+    return () => { document.fullscreenElement && document.exitFullscreen?.(); };
+  }, []);
+  return <TestRunnerInner key={`${type}-${testId}-${attemptId || ''}-${reviewMode ? 'r' : 't'}`} reviewMode={reviewMode} />;
+}
+
+function TestRunnerInner({ reviewMode = false }) {
   const { type, testId, attemptId } = useParams();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
@@ -496,11 +512,6 @@ export default function TestRunner({ reviewMode = false }) {
   // browser, so we only exit it when the runner truly unmounts. A manual
   // toggle button below lets the student re-enter fullscreen any time
   // (e.g. if the browser blocked the automatic request, or they backed out).
-  useEffect(() => {
-    document.documentElement.requestFullscreen?.().catch(() => {});
-    return () => { document.fullscreenElement && document.exitFullscreen?.(); };
-  }, []);
-
   useEffect(() => {
     function onFsChange() { setIsFullscreen(!!document.fullscreenElement); }
     document.addEventListener('fullscreenchange', onFsChange);
@@ -571,10 +582,28 @@ export default function TestRunner({ reviewMode = false }) {
     }
   }, [reviewMode, attemptId]);
 
-  function advanceMockSequence() {
-    // The stored queue's head is always the section just submitted.
-    const queue = readQueue(mockId) || [];
-    const rest = queue.slice(1);
+  // Moves on to the section after the one just submitted. Works from the
+  // stored queue when present (finding the CURRENT test in it rather than
+  // assuming it is the head), and rebuilds the order from the server if the
+  // queue is gone (new tab, cleared session storage) so a student is never
+  // dumped onto the results page — or left stuck — after Listening/Reading.
+  async function advanceMockSequence() {
+    let queue = readQueue(mockId);
+    if (!Array.isArray(queue) || !queue.some(q => String(q.id) === String(testId))) {
+      try {
+        const mocks = await api.listMocks();
+        const mock = (mocks || []).find(m => String(m.id) === String(mockId));
+        if (mock) {
+          const order = ['listening', 'reading', 'writing'];
+          const inOrder = order.map(t => mock.tests.find(x => x.type === t)).filter(Boolean);
+          const rest = mock.tests.filter(t => !order.includes(t.type));
+          queue = [...inOrder, ...rest].map(t => ({ id: t.id, type: t.type, title: t.title }));
+        }
+      } catch (err) { console.error('Could not rebuild mock order', err); }
+    }
+    queue = Array.isArray(queue) ? queue : [];
+    const idx = queue.findIndex(q => String(q.id) === String(testId));
+    const rest = idx >= 0 ? queue.slice(idx + 1) : [];
     if (rest.length > 0) {
       writeQueue(mockId, rest);
       navigate(`/practice/${rest[0].type}/${rest[0].id}?mock=${mockId}&seq=1`, { replace: true });
@@ -745,6 +774,10 @@ export default function TestRunner({ reviewMode = false }) {
 
   useEffect(() => {
     if (reviewMode || timeLeft === null) return;
+    // Once submitted, stop persisting the countdown — otherwise a late tick
+    // re-creates the key right after clearTimer() and the next attempt
+    // starts with leftover (or zero) time.
+    if (submittedRef.current) return;
     writeTimer(testId, timeLeft);
     if (timeLeft <= 0) {
       if (!submittedRef.current) forceSubmit();
