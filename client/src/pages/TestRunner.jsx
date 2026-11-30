@@ -335,6 +335,7 @@ function reviewReplayScript(prevAnswersJson) {
 // already open when the section started. Ratio < 0.72 leaves room for normal
 // browser zoom (up to ~140%) without false alarms.
 function sidePanelOpen() {
+  if (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) return false;
   const ow = window.outerWidth, iw = window.innerWidth;
   if (!ow || !iw) return false;
   return iw / ow < 0.72;
@@ -866,15 +867,21 @@ function TestRunnerInner({ reviewMode = false }) {
         fsSettling = false;
       }, 800);
     }
+    // Touch devices (tablets/phones) have no browser side-panel assistants,
+    // and their on-screen keyboard / rotation resize the page constantly, so
+    // the size-based checks are skipped there.
+    const touchDevice = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
     function checkPanel() {
-      if (!armed || fsSettling) return;
+      if (touchDevice || !armed || fsSettling) return;
       if (sidePanelOpen()) trip('A browser side panel (e.g. an AI assistant) was opened.');
     }
     const panelTimer = setInterval(checkPanel, 1000);
     function onResize() {
-      if (!armed || fsSettling) return;
+      if (touchDevice || !armed || fsSettling) return;
       checkPanel();
-      if (baseWidth - window.innerWidth > 60 || baseHeight - window.innerHeight > 120) {
+      // Width only: the on-screen keyboard on tablets/phones shrinks the
+      // HEIGHT while typing, which must never count as cheating.
+      if (baseWidth - window.innerWidth > 60) {
         trip('The window was resized or a browser side panel (e.g. an AI assistant) was opened.');
       }
     }
@@ -882,12 +889,14 @@ function TestRunnerInner({ reviewMode = false }) {
     window.addEventListener('blur', onBlur);
     window.addEventListener('resize', onResize);
     document.addEventListener('fullscreenchange', onFsTransition);
+    window.addEventListener('orientationchange', onFsTransition);
     return () => {
       clearTimeout(armTimer);
       document.removeEventListener('visibilitychange', onVisibility);
       window.removeEventListener('blur', onBlur);
       window.removeEventListener('resize', onResize);
       document.removeEventListener('fullscreenchange', onFsTransition);
+      window.removeEventListener('orientationchange', onFsTransition);
       clearTimeout(fsTimer);
     };
   }, [reviewMode, contentReady, testId]);
@@ -1000,6 +1009,7 @@ function TestRunnerInner({ reviewMode = false }) {
                 : meta.audio_url
             }
             label="Recording"
+            controls={!mockId}
             initialTime={readAudioPos(testId)}
             onProgress={(t) => writeAudioPos(testId, t)}
           />
