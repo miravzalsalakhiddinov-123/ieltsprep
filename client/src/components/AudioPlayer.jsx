@@ -9,7 +9,7 @@ function fmt(t) {
 
 const SPEEDS = [0.75, 1, 1.25, 1.5];
 
-export default function AudioPlayer({ src, label = 'Recording', initialTime = null, onProgress = null }) {
+export default function AudioPlayer({ src, label = 'Recording', initialTime = null, onProgress = null, controls = false }) {
   const audioRef = useRef(null);
   const barRef = useRef(null);
   const lastSavedRef = useRef(0);
@@ -83,6 +83,30 @@ export default function AudioPlayer({ src, label = 'Recording', initialTime = nu
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // Practice-mode controls (pause / skip / seek). Off for mock tests, where
+  // the recording plays once with no control, like the real exam.
+  function togglePlay() {
+    const a = audioRef.current;
+    if (!a) return;
+    if (a.paused) a.play().catch(() => {}); else a.pause();
+  }
+  function skip(delta) {
+    const a = audioRef.current;
+    if (!a) return;
+    const d = a.duration || 0;
+    a.currentTime = Math.max(0, Math.min(d || Infinity, a.currentTime + delta));
+    setCurrent(a.currentTime);
+  }
+  function seekFromClick(e) {
+    const a = audioRef.current;
+    const bar = barRef.current;
+    if (!a || !bar || !a.duration) return;
+    const rect = bar.getBoundingClientRect();
+    const frac = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+    a.currentTime = frac * a.duration;
+    setCurrent(a.currentTime);
+  }
+
   function changeVolume(v) {
     const a = audioRef.current;
     setVolume(v);
@@ -111,10 +135,23 @@ export default function AudioPlayer({ src, label = 'Recording', initialTime = nu
     <div className="ap">
       <audio ref={audioRef} src={src} preload="auto" />
 
-      <span className="ap-live-dot" aria-hidden="true" />
+      {controls ? (
+        <>
+          <button className="ap-speed-btn" onClick={() => skip(-10)} aria-label="Back 10 seconds" title="Back 10s">⏪ 10</button>
+          <button className="ap-speed-btn" onClick={togglePlay} aria-label={playing ? 'Pause' : 'Play'} style={{ minWidth: 36 }}>{playing ? '⏸' : '▶'}</button>
+          <button className="ap-speed-btn" onClick={() => skip(10)} aria-label="Forward 10 seconds" title="Forward 10s">10 ⏩</button>
+        </>
+      ) : (
+        <span className="ap-live-dot" aria-hidden="true" />
+      )}
       <span className="ap-time">{fmt(current)}</span>
 
-      <div className="ap-bar ap-bar-static" ref={barRef}>
+      <div
+        className={controls ? 'ap-bar' : 'ap-bar ap-bar-static'}
+        ref={barRef}
+        onClick={controls ? seekFromClick : undefined}
+        style={controls ? { cursor: 'pointer' } : undefined}
+      >
         <div className="ap-bar-track">
           <div className="ap-bar-buffered" style={{ width: `${bufPct}%` }} />
           <div className="ap-bar-fill" style={{ width: `${pct}%` }} />
