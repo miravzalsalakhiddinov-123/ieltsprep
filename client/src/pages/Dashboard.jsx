@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { AreaChart, Area, YAxis, Tooltip, ResponsiveContainer } from 'recharts';
-import { Bell, Trophy, Flame, Target, CheckCircle2, BookOpen, ArrowUpRight, X } from 'lucide-react';
+import { Bell, Trophy, Flame, Target, CheckCircle2, BookOpen, ArrowUpRight, X, Timer } from 'lucide-react';
+import { fmtDuration } from '../context/StudyTimerContext';
 import { useAuth } from '../context/AuthContext';
 import { api } from '../api/client';
 import { roundBand, displayBand, formatBand } from '../utils/band';
@@ -22,6 +23,7 @@ export default function Dashboard() {
   const [leaderboardOpen, setLeaderboardOpen] = useState(false);
   const [unreadCount, setUnreadCount] = useState(0);
   const [notifOpen, setNotifOpen] = useState(false);
+  const [studyWeek, setStudyWeek] = useState(null);
   const notifRef = useRef(null);
 
   useEffect(() => {
@@ -31,6 +33,7 @@ export default function Dashboard() {
     api.latestMotivation().then(setMotivation);
     api.leaderboard().then(setLeaderboard);
     api.unreadCount().then(r => setUnreadCount(r?.count ?? 0));
+    api.studySummary().then(sm => setStudyWeek(sm?.totals?.this_week ?? 0)).catch(() => {});
     loadTrend();
   }, []);
 
@@ -59,7 +62,8 @@ export default function Dashboard() {
 
   async function openMessage(m) {
     if (!m.read_at) await api.markRead(m.id);
-    if (m.attempt_mock_id) navigate(`/mock/results/${m.attempt_mock_id}`);
+    if (m.link && m.link.startsWith('/')) navigate(m.link);
+    else if (m.attempt_mock_id) navigate(`/mock/results/${m.attempt_mock_id}`);
     else if (m.attempt_id) navigate(`/analytics?attempt=${m.attempt_id}`);
     else setInbox(rows => rows.map(r => r.id === m.id ? { ...r, read_at: r.read_at || 'now' } : r));
   }
@@ -147,7 +151,7 @@ export default function Dashboard() {
               Band {formatBand(focusSection.band)} — your lowest. A little practice here moves your overall band the most.
             </div>
           </div>
-          <button className="pill-btn" onClick={() => navigate('/practice')}>Practice {focusSection.s[0].toUpperCase() + focusSection.s.slice(1)}</button>
+          <button className="pill-btn" onClick={() => navigate(`/practice?skill=${focusSection.s}`)}>Practice {focusSection.s[0].toUpperCase() + focusSection.s.slice(1)}</button>
         </div>
       )}
 
@@ -156,7 +160,7 @@ export default function Dashboard() {
         <div className="hero-scores-card">
           <div className="hero-scores-grid">
             {SECTIONS.map(s => (
-              <div className="hero-score-pair" key={s} onClick={() => navigate(s === 'speaking' ? '/mock' : '/practice')}>
+              <div className="hero-score-pair" key={s} onClick={() => navigate(s === 'speaking' ? '/speaking-writing?tab=speaking' : s === 'writing' ? '/speaking-writing?tab=writing' : `/practice?skill=${s}`)}>
                 {s[0].toUpperCase() + s.slice(1)}: <b>{bandDisplay(latest?.[s])}</b>
               </div>
             ))}
@@ -176,9 +180,16 @@ export default function Dashboard() {
           <div className="hero-mini-card" onClick={() => navigate('/lessons')}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
               <BookOpen size={16} strokeWidth={2.2} color="var(--accent)" />
-              <span>Study lessons</span>
+              <span>Learn</span>
             </div>
             <ArrowUpRight size={16} strokeWidth={2.2} color="var(--text-muted)" />
+          </div>
+          <div className="hero-mini-card" onClick={() => navigate('/study')}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+              <Timer size={16} strokeWidth={2.2} color="var(--accent)" />
+              <span>Study timer</span>
+            </div>
+            <span className="hero-mini-meta">{studyWeek == null ? '' : `${fmtDuration(studyWeek)} this week`}<ArrowUpRight size={16} strokeWidth={2.2} color="var(--text-muted)" /></span>
           </div>
         </div>
       </div>

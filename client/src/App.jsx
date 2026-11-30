@@ -34,6 +34,13 @@ import AdminMotivation from './pages/admin/AdminMotivation';
 import AdminBlog from './pages/admin/AdminBlog';
 import AdminSheets from './pages/admin/AdminSheets';
 import PublicResults from './pages/PublicResults';
+import DictationRunner from './pages/DictationRunner';
+import SpeakingWriting from './pages/SpeakingWriting';
+import StudyTimer from './pages/StudyTimer';
+import AdminStudio from './pages/admin/AdminStudio';
+import AdminSpeaking from './pages/admin/AdminSpeaking';
+import AdminStudy from './pages/admin/AdminStudy';
+import { StudyTimerProvider } from './context/StudyTimerContext';
 
 // 'full' (default, single combined deploy) | 'admin' | 'student' — set via the
 // VITE_APP_MODE build-time env var when deploying admin and student panels as
@@ -51,6 +58,7 @@ function OwnerOnly({ children }) {
 
 export default function App() {
   return (
+    <StudyTimerProvider>
     <Routes>
       <Route path="/login" element={<Login />} />
 
@@ -63,6 +71,9 @@ export default function App() {
       {SHOW_STUDENT && <Route path="/practice/:type/:testId" element={
         <ProtectedRoute role="student"><TestRunner /></ProtectedRoute>
       } />}
+      {SHOW_STUDENT && <Route path="/dictation/:id" element={
+        <ProtectedRoute role="student"><DictationRunner /></ProtectedRoute>
+      } />}
       {SHOW_STUDENT && <Route path="/practice/:type/:testId/review/:attemptId" element={
         <ProtectedRoute role="student"><TestRunner reviewMode /></ProtectedRoute>
       } />}
@@ -73,6 +84,8 @@ export default function App() {
           <Route index element={<Navigate to="/dashboard" replace />} />
           <Route path="dashboard" element={<Dashboard />} />
           <Route path="analytics" element={<Analytics />} />
+          <Route path="speaking-writing" element={<SpeakingWriting />} />
+          <Route path="study" element={<StudyTimer />} />
           <Route path="practice" element={<Practice />} />
           <Route path="about" element={<About />} />
           <Route path="blog" element={<Blog />} />
@@ -99,6 +112,10 @@ export default function App() {
           <Route path="results" element={<AdminResults />} />
           <Route path="sheets" element={<AdminSheets />} />
           <Route path="grading" element={<AdminGrading />} />
+          <Route path="studio" element={<AdminStudio />} />
+          <Route path="studio/:attemptId" element={<AdminStudio />} />
+          <Route path="speaking" element={<AdminSpeaking />} />
+          <Route path="study" element={<AdminStudy />} />
           <Route path="messages" element={<AdminMessages />} />
           <Route path="motivation" element={<OwnerOnly><AdminMotivation /></OwnerOnly>} />
           <Route path="blog" element={<OwnerOnly><AdminBlog /></OwnerOnly>} />
@@ -107,5 +124,6 @@ export default function App() {
 
       <Route path="*" element={<Navigate to={MODE === 'admin' ? '/admin' : '/'} replace />} />
     </Routes>
+    </StudyTimerProvider>
   );
 }

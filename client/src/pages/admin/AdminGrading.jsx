@@ -1,5 +1,6 @@
 import { useEffect, useState, useCallback } from 'react';
-import { ArrowLeft, CheckCircle2, MousePointerClick } from 'lucide-react';
+import { ArrowLeft, CheckCircle2, MousePointerClick, PenSquare } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 import { SectionIcon } from '../../components/SectionIcon';
 import { formatBand } from '../../utils/band';
 import { api } from '../../api/client';
@@ -9,6 +10,7 @@ import AnswersTable from '../../components/AnswersTable';
 const isDesktop = () => typeof window !== 'undefined' && window.matchMedia('(min-width: 1001px)').matches;
 
 export default function AdminGrading() {
+  const navigate = useNavigate();
   const [queue, setQueue] = useState([]);
   const [open, setOpen] = useState(null);
   const [band, setBand] = useState('');
@@ -124,6 +126,15 @@ export default function AdminGrading() {
             </div>
 
             <div className="review-panel-body">
+              {isWriting && (
+                <div className="notice-card card" style={{ marginBottom: 14, boxShadow: 'none' }}>
+                  <PenSquare size={16} strokeWidth={2} className="notice-card-icon" />
+                  <div style={{ flex: 1 }}>
+                    Want to mark up this essay with corrections, criterion bands and voice feedback?
+                    <div style={{ marginTop: 8 }}><button className="btn sm" onClick={() => navigate(`/admin/studio/${open.id}`)}>Open in Correction Studio</button></div>
+                  </div>
+                </div>
+              )}
               {isWriting && ['part1', 'part2'].map(p => detail?.[p] && (
                 <div key={p} style={{ marginBottom: 14 }}>
                   <strong>{p === 'part1' ? 'Task 1' : 'Task 2'} ({detail[p].wordCount} words)</strong>

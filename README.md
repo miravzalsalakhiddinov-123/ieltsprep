@@ -49,8 +49,8 @@ npm run dev                 # starts the app on http://localhost:5173
 ```
 
 Open `http://localhost:5173`, log in with the admin credentials printed by `npm run seed`,
-and create your student accounts from **Admin → Students**. Students can only log in
-with accounts you create — there is no self-signup.
+and create your student accounts from **Admin → Students**. Students can sign up themselves
+(with email verification), or you can create accounts from Admin → Students.
 
 ## Deploying for real use
 
@@ -81,6 +81,11 @@ takes them straight to their Analytics page for that submission.
 
 **Speaking:** there's no test file for speaking, so scores are entered directly by
 you in **Admin → Mock Bundles** after a live session (or standalone, outside a mock).
+
+## Listening dictation, Speaking & Writing, study timer
+
+See the "December 2026 update" section at the end of `DEPLOY.md` for how these
+work and where they live in the app.
 
 ## Full mock tests
 

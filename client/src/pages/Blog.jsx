@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { Newspaper, CalendarDays, Clock, ChevronDown } from 'lucide-react';
+import { Newspaper, CalendarDays, Clock, ChevronDown, ArrowLeft } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 import { api } from '../api/client';
 import { renderRichText } from '../utils/richtext';
 
@@ -21,10 +22,12 @@ export default function Blog() {
   const [posts, setPosts] = useState(null);
   const [openId, setOpenId] = useState(null);
 
-  useEffect(() => { api.listBlogPosts().then(setPosts); }, []);
+  const navigate = useNavigate();
+  useEffect(() => { api.listBlogPosts().then(setPosts).catch(() => setPosts([])); }, []);
 
   return (
     <div>
+      <button type="button" className="back-link" onClick={() => navigate('/lessons')}><ArrowLeft size={14} strokeWidth={2.2} /> Learn</button>
       <div className="section-head">
         <div>
           <div className="section-head-title">Blog</div>

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
-import { Sun, Moon, LogOut, LayoutDashboard, BarChart3, ClipboardList, GraduationCap, FileCheck2, BookMarked, Info, Newspaper, Menu, X } from 'lucide-react';
+import { Sun, Moon, LogOut, LayoutDashboard, BarChart3, ClipboardList, GraduationCap, FileCheck2, BookMarked, Info, Menu, X, MessagesSquare, Timer } from 'lucide-react';
+import { useStudyTimer, fmtClock, MODES } from '../context/StudyTimerContext';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
 
@@ -10,13 +11,16 @@ const NAV_GROUPS = [
     items: [
       { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
       { to: '/practice', label: 'Practice', icon: ClipboardList },
-      { to: '/mock', label: 'Full Mock', icon: FileCheck2 }
+      { to: '/mock', label: 'Full Mock', icon: FileCheck2 },
+      { to: '/speaking-writing', label: 'Speaking & Writing', icon: MessagesSquare },
+      { to: '/study', label: 'Study Timer', icon: Timer }
     ]
   },
   {
     label: 'Learning',
     items: [
-      { to: '/lessons', label: 'Lessons', icon: GraduationCap },
+      // Lessons and the blog live together under Learn.
+      { to: '/lessons', label: 'Learn', icon: GraduationCap, alsoActive: ['/blog'] },
       { to: '/vocabulary', label: 'Vocabulary', icon: BookMarked },
       { to: '/analytics', label: 'Analytics', icon: BarChart3 }
     ]
@@ -24,11 +28,28 @@ const NAV_GROUPS = [
   {
     label: 'More',
     items: [
-      { to: '/blog', label: 'Blog', icon: Newspaper },
       { to: '/about', label: 'About', icon: Info }
     ]
   }
 ];
+
+// Small "timer running" pill, shown while a study block is in progress.
+function TimerPill({ mobile }) {
+  const t = useStudyTimer();
+  if (!t) return null;
+  const inProgress = t.running || t.remainingMs < t.durationMs;
+  if (!inProgress) return null;
+  if (mobile) {
+    return <NavLink to="/study" className="mobile-timer"><Timer size={13} strokeWidth={2.4} />{fmtClock(t.remainingMs)}</NavLink>;
+  }
+  return (
+    <NavLink to="/study" className={`sidebar-timer${t.running ? ' running' : ''}`}>
+      <span className="ap-live-dot" aria-hidden="true" />
+      {t.running ? MODES[t.mode] : 'Paused'}
+      <span className="sidebar-timer-time">{fmtClock(t.remainingMs)}</span>
+    </NavLink>
+  );
+}
 
 export default function StudentLayout() {
   const { logout } = useAuth();
@@ -49,6 +70,7 @@ export default function StudentLayout() {
     <div className="app-shell">
       <header className="mobile-topbar">
         <div className="brand"><span className="brand-mark">I</span>IELTS Prep</div>
+        <TimerPill mobile />
         <button className="mobile-menu-btn" aria-label="Open menu" onClick={() => setMenuOpen(true)}>
           <Menu size={22} strokeWidth={2.2} />
         </button>
@@ -68,7 +90,7 @@ export default function StudentLayout() {
             <div className="nav-group" key={group.label}>
               <div className="nav-group-label">{group.label}</div>
               {group.items.map(item => (
-                <NavLink key={item.to} to={item.to} className={({ isActive }) => isActive ? 'active' : ''}>
+                <NavLink key={item.to} to={item.to} className={({ isActive }) => (isActive || item.alsoActive?.some(p => location.pathname.startsWith(p))) ? 'active' : ''}>
                   <item.icon size={18} strokeWidth={2} />{item.label}
                 </NavLink>
               ))}
@@ -76,6 +98,7 @@ export default function StudentLayout() {
           ))}
         </nav>
         <div className="bottom-actions">
+          <TimerPill />
           <button className="btn secondary" onClick={toggle}>
             {dark ? <Sun size={15} strokeWidth={2} /> : <Moon size={15} strokeWidth={2} />} {dark ? 'Light mode' : 'Dark mode'}
           </button>

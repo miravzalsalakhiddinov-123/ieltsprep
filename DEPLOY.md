@@ -164,3 +164,38 @@ notes in `server/middleware/auth.js`), so accounts, tests, results, and
 lessons are shared and stay in sync automatically. You never need to
 redeploy the main project when you add/change students or lessons — only
 `git push` to the repo redeploys any of the three.
+
+---
+
+## December 2026 update: dictation, Speaking & Writing, study timer
+
+Nothing extra to configure. Push to GitHub and Vercel redeploys as usual.
+
+**Database.** The new tables (dictations, writing corrections, speaking
+requests/feedback, study sessions) are created automatically the first time
+any of those pages is used. If you prefer to do it by hand, run
+`server/db/migrations/2026-12-01-dictation-feedback-speaking-study.sql` in the
+Supabase SQL editor — it's safe to run more than once.
+
+**Storage.** Voice feedback (writing and speaking) is saved in the same
+private `test-files` bucket as test files and streamed through the API, so
+only that student and staff can play it. Keep voice notes under about 8
+minutes (4 MB): Vercel rejects bigger uploads.
+
+**Optional env var.** `APP_TIMEZONE` (default `Asia/Tashkent`) — used for the
+times written into speaking confirmation messages. Study-time reports use
+each student's own browser timezone.
+
+**What's where**
+- Students: *Practice* now starts with a skill choice (Reading, Listening,
+  Listening Dictation, Writing). *Speaking & Writing* holds corrected essays,
+  speaking requests and speaking feedback. *Study Timer* is the Pomodoro.
+  *Learn* combines Lessons and the Blog.
+- Admin: *Tests → Dictation* tab to add dictations. *Correction Studio* to
+  mark up essays. *Speaking* for requests and feedback. *Study Time* for every
+  student's study hours. Assistants can use the studio, Speaking and Study Time.
+
+**Bands.** Writing: each task's band is the average of TA/TR, CC, LR and GRA,
+rounded down to the half band; the overall weights Task 2 twice as much as
+Task 1 and is also rounded down. Speaking: the average of FC, LR, GRA and
+Pronunciation, rounded down.

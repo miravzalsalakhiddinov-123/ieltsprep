@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import { api } from '../../api/client';
 import { SectionIcon, SectionLabel } from '../../components/SectionIcon';
+import { AudioLines } from 'lucide-react';
+import AdminDictations from './AdminDictations';
 
 const TYPE_META = {
   reading: { label: 'Reading', blurb: 'Upload the HTML file exactly as-is — scored automatically from its built-in answer key.' },
@@ -148,6 +150,28 @@ export default function AdminTests() {
     }
   }
 
+  const tabs = (
+    <div className="type-tabs">
+      {Object.keys(TYPE_META).map(t => (
+        <button type="button" key={t} className={'type-tab' + (type === t ? ' active' : '')} onClick={() => { setType(t); setError(''); setPartScope('full'); setPartNumber(1); }}>
+          <span className="type-tab-icon"><SectionIcon type={t} size={15} /></span>{TYPE_META[t].label}
+        </button>
+      ))}
+      <button type="button" className={'type-tab' + (type === 'dictation' ? ' active' : '')} onClick={() => { setType('dictation'); setError(''); }}>
+        <span className="type-tab-icon"><AudioLines size={15} strokeWidth={2} /></span>Dictation
+      </button>
+    </div>
+  );
+
+  if (type === 'dictation') {
+    return (
+      <div>
+        <div className="topbar-row"><div className="welcome-title">Tests</div></div>
+        <AdminDictations tabs={tabs} />
+      </div>
+    );
+  }
+
   return (
     <div>
       <div className="topbar-row">
@@ -173,13 +197,7 @@ export default function AdminTests() {
 
       <div className="grid grid-2">
         <div className="card">
-          <div className="type-tabs">
-            {Object.keys(TYPE_META).map(t => (
-              <button type="button" key={t} className={'type-tab' + (type === t ? ' active' : '')} onClick={() => { setType(t); setError(''); setPartScope('full'); setPartNumber(1); }}>
-                <span className="type-tab-icon"><SectionIcon type={t} size={15} /></span>{TYPE_META[t].label}
-              </button>
-            ))}
-          </div>
+          {tabs}
           <p style={{ fontSize: 13, color: 'var(--text-muted)', marginTop: 12, marginBottom: 16 }}>{meta.blurb}</p>
           {error && <div className="error-text">{error}</div>}
 

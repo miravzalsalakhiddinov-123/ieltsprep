@@ -1,5 +1,9 @@
 const BASE = '/api';
 
+function localTz() {
+  try { return Intl.DateTimeFormat().resolvedOptions().timeZone || 'Asia/Tashkent'; } catch (_) { return 'Asia/Tashkent'; }
+}
+
 async function request(path, options = {}) {
   const res = await fetch(BASE + path, {
     credentials: 'include',
@@ -123,5 +127,44 @@ export const api = {
   getBlogPost: (id) => request(`/blog/${id}`),
   createBlogPost: (title, body) => request('/blog', { method: 'POST', body: JSON.stringify({ title, body }) }),
   updateBlogPost: (id, title, body) => request(`/blog/${id}`, { method: 'PUT', body: JSON.stringify({ title, body }) }),
-  deleteBlogPost: (id) => request(`/blog/${id}`, { method: 'DELETE' })
+  deleteBlogPost: (id) => request(`/blog/${id}`, { method: 'DELETE' }),
+
+  // listening dictation
+  listDictations: () => request('/dictations'),
+  getDictation: (id) => request(`/dictations/${id}`),
+  checkDictation: (id, answers) => request(`/dictations/${id}/check`, { method: 'POST', body: JSON.stringify({ answers }) }),
+  adminDictations: () => request('/dictations/admin/all'),
+  createDictation: (data) => request('/dictations', { method: 'POST', body: JSON.stringify(data) }),
+  updateDictation: (id, data) => request(`/dictations/${id}`, { method: 'PUT', body: JSON.stringify(data) }),
+  deleteDictation: (id) => request(`/dictations/${id}`, { method: 'DELETE' }),
+
+  // writing correction studio
+  writingQueue: (filter) => request(`/writing/reviews?filter=${filter || 'todo'}`),
+  writingReview: (attemptId) => request(`/writing/reviews/${attemptId}`),
+  saveWritingReview: (attemptId, data) => request(`/writing/reviews/${attemptId}`, { method: 'PUT', body: JSON.stringify(data) }),
+  publishWritingReview: (attemptId) => request(`/writing/reviews/${attemptId}/publish`, { method: 'POST' }),
+  unpublishWritingReview: (attemptId) => request(`/writing/reviews/${attemptId}/unpublish`, { method: 'POST' }),
+  uploadWritingAudio: (attemptId, formData) => request(`/writing/reviews/${attemptId}/audio`, { method: 'POST', body: formData }),
+  deleteWritingAudio: (attemptId) => request(`/writing/reviews/${attemptId}/audio`, { method: 'DELETE' }),
+  myWriting: () => request('/writing/mine'),
+  myWritingReview: (attemptId) => request(`/writing/mine/${attemptId}`),
+
+  // speaking
+  requestSpeaking: (preferred_at, note) => request('/speaking/requests', { method: 'POST', body: JSON.stringify({ preferred_at, note }) }),
+  mySpeakingRequests: () => request('/speaking/requests/mine'),
+  cancelSpeakingRequest: (id) => request(`/speaking/requests/${id}/cancel`, { method: 'PUT' }),
+  speakingRequests: (status) => request(`/speaking/requests?status=${status || 'open'}`),
+  actOnSpeakingRequest: (id, data) => request(`/speaking/requests/${id}`, { method: 'PUT', body: JSON.stringify(data) }),
+  speakingFeedback: (studentId) => request('/speaking/feedback' + (studentId ? `?student_id=${studentId}` : '')),
+  mySpeakingFeedback: () => request('/speaking/feedback/mine'),
+  createSpeakingFeedback: (formData) => request('/speaking/feedback', { method: 'POST', body: formData }),
+  updateSpeakingFeedback: (id, formData) => request(`/speaking/feedback/${id}`, { method: 'PUT', body: formData }),
+  deleteSpeakingFeedback: (id) => request(`/speaking/feedback/${id}`, { method: 'DELETE' }),
+
+  // study timer
+  logStudySession: (data) => request('/study/sessions', { method: 'POST', body: JSON.stringify(data) }),
+  deleteStudySession: (id) => request(`/study/sessions/${id}`, { method: 'DELETE' }),
+  studySummary: () => request(`/study/summary?tz=${encodeURIComponent(localTz())}`),
+  studyOverview: () => request(`/study/admin/overview?tz=${encodeURIComponent(localTz())}`),
+  studentStudy: (id) => request(`/study/admin/student/${id}?tz=${encodeURIComponent(localTz())}`)
 };
