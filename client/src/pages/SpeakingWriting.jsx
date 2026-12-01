@@ -3,8 +3,12 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 import {
   PenLine, Mic, ArrowLeft, CalendarClock, CalendarPlus, Hourglass, CheckCircle2, XCircle, Clock, Inbox,
-  MessageSquareText, Volume2, ChevronDown, FileText, Plus, Loader2, Ban
+  MessageSquareText, Volume2, ChevronDown, FileText, Plus, Loader2, Ban, ArrowRight, Dumbbell, BookOpenCheck, Users
 } from 'lucide-react';
+import SpeakingPractice from '../components/speaking/SpeakingPractice';
+import SamplesList from '../components/speaking/SamplesList';
+import { TestList } from './Practice';
+import SkillPicker from '../components/SkillPicker';
 import { api } from '../api/client';
 import CorrectedText, { AnnotationList } from '../components/CorrectedText';
 import CriteriaScores from '../components/CriteriaScores';
@@ -150,35 +154,30 @@ function WritingDetail({ attemptId, onBack, onOpen }) {
   );
 }
 
-function WritingTab({ attemptParam, setAttempt }) {
-  const [rows, setRows] = useState(null);
-  const navigate = useNavigate();
-  useEffect(() => { api.myWriting().then(setRows).catch(() => setRows([])); }, []);
+function WritingSummary({ rows }) {
+  const latest = (rows || []).filter(r => r.has_review)[0];
+  if (!latest) return null;
+  return (
+    <div className="card sw-summary">
+      <div className="sw-summary-main">
+        <div className="sw-summary-label">Latest writing band</div>
+        <div className="sw-summary-band">{fmtBand(latest.overall_band)}</div>
+        <div className="sw-summary-sub">{latest.course_title ? `${latest.course_title} · ` : ''}{latest.test_title || 'Writing'} · {fmtDate(latest.finished_at)}</div>
+      </div>
+      <div className="sw-summary-crit">
+        {latest.criteria?.task2 && <div><div className="sw-crit-title">Task 2</div><CriteriaScores compact items={writingItems(latest.criteria.task2, 'task2')} overall={latest.task2_band} overallLabel="Band" /></div>}
+        {latest.criteria?.task1 && <div><div className="sw-crit-title">Task 1</div><CriteriaScores compact items={writingItems(latest.criteria.task1, 'task1')} overall={latest.task1_band} overallLabel="Band" /></div>}
+      </div>
+    </div>
+  );
+}
 
-  if (attemptParam) return <WritingDetail key={attemptParam} attemptId={attemptParam} onBack={() => setAttempt(null)} onOpen={id => setAttempt(id)} />;
-
-  const corrected = (rows || []).filter(r => r.has_review);
-  const latest = corrected[0];
-
+function EssayFeedback({ rows, setAttempt, onWrite }) {
   return (
     <div>
-      {latest && (
-        <div className="card sw-summary">
-          <div className="sw-summary-main">
-            <div className="sw-summary-label">Latest writing band</div>
-            <div className="sw-summary-band">{fmtBand(latest.overall_band)}</div>
-            <div className="sw-summary-sub">{latest.course_title ? `${latest.course_title} · ` : ''}{latest.test_title || 'Writing'} · {fmtDate(latest.finished_at)}</div>
-          </div>
-          <div className="sw-summary-crit">
-            {latest.criteria?.task2 && <div><div className="sw-crit-title">Task 2</div><CriteriaScores compact items={writingItems(latest.criteria.task2, 'task2')} overall={latest.task2_band} overallLabel="Band" /></div>}
-            {latest.criteria?.task1 && <div><div className="sw-crit-title">Task 1</div><CriteriaScores compact items={writingItems(latest.criteria.task1, 'task1')} overall={latest.task1_band} overallLabel="Band" /></div>}
-          </div>
-        </div>
-      )}
-
       <div className="sw-list-head">
         <h3 style={{ margin: 0 }}>Your essays {rows && <span style={{ color: 'var(--text-muted)', fontWeight: 600 }}>({rows.length})</span>}</h3>
-        <button className="btn secondary sm" onClick={() => navigate('/practice?skill=writing')}><Plus size={13} strokeWidth={2.4} /> Write a new essay</button>
+        <button className="btn secondary sm" onClick={onWrite}><Plus size={13} strokeWidth={2.4} /> Write a new essay</button>
       </div>
 
       {rows === null && <div className="page-loading">{[0, 1, 2].map(i => <div key={i} className="test-item-skeleton" style={{ height: 64 }} />)}</div>}
@@ -186,7 +185,7 @@ function WritingTab({ attemptParam, setAttempt }) {
         <div className="card"><div className="empty-state">
           <div className="empty-state-icon"><PenLine size={22} strokeWidth={2} /></div>
           <div className="empty-state-title">No essays yet</div>
-          <div className="empty-state-sub">Take a writing test from Practice and your corrected essays will appear here.</div>
+          <div className="empty-state-sub">Write a task in Writing → Practice — your teacher's corrections, scores and comments will appear here.</div>
         </div></div>
       )}
       <div className="sw-list">
@@ -266,16 +265,25 @@ function RequestForm({ onDone }) {
   );
 }
 
-function SpeakingTab() {
-  const [requests, setRequests] = useState(null);
-  const [feedback, setFeedback] = useState(null);
-  const [openId, setOpenId] = useState(null);
+function SpeakingSummary({ feedback }) {
+  const latest = feedback?.[0];
+  if (!latest) return null;
+  return (
+    <div className="card sw-summary">
+      <div className="sw-summary-main">
+        <div className="sw-summary-label">Latest speaking band</div>
+        <div className="sw-summary-band">{fmtBand(latest.overall)}</div>
+        <div className="sw-summary-sub">{fmtDate(latest.session_date || latest.created_at)}</div>
+      </div>
+      <div className="sw-summary-crit">
+        <CriteriaScores items={SPEAKING_CRITERIA.map(c => ({ short: c.short, label: c.label, value: latest[c.key] }))} />
+      </div>
+    </div>
+  );
+}
 
-  const load = () => {
-    api.mySpeakingRequests().then(setRequests).catch(() => setRequests([]));
-    api.mySpeakingFeedback().then(fb => { setFeedback(fb); setOpenId(id => id ?? fb[0]?.id ?? null); }).catch(() => setFeedback([]));
-  };
-  useEffect(load, []);
+function MockInterviews({ requests, feedback, load }) {
+  const [openId, setOpenId] = useState(() => feedback?.[0]?.id ?? null);
 
   async function cancel(r) {
     if (!confirm('Cancel this speaking request?')) return;
@@ -285,26 +293,12 @@ function SpeakingTab() {
 
   const upcoming = (requests || []).filter(r => r.status === 'pending' || r.status === 'confirmed');
   const past = (requests || []).filter(r => !(r.status === 'pending' || r.status === 'confirmed')).slice(0, 6);
-  const latest = feedback?.[0];
   const chart = useMemo(() => (feedback || []).slice().reverse().map((f, i) => ({
     name: `#${i + 1}`, value: f.overall, date: fmtDate(f.session_date || f.created_at)
   })), [feedback]);
 
   return (
     <div>
-      {latest && (
-        <div className="card sw-summary">
-          <div className="sw-summary-main">
-            <div className="sw-summary-label">Latest speaking band</div>
-            <div className="sw-summary-band">{fmtBand(latest.overall)}</div>
-            <div className="sw-summary-sub">{fmtDate(latest.session_date || latest.created_at)}</div>
-          </div>
-          <div className="sw-summary-crit">
-            <CriteriaScores items={SPEAKING_CRITERIA.map(c => ({ short: c.short, label: c.label, value: latest[c.key] }))} />
-          </div>
-        </div>
-      )}
-
       <div className="grid grid-2" style={{ marginBottom: 18, alignItems: 'start' }}>
         <RequestForm onDone={load} />
         <div className="card">
@@ -401,29 +395,104 @@ function SpeakingTab() {
 
 // ======================= Page =======================
 
+const WRITING_VIEWS = [
+  { key: 'practice', label: 'Practice', Icon: Dumbbell },
+  { key: 'feedback', label: 'Essay feedback', Icon: MessageSquareText },
+  { key: 'samples', label: 'Samples', Icon: BookOpenCheck }
+];
+const SPEAKING_VIEWS = [
+  { key: 'practice', label: 'Practice', Icon: Dumbbell },
+  { key: 'mock', label: 'Mock interview', Icon: Users },
+  { key: 'samples', label: 'Samples', Icon: BookOpenCheck }
+];
+const VIEW_SUB = {
+  writing: {
+    practice: 'Task 1 and Task 2 tests — your teacher corrects every essay.',
+    feedback: 'Your essays with corrections, criterion scores and teacher comments.',
+    samples: 'Model answers to study before you write.'
+  },
+  speaking: {
+    practice: 'Random Part 1, 2 and 3 topics with an exam-style timer. Nothing is recorded.',
+    mock: 'Book a full speaking test with your teacher and get scores and voice feedback.',
+    samples: 'Model answers for each part of the test.'
+  }
+};
+
+function Chooser({ writingRows, speakingFeedback, onPick }) {
+  const [counts, setCounts] = useState({});
+  useEffect(() => {
+    api.speakingPracticeParts().then(c => setCounts(x => ({ ...x, topics: (c[1] || 0) + (c[2] || 0) + (c[3] || 0) }))).catch(() => {});
+    api.testsWithProgress('writing').then(r => setCounts(x => ({ ...x, tests: r.length }))).catch(() => {});
+  }, []);
+  const w = (writingRows || []).find(r => r.has_review);
+  const sp = speakingFeedback?.[0];
+  const plural = (n, word) => (n == null ? '…' : `${n} ${word}${n === 1 ? '' : 's'}`);
+  const band = v => (v ? <>Latest band <b>{v}</b></> : null);
+  return (
+    <SkillPicker
+      kicker="Speaking & Writing"
+      items={[
+        { key: 'speaking', label: 'Speaking', Icon: Mic, color: 'var(--accent-2)', meta: '11–14 mins • 3 parts', pills: [plural(counts.topics, 'topic')], note: band(sp ? fmtBand(sp.overall) : null), onClick: () => onPick('speaking') },
+        { key: 'writing', label: 'Writing', Icon: PenLine, color: 'var(--warn)', meta: '60 mins • 2 tasks', pills: [plural(counts.tests, 'test')], note: band(w ? fmtBand(w.overall_band) : null), onClick: () => onPick('writing') }
+      ]}
+    />
+  );
+}
+
 export default function SpeakingWriting() {
   const [params, setParams] = useSearchParams();
-  const tab = params.get('tab') === 'speaking' ? 'speaking' : 'writing';
+  const tab = ['speaking', 'writing'].includes(params.get('tab')) ? params.get('tab') : null;
   const attempt = params.get('attempt');
+  const views = tab === 'speaking' ? SPEAKING_VIEWS : WRITING_VIEWS;
+  // Old links (?tab=speaking from messages, ?tab=writing&attempt=) land on the feedback views.
+  const view = views.some(v => v.key === params.get('view')) ? params.get('view')
+    : tab === 'speaking' ? 'mock' : 'feedback';
 
-  const setTab = t => setParams({ tab: t });
-  const setAttempt = id => setParams(id ? { tab: 'writing', attempt: String(id) } : { tab: 'writing' });
+  const [writingRows, setWritingRows] = useState(null);
+  const [requests, setRequests] = useState(null);
+  const [feedback, setFeedback] = useState(null);
+  const loadSpeaking = () => {
+    api.mySpeakingRequests().then(setRequests).catch(() => setRequests([]));
+    api.mySpeakingFeedback().then(setFeedback).catch(() => setFeedback([]));
+  };
+  useEffect(() => {
+    api.myWriting().then(setWritingRows).catch(() => setWritingRows([]));
+    loadSpeaking();
+  }, []);
+
+  const go = (t, v, extra = {}) => setParams(t ? { tab: t, ...(v ? { view: v } : {}), ...extra } : {});
+  const setAttempt = id => go('writing', 'feedback', id ? { attempt: String(id) } : {});
+
+  if (!tab) return <Chooser writingRows={writingRows} speakingFeedback={feedback} onPick={t => go(t, 'practice')} />;
+
+  if (tab === 'writing' && attempt) {
+    return <WritingDetail key={attempt} attemptId={attempt} onBack={() => setAttempt(null)} onOpen={id => setAttempt(id)} />;
+  }
 
   return (
     <div>
-      {!attempt && (
-        <div className="section-head">
-          <div>
-            <div className="section-head-title">Speaking & Writing</div>
-            <div className="section-head-sub">Your corrected essays, speaking sessions, and every band your teacher has given you.</div>
-          </div>
-          <div className="seg-tabs">
-            <button className={'seg-tab' + (tab === 'writing' ? ' active' : '')} onClick={() => setTab('writing')}><PenLine size={15} strokeWidth={2} /> Writing</button>
-            <button className={'seg-tab' + (tab === 'speaking' ? ' active' : '')} onClick={() => setTab('speaking')}><Mic size={15} strokeWidth={2} /> Speaking</button>
-          </div>
+      <button type="button" className="back-link" onClick={() => go(null)}><ArrowLeft size={14} strokeWidth={2.2} /> Speaking & Writing</button>
+      <div className="section-head">
+        <div>
+          <div className="section-head-title">{tab === 'speaking' ? 'Speaking' : 'Writing'}</div>
+          <div className="section-head-sub">{VIEW_SUB[tab][view]}</div>
         </div>
-      )}
-      {tab === 'writing' ? <WritingTab attemptParam={attempt} setAttempt={setAttempt} /> : <SpeakingTab />}
+        <div className="seg-tabs">
+          {views.map(v => (
+            <button key={v.key} className={'seg-tab' + (view === v.key ? ' active' : '')} onClick={() => go(tab, v.key)}>
+              <v.Icon size={15} strokeWidth={2} /> {v.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {tab === 'speaking' ? <SpeakingSummary feedback={feedback} /> : <WritingSummary rows={writingRows} />}
+
+      {tab === 'writing' && view === 'practice' && <TestList skill="writing" />}
+      {tab === 'writing' && view === 'feedback' && <EssayFeedback rows={writingRows} setAttempt={setAttempt} onWrite={() => go('writing', 'practice')} />}
+      {tab === 'speaking' && view === 'practice' && <SpeakingPractice />}
+      {tab === 'speaking' && view === 'mock' && <MockInterviews key={feedback ? 'loaded' : 'loading'} requests={requests} feedback={feedback} load={loadSpeaking} />}
+      {view === 'samples' && <SamplesList key={tab} skill={tab} />}
     </div>
   );
 }

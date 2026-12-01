@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import {
   Users, ClipboardList, GraduationCap, BookMarked, FileCheck2,
-  BarChart3, PenSquare, MessageSquare, Zap, Sun, Moon, LogOut, Newspaper, Share2, Menu, X, ClipboardCheck, Mic, Timer, UserRound, Library
+  BarChart3, PenSquare, MessageSquare, Zap, Sun, Moon, LogOut, Share2, Menu, X, ClipboardCheck, Mic, Timer, UserRound, Library, MessageCircle
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
@@ -13,10 +13,10 @@ const NAV_GROUPS = [
     items: [
       { to: '/admin/courses', label: 'Courses', icon: Library },
       { ownerOnly: true, to: '/admin/tests', label: 'Tests', icon: ClipboardList },
-      { ownerOnly: true, to: '/admin/lessons', label: 'Lessons', icon: GraduationCap },
+      { ownerOnly: true, to: '/admin/lessons', label: 'Samples', icon: GraduationCap },
+      { ownerOnly: true, to: '/admin/speaking-topics', label: 'Speaking Topics', icon: MessageCircle },
       { ownerOnly: true, to: '/admin/vocabulary', label: 'Vocabulary', icon: BookMarked },
-      { ownerOnly: true, to: '/admin/mocks', label: 'Mock Bundles', icon: FileCheck2 },
-      { ownerOnly: true, to: '/admin/blog', label: 'Blog', icon: Newspaper }
+      { ownerOnly: true, to: '/admin/mocks', label: 'Mock Bundles', icon: FileCheck2 }
     ]
   },
   {

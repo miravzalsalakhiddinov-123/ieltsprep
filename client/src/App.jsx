@@ -8,12 +8,9 @@ import Login from './pages/Login';
 import Signup from './pages/Signup';
 import VerifyEmail from './pages/VerifyEmail';
 import About from './pages/About';
-import Blog from './pages/Blog';
 import Dashboard from './pages/Dashboard';
 import Analytics from './pages/Analytics';
 import Practice from './pages/Practice';
-import LessonsHub from './pages/LessonsHub';
-import Lessons from './pages/Lessons';
 import LessonView from './pages/LessonView';
 import VocabularyHub from './pages/VocabularyHub';
 import VocabularySets from './pages/VocabularySets';
@@ -31,7 +28,6 @@ import AdminResults from './pages/admin/AdminResults';
 import AdminGrading from './pages/admin/AdminGrading';
 import AdminMessages from './pages/admin/AdminMessages';
 import AdminMotivation from './pages/admin/AdminMotivation';
-import AdminBlog from './pages/admin/AdminBlog';
 import AdminSheets from './pages/admin/AdminSheets';
 import PublicResults from './pages/PublicResults';
 import DictationRunner from './pages/DictationRunner';
@@ -47,6 +43,7 @@ import CourseHome from './pages/CourseHome';
 import CourseLesson from './pages/CourseLesson';
 import AdminCourses from './pages/admin/AdminCourses';
 import AdminCourse from './pages/admin/AdminCourse';
+import AdminSpeakingTopics from './pages/admin/AdminSpeakingTopics';
 
 // 'full' (default, single combined deploy) | 'admin' | 'student' — set via the
 // VITE_APP_MODE build-time env var when deploying admin and student panels as
@@ -91,17 +88,19 @@ export default function App() {
           <Route path="dashboard" element={<Dashboard />} />
           <Route path="analytics" element={<Analytics />} />
           <Route path="speaking-writing" element={<SpeakingWriting />} />
+          <Route path="speaking-writing/samples/:id" element={<LessonView />} />
           <Route path="study" element={<StudyTimer />} />
           <Route path="account" element={<Account />} />
           <Route path="practice" element={<Practice />} />
           <Route path="about" element={<About />} />
-          <Route path="blog" element={<Blog />} />
+          {/* Learn was replaced by Courses; samples now live in Speaking & Writing. */}
+          <Route path="blog" element={<Navigate to="/courses" replace />} />
           <Route path="courses" element={<Courses />} />
           <Route path="courses/:slug" element={<CourseHome />} />
           <Route path="courses/:slug/lessons/:lessonId" element={<CourseLesson />} />
-          <Route path="lessons" element={<LessonsHub />} />
+          <Route path="lessons" element={<Navigate to="/courses" replace />} />
           <Route path="lessons/view/:id" element={<LessonView />} />
-          <Route path="lessons/:section" element={<Lessons />} />
+          <Route path="lessons/*" element={<Navigate to="/courses" replace />} />
           <Route path="vocabulary" element={<VocabularyHub />} />
           <Route path="vocabulary/set/:setId" element={<VocabularyStudy />} />
           <Route path="vocabulary/:categoryId" element={<VocabularySets />} />
@@ -133,7 +132,7 @@ export default function App() {
           <Route path="courses/preview/:slug/lessons/:lessonId" element={<CourseLesson base="/admin/courses/preview" />} />
           <Route path="messages" element={<AdminMessages />} />
           <Route path="motivation" element={<OwnerOnly><AdminMotivation /></OwnerOnly>} />
-          <Route path="blog" element={<OwnerOnly><AdminBlog /></OwnerOnly>} />
+          <Route path="speaking-topics" element={<OwnerOnly><AdminSpeakingTopics /></OwnerOnly>} />
         </Route>
       )}
 

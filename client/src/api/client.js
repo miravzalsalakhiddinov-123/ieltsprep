@@ -154,6 +154,13 @@ export const api = {
   // speaking
   requestSpeaking: (preferred_at, note) => request('/speaking/requests', { method: 'POST', body: JSON.stringify({ preferred_at, note }) }),
   mySpeakingRequests: () => request('/speaking/requests/mine'),
+  speakingPracticeParts: () => request('/speaking-practice/parts'),
+  randomSpeakingTopic: (part, exclude = []) => request(`/speaking-practice/random?part=${part}&exclude=${exclude.join(',')}`),
+  adminSpeakingTopics: () => request('/speaking-practice/admin'),
+  adminCreateSpeakingTopic: (data) => request('/speaking-practice/admin', { method: 'POST', body: JSON.stringify(data) }),
+  adminBulkSpeakingTopics: (topics) => request('/speaking-practice/admin/bulk', { method: 'POST', body: JSON.stringify({ topics }) }),
+  adminUpdateSpeakingTopic: (id, data) => request(`/speaking-practice/admin/${id}`, { method: 'PUT', body: JSON.stringify(data) }),
+  adminDeleteSpeakingTopic: (id) => request(`/speaking-practice/admin/${id}`, { method: 'DELETE' }),
   cancelSpeakingRequest: (id) => request(`/speaking/requests/${id}/cancel`, { method: 'PUT' }),
   speakingRequests: (status) => request(`/speaking/requests?status=${status || 'open'}`),
   actOnSpeakingRequest: (id, data) => request(`/speaking/requests/${id}`, { method: 'PUT', body: JSON.stringify(data) }),

@@ -1,19 +1,25 @@
 import { useEffect, useMemo, useState } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { Navigate, useNavigate, useSearchParams } from 'react-router-dom';
 import {
   BookOpen, Headphones, PenLine, Search, Clock, CheckCircle2, Play, BarChart3, FileText, PackageSearch,
   AudioLines, ArrowLeft, ArrowRight, RotateCcw, Eye, Hourglass, Puzzle
 } from 'lucide-react';
 import { api } from '../api/client';
 import FilterDropdown from '../components/FilterDropdown';
+import SkillPicker from '../components/SkillPicker';
 import { formatBand } from '../utils/band';
 
 const TYPES = [
-  { key: 'reading', label: 'Reading', icon: BookOpen, color: 'var(--accent)', blurb: 'Full tests and single passages, marked instantly.' },
   { key: 'listening', label: 'Listening', icon: Headphones, color: 'var(--accent-2)', blurb: 'Full tests and single parts with the real recording.' },
+  { key: 'reading', label: 'Reading', icon: BookOpen, color: 'var(--accent)', blurb: 'Full tests and single passages, marked instantly.' },
   { key: 'dictation', label: 'Listening Dictation', icon: AudioLines, color: 'var(--ok)', blurb: 'Listen and fill in the missing words, as many times as you like.' },
   { key: 'writing', label: 'Writing', icon: PenLine, color: 'var(--warn)', blurb: 'Task 1 and Task 2, corrected by your teacher.' }
 ];
+
+// Writing practice lives in Speaking & Writing; this page is Listening & Reading.
+// Dictations are listed inside Listening, next to the tests.
+const PAGE_TYPES = TYPES.filter(t => t.key === 'listening' || t.key === 'reading');
+const SKILL_META = { listening: '30 mins • 40 questions', reading: '60 mins • 40 questions' };
 
 const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
 
@@ -76,44 +82,34 @@ function SkillChooser({ onChoose }) {
 
   useEffect(() => {
     let alive = true;
-    ['reading', 'listening', 'writing'].forEach(k => {
+    ['reading', 'listening'].forEach(k => {
       api.testsWithProgress(k).then(rows => {
         if (alive) setStats(s => ({ ...s, [k]: { total: rows.length, done: rows.filter(r => r.attempt_id).length } }));
       }).catch(() => {});
     });
     api.listDictations().then(rows => {
-      if (alive) setStats(s => ({ ...s, dictation: { total: rows.length, done: rows.filter(r => r.attempt_count > 0).length } }));
+      if (alive) setStats(s => ({ ...s, dictation: { total: rows.length } }));
     }).catch(() => {});
     return () => { alive = false; };
   }, []);
 
+  const plural = (n, w) => (n == null ? null : `${n} ${w}${n === 1 ? '' : 's'}`);
   return (
-    <div>
-      <div className="section-head">
-        <div>
-          <div className="section-head-title">Practice</div>
-          <div className="section-head-sub">What would you like to practise today?</div>
-        </div>
-      </div>
-      <div className="skill-choice-grid">
-        {TYPES.map(t => {
-          const st = stats[t.key];
-          return (
-            <button type="button" key={t.key} className="skill-choice" style={{ '--card-accent': t.color }} onClick={() => onChoose(t.key)}>
-              <span className="skill-choice-icon"><t.icon size={22} strokeWidth={2} /></span>
-              <span className="skill-choice-body">
-                <span className="skill-choice-title">{t.label}</span>
-                <span className="skill-choice-blurb">{t.blurb}</span>
-                <span className="skill-choice-stats">
-                  {st == null ? ' ' : st.total === 0 ? 'Nothing uploaded yet' : `${st.total} ${t.key === 'dictation' ? 'dictation' : 'test'}${st.total === 1 ? '' : 's'} · ${st.done} done`}
-                </span>
-              </span>
-              <span className="skill-choice-arrow"><ArrowRight size={18} strokeWidth={2.2} /></span>
-            </button>
-          );
-        })}
-      </div>
-    </div>
+    <SkillPicker
+      kicker="Listening & Reading"
+      items={PAGE_TYPES.map(t => {
+        const st = stats[t.key];
+        return {
+          key: t.key, label: t.label, Icon: t.icon, color: t.color, meta: SKILL_META[t.key],
+          pills: [
+            st ? plural(st.total, 'test') : '…',
+            t.key === 'listening' && stats.dictation?.total ? plural(stats.dictation.total, 'dictation') : null
+          ],
+          note: st && st.done ? `${st.done} done` : null,
+          onClick: () => onChoose(t.key)
+        };
+      })}
+    />
   );
 }
 
@@ -169,18 +165,19 @@ function DictationCard({ d, onOpen }) {
   const num = testNumber(d.title);
   const meta = TYPES.find(t => t.key === 'dictation');
   return (
-    <div className={`tcard${tried ? ' done' : ''}`} style={{ '--card-accent': meta.color }}>
+    <div className={`tcard dict${tried ? ' done' : ''}`} style={{ '--card-accent': meta.color }}>
       <div className="tcard-top">
-        <span className="tcard-num" aria-hidden="true">{num || <AudioLines size={18} strokeWidth={2} />}</span>
+        <span className="tcard-num" aria-hidden="true"><AudioLines size={18} strokeWidth={2} /></span>
         <span className="tcard-tags">
           {tried
             ? <span className="practice-card-tag done"><CheckCircle2 size={10} strokeWidth={2.6} /> {d.attempt_count}× tried</span>
             : isNew ? <span className="practice-card-tag new">New</span> : null}
         </span>
       </div>
+      <span className="tcard-kind"><AudioLines size={11} strokeWidth={2.4} /> Dictation{num ? ` ${num}` : ''}</span>
       <div className="tcard-title" title={d.title}>{d.title}</div>
       <div className="tcard-meta">
-        <span className="icon-text"><Puzzle size={12} strokeWidth={2.2} />{d.gap_count} gap{d.gap_count === 1 ? '' : 's'}</span>
+        <span className="icon-text"><Puzzle size={12} strokeWidth={2.2} />{d.gap_count} missing word{d.gap_count === 1 ? '' : 's'}</span>
       </div>
       {tried && (
         <div className="tcard-result">
@@ -195,34 +192,29 @@ function DictationCard({ d, onOpen }) {
   );
 }
 
-// ---------------- Page ----------------
-export default function Practice() {
-  const [params, setParams] = useSearchParams();
-  const skill = TYPES.some(t => t.key === params.get('skill')) ? params.get('skill') : null;
+// ---------------- Test list for one skill (also used inside Speaking & Writing) ----------------
+export function TestList({ skill }) {
   const [scope, setScope] = useState('full');
   const [search, setSearch] = useState('');
   const [sort, setSort] = useState('newest');
   const [items, setItems] = useState(null); // null = loading
   const navigate = useNavigate();
   const meta = TYPES.find(t => t.key === skill);
-  const scopeTabs = skill ? SCOPE_TABS[skill] : null;
+  const scopeTabs = SCOPE_TABS[skill];
 
+  const [dictations, setDictations] = useState([]);
   useEffect(() => {
-    if (!skill) return;
-    setItems(null);
+    setItems(null); setScope('full'); setSearch(''); setDictations([]);
     const load = skill === 'dictation' ? api.listDictations() : api.testsWithProgress(skill);
     load.then(setItems).catch(() => setItems([]));
+    if (skill === 'listening') api.listDictations().then(rows => setDictations(rows.map(d => ({ ...d, _dict: true })))).catch(() => {});
   }, [skill]);
-
-  function chooseType(k) {
-    setParams(k ? { skill: k } : {});
-    setScope('full');
-    setSearch('');
-  }
 
   const filtered = useMemo(() => {
     if (!items) return [];
     let rows = skill === 'dictation' ? items : items.filter(t => matchesScope(skill, t, scope));
+    // Listening: dictations sit among the full tests (newest first, like everything else).
+    if (skill === 'listening' && scope === 'full') rows = [...rows, ...dictations];
     if (search.trim()) {
       const q = search.trim().toLowerCase();
       rows = rows.filter(t => t.title.toLowerCase().includes(q));
@@ -230,9 +222,7 @@ export default function Practice() {
     return [...rows].sort((a, b) => sort === 'newest'
       ? new Date(b.created_at) - new Date(a.created_at)
       : new Date(a.created_at) - new Date(b.created_at));
-  }, [items, skill, scope, search, sort]);
-
-  if (!skill) return <SkillChooser onChoose={chooseType} />;
+  }, [items, dictations, skill, scope, search, sort]);
 
   function openTest(t) {
     if (t.attempt_id) navigate(`/practice/${skill}/${t.id}/review/${t.attempt_id}`);
@@ -242,26 +232,7 @@ export default function Practice() {
   const noun = skill === 'dictation' ? 'dictation' : 'test';
 
   return (
-    <div>
-      <button type="button" className="back-link" onClick={() => chooseType(null)}>
-        <ArrowLeft size={14} strokeWidth={2.2} /> All skills
-      </button>
-      <div className="section-head">
-        <div>
-          <div className="section-head-title">{meta.label}</div>
-          <div className="section-head-sub">{meta.blurb}</div>
-        </div>
-        <div className="seg-tabs" style={{ '--seg-accent': meta.color }}>
-          {TYPES.map(t => (
-            <button key={t.key} className={'seg-tab' + (skill === t.key ? ' active' : '')}
-              style={skill === t.key ? { color: t.color } : undefined}
-              onClick={() => chooseType(t.key)} title={t.label}>
-              <t.icon size={15} strokeWidth={2} /><span className="seg-tab-label">{t.key === 'dictation' ? 'Dictation' : t.label}</span>
-            </button>
-          ))}
-        </div>
-      </div>
-
+    <>
       {scopeTabs && (
         <div className="type-tabs" style={{ marginBottom: 16 }}>
           {scopeTabs.map(s => (
@@ -286,9 +257,10 @@ export default function Practice() {
             { value: 'oldest', label: 'Oldest First' }
           ]}
         />
-        {items !== null && (
-          <span className="lesson-count-pill">{filtered.length} {noun}{filtered.length === 1 ? '' : 's'} found</span>
-        )}
+        {items !== null && (() => {
+          const nd = filtered.filter(t => t._dict).length; const nt = filtered.length - nd;
+          return <span className="lesson-count-pill">{nt} {noun}{nt === 1 ? '' : 's'}{nd ? ` · ${nd} dictation${nd === 1 ? '' : 's'}` : ''} found</span>;
+        })()}
       </div>
 
       {items === null && (
@@ -313,11 +285,50 @@ export default function Practice() {
 
       {items !== null && filtered.length > 0 && (
         <div className="tcard-grid">
-          {skill === 'dictation'
-            ? filtered.map(d => <DictationCard key={d.id} d={d} onOpen={() => navigate(`/dictation/${d.id}`)} />)
-            : filtered.map(t => <TestCard key={t.id} t={t} type={skill} meta={meta} onOpen={openTest} />)}
+          {filtered.map(t => (skill === 'dictation' || t._dict)
+            ? <DictationCard key={`d${t.id}`} d={t} onOpen={() => navigate(`/dictation/${t.id}`)} />
+            : <TestCard key={t.id} t={t} type={skill} meta={meta} onOpen={openTest} />)}
         </div>
       )}
+    </>
+  );
+}
+
+// ---------------- Page ----------------
+export default function Practice() {
+  const [params, setParams] = useSearchParams();
+  if (params.get('skill') === 'writing') return <Navigate to="/speaking-writing?tab=writing&view=practice" replace />;
+  if (params.get('skill') === 'dictation') return <Navigate to="/practice?skill=listening" replace />;
+  const skill = PAGE_TYPES.some(t => t.key === params.get('skill')) ? params.get('skill') : null;
+  const meta = TYPES.find(t => t.key === skill);
+
+  function chooseType(k) {
+    setParams(k ? { skill: k } : {});
+  }
+
+  if (!skill) return <SkillChooser onChoose={chooseType} />;
+
+  return (
+    <div>
+      <button type="button" className="back-link" onClick={() => chooseType(null)}>
+        <ArrowLeft size={14} strokeWidth={2.2} /> Listening & Reading
+      </button>
+      <div className="section-head">
+        <div>
+          <div className="section-head-title">{meta.label}</div>
+          <div className="section-head-sub">{meta.blurb}</div>
+        </div>
+        <div className="seg-tabs" style={{ '--seg-accent': meta.color }}>
+          {PAGE_TYPES.map(t => (
+            <button key={t.key} className={'seg-tab' + (skill === t.key ? ' active' : '')}
+              style={skill === t.key ? { color: t.color } : undefined}
+              onClick={() => chooseType(t.key)} title={t.label}>
+              <t.icon size={15} strokeWidth={2} /><span className="seg-tab-label">{t.label}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+      <TestList key={skill} skill={skill} />
     </div>
   );
 }

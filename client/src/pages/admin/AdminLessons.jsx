@@ -21,7 +21,7 @@ export default function AdminLessons() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
 
-  function refresh() { api.listLessons().then(setLessons); }
+  function refresh() { api.listLessons({ kind: 'sample' }).then(setLessons); }
   useEffect(refresh, []);
 
   const isWritingTask1 = kind === 'sample' && skill === 'writing' && taskType === 'task1';
@@ -83,22 +83,15 @@ export default function AdminLessons() {
 
   return (
     <div>
-      <div className="topbar-row"><div className="welcome-title">Lessons</div></div>
+      <div className="topbar-row"><div className="welcome-title">Samples</div></div>
       <div className="grid grid-2">
         <div className="card">
           <h3>{editingId ? 'Edit' : 'Add new'}</h3>
           <p style={{ fontSize: 13, color: 'var(--text-muted)', marginTop: -6, marginBottom: 14 }}>
-            Samples show a question (plus a Task 1 photo or Task 2 plan) beside the model answer. Mini-lessons are simple articles.
+            Model answers for Speaking & Writing → Samples. Writing samples show the question (plus a Task 1 photo or Task 2 plan) beside the answer.
           </p>
           {error && <div className="error-text">{error}</div>}
           <form onSubmit={handleSubmit}>
-            <div className="field"><label>Type</label>
-              <div className="segmented">
-                <button type="button" className={kind === 'sample' ? 'active' : ''} onClick={() => setKind('sample')}>Sample</button>
-                <button type="button" className={kind === 'mini_lesson' ? 'active' : ''} onClick={() => setKind('mini_lesson')}>Mini-lesson</button>
-              </div>
-            </div>
-
             {kind === 'sample' && (
               <>
                 <div className="field"><label>Skill</label>
@@ -170,12 +163,11 @@ export default function AdminLessons() {
         <div className="card">
           <h3>All ({lessons.length})</h3>
           <table className="simple-table">
-            <thead><tr><th>Title</th><th>Type</th><th>Skill / Task</th><th>Band</th><th></th></tr></thead>
+            <thead><tr><th>Title</th><th>Skill / Task</th><th>Band</th><th></th></tr></thead>
             <tbody>
               {lessons.map(l => (
                 <tr key={l.id}>
                   <td style={{ fontWeight: 600, minWidth: 160 }}>{l.title}</td>
-                  <td style={{ whiteSpace: 'nowrap' }}>{l.kind === 'mini_lesson' ? 'Mini-lesson' : 'Sample'}</td>
                   <td>{l.kind === 'mini_lesson' ? '—' : <SectionLabel type={l.skill} label={`${l.skill === 'writing' ? 'Writing' : 'Speaking'} · ${TASK_LABEL[l.task_type]}`} />}</td>
                   <td style={{ whiteSpace: 'nowrap' }}>{l.band_level || '—'}</td>
                   <td><div className="row-actions">
@@ -184,7 +176,7 @@ export default function AdminLessons() {
                   </div></td>
                 </tr>
               ))}
-              {lessons.length === 0 && <tr><td colSpan={5} style={{ color: 'var(--text-muted)' }}>Nothing added yet.</td></tr>}
+              {lessons.length === 0 && <tr><td colSpan={4} style={{ color: 'var(--text-muted)' }}>Nothing added yet.</td></tr>}
             </tbody>
           </table>
         </div>

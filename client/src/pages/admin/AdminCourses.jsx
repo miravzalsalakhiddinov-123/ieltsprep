@@ -79,7 +79,7 @@ export default function AdminCourses() {
               </div>
               <div className="course-card-foot">
                 <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
-                  <span className={`badge ${c.published ? 'reviewed' : 'neutral'}`}>{c.published ? 'Published' : 'Draft'}</span>
+                  <span className={`badge ${c.published ? 'reviewed' : c.coming_soon ? 'accent' : 'neutral'}`}>{c.published ? 'Published' : c.coming_soon ? 'Coming soon' : 'Draft'}</span>
                   {c.pending_requests > 0 && <span className="badge pending"><Inbox size={11} strokeWidth={2.4} /> {c.pending_requests} request{c.pending_requests > 1 ? 's' : ''}</span>}
                   {c.awaiting_review > 0 && <span className="badge accent"><ClipboardCheck size={11} strokeWidth={2.4} /> {c.awaiting_review} to check</span>}
                 </div>

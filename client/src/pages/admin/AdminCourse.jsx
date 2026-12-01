@@ -70,10 +70,11 @@ export default function AdminCourse() {
   const c = structure.course;
   const lessonN = structure.modules.reduce((a, m) => a + m.lessons.length, 0);
 
-  async function togglePublish() {
-    await api.adminUpdateCourse(c.id, { published: !c.published });
+  async function setStatus(st) {
+    await api.adminUpdateCourse(c.id, { published: st === 'published', coming_soon: st === 'soon' });
     load();
   }
+  const status = c.published ? 'published' : c.coming_soon ? 'soon' : 'draft';
 
   return (
     <div>
@@ -84,11 +85,17 @@ export default function AdminCourse() {
           <div className="course-hero-sub">{[c.subtitle, c.author].filter(Boolean).join(' · ')} · {structure.modules.length} modules · {lessonN} lessons</div>
         </div>
         <div className="course-hero-actions">
-          <span className={`badge ${c.published ? 'reviewed' : 'neutral'}`}>{c.published ? 'Published' : 'Draft — hidden from students'}</span>
-          <div style={{ display: 'flex', gap: 8 }}>
-            <Link className="btn secondary sm" to={`/admin/courses/preview/${c.slug}`}><Eye size={13} /> Preview as student</Link>
-            {isOwner && <button className={`btn sm${c.published ? ' secondary' : ''}`} onClick={togglePublish}>{c.published ? 'Unpublish' : 'Publish'}</button>}
+          {isOwner ? (
+            <div className="seg-tabs course-status" role="radiogroup" aria-label="Course status">
+              {[['draft', 'Draft'], ['soon', 'Coming soon'], ['published', 'Published']].map(([k, l]) => (
+                <button key={k} role="radio" aria-checked={status === k} className={'seg-tab' + (status === k ? ' active' : '')} onClick={() => status !== k && setStatus(k)}>{l}</button>
+              ))}
+            </div>
+          ) : <span className={`badge ${c.published ? 'reviewed' : 'neutral'}`}>{c.published ? 'Published' : c.coming_soon ? 'Coming soon' : 'Draft'}</span>}
+          <div className="field-hint" style={{ margin: 0, textAlign: 'right' }}>
+            {status === 'draft' ? 'Hidden from students.' : status === 'soon' ? 'Students see it as “Coming soon” but can’t open it.' : 'Open to students with access.'}
           </div>
+          <Link className="btn secondary sm" to={`/admin/courses/preview/${c.slug}`}><Eye size={13} /> Preview as student</Link>
         </div>
       </div>
       <div className="seg-tabs cadm-tabs">

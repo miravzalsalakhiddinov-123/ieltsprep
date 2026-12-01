@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Library, Lock, BookOpen, Layers, ListChecks, Hourglass, ArrowRight, Send, CalendarClock, PlayCircle } from 'lucide-react';
+import { Library, Lock, BookOpen, Layers, ListChecks, Hourglass, ArrowRight, Send, CalendarClock, PlayCircle, Sparkles } from 'lucide-react';
 import { api } from '../api/client';
 
 export function ProgressBar({ percent }) {
@@ -44,24 +44,27 @@ function CourseCard({ c, reload }) {
   const percent = c.lesson_count ? Math.round((c.completed_count / c.lesson_count) * 100) : 0;
   const open = () => navigate(`/courses/${c.slug}`);
   return (
-    <div className="course-card clickable" onClick={open} role="link" tabIndex={0} onKeyDown={e => { if (e.key === 'Enter') open(); }}>
+    <div className={`course-card clickable${c.coming_soon ? ' soon' : ''}`} onClick={open} role="link" tabIndex={0} onKeyDown={e => { if (e.key === 'Enter') open(); }}>
       <div className="course-cover">
         <div className="course-cover-kicker">{c.subtitle || 'Course'}</div>
-        <div className="course-cover-icon">{c.has_access ? <BookOpen size={20} strokeWidth={2.2} /> : <Lock size={19} strokeWidth={2.2} />}</div>
+        {c.coming_soon && <span className="course-soon-ribbon"><Sparkles size={12} strokeWidth={2.4} /> Coming soon</span>}
+        <div className="course-cover-icon">{c.coming_soon ? <Sparkles size={19} strokeWidth={2.2} /> : c.has_access ? <BookOpen size={20} strokeWidth={2.2} /> : <Lock size={19} strokeWidth={2.2} />}</div>
       </div>
       <div>
         <div className="course-card-title">{c.title}</div>
         {c.author && <div className="course-card-sub">{c.author}</div>}
       </div>
       {c.description && <div className="course-card-desc">{c.description}</div>}
-      <div className="course-meta">
+      {!c.coming_soon && <div className="course-meta">
         <span><Layers size={13} /> {c.module_count} modules</span>
         <span><BookOpen size={13} /> {c.lesson_count} lessons</span>
         <span><ListChecks size={13} /> {c.exercise_count} exercises</span>
         {c.has_access && c.expires_at && <span><CalendarClock size={13} /> until {new Date(c.expires_at).toLocaleDateString()}</span>}
-      </div>
+      </div>}
       <div className="course-card-foot">
-        {c.has_access ? (
+        {c.coming_soon ? (
+          <span className="badge accent"><Sparkles size={11} strokeWidth={2.4} /> Coming soon — not open yet</span>
+        ) : c.has_access ? (
           <>
             <ProgressBar percent={percent} />
             <button className="btn sm" onClick={e => { e.stopPropagation(); navigate(c.last_lesson_id ? `/courses/${c.slug}/lessons/${c.last_lesson_id}` : `/courses/${c.slug}`); }}>

@@ -171,10 +171,10 @@ export default function Dashboard() {
             <div className="val">{testsCompleted}</div>
             <div className="lbl">Tests completed</div>
           </div>
-          <div className="hero-mini-card" onClick={() => navigate('/lessons')}>
+          <div className="hero-mini-card" onClick={() => navigate('/courses')}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
               <BookOpen size={16} strokeWidth={2.2} color="var(--accent)" />
-              <span>Learn</span>
+              <span>Courses</span>
             </div>
             <ArrowUpRight size={16} strokeWidth={2.2} color="var(--text-muted)" />
           </div>

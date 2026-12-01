@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
-import { Sun, Moon, LogOut, LayoutDashboard, BarChart3, ClipboardList, GraduationCap, FileCheck2, BookMarked, Info, Menu, X, MessagesSquare, Timer, UserRound, Library } from 'lucide-react';
+import { Sun, Moon, LogOut, LayoutDashboard, BarChart3, Headphones, FileCheck2, BookMarked, Info, Menu, X, MessagesSquare, Timer, UserRound, Library } from 'lucide-react';
 import { useStudyTimer, fmtClock, MODES } from '../context/StudyTimerContext';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
@@ -10,7 +10,7 @@ const NAV_GROUPS = [
     label: 'Main',
     items: [
       { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
-      { to: '/practice', label: 'Practice', icon: ClipboardList },
+      { to: '/practice', label: 'Listening & Reading', icon: Headphones },
       { to: '/mock', label: 'Full Mock', icon: FileCheck2 },
       { to: '/speaking-writing', label: 'Speaking & Writing', icon: MessagesSquare },
       { to: '/study', label: 'Study Timer', icon: Timer }
@@ -19,9 +19,7 @@ const NAV_GROUPS = [
   {
     label: 'Learning',
     items: [
-      // Lessons and the blog live together under Learn.
       { to: '/courses', label: 'Courses', icon: Library },
-      { to: '/lessons', label: 'Learn', icon: GraduationCap, alsoActive: ['/blog'] },
       { to: '/vocabulary', label: 'Vocabulary', icon: BookMarked },
       { to: '/analytics', label: 'Analytics', icon: BarChart3 }
     ]

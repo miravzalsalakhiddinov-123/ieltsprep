@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import {
   ChevronLeft, ChevronDown, Check, Lock, PlayCircle, Search, Bookmark, StickyNote, Clock, ListChecks, BookOpen,
-  Hourglass, Target, PenLine, Eye, CalendarClock
+  Hourglass, Target, PenLine, Eye, CalendarClock, Sparkles
 } from 'lucide-react';
 import { api } from '../api/client';
 import { fmtDuration } from '../context/StudyTimerContext';
@@ -79,6 +79,33 @@ function Module({ m, idx, slug, base, currentId, defaultOpen }) {
           {m.lessons.length === 0 && <div className="card-sub" style={{ padding: '8px 12px', margin: 0 }}>No lessons yet.</div>}
         </div>
       )}
+    </div>
+  );
+}
+
+function ComingSoon({ course }) {
+  return (
+    <div className="course-layout">
+      <div className="locked-list">
+        {course.modules.length === 0 && <div className="card-sub" style={{ margin: 0 }}>The lessons will appear here when the course opens.</div>}
+        {course.modules.map((m, i) => (
+          <div className="module" key={m.id}>
+            <div className="module-head">
+              <span className="module-num">{i + 1}</span>
+              <span className="module-title-wrap">
+                {m.label && <span className="module-label">{m.label}</span>}
+                <div className="module-title">{m.title}</div>
+              </span>
+              <Lock size={15} style={{ color: 'var(--text-muted)' }} />
+            </div>
+          </div>
+        ))}
+      </div>
+      <div className="card locked-panel">
+        <div className="locked-panel-icon"><Sparkles size={24} strokeWidth={2.2} /></div>
+        <h3 style={{ marginBottom: 6 }}>Coming soon</h3>
+        <p className="card-sub" style={{ margin: 0 }}>This course isn't open yet. Your teacher is preparing it — check back soon.</p>
+      </div>
     </div>
   );
 }
@@ -165,6 +192,7 @@ export default function CourseHome({ base = '/courses', backTo = '/courses', bac
         </div>
         <div className="course-hero-actions">
           {course.preview && <span className="badge accent"><Eye size={11} strokeWidth={2.4} /> Staff preview</span>}
+          {course.coming_soon && <span className="badge accent"><Sparkles size={11} strokeWidth={2.4} /> Coming soon</span>}
           {course.has_access && course.expires_at && <span className="badge neutral"><CalendarClock size={11} strokeWidth={2.4} /> Access until {new Date(course.expires_at).toLocaleDateString()}</span>}
           {course.has_access && resumeId && (
             <button className="btn" onClick={() => navigate(`${base}/${course.slug}/lessons/${resumeId}`)}>
@@ -176,7 +204,7 @@ export default function CourseHome({ base = '/courses', backTo = '/courses', bac
 
       {course.description && !course.has_access && <p className="card-sub" style={{ margin: '0 0 16px', fontSize: 14 }}>{course.description}</p>}
 
-      {!course.has_access ? <LockedCourse course={course} reload={load} /> : (
+      {course.coming_soon && !course.has_access ? <ComingSoon course={course} /> : !course.has_access ? <LockedCourse course={course} reload={load} /> : (
         <div className="course-layout">
           <div>
             {course.modules.map((m, i) => (

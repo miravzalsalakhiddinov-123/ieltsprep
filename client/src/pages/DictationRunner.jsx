@@ -66,7 +66,7 @@ export default function DictationRunner() {
     }
   }
 
-  const exit = () => navigate('/practice?skill=dictation');
+  const exit = () => navigate('/practice?skill=listening');
 
   if (error && !d) {
     return (
