@@ -1,0 +1,1229 @@
+import { useEffect, useRef, useState } from 'react';
+import { useParams, useNavigate, useSearchParams } from 'react-router-dom';
+import { CheckCircle2, XCircle, Loader2, Timer, Maximize2, Minimize2, Headphones, BookOpen, PenLine, FileText, AlertTriangle } from 'lucide-react';
+import { formatBand } from '../utils/band';
+import { api } from '../api/client';
+import { classifyKinds } from '../utils/questionTypes';
+import AudioPlayer from '../components/AudioPlayer';
+
+// ---- Bridge scripts injected into the same-origin iframe after it loads ----
+// These do NOT modify the uploaded test file; they monkey-patch the global
+// functions the test file already defines, then postMessage the results
+// back to this parent page. Nothing needs to change in the teacher's files.
+
+function readingListeningBridgeScript(kind, isMock) {
+  // kind: 'listening' | 'academic' | 'general' — selects which official-style
+  // raw-score (out of 40) -> band conversion table to use. IELTS itself
+  // equates each individual test administration slightly differently and
+  // doesn't publish one single fixed table, but these are the standard
+  // conversion scales published by IDP/British Council prep materials and
+  // used as the reference "official" scale for practice scoring. Listening
+  // uses the same scale for both Academic and General Training; Reading does
+  // not — General Training Reading is markedly more lenient than Academic
+  // Reading at the same raw score, so it needs its own table.
+  return `
+(function(){
+  var KIND = ${JSON.stringify(kind)};
+  // Test files may declare PART_QS / ANSWERS with 'const' or 'let' at the top
+  // level. Those do NOT attach to window (only 'var' and function declarations
+  // do) — but since this script is injected as a real <script> tag into the
+  // SAME document, it shares the page's top-level lexical scope, so the bare
+  // identifiers ARE reachable directly. We try bare-identifier access first
+  // and fall back to window.X for older files that used 'var'.
+  function readGlobal(name) {
+    try {
+      // eslint-disable-next-line no-eval
+      var v = eval('typeof ' + name + " !== 'undefined' ? " + name + ' : undefined');
+      if (v !== undefined) return v;
+    } catch (e) {}
+    return window[name];
+  }
+  var BAND_TABLES = {
+    listening: [
+      [39, 9], [37, 8.5], [35, 8], [32, 7.5], [30, 7], [26, 6.5],
+      [23, 6], [18, 5.5], [16, 5], [13, 4.5], [10, 4], [8, 3.5],
+      [6, 3], [4, 2.5]
+    ],
+    academic: [
+      [39, 9], [37, 8.5], [35, 8], [33, 7.5], [30, 7], [27, 6.5],
+      [23, 6], [19, 5.5], [15, 5], [13, 4.5], [10, 4], [8, 3.5],
+      [6, 3], [4, 2.5]
+    ],
+    general: [
+      [40, 9], [39, 8.5], [37, 8], [36, 7.5], [34, 7], [32, 6.5],
+      [30, 6], [27, 5.5], [23, 5], [19, 4.5], [15, 4], [12, 3.5],
+      [9, 3]
+    ]
+  };
+  var BAND_TABLE = BAND_TABLES[KIND] || BAND_TABLES.academic;
+  function defaultEstimateBand(correct, total) {
+    if (!total) return null;
+    var scaled = Math.round((correct / total) * 40);
+    for (var i = 0; i < BAND_TABLE.length; i++) {
+      if (scaled >= BAND_TABLE[i][0]) return BAND_TABLE[i][1];
+    }
+    return 1;
+  }
+  // ---- Automatic question-type detection (utils/questionTypes.js) ----
+  var classifyKinds = ${classifyKinds.toString()};
+  function collect(){
+    var total=0, correct=0, answered=0, breakdown=[];
+    var partQs = readGlobal('PART_QS') || {};
+    var answerKey = readGlobal('ANSWERS') || {};
+    var section = KIND === 'listening' ? 'listening' : 'reading';
+    var qKinds = {};
+    try { qKinds = classifyKinds(document); } catch (e) {}
+    var parts = Object.keys(partQs);
+    parts.forEach(function(p){
+      partQs[p].forEach(function(n){
+        var ans = window.getUserAnswer(n);
+        var hasAns = ans !== null && ans !== '';
+        // Test files differ: some expose isCorrect(n, ans), others (like the
+        // mock listening file) only have evaluate(n) returning {ok}.
+        var ok = false;
+        try {
+          if (typeof window.isCorrect === 'function') ok = !!window.isCorrect(n, ans);
+          else if (typeof window.evaluate === 'function') ok = !!window.evaluate(n).ok;
+          else if (typeof window.matches === 'function') ok = !!window.matches(ans, answerKey[n] !== undefined ? answerKey[n] : answerKey['q'+n]);
+        } catch (e) { ok = false; }
+        if (hasAns) answered++;
+        if (ok) correct++;
+        total++;
+        breakdown.push({part:p, q:n, answer:ans, correctAnswer: (answerKey['q'+n] !== undefined ? answerKey['q'+n] : answerKey[n]), correct: ok, qkind: qKinds[n] || null});
+      });
+    });
+    // Prefer a test file's own estimateBand() if it defines one; otherwise
+    // fall back to the built-in IELTS conversion table so every test always
+    // gets a band, even if the uploaded file never implemented this itself.
+    // The platform's own conversion table is authoritative: a test file's own
+    // estimateBand() is ignored so every test is scored by the same chart.
+    var b = defaultEstimateBand(correct, total);
+    var band = (b === null || b === undefined || isNaN(b)) ? null : b;
+    return { score_raw: correct, score_total: total, band_estimate: band, detail: { answered: answered, breakdown: breakdown } };
+  }
+  if (typeof window.checkAnswers === 'function' && !window.__ieltsBridged) {
+    window.__ieltsBridged = true;
+    var original = window.checkAnswers;
+    window.checkAnswers = function(){
+      // Mock sections: hide the page FIRST (synchronously, so the browser
+      // never paints anything), then still run the file's own checkAnswers()
+      // so any state it sets up for grading exists, then grade and report.
+      // The result is always posted, even if the original throws.
+      if (window.__ieltsMock) {
+        try { document.documentElement.style.visibility = 'hidden'; } catch (e) {}
+        try { original.apply(this, arguments); } catch (e) { console.error('checkAnswers failed', e); }
+        var mockResult;
+        try { mockResult = collect(); } catch (e) { console.error('collect failed', e); mockResult = { score_raw: 0, score_total: 0, band_estimate: null, detail: { answered: 0, breakdown: [] } }; }
+        window.parent.postMessage({ source: 'ielts-bridge', kind: 'result', result: mockResult }, '*');
+        return;
+      }
+      var r = original.apply(this, arguments);
+      var result = collect();
+      window.parent.postMessage({ source: 'ielts-bridge', kind: 'result', result: result }, '*');
+      return r;
+    };
+  }
+  // Exposed so the parent page can force a submit when the countdown timer
+  // hits zero, even if the student never clicked the test's own submit button.
+  window.__ieltsForceSubmit = function(){
+    if (typeof window.checkAnswers === 'function') {
+      window.checkAnswers();
+    } else {
+      var result = collect();
+      window.parent.postMessage({ source: 'ielts-bridge', kind: 'result', result: result }, '*');
+    }
+  };
+
+  // ---- Draft autosave ----
+  // Sends the student's current (not-yet-submitted) answers up to the parent
+  // page, which stashes them in localStorage. This is what lets a reload or
+  // a dropped connection resume mid-test instead of losing everything —
+  // fires on every input/change, on any click (covers custom drag/drop or
+  // chip-style answer UIs that don't emit input events), and on a slow
+  // interval as a backstop.
+  function collectDraft(){
+    var draft = {};
+    try {
+      var partQs = readGlobal('PART_QS') || {};
+      Object.keys(partQs).forEach(function(p){
+        partQs[p].forEach(function(n){
+          var ans = window.getUserAnswer ? window.getUserAnswer(n) : null;
+          if (ans !== null && ans !== undefined && ans !== '') draft[n] = ans;
+        });
+      });
+    } catch (e) {}
+    return draft;
+  }
+  var autosaveTimer = null;
+  function scheduleAutosave(){
+    if (autosaveTimer) clearTimeout(autosaveTimer);
+    autosaveTimer = setTimeout(function(){
+      window.parent.postMessage({ source: 'ielts-bridge', kind: 'draft', answers: collectDraft() }, '*');
+    }, 600);
+  }
+  document.addEventListener('input', scheduleAutosave, true);
+  document.addEventListener('change', scheduleAutosave, true);
+  document.addEventListener('click', scheduleAutosave, true);
+  setInterval(scheduleAutosave, 15000);
+})();
+`;
+}
+
+// Injected once, right after the bridge script, ONLY when a saved draft
+// exists for this test — repopulates the student's in-progress answers
+// (from localStorage, round-tripped through the parent) without touching
+// grading in any way: no checkAnswers() call, no correctness reveal, just
+// the raw values put back where the student left them.
+function draftRestoreScript(prevAnswersJson) {
+  return `
+(function(prev){
+  function setAnswer(q, val){
+    if (val === null || val === undefined) return;
+    var inp = document.getElementById('q'+q);
+    if (inp && inp.tagName === 'INPUT') { inp.value = val; return; }
+    var radios = document.querySelectorAll('input[name="q'+q+'"]');
+    if (radios.length) { radios.forEach(function(r){ r.checked = (r.value === val); }); return; }
+    var slot = document.getElementById('slot'+q);
+    if (slot) {
+      slot.textContent = val;
+      slot.classList.add('filled');
+      slot.dataset.usedChip = val;
+    }
+  }
+  Object.keys(prev).forEach(function(q){ setAnswer(q, prev[q]); });
+  if (typeof window.updateAllCounts === 'function') window.updateAllCounts();
+  if (typeof window.refreshQNav === 'function') window.refreshQNav();
+})(${prevAnswersJson});
+`;
+}
+
+function writingBridgeScript() {
+  return `
+(function(){
+  function readGlobal(name) {
+    try {
+      var v = eval('typeof ' + name + " !== 'undefined' ? " + name + ' : undefined');
+      if (v !== undefined) return v;
+    } catch (e) {}
+    return window[name];
+  }
+  if (typeof window.displayResults === 'function' && !window.__ieltsBridged) {
+    window.__ieltsBridged = true;
+    var original = window.displayResults;
+    window.displayResults = function(scores1, scores2, overallBand){
+      var r = original.apply(this, arguments);
+      var partData = readGlobal('partData');
+      var detail = {
+        part1: { text: (partData && partData[1] && partData[1].content) || '', wordCount: partData && partData[1] ? partData[1].wordCount : 0, scores: scores1 },
+        part2: { text: (partData && partData[2] && partData[2].content) || '', wordCount: partData && partData[2] ? partData[2].wordCount : 0, scores: scores2 }
+      };
+      window.parent.postMessage({ source: 'ielts-bridge', kind: 'result', result: { band_estimate: overallBand, detail: detail } }, '*');
+      return r;
+    };
+  }
+  window.__ieltsForceSubmit = function(){
+    if (typeof window.displayResults === 'function') {
+      // Legacy writing HTML files own their submit flow; nothing generic we
+      // can force here beyond hoping the file exposes its own timeout hook.
+      if (typeof window.forceSubmit === 'function') window.forceSubmit();
+    }
+  };
+})();
+`;
+}
+
+// For "Analyze" review of reading/listening: repopulate the student's saved
+// answers into the DOM, then trigger the file's own checkAnswers(), which
+// reveals its built-in evidence highlighting for us — for free.
+function reviewReplayScript(prevAnswersJson) {
+  return `
+(function(prev){
+  function setAnswer(q, val){
+    if (val === null || val === undefined) return;
+    var inp = document.getElementById('q'+q);
+    if (inp && inp.tagName === 'INPUT') { inp.value = val; return; }
+    var radios = document.querySelectorAll('input[name="q'+q+'"]');
+    if (radios.length) { radios.forEach(function(r){ r.checked = (r.value === val); }); return; }
+    var slot = document.getElementById('slot'+q);
+    if (slot) {
+      slot.textContent = val;
+      slot.classList.add('filled');
+      slot.dataset.usedChip = val;
+    }
+  }
+  Object.keys(prev).forEach(function(q){ setAnswer(q, prev[q]); });
+  if (typeof window.updateAllCounts === 'function') window.updateAllCounts();
+  if (typeof window.refreshQNav === 'function') window.refreshQNav();
+  setTimeout(function(){ if (typeof window.checkAnswers === 'function') window.checkAnswers(); }, 50);
+})(${prevAnswersJson});
+`;
+}
+
+// ---- Side-panel detection (e.g. Gemini in Chrome) ----
+// A browser side panel sits INSIDE the browser window, so the page's viewport
+// (innerWidth) becomes much narrower than the window itself (outerWidth).
+// This needs no "before" baseline, so it also catches a panel that was
+// already open when the section started. Ratio < 0.72 leaves room for normal
+// browser zoom (up to ~140%) without false alarms.
+function sidePanelOpen() {
+  if (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) return false;
+  const ow = window.outerWidth, iw = window.innerWidth;
+  if (!ow || !iw) return false;
+  return iw / ow < 0.72;
+}
+
+// ---- Mock-sequence queue helpers ----
+// When a student starts a "Full Mock" from Mock Center, we stash the ordered
+// list of {id, type, title} sections in sessionStorage. Each time a section
+// is submitted, we pop it off the queue and jump straight to the next one —
+// no results shown in between, since the whole point of a mock is that the
+// student finds out their score at the very end.
+function queueKey(mockId) { return `mockQueue_${mockId}`; }
+function readQueue(mockId) {
+  try { return JSON.parse(sessionStorage.getItem(queueKey(mockId)) || 'null'); } catch { return null; }
+}
+function writeQueue(mockId, queue) {
+  try { sessionStorage.setItem(queueKey(mockId), JSON.stringify(queue)); } catch {}
+}
+function clearQueue(mockId) {
+  try { sessionStorage.removeItem(queueKey(mockId)); } catch {}
+}
+
+// ---- In-progress answer drafts (survive a reload or a lost connection) ----
+// Reading/listening: the student's answers live inside the uploaded test
+// file's own DOM/JS, not in React state, so they're mirrored out to
+// localStorage via the bridge script's autosave postMessage (see
+// readingListeningBridgeScript / draftRestoreScript above) and read back in
+// here as a plain q -> answer map, keyed by test id.
+// Writing: task text already lives in React state, so it's saved directly.
+// Either kind of draft is cleared the moment that attempt is submitted, so a
+// later, fresh attempt at the same test never starts pre-filled with old
+// answers — this is only for resuming a session that got interrupted.
+function draftKey(testId) { return `ielts_draft_${testId}`; }
+function readDraft(testId) {
+  try { return JSON.parse(localStorage.getItem(draftKey(testId)) || 'null'); } catch { return null; }
+}
+function writeDraft(testId, answers) {
+  try { localStorage.setItem(draftKey(testId), JSON.stringify(answers || {})); } catch {}
+}
+function clearDraft(testId) {
+  try { localStorage.removeItem(draftKey(testId)); } catch {}
+}
+
+function writingDraftKey(testId) { return `ielts_draft_writing_${testId}`; }
+function readWritingDraft(testId) {
+  try { return JSON.parse(localStorage.getItem(writingDraftKey(testId)) || 'null'); } catch { return null; }
+}
+function writeWritingDraft(testId, data) {
+  try { localStorage.setItem(writingDraftKey(testId), JSON.stringify(data)); } catch {}
+}
+function clearWritingDraft(testId) {
+  try { localStorage.removeItem(writingDraftKey(testId)); } catch {}
+}
+
+// ---- Listening audio position (survives a reload mid-recording) ----
+// The recording has no pause/seek controls, so the only thing worth saving
+// is "how far had it gotten" — restored as a one-time seek once the audio's
+// metadata is available, then playback continues normally from there.
+function audioPosKey(testId) { return `ielts_audio_pos_${testId}`; }
+function readAudioPos(testId) {
+  try {
+    const v = parseFloat(localStorage.getItem(audioPosKey(testId)));
+    return isNaN(v) ? null : v;
+  } catch { return null; }
+}
+function writeAudioPos(testId, seconds) {
+  try { localStorage.setItem(audioPosKey(testId), String(seconds)); } catch {}
+}
+function clearAudioPos(testId) {
+  try { localStorage.removeItem(audioPosKey(testId)); } catch {}
+}
+
+// ---- Countdown timer (survives a reload) ----
+// Without this, a reload silently reset the clock back to the full section
+// duration — effectively free extra time. Saved on every tick and restored
+// on mount instead of always starting from meta.duration_minutes.
+function timerKey(testId) { return `ielts_timer_${testId}`; }
+function readTimer(testId) {
+  try {
+    const v = parseInt(localStorage.getItem(timerKey(testId)), 10);
+    return isNaN(v) ? null : v;
+  } catch { return null; }
+}
+function writeTimer(testId, seconds) {
+  try { localStorage.setItem(timerKey(testId), String(seconds)); } catch {}
+}
+function clearTimer(testId) {
+  try { localStorage.removeItem(timerKey(testId)); } catch {}
+}
+
+// ---- Google Drive audio link support ----
+// A Drive "share" link (e.g. https://drive.google.com/file/d/FILE_ID/view)
+// isn't a playable media URL — the file bytes live behind Drive's UI, not a
+// direct stream. Drive's own /preview embed *does* know how to stream it
+// (including permission checks), so for Drive links we embed that instead of
+// using a plain <audio> tag. Any other hosting (S3, direct .mp3 link, etc.)
+// keeps working exactly as before via a normal <audio> element.
+function extractDriveFileId(url) {
+  if (!url) return null;
+  let m = url.match(/drive\.google\.com\/file\/d\/([^/?#]+)/);
+  if (m) return m[1];
+  m = url.match(/[?&]id=([^&#]+)/);
+  if (m) return m[1];
+  return null;
+}
+function isGoogleDriveUrl(url) {
+  return !!url && /drive\.google\.com|docs\.google\.com/.test(url);
+}
+
+function countWords(s) {
+  return ((s || '').trim().match(/\S+/g) || []).length;
+}
+
+function formatTime(totalSeconds) {
+  if (totalSeconds == null) return '';
+  const s = Math.max(0, totalSeconds);
+  const m = Math.floor(s / 60);
+  const sec = s % 60;
+  return `${m}:${String(sec).padStart(2, '0')}`;
+}
+
+// Wrapper that gives every section its own fresh TestRunner instance. Moving
+// from Listening -> Reading -> Writing only changes the URL params, so React
+// used to REUSE one component instance across sections, carrying over stale
+// state (submittedRef, the old countdown value, injectedRef, the old iframe,
+// the "submitting" mask...). That is what left a submitted/auto-submitted
+// section stuck instead of moving on. Keying by section forces a clean mount.
+// Fullscreen lives here (not in the keyed child) so advancing never exits it.
+export default function TestRunner({ reviewMode = false }) {
+  const { type, testId, attemptId } = useParams();
+  useEffect(() => {
+    document.documentElement.requestFullscreen?.().catch(() => {});
+    return () => { document.fullscreenElement && document.exitFullscreen?.(); };
+  }, []);
+  return <TestRunnerInner key={`${type}-${testId}-${attemptId || ''}-${reviewMode ? 'r' : 't'}`} reviewMode={reviewMode} />;
+}
+
+function TestRunnerInner({ reviewMode = false }) {
+  const { type, testId, attemptId } = useParams();
+  const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const mockId = searchParams.get('mock');
+  const seq = searchParams.get('seq') === '1'; // part of an auto-advancing full-mock run
+  // Redo of an already-taken practice test: free practice with audio controls
+  // and no time limit. Nothing is saved — no attempt, no draft, no analytics.
+  const redo = !reviewMode && !mockId && (type === 'reading' || type === 'listening') && searchParams.get('redo') === '1';
+  const redoFrom = searchParams.get('from');
+  const iframeRef = useRef(null);
+  const [meta, setMeta] = useState(null);
+  const [reviewAttempt, setReviewAttempt] = useState(null);
+  const [result, setResult] = useState(null);
+  const [savedAttemptId, setSavedAttemptId] = useState(null);
+  const [iframeReady, setIframeReady] = useState(false);
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  const [timeLeft, setTimeLeft] = useState(null); // seconds, null = no limit / not started
+  const [masked, setMasked] = useState(false); // instantly covers the iframe the moment a mock section is submitted
+  const [submitError, setSubmitError] = useState(null); // set if saving the attempt to the server fails
+  const [autoReason, setAutoReason] = useState(null); // set if the section was auto-submitted because the student left the test window
+  const forceSubmitRef = useRef(null); // always points at the latest forceSubmit (avoids stale answers in event listeners)
+  const pendingSubmitRef = useRef(null); // { payload, rForDisplay } — lets the Retry button resend the exact same submission
+  const injectedRef = useRef(false);
+  const submittedRef = useRef(false);
+  const startedAt = useRef(new Date().toISOString());
+
+  // Every section shows a "ready?" confirmation before it actually loads —
+  // the timer, any audio, and the test content itself only start once the
+  // student actively confirms. Applies the same way whether the section is
+  // part of a Full Mock or opened directly as standalone practice, and for
+  // every type (listening, reading, writing) — nothing starts by accident.
+  const gateActive = !redo;
+  const [ready, setReady] = useState(!gateActive);
+
+  // Writing (native, non-HTML) task state
+  const [activeTask, setActiveTask] = useState('task1');
+  const [task1Text, setTask1Text] = useState('');
+  const [task2Text, setTask2Text] = useState('');
+
+  const isNativeWriting = type === 'writing' && !!(meta && meta.writing_tasks);
+  const needsTask1 = isNativeWriting && (meta.writing_tasks === 'task1' || meta.writing_tasks === 'both');
+  const needsTask2 = isNativeWriting && (meta.writing_tasks === 'task2' || meta.writing_tasks === 'both');
+  const contentReady = ready && (isNativeWriting ? !!meta : iframeReady);
+
+  function confirmReady() {
+    document.documentElement.requestFullscreen?.().catch(() => {});
+    setReady(true);
+  }
+
+  // Fullscreen is requested once, when the runner first mounts — not on every
+  // section change. Re-requesting fullscreen on each auto-advance inside a
+  // mock (no fresh user click/gesture) can be silently rejected by the
+  // browser, so we only exit it when the runner truly unmounts. A manual
+  // toggle button below lets the student re-enter fullscreen any time
+  // (e.g. if the browser blocked the automatic request, or they backed out).
+  useEffect(() => {
+    function onFsChange() { setIsFullscreen(!!document.fullscreenElement); }
+    document.addEventListener('fullscreenchange', onFsChange);
+    onFsChange();
+    return () => document.removeEventListener('fullscreenchange', onFsChange);
+  }, []);
+
+  function toggleFullscreen() {
+    if (document.fullscreenElement) {
+      document.exitFullscreen?.();
+    } else {
+      document.documentElement.requestFullscreen?.().catch(() => {});
+    }
+  }
+
+  // Per-section state resets whenever we move to a new test (either the
+  // student navigated manually, or a mock auto-advanced to the next section).
+  useEffect(() => {
+    api.testMeta(testId).then(setMeta);
+    setResult(null);
+    setSavedAttemptId(null);
+    setReviewAttempt(null);
+    setIframeReady(false);
+    setTimeLeft(null);
+    setActiveTask('task1');
+    setTask1Text('');
+    setTask2Text('');
+    injectedRef.current = false;
+    submittedRef.current = false;
+    startedAt.current = new Date().toISOString();
+    setReady(false);
+    setMasked(false);
+    setSubmitError(null);
+    setAutoReason(null);
+    pendingSubmitRef.current = null;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [testId]);
+
+  // Restore any saved writing draft for this test (runs after the reset
+  // effect above, since it's declared later — so the blank-slate reset
+  // always happens first, then this fills it back in if there's a draft).
+  useEffect(() => {
+    if (reviewMode || type !== 'writing') return;
+    const draft = readWritingDraft(testId);
+    if (!draft) return;
+    if (draft.task1Text) setTask1Text(draft.task1Text);
+    if (draft.task2Text) setTask2Text(draft.task2Text);
+    if (draft.activeTask) setActiveTask(draft.activeTask);
+  }, [testId, type, reviewMode]);
+
+  // Autosave writing drafts as the student types, debounced so it's not
+  // writing to localStorage on every keystroke.
+  useEffect(() => {
+    if (reviewMode || type !== 'writing') return;
+    const id = setTimeout(() => {
+      writeWritingDraft(testId, { task1Text, task2Text, activeTask });
+    }, 600);
+    return () => clearTimeout(id);
+  }, [testId, type, reviewMode, task1Text, task2Text, activeTask]);
+
+  useEffect(() => {
+    if (meta && needsTask2 && !needsTask1) setActiveTask('task2');
+  }, [meta, needsTask1, needsTask2]);
+
+  useEffect(() => {
+    if (reviewMode && attemptId) {
+      api.getAttempt(attemptId).then(setReviewAttempt).catch(err => console.error('Could not load attempt', err));
+    }
+  }, [reviewMode, attemptId]);
+
+  // Moves on to the section after the one just submitted. Works from the
+  // stored queue when present (finding the CURRENT test in it rather than
+  // assuming it is the head), and rebuilds the order from the server if the
+  // queue is gone (new tab, cleared session storage) so a student is never
+  // dumped onto the results page — or left stuck — after Listening/Reading.
+  async function advanceMockSequence() {
+    let queue = readQueue(mockId);
+    if (!Array.isArray(queue) || !queue.some(q => String(q.id) === String(testId))) {
+      try {
+        const mocks = await api.listMocks();
+        const mock = (mocks || []).find(m => String(m.id) === String(mockId));
+        if (mock) {
+          const order = ['listening', 'reading', 'writing'];
+          const inOrder = order.map(t => mock.tests.find(x => x.type === t)).filter(Boolean);
+          const rest = mock.tests.filter(t => !order.includes(t.type));
+          queue = [...inOrder, ...rest].map(t => ({ id: t.id, type: t.type, title: t.title }));
+        }
+      } catch (err) { console.error('Could not rebuild mock order', err); }
+    }
+    queue = Array.isArray(queue) ? queue : [];
+    const idx = queue.findIndex(q => String(q.id) === String(testId));
+    const rest = idx >= 0 ? queue.slice(idx + 1) : [];
+    if (rest.length > 0) {
+      writeQueue(mockId, rest);
+      navigate(`/practice/${rest[0].type}/${rest[0].id}?mock=${mockId}&seq=1`, { replace: true });
+    } else {
+      clearQueue(mockId);
+      navigate(`/mock/results/${mockId}`, { replace: true });
+    }
+  }
+
+  // Sends the attempt to the server and, on success, clears the local
+  // drafts and moves the student on (either revealing the result, or
+  // advancing/exiting a mock). On failure — network blip, expired session,
+  // server error — it shows a retry screen instead of leaving the student
+  // stuck forever behind the "Submitting…" mask with no way forward.
+  function trySubmitAttempt(payload, rForDisplay) {
+    pendingSubmitRef.current = { payload, rForDisplay };
+    setSubmitError(null);
+    api.submitAttempt(payload).then(saved => {
+      clearDraft(testId);
+      clearAudioPos(testId);
+      clearTimer(testId);
+      if (mockId) {
+        // Any attempt tied to a mock — sequenced or opened as a single
+        // section from Mock Center — never reveals its score locally.
+        // Sequenced runs move straight to the next section; a lone section
+        // just goes back to Mock Center, which shows "awaiting review".
+        if (seq) advanceMockSequence();
+        else navigate('/mock', { replace: true });
+      } else {
+        setResult(rForDisplay);
+        setSavedAttemptId(saved.id);
+      }
+    }).catch(err => {
+      console.error('Could not submit attempt', err);
+      const msg = err?.message || '';
+      if (mockId && /already submitted/i.test(msg)) {
+        // The submission actually went through earlier (e.g. the response
+        // was lost to a network blip even though the server saved it) — a
+        // resend will just 409 forever. Treat this as success and move on
+        // instead of trapping the student in a retry loop.
+        clearDraft(testId);
+        clearAudioPos(testId);
+        clearTimer(testId);
+        if (seq) advanceMockSequence();
+        else navigate('/mock', { replace: true });
+        return;
+      }
+      setSubmitError(msg || 'Could not save your answers. Check your connection and try again.');
+    });
+  }
+
+  function retrySubmit() {
+    const pending = pendingSubmitRef.current;
+    if (!pending) return;
+    if (pending.isWriting) {
+      trySubmitAttemptWriting(pending.payload, pending.rForDisplay);
+    } else {
+      trySubmitAttempt(pending.payload, pending.rForDisplay);
+    }
+  }
+
+  useEffect(() => {
+    function handleMessage(e) {
+      if (!e.data || e.data.source !== 'ielts-bridge') return;
+
+      // Autosave: the bridge script sends the student's current, not-yet-
+      // submitted answers periodically so a reload or dropped connection can
+      // pick back up where they left off. Ignored once already submitted, or
+      // in review mode where nothing should be written back to the draft.
+      if (e.data.kind === 'draft') {
+        if (!reviewMode && !redo && !submittedRef.current) writeDraft(testId, e.data.answers);
+        return;
+      }
+      if (e.data.kind !== 'result') return;
+
+      if (reviewMode) return; // already-graded attempt, don't resave
+      if (submittedRef.current) return; // guard against a double submit (manual + timeout racing)
+      submittedRef.current = true;
+      if (redo) { setResult(e.data.result); return; } // redo: show the score, save nothing
+      // Some uploaded test files open their own "results" modal and reveal
+      // the correct answers the instant checkAnswers() runs — before this
+      // handler even fires. For a mock section, that must never be visible,
+      // so we hide the iframe FIRST, synchronously, direct on the DOM node
+      // (not just via React state, which would wait a render cycle) — then
+      // everything else (saving, advancing) happens behind that cover.
+      if (mockId && iframeRef.current) {
+        iframeRef.current.style.visibility = 'hidden';
+      }
+      if (mockId) setMasked(true);
+      const r = e.data.result;
+      trySubmitAttempt({
+        test_id: Number(testId),
+        test_type: type,
+        score_raw: r.score_raw,
+        score_total: r.score_total,
+        band_estimate: r.band_estimate,
+        detail: r.detail,
+        started_at: startedAt.current,
+        mock_id: mockId ? Number(mockId) : null
+      }, r);
+    }
+    window.addEventListener('message', handleMessage);
+    return () => window.removeEventListener('message', handleMessage);
+  }, [type, testId, reviewMode, mockId, seq, redo]);
+
+  function handleIframeLoad() {
+    injectedRef.current = false;
+    setIframeReady(true);
+  }
+
+  // Injection is driven by an effect (not solely the iframe's onLoad) so it
+  // reliably fires once BOTH the iframe has loaded AND (in review mode) the
+  // saved attempt has been fetched — whichever finishes last. Previously this
+  // only ran from onLoad, so if the attempt fetch was still in flight when
+  // the iframe finished loading, the answer-replay silently never happened.
+  useEffect(() => {
+    if (isNativeWriting) return; // no iframe to inject into
+    if (!iframeReady || injectedRef.current) return;
+    if (reviewMode && type !== 'writing' && !reviewAttempt) return; // wait for attempt data
+    const win = iframeRef.current?.contentWindow;
+    if (!win) return;
+    try {
+      const script = win.document.createElement('script');
+      const bandKind = type === 'listening' ? 'listening' : (meta?.reading_variant === 'general' ? 'general' : 'academic');
+      script.textContent = type === 'writing' ? writingBridgeScript() : ((mockId && !reviewMode ? 'window.__ieltsMock = true;\n' : '') + readingListeningBridgeScript(bandKind));
+      win.document.body.appendChild(script);
+
+      if (reviewMode && reviewAttempt && type !== 'writing') {
+        // detail_json comes back from the API already parsed (Postgres JSONB
+        // is auto-parsed by the pg driver) — it's an object, not a string.
+        // JSON.parse-ing it here used to throw and silently kill the replay.
+        const answersMap = {};
+        (reviewAttempt.detail_json || {}).breakdown?.forEach(row => {
+          answersMap[row.q] = row.answer;
+        });
+        const replay = win.document.createElement('script');
+        replay.textContent = reviewReplayScript(JSON.stringify(answersMap));
+        win.document.body.appendChild(replay);
+      } else if (!reviewMode && !redo && type !== 'writing') {
+        // A fresh (not-yet-submitted) attempt: if this test has an unsaved
+        // draft from an earlier session that got interrupted (reload, lost
+        // connection, browser closed), silently put those answers back —
+        // no correctness reveal, the student just picks up where they left off.
+        const draft = readDraft(testId);
+        if (draft && Object.keys(draft).length) {
+          const restore = win.document.createElement('script');
+          restore.textContent = draftRestoreScript(JSON.stringify(draft));
+          win.document.body.appendChild(restore);
+        }
+      }
+      injectedRef.current = true;
+    } catch (err) {
+      console.error('Could not inject bridge script', err);
+    }
+  }, [iframeReady, reviewMode, reviewAttempt, type, isNativeWriting]);
+
+  // ---- Countdown timer (reading, listening, and native writing) ----
+  // Starts once the test content is actually ready to interact with, counts
+  // down every second, and force-submits whatever the student has done so
+  // far the instant it hits zero — visible to the student the whole time.
+  useEffect(() => {
+    if (reviewMode || redo || !meta || !meta.duration_minutes || !contentReady) return;
+    setTimeLeft(prev => {
+      if (prev !== null) return prev;
+      const saved = readTimer(testId);
+      return saved !== null ? saved : meta.duration_minutes * 60;
+    });
+  }, [reviewMode, meta, contentReady, testId]);
+
+  useEffect(() => {
+    if (reviewMode || timeLeft === null) return;
+    // Once submitted, stop persisting the countdown — otherwise a late tick
+    // re-creates the key right after clearTimer() and the next attempt
+    // starts with leftover (or zero) time.
+    if (submittedRef.current) return;
+    writeTimer(testId, timeLeft);
+    if (timeLeft <= 0) {
+      if (!submittedRef.current) forceSubmit();
+      return;
+    }
+    const id = setTimeout(() => setTimeLeft(t => (t === null ? null : t - 1)), 1000);
+    return () => clearTimeout(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [timeLeft, reviewMode, testId]);
+
+  function forceSubmit() {
+    if (submittedRef.current) return;
+    if (isNativeWriting) {
+      submitWriting();
+    } else {
+      const win = iframeRef.current?.contentWindow;
+      try { win && typeof win.__ieltsForceSubmit === 'function' && win.__ieltsForceSubmit(); } catch (err) { /* noop */ }
+    }
+  }
+
+  forceSubmitRef.current = forceSubmit;
+
+  // ---- Anti-cheat: leaving the test window auto-submits ----
+  // Opening a new tab, switching tabs, minimising, or alt-tabbing to another
+  // app immediately submits whatever the student has done so far — same path
+  // as the countdown hitting zero. Only active while a test is genuinely in
+  // progress (not on the ready screen, not in review mode, not once submitted).
+  useEffect(() => {
+    if (reviewMode || redo || !contentReady) return;
+    let armed = false;
+    // Short grace period so the fullscreen transition / iframe load right
+    // after clicking Start can't trigger a false positive.
+    // Baselines captured when armed, for the two extra checks below.
+    let baseWidth = window.innerWidth;
+    let baseHeight = window.innerHeight;
+    const armTimer = setTimeout(() => {
+      armed = true;
+      baseWidth = window.innerWidth;
+      baseHeight = window.innerHeight;
+    }, 2000);
+
+    function trip(reason) {
+      if (!armed || submittedRef.current) return;
+      setAutoReason(reason);
+      forceSubmitRef.current && forceSubmitRef.current();
+    }
+    function onVisibility() {
+      if (document.hidden) trip('You switched to another tab or minimised the window.');
+    }
+    function onBlur() {
+      // Clicking inside the test iframe also blurs the parent window, but
+      // document.hasFocus() stays true when focus is inside a child frame.
+      // So wait a tick and only trip if focus has really left the page.
+      setTimeout(() => {
+        if (!document.hasFocus()) trip('You switched to another window or application.');
+      }, 150);
+    }
+    // Browser-built-in assistants (e.g. Gemini in Chrome) open as a SIDE PANEL
+    // that shrinks the page, and are unavailable in true fullscreen. A web
+    // page cannot detect or disable them directly, so we catch the side
+    // effects instead: the viewport getting
+    // noticeably narrower/shorter than when the test started.
+    // Entering/exiting fullscreen legitimately changes the viewport size, so
+    // pause the resize check during the transition and re-take the baseline.
+    let fsSettling = false;
+    let fsTimer = null;
+    function onFsTransition() {
+      fsSettling = true;
+      clearTimeout(fsTimer);
+      clearInterval(panelTimer);
+      fsTimer = setTimeout(() => {
+        baseWidth = window.innerWidth;
+        baseHeight = window.innerHeight;
+        fsSettling = false;
+      }, 800);
+    }
+    // Touch devices (tablets/phones) have no browser side-panel assistants,
+    // and their on-screen keyboard / rotation resize the page constantly, so
+    // the size-based checks are skipped there.
+    const touchDevice = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+    function checkPanel() {
+      if (touchDevice || !armed || fsSettling) return;
+      if (sidePanelOpen()) trip('A browser side panel (e.g. an AI assistant) was opened.');
+    }
+    const panelTimer = setInterval(checkPanel, 1000);
+    function onResize() {
+      if (touchDevice || !armed || fsSettling) return;
+      checkPanel();
+      // Width only: the on-screen keyboard on tablets/phones shrinks the
+      // HEIGHT while typing, which must never count as cheating.
+      if (baseWidth - window.innerWidth > 60) {
+        trip('The window was resized or a browser side panel (e.g. an AI assistant) was opened.');
+      }
+    }
+    document.addEventListener('visibilitychange', onVisibility);
+    window.addEventListener('blur', onBlur);
+    window.addEventListener('resize', onResize);
+    document.addEventListener('fullscreenchange', onFsTransition);
+    window.addEventListener('orientationchange', onFsTransition);
+    return () => {
+      clearTimeout(armTimer);
+      document.removeEventListener('visibilitychange', onVisibility);
+      window.removeEventListener('blur', onBlur);
+      window.removeEventListener('resize', onResize);
+      document.removeEventListener('fullscreenchange', onFsTransition);
+      window.removeEventListener('orientationchange', onFsTransition);
+      clearTimeout(fsTimer);
+    };
+  }, [reviewMode, contentReady, testId]);
+
+  function submitWriting() {
+    if (submittedRef.current) return;
+    submittedRef.current = true;
+    const detail = {};
+    if (needsTask1) detail.part1 = { text: task1Text, wordCount: countWords(task1Text) };
+    if (needsTask2) detail.part2 = { text: task2Text, wordCount: countWords(task2Text) };
+    if (mockId) setMasked(true);
+    const payload = {
+      test_id: Number(testId),
+      test_type: 'writing',
+      score_raw: null,
+      score_total: null,
+      band_estimate: null,
+      detail,
+      started_at: startedAt.current,
+      mock_id: mockId ? Number(mockId) : null
+    };
+    trySubmitAttemptWriting(payload, { band_estimate: null, detail });
+  }
+
+  // Writing has its own retry wrapper (rather than reusing trySubmitAttempt)
+  // because a failed writing submission must clear writingDraft, not draft.
+  function trySubmitAttemptWriting(payload, rForDisplay) {
+    pendingSubmitRef.current = { payload, rForDisplay, isWriting: true };
+    setSubmitError(null);
+    api.submitAttempt(payload).then(saved => {
+      clearWritingDraft(testId);
+      clearTimer(testId);
+      if (mockId) {
+        if (seq) advanceMockSequence();
+        else navigate('/mock', { replace: true });
+      } else {
+        setResult(rForDisplay);
+        setSavedAttemptId(saved.id);
+      }
+    }).catch(err => {
+      console.error('Could not submit writing attempt', err);
+      const msg = err?.message || '';
+      if (mockId && /already submitted/i.test(msg)) {
+        clearWritingDraft(testId);
+        clearTimer(testId);
+        if (seq) advanceMockSequence();
+        else navigate('/mock', { replace: true });
+        return;
+      }
+      setSubmitError(msg || 'Could not save your response. Check your connection and try again.');
+    });
+  }
+
+  function exitToPractice() {
+    document.fullscreenElement && document.exitFullscreen?.();
+    if (mockId) clearQueue(mockId);
+    navigate(mockId ? '/mock' : type === 'writing' ? '/speaking-writing?tab=writing&view=practice' : `/practice?skill=${type}`);
+  }
+
+  function goAnalyze() {
+    const id = savedAttemptId;
+    setResult(null);
+    if (id) navigate(`/practice/${type}/${testId}/review/${id}`, { replace: true });
+  }
+
+  // Writing review is shown as a simple summary card, not by re-running the iframe,
+  // since writing needs the teacher's human band score + feedback, not DOM replay.
+  if (reviewMode && type === 'writing') {
+    return <WritingReview attempt={reviewAttempt} onExit={exitToPractice} />;
+  }
+
+  // Mock-section reading/listening review: answers only, never the original
+  // test content (see AnswerListReview above). Standalone practice attempts
+  // (no mock_id) fall through to the full iframe replay below, unchanged.
+  if (reviewMode && type !== 'writing') {
+    if (!reviewAttempt) {
+      return <div className="main-content" style={{ maxWidth: 760, margin: '0 auto' }}><div className="card" style={{ color: 'var(--text-muted)' }}><Loader2 size={18} strokeWidth={2} className="spin" style={{ verticalAlign: -4, marginRight: 8 }} />Loading…</div></div>;
+    }
+    if (reviewAttempt.mock_id) {
+      return <AnswerListReview attempt={reviewAttempt} type={type} onExit={exitToPractice} />;
+    }
+  }
+
+  if (!reviewMode && gateActive && !ready) {
+    return <ReadyGate type={type} meta={meta} onReady={confirmReady} onExit={exitToPractice} />;
+  }
+
+  const timerClass = timeLeft == null ? '' : timeLeft <= 60 ? 'timer-pill danger' : timeLeft <= 300 ? 'timer-pill warn' : 'timer-pill';
+
+  return (
+    <div className="fullscreen-runner">
+      <div className="runner-topbar">
+        <div className="runner-title">{meta?.title || 'Loading test…'}{redo && <span className="redo-badge">Redo · not saved</span>}</div>
+        <div className="runner-actions">
+          {timeLeft != null && <div className={timerClass}><Timer size={14} strokeWidth={2.4} /> {formatTime(timeLeft)}</div>}
+          <button className="btn secondary" onClick={toggleFullscreen}>
+            {isFullscreen ? <><Minimize2 size={14} strokeWidth={2.2} /> Exit fullscreen</> : <><Maximize2 size={14} strokeWidth={2.2} /> Fullscreen</>}
+          </button>
+          <button className="btn secondary" onClick={exitToPractice}>Exit</button>
+        </div>
+      </div>
+
+      {type === 'listening' && meta?.audio_url && (
+        <div className="audio-bar">
+          <span className="audio-label icon-text"><Headphones size={14} strokeWidth={2.2} /> Recording</span>
+          <AudioPlayer
+            src={
+              isGoogleDriveUrl(meta.audio_url) && extractDriveFileId(meta.audio_url)
+                ? `/api/tests/${testId}/audio`
+                : meta.audio_url
+            }
+            label="Recording"
+            controls={redo || reviewMode}
+            initialTime={redo || reviewMode ? null : readAudioPos(testId)}
+            onProgress={redo || reviewMode ? null : (t) => writeAudioPos(testId, t)}
+          />
+        </div>
+      )}
+
+      {isNativeWriting ? (
+        <WritingWorkspace
+          meta={meta}
+          testId={testId}
+          needsTask1={needsTask1}
+          needsTask2={needsTask2}
+          activeTask={activeTask}
+          setActiveTask={setActiveTask}
+          task1Text={task1Text}
+          setTask1Text={setTask1Text}
+          task2Text={task2Text}
+          setTask2Text={setTask2Text}
+          onSubmit={submitWriting}
+        />
+      ) : (
+        meta && (
+          <iframe
+            ref={iframeRef}
+            title="test"
+            src={`/api/tests/${testId}/file`}
+            onLoad={handleIframeLoad}
+          />
+        )
+      )}
+
+      {result && redo && (
+        <div className="results-overlay">
+          <div className="results-modal">
+            <h2>Redo complete</h2>
+            <p>Score: <strong>{result.score_raw}/{result.score_total}</strong> · Estimated band: <strong>{formatBand(result.band_estimate) ?? '—'}</strong></p>
+            <p style={{ color: 'var(--text-muted)', fontSize: 13.5 }}>This redo isn't saved and doesn't count in your analytics. Your first attempt and its review stay the same.</p>
+            <div className="actions">
+              <button className="btn secondary" onClick={() => setResult(null)}>See my answers</button>
+              <button className="btn secondary" onClick={() => window.location.reload()}>Redo again</button>
+              {redoFrom && <button className="btn secondary" onClick={() => navigate(`/practice/${type}/${testId}/review/${redoFrom}`, { replace: true })}>Saved review</button>}
+              <button className="btn" onClick={exitToPractice}>Exit</button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {result && !redo && !reviewMode && !seq && !mockId && (
+        <div className="results-overlay">
+          <div className="results-modal">
+            <h2>Test complete</h2>
+            {autoReason && <p style={{ color: 'var(--bad)', fontSize: 14 }}>Your test was submitted automatically: {autoReason}</p>}
+            {result.score_total != null ? (
+              <p>Score: <strong>{result.score_raw}/{result.score_total}</strong> · Estimated band: <strong>{formatBand(result.band_estimate) ?? '—'}</strong></p>
+            ) : (
+              <p>Estimated band: <strong>{formatBand(result.band_estimate) ?? '—'}</strong> (your teacher will confirm the final band and leave feedback)</p>
+            )}
+            <div className="actions">
+              <button className="btn" onClick={goAnalyze} disabled={!savedAttemptId}>Analyze</button>
+              <button className="btn secondary" onClick={exitToPractice}>Exit</button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {masked && (
+        <div style={{
+          position: 'fixed', inset: 0, zIndex: 500,
+          background: 'var(--surface)', color: 'var(--text)', padding: 24,
+          display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column', gap: 12
+        }}>
+          {submitError ? (
+            <>
+              <div className="auth-icon bad" style={{ margin: 0 }}><AlertTriangle size={24} strokeWidth={2} /></div>
+              <div style={{ fontWeight: 600 }}>Couldn't submit your answers</div>
+              <div style={{ fontSize: 13, color: 'var(--text-muted)', maxWidth: 320, textAlign: 'center' }}>{submitError}</div>
+              <button className="btn" onClick={retrySubmit}>Try again</button>
+            </>
+          ) : (
+            <>
+              <div className="auth-icon ok" style={{ margin: 0 }}><Loader2 size={24} strokeWidth={2} className="spin" /></div>
+              <div style={{ fontWeight: 600 }}>Submitting your answers…</div>
+              <div style={{ fontSize: 13, color: 'var(--text-muted)' }}>Moving to the next section</div>
+              {autoReason && (
+                <div style={{ fontSize: 13, color: 'var(--bad)', maxWidth: 340, textAlign: 'center' }}>
+                  Auto-submitted: {autoReason}
+                </div>
+              )}
+            </>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
+// ---- "Are you ready?" confirmation shown before each Full Mock section ----
+// Nothing about the section — timer, audio, questions, the writing prompt —
+// starts until the student actively confirms here. Keeps every section of a
+// full mock deliberately started, the same way the real exam is.
+const SECTION_LABEL = { listening: 'Listening', reading: 'Reading', writing: 'Writing' };
+const SECTION_ICON = { listening: Headphones, reading: BookOpen, writing: PenLine };
+const SECTION_NOTES = {
+  listening: 'The recording will start playing automatically the moment you click Start — there\u2019s no play button, and no pausing, rewinding, or skipping ahead, just like the real exam.',
+  reading: 'The passages and questions will load once you start. Manage your own time across the whole section.',
+  writing: 'You\u2019ll write your response(s) directly in the box provided. Make sure you\u2019re ready to focus for the full time.'
+};
+
+function ReadyGate({ type, meta, onReady, onExit }) {
+  const [panelOpen, setPanelOpen] = useState(sidePanelOpen());
+  useEffect(() => {
+    const id = setInterval(() => setPanelOpen(sidePanelOpen()), 500);
+    return () => clearInterval(id);
+  }, []);
+  const label = SECTION_LABEL[type] || (type ? type[0].toUpperCase() + type.slice(1) : 'Section');
+  return (
+    <div className="fullscreen-runner">
+      <div className="runner-topbar">
+        <div className="runner-title">{meta?.title || 'Loading test…'}</div>
+        <div className="runner-actions">
+          <button className="btn secondary" onClick={onExit}>Exit</button>
+        </div>
+      </div>
+      <div className="ready-gate">
+        <div className="card ready-gate-card">
+          <div className="auth-icon">{(() => { const I = SECTION_ICON[type] || FileText; return <I size={26} strokeWidth={2} />; })()}</div>
+          <h2 style={{ margin: '0 0 8px' }}>Ready to start {label}?</h2>
+          {meta?.duration_minutes && (
+            <p style={{ color: 'var(--text-muted)', marginBottom: 10 }}>
+              Time limit: <strong>{meta.duration_minutes} minutes</strong>, starting the moment you click Start.
+            </p>
+          )}
+          <p style={{ color: 'var(--text-muted)', marginBottom: 12 }}>{SECTION_NOTES[type] || ''}</p>
+          <p className="ready-gate-warning">
+            <AlertTriangle size={16} strokeWidth={2.2} /> <span>Do not switch tabs, open a new tab, or leave this window. Your test will be submitted automatically.</span>
+          </p>
+          {panelOpen && (
+            <p className="ready-gate-warning">
+              A browser side panel (such as Gemini) is open. Close it to start — opening it during the test will submit your answers automatically.
+            </p>
+          )}
+          <button className="btn" onClick={onReady} disabled={panelOpen}>I'm ready — Start {label}</button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ---- Native writing split-screen workspace ----
+// Left: the prompt (and Task 1 image, if any). Right: the student's response,
+// with a live word count. When both tasks are assigned, a tab switcher lets
+// the student move between them without losing what they've typed.
+function WritingWorkspace({ meta, testId, needsTask1, needsTask2, activeTask, setActiveTask, task1Text, setTask1Text, task2Text, setTask2Text, onSubmit }) {
+  const showingTask1 = activeTask === 'task1' && needsTask1;
+  const text = showingTask1 ? task1Text : task2Text;
+  const setText = showingTask1 ? setTask1Text : setTask2Text;
+  const minWords = showingTask1 ? 150 : 250;
+  const wordCount = countWords(text);
+
+  return (
+    <div className="writing-workspace">
+      {needsTask1 && needsTask2 && (
+        <div className="writing-tabs">
+          <button className={activeTask === 'task1' ? 'active' : ''} onClick={() => setActiveTask('task1')}>
+            Task 1 {countWords(task1Text) > 0 && <span className="wc-dot">{countWords(task1Text)}w</span>}
+          </button>
+          <button className={activeTask === 'task2' ? 'active' : ''} onClick={() => setActiveTask('task2')}>
+            Task 2 {countWords(task2Text) > 0 && <span className="wc-dot">{countWords(task2Text)}w</span>}
+          </button>
+        </div>
+      )}
+      <div className="writing-split">
+        <div className="writing-pane writing-prompt-pane">
+          <div className="writing-pane-label">{showingTask1 ? 'Task 1' : 'Task 2'}</div>
+          <p className="writing-prompt-text">{showingTask1 ? meta.writing_task1_prompt : meta.writing_task2_prompt}</p>
+          {showingTask1 && meta.has_task1_image && (
+            <img className="writing-task-image" src={`/api/tests/${testId}/task1-image`} alt="Task 1 visual" />
+          )}
+        </div>
+        <div className="writing-pane writing-answer-pane">
+          <div className="writing-pane-label">Your response</div>
+          <textarea
+            className="writing-textarea"
+            value={text}
+            onChange={e => setText(e.target.value)}
+            placeholder={`Start writing your ${showingTask1 ? 'Task 1' : 'Task 2'} response here…`}
+          />
+          <div className="writing-footer">
+            <span className={wordCount < minWords ? 'wc-low' : 'wc-ok'}>{wordCount} words <span style={{ opacity: 0.6 }}>(min {minWords})</span></span>
+            <button className="btn" onClick={onSubmit}>Submit</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function WritingReview({ attempt, onExit }) {
+  if (!attempt) return null;
+  // detail_json is already a parsed object (Postgres JSONB is auto-parsed by
+  // the pg driver) — JSON.parse-ing it here used to throw and crash this
+  // whole review screen, which is why students couldn't see their band.
+  const detail = attempt.detail_json || {};
+  return (
+    <div className="main-content" style={{ maxWidth: 800, margin: '0 auto' }}>
+      <div className="topbar-row">
+        <div className="welcome-title">Writing review</div>
+        <button className="btn secondary" onClick={onExit}>Exit</button>
+      </div>
+      <div className="card" style={{ marginBottom: 16 }}>
+        <h3>Scores</h3>
+        <p>Auto-estimated band: <strong>{formatBand(attempt.band_estimate) ?? '—'}</strong></p>
+        <p>Teacher's final band: <strong>{formatBand(attempt.band_final) ?? 'Awaiting review'}</strong></p>
+      </div>
+      {['part1', 'part2'].map(p => detail[p] && (
+        <div className="card" key={p} style={{ marginBottom: 16 }}>
+          <h3>{p === 'part1' ? 'Task 1' : 'Task 2'} ({detail[p].wordCount} words)</h3>
+          <p style={{ whiteSpace: 'pre-wrap', lineHeight: 1.6 }}>{detail[p].text}</p>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+// Mock-section review for reading/listening: shows just the student's
+// answers next to the correct ones (from detail_json.breakdown), NOT the
+// original test file. Unlike standalone practice review — which replays the
+// full passage/audio and questions inside the uploaded test's own iframe —
+// a mock's test content stays hidden even after the admin opens review, so
+// the underlying test material (which other students may still be sitting)
+// never gets exposed. Only the score, question numbers, and answers do.
+function AnswerListReview({ attempt, type, onExit }) {
+  if (!attempt) return null;
+  const breakdown = (attempt.detail_json || {}).breakdown || [];
+  const partLabel = type === 'reading' ? 'Passage' : 'Part';
+
+  const grouped = {};
+  breakdown.forEach(row => {
+    const key = row.part ?? 0;
+    (grouped[key] = grouped[key] || []).push(row);
+  });
+  const partKeys = Object.keys(grouped).map(Number).sort((a, b) => a - b);
+
+  return (
+    <div className="main-content" style={{ maxWidth: 760, margin: '0 auto' }}>
+      <div className="topbar-row">
+        <div className="welcome-title">{type[0].toUpperCase() + type.slice(1)} review</div>
+        <button className="btn secondary" onClick={onExit}>Exit</button>
+      </div>
+      <div className="card" style={{ marginBottom: 16 }}>
+        <h3>Score</h3>
+        <p>
+          {attempt.score_raw != null ? `${attempt.score_raw}/${attempt.score_total} correct` : '—'}
+          {attempt.band_final != null ? ` · Band ${formatBand(attempt.band_final)}` : ''}
+        </p>
+      </div>
+      {breakdown.length === 0 ? (
+        <div className="card"><p style={{ color: 'var(--text-muted)' }}>No answer detail available for this attempt.</p></div>
+      ) : partKeys.map(p => (
+        <div className="card" key={p} style={{ marginBottom: 16 }}>
+          {p > 0 && <h3>{partLabel} {p}</h3>}
+          <table className="simple-table">
+            <thead><tr><th>Q</th><th>Your answer</th><th>Correct answer</th><th></th></tr></thead>
+            <tbody>
+              {grouped[p].slice().sort((a, b) => a.q - b.q).map(row => (
+                <tr key={row.q}>
+                  <td>{row.q}</td>
+                  <td>{row.answer || '—'}</td>
+                  <td>{row.correctAnswer ?? '—'}</td>
+                  <td>{row.correct
+                    ? <CheckCircle2 size={16} strokeWidth={2} color="var(--ok)" />
+                    : <XCircle size={16} strokeWidth={2} color="var(--bad)" />}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ))}
+    </div>
+  );
+}
