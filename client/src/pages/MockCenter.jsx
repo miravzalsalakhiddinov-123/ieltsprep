@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { BookOpen, Headphones, PenLine, Mic, PlayCircle, CheckCircle2, Clock3, FileStack, Eye, AlertTriangle, Loader2 } from 'lucide-react';
+import { BookOpen, Headphones, PenLine, Mic, PlayCircle, CheckCircle2, FileStack, Eye, AlertTriangle, Loader2, ArrowLeft, CalendarDays, ChevronRight } from 'lucide-react';
 import { api } from '../api/client';
 
 const SECTION_ORDER = ['listening', 'reading', 'writing'];
@@ -22,6 +22,7 @@ export default function MockCenter() {
   const [attemptsByTest, setAttemptsByTest] = useState({});
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [selectedId, setSelectedId] = useState(null);
   const navigate = useNavigate();
 
   function refresh() {
@@ -67,14 +68,21 @@ export default function MockCenter() {
     );
   }
 
-  function startFullMock(mock) {
-    const queue = orderedTests(mock).map(t => ({ id: t.id, type: t.type, title: t.title }));
+  // Start only the chosen sections that haven't been taken yet, in exam order.
+  function startMock(mock, chosenIds) {
+    const queue = orderedTests(mock)
+      .filter(t => chosenIds.includes(t.id) && !attemptsByTest[t.id])
+      .map(t => ({ id: t.id, type: t.type, title: t.title }));
     if (!queue.length) return;
-    // Store the FULL queue, current section included as the head. TestRunner
-    // always just drops the head to move on — no guesswork about "which one
-    // is current", so a section can never accidentally be skipped.
+    // TestRunner drops the head of this queue after each section.
     try { sessionStorage.setItem(`mockQueue_${mock.id}`, JSON.stringify(queue)); } catch {}
     navigate(`/practice/${queue[0].type}/${queue[0].id}?mock=${mock.id}&seq=1`);
+  }
+
+  const selected = mocks.find(m => m.id === selectedId);
+  if (selected) {
+    return <MockSetup mock={selected} attemptsByTest={attemptsByTest} onBack={() => setSelectedId(null)} onStart={startMock}
+      onResults={() => navigate(`/mock/results/${selected.id}`)} onSpeaking={() => navigate('/speaking-writing?tab=speaking')} />;
   }
 
   return (
@@ -82,7 +90,7 @@ export default function MockCenter() {
       <div className="section-head">
         <div>
           <div className="section-head-title">Full Mock Tests</div>
-          <div className="section-head-sub">Sit a complete test under real exam conditions — listening, reading, and writing back to back, scores revealed at the end.</div>
+          <div className="section-head-sub">Choose a mock, pick the sections you want to sit, then start. Scores are revealed once your teacher has reviewed them.</div>
         </div>
       </div>
 
@@ -96,92 +104,119 @@ export default function MockCenter() {
         </div>
       )}
 
-      {mocks.map(mock => {
-        const sections = orderedTests(mock);
-        const doneCount = sections.filter(t => !!attemptsByTest[t.id]).length;
-        const pct = sections.length ? Math.round((doneCount / sections.length) * 100) : 0;
-        return (
-          <div className="card" key={mock.id} style={{ marginBottom: 16 }}>
-            <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 16, flexWrap: 'wrap', marginBottom: 6 }}>
-              <div>
-                <h3 style={{ margin: '0 0 4px', display: 'flex', alignItems: 'center', gap: 8 }}>
-                  <FileStack size={18} strokeWidth={2} color="var(--accent)" />{mock.title}
-                </h3>
-                <div style={{ fontSize: 12.5, color: 'var(--text-muted)' }}>
-                  {sections.length} section{sections.length === 1 ? '' : 's'} · {doneCount} of {sections.length} completed
-                </div>
+      <div className="mock-grid">
+        {mocks.map(mock => {
+          const sections = orderedTests(mock);
+          const doneCount = sections.filter(t => !!attemptsByTest[t.id]).length;
+          const pct = sections.length ? Math.round((doneCount / sections.length) * 100) : 0;
+          const finished = sections.length > 0 && doneCount === sections.length;
+          return (
+            <button type="button" className="mock-card" key={mock.id} onClick={() => setSelectedId(mock.id)} disabled={!sections.length}>
+              <div className="mock-card-date">
+                <span className="mock-card-day">{new Date(mock.created_at).getDate()}</span>
+                <span className="mock-card-month">{new Date(mock.created_at).toLocaleDateString(undefined, { month: 'short' })}</span>
               </div>
-              {mock.tests.length > 0 && (
-                doneCount === sections.length ? (
-                  <button className="pill-btn secondary" style={{ display: 'flex', alignItems: 'center', gap: 6 }} onClick={() => navigate(`/mock/results/${mock.id}`)}>
-                    <Eye size={15} strokeWidth={2} /> View Results
-                  </button>
-                ) : (
-                  <button className="pill-btn" style={{ display: 'flex', alignItems: 'center', gap: 6 }} onClick={() => startFullMock(mock)}>
-                    <PlayCircle size={15} strokeWidth={2} /> Start Full Mock
-                  </button>
-                )
-              )}
-            </div>
-
-            <div className="vocab-progress-bar" style={{ marginBottom: 16 }}>
-              <div className="vocab-progress-fill" style={{ width: `${pct}%` }} />
-            </div>
-
-            <div className="test-list">
-              {sections.map(t => {
-                const attempt = attemptsByTest[t.id];
-                const pending = attempt && attempt.status === 'pending_review';
-                // Mock sections are one-shot: once there's any attempt at all,
-                // this item is done — no retake, and no click-through to the
-                // per-test Analyze view either (that's blocked server-side too;
-                // mock results only ever show on the Mock Results page).
-                const locked = !!attempt;
-                const meta = SECTION_META[t.type] || SECTION_META.reading;
-                const Icon = meta.icon;
-                return (
-                  <div
-                    className={`test-item${locked ? ' test-item-locked' : ''}`}
-                    key={t.id}
-                    style={{ ...(locked ? { cursor: 'default' } : {}), borderLeftColor: locked ? undefined : meta.color }}
-                    onClick={() => {
-                      if (!attempt) navigate(`/practice/${t.type}/${t.id}?mock=${mock.id}`);
-                      // already attempted: nothing to do — not clickable
-                    }}
-                  >
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-                      <div className="hub-card-icon" style={{ '--card-accent': meta.color, width: 36, height: 36, borderRadius: 10, margin: 0 }}>
-                        <Icon size={16} strokeWidth={2} color={meta.color} />
-                      </div>
-                      <div>
-                        <div style={{ fontWeight: 700, fontSize: 14 }}>{t.type[0].toUpperCase() + t.type.slice(1)}</div>
-                        <div style={{ fontSize: 12, color: 'var(--text-muted)' }}>{t.title}</div>
-                      </div>
-                    </div>
-                    {pending
-                      ? <span className="badge pending">Submitted · Awaiting review</span>
-                      : attempt
-                        ? <span className="badge reviewed"><CheckCircle2 size={11} strokeWidth={2.5} style={{ verticalAlign: -1.5, marginRight: 3 }} />Completed</span>
-                        : <span className="pill-btn secondary">Start</span>}
-                  </div>
-                );
-              })}
-              <div className="test-item test-item-locked">
-                <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-                  <div className="hub-card-icon" style={{ '--card-accent': SECTION_META.speaking.color, width: 36, height: 36, borderRadius: 10, margin: 0 }}>
-                    <Mic size={16} strokeWidth={2} color={SECTION_META.speaking.color} />
-                  </div>
-                  <div>
-                    <div style={{ fontWeight: 700, fontSize: 14 }}>Speaking</div>
-                    <div style={{ fontSize: 12, color: 'var(--text-muted)' }}>Scored by your teacher after a live session</div>
-                  </div>
+              <div className="mock-card-body">
+                <div className="mock-card-title">{mock.title}</div>
+                <div className="mock-card-sections">
+                  {sections.map(t => {
+                    const meta = SECTION_META[t.type] || SECTION_META.reading;
+                    const Icon = meta.icon;
+                    return <span key={t.id} className={`mock-chip${attemptsByTest[t.id] ? ' done' : ''}`} title={t.type}><Icon size={12} strokeWidth={2.2} />{t.type[0].toUpperCase() + t.type.slice(1)}{attemptsByTest[t.id] && <CheckCircle2 size={11} strokeWidth={2.6} />}</span>;
+                  })}
+                  {!sections.length && <span className="mock-card-empty">No sections yet</span>}
                 </div>
-                <span className="badge pending"><Clock3 size={11} strokeWidth={2.5} style={{ verticalAlign: -1.5, marginRight: 3 }} />Manual</span>
+                <div className="vocab-progress-bar" style={{ height: 5 }}><div className="vocab-progress-fill" style={{ width: `${pct}%` }} /></div>
               </div>
-            </div>
+              <span className={`mock-card-cta${finished ? ' done' : ''}`}>
+                {finished ? <><Eye size={14} strokeWidth={2.2} /> Results</> : doneCount ? 'Continue' : 'Choose'}
+                <ChevronRight size={16} strokeWidth={2.2} />
+              </span>
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+function MockSetup({ mock, attemptsByTest, onBack, onStart, onResults, onSpeaking }) {
+  const sections = orderedTests(mock);
+  const available = sections.filter(t => !attemptsByTest[t.id]);
+  const [chosen, setChosen] = useState(() => available.map(t => t.id));
+  const toggle = id => setChosen(c => (c.includes(id) ? c.filter(x => x !== id) : [...c, id]));
+  const picked = available.filter(t => chosen.includes(t.id));
+  const totalMin = picked.reduce((a, t) => a + (Number(t.duration_minutes) || 0), 0);
+  const allDone = available.length === 0;
+
+  return (
+    <div style={{ maxWidth: 760 }}>
+      <button type="button" className="back-link" onClick={onBack}><ArrowLeft size={14} strokeWidth={2.2} /> All mocks</button>
+      <div className="section-head">
+        <div>
+          <div className="section-head-title">{mock.title}</div>
+          <div className="section-head-sub icon-text"><CalendarDays size={14} strokeWidth={2.2} /> {new Date(mock.created_at).toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</div>
+        </div>
+        {sections.some(t => attemptsByTest[t.id]) && (
+          <button className="btn secondary" onClick={onResults}><Eye size={14} strokeWidth={2.2} /> Results</button>
+        )}
+      </div>
+
+      <div className="card">
+        <h3>{allDone ? 'All sections done' : 'Which sections do you want to sit?'}</h3>
+        {!allDone && <p className="card-sub">They run back to back in exam order. Each section can only be taken once.</p>}
+        <div className="mock-setup-list">
+          {sections.map(t => {
+            const meta = SECTION_META[t.type] || SECTION_META.reading;
+            const Icon = meta.icon;
+            const attempt = attemptsByTest[t.id];
+            const on = !attempt && chosen.includes(t.id);
+            return (
+              <label key={t.id} className={`mock-setup-item${attempt ? ' done' : ''}${on ? ' on' : ''}`} style={{ '--card-accent': meta.color }}>
+                <input type="checkbox" checked={on} disabled={!!attempt} onChange={() => toggle(t.id)} />
+                <span className="mock-setup-icon"><Icon size={17} strokeWidth={2} /></span>
+                <span className="mock-setup-main">
+                  <span className="mock-setup-title">{t.type[0].toUpperCase() + t.type.slice(1)}</span>
+                  <span className="mock-setup-sub">{t.title}{t.duration_minutes ? ` · ${t.duration_minutes} min` : ''}</span>
+                </span>
+                {attempt
+                  ? (attempt.status === 'pending_review'
+                    ? <span className="badge pending">Submitted · in review</span>
+                    : <span className="badge reviewed"><CheckCircle2 size={11} strokeWidth={2.5} /> Done</span>)
+                  : null}
+              </label>
+            );
+          })}
+          <div className="mock-setup-item done">
+            <span style={{ width: 15 }} />
+            <span className="mock-setup-icon" style={{ '--card-accent': SECTION_META.speaking.color }}><Mic size={17} strokeWidth={2} /></span>
+            <span className="mock-setup-main">
+              <span className="mock-setup-title">Speaking</span>
+              <span className="mock-setup-sub">Live session with your teacher</span>
+            </span>
+            <button type="button" className="btn secondary sm" onClick={onSpeaking}>Book a session</button>
           </div>
-        );
-      })}
+        </div>
+
+        {!allDone && (
+          <div className="mock-setup-foot">
+            <div className="mock-setup-summary">
+              {picked.length
+                ? <><strong>{picked.map(t => t.type[0].toUpperCase() + t.type.slice(1)).join(' → ')}</strong>{totalMin ? <span> · about {totalMin} min</span> : null}</>
+                : <span>Pick at least one section.</span>}
+            </div>
+            <button className="btn" disabled={!picked.length} onClick={() => onStart(mock, picked.map(t => t.id))}>
+              <PlayCircle size={15} strokeWidth={2.2} /> Start {picked.length === available.length && picked.length > 1 ? 'full mock' : picked.length === 1 ? picked[0].type : `${picked.length} sections`}
+            </button>
+          </div>
+        )}
+      </div>
+      {!allDone && (
+        <div className="card notice-card" style={{ marginTop: 14 }}>
+          <AlertTriangle size={16} strokeWidth={2} className="notice-card-icon" style={{ color: 'var(--warn)' }} />
+          <div>Once you start, stay in this window: switching tabs submits the section automatically, just like the real exam.</div>
+        </div>
+      )}
     </div>
   );
 }

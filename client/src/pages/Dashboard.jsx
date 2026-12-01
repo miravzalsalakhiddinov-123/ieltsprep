@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { AreaChart, Area, YAxis, Tooltip, ResponsiveContainer } from 'recharts';
-import { Bell, Trophy, Flame, Target, CheckCircle2, BookOpen, ArrowUpRight, X, Timer } from 'lucide-react';
+import { Bell, Flame, Target, CheckCircle2, BookOpen, ArrowUpRight, Timer } from 'lucide-react';
 import { fmtDuration } from '../context/StudyTimerContext';
 import { useAuth } from '../context/AuthContext';
 import { api } from '../api/client';
@@ -17,10 +17,8 @@ export default function Dashboard() {
   const [progress, setProgress] = useState(null);
   const [latest, setLatest] = useState(null);
   const [inbox, setInbox] = useState([]);
-  const [motivation, setMotivation] = useState(null);
+  const [motivation, setMotivation] = useState(undefined); // undefined = loading
   const [trend, setTrend] = useState([]);
-  const [leaderboard, setLeaderboard] = useState(null);
-  const [leaderboardOpen, setLeaderboardOpen] = useState(false);
   const [unreadCount, setUnreadCount] = useState(0);
   const [notifOpen, setNotifOpen] = useState(false);
   const [studyWeek, setStudyWeek] = useState(null);
@@ -30,8 +28,7 @@ export default function Dashboard() {
     api.progress().then(setProgress);
     api.latestResults().then(setLatest);
     api.inbox().then(rows => setInbox(rows.slice(0, 12)));
-    api.latestMotivation().then(setMotivation);
-    api.leaderboard().then(setLeaderboard);
+    api.latestMotivation().then(m => setMotivation(m || null)).catch(() => setMotivation(null));
     api.unreadCount().then(r => setUnreadCount(r?.count ?? 0));
     api.studySummary().then(sm => setStudyWeek(sm?.totals?.this_week ?? 0)).catch(() => {});
     loadTrend();
@@ -130,7 +127,7 @@ export default function Dashboard() {
               </div>
             )}
           </div>
-          <div className="user-chip">
+          <div className="user-chip" role="link" tabIndex={0} title="Account" onClick={() => navigate('/account')} onKeyDown={e => e.key === 'Enter' && navigate('/account')}>
             <span className="user-chip-name">{user?.name}</span>
             <div className="avatar-circle">{initial}</div>
           </div>
@@ -140,18 +137,15 @@ export default function Dashboard() {
       {/* ---- "What should I study next?" — surfaces the weakest scored skill ---- */}
       {focusSection && (
         <div className="card focus-card">
-          <div className="hub-card-icon" style={{ '--card-accent': SECTION_COLORS[focusSection.s], width: 44, height: 44, borderRadius: 14, margin: 0, flexShrink: 0 }}>
-            <Target size={20} strokeWidth={2} color={SECTION_COLORS[focusSection.s]} />
+          <div className="hub-card-icon" style={{ '--card-accent': SECTION_COLORS[focusSection.s], width: 36, height: 36, borderRadius: 10, margin: 0, flexShrink: 0 }}>
+            <Target size={17} strokeWidth={2} color={SECTION_COLORS[focusSection.s]} />
           </div>
           <div style={{ flex: 1, minWidth: 200 }}>
             <div className="focus-card-title">
-              Focus next: {focusSection.s[0].toUpperCase() + focusSection.s.slice(1)}
-            </div>
-            <div className="focus-card-sub">
-              Band {formatBand(focusSection.band)} — your lowest. A little practice here moves your overall band the most.
+              Focus on {focusSection.s[0].toUpperCase() + focusSection.s.slice(1)}
             </div>
           </div>
-          <button className="pill-btn" onClick={() => navigate(`/practice?skill=${focusSection.s}`)}>Practice {focusSection.s[0].toUpperCase() + focusSection.s.slice(1)}</button>
+          <button className="pill-btn sm" onClick={() => navigate(`/practice?skill=${focusSection.s}`)}>Practise now</button>
         </div>
       )}
 
@@ -230,56 +224,12 @@ export default function Dashboard() {
 
         <div className="card motivation-square motivation-bento">
           <div className="motivation-square-icon"><Flame size={22} strokeWidth={2} /></div>
-          <div className="motivation-square-text motivation-square-text-lg">
-            {motivation ? motivation.message : 'Keep going — every practice test brings you closer to your target band.'}
+          <div className={`motivation-square-text motivation-square-text-lg${motivation === undefined ? ' loading' : ''}`}>
+            {motivation === undefined ? '\u00a0' : motivation?.message || 'Keep going — every practice test brings you closer to your target band.'}
           </div>
         </div>
       </div>
 
-      {/* ---- Top students: small teaser box, click to see the full leaderboard ---- */}
-      <div className="card leaderboard-teaser" onClick={() => setLeaderboardOpen(true)}>
-        <div className="leaderboard-teaser-icon"><Trophy size={18} strokeWidth={2} color="var(--warn)" /></div>
-        <div style={{ flex: 1, minWidth: 0 }}>
-          <div className="leaderboard-teaser-title">Top Students</div>
-          <div className="leaderboard-teaser-sub">
-            {leaderboard?.reading?.[0] ? `${leaderboard.reading[0].name} leads Reading` : 'See who\u2019s leading'}
-          </div>
-        </div>
-        <button className="btn secondary sm">View</button>
-      </div>
-
-      {leaderboardOpen && (
-        <div className="modal-overlay" onClick={() => setLeaderboardOpen(false)}>
-          <div className="modal-panel" onClick={e => e.stopPropagation()}>
-            <div className="modal-panel-head">
-              <h3 style={{ display: 'flex', alignItems: 'center', gap: 8, margin: 0 }}><Trophy size={18} strokeWidth={2} color="var(--warn)" /> Top Students</h3>
-              <button className="icon-circle" onClick={() => setLeaderboardOpen(false)} aria-label="Close"><X size={16} strokeWidth={2} /></button>
-            </div>
-            <p style={{ fontSize: 13, color: 'var(--text-muted)', marginTop: -4, marginBottom: 14 }}>Best correct-answer count, per section.</p>
-            <div className="leaderboard-row">
-              {['reading', 'listening'].map(s => {
-                const rows = leaderboard?.[s] || [];
-                return (
-                  <div className="leaderboard-col" key={s}>
-                    <div className="leaderboard-col-title">{s[0].toUpperCase() + s.slice(1)}</div>
-                    {rows.length === 0 && <div className="leaderboard-empty">No results yet.</div>}
-                    {rows.map((row, i) => (
-                      <div className="leaderboard-card" key={i}>
-                        <div className="leaderboard-rank">{i + 1}</div>
-                        <div className="leaderboard-avatar">{row.name.trim().charAt(0).toUpperCase()}</div>
-                        <div>
-                          <div className="leaderboard-name">{row.name}</div>
-                          <div className="leaderboard-sub">{row.score_raw}/{row.score_total} correct</div>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 }

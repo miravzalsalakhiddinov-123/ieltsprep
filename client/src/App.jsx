@@ -41,6 +41,12 @@ import AdminStudio from './pages/admin/AdminStudio';
 import AdminSpeaking from './pages/admin/AdminSpeaking';
 import AdminStudy from './pages/admin/AdminStudy';
 import { StudyTimerProvider } from './context/StudyTimerContext';
+import Account from './pages/Account';
+import Courses from './pages/Courses';
+import CourseHome from './pages/CourseHome';
+import CourseLesson from './pages/CourseLesson';
+import AdminCourses from './pages/admin/AdminCourses';
+import AdminCourse from './pages/admin/AdminCourse';
 
 // 'full' (default, single combined deploy) | 'admin' | 'student' — set via the
 // VITE_APP_MODE build-time env var when deploying admin and student panels as
@@ -86,9 +92,13 @@ export default function App() {
           <Route path="analytics" element={<Analytics />} />
           <Route path="speaking-writing" element={<SpeakingWriting />} />
           <Route path="study" element={<StudyTimer />} />
+          <Route path="account" element={<Account />} />
           <Route path="practice" element={<Practice />} />
           <Route path="about" element={<About />} />
           <Route path="blog" element={<Blog />} />
+          <Route path="courses" element={<Courses />} />
+          <Route path="courses/:slug" element={<CourseHome />} />
+          <Route path="courses/:slug/lessons/:lessonId" element={<CourseLesson />} />
           <Route path="lessons" element={<LessonsHub />} />
           <Route path="lessons/view/:id" element={<LessonView />} />
           <Route path="lessons/:section" element={<Lessons />} />
@@ -116,6 +126,11 @@ export default function App() {
           <Route path="studio/:attemptId" element={<AdminStudio />} />
           <Route path="speaking" element={<AdminSpeaking />} />
           <Route path="study" element={<AdminStudy />} />
+          <Route path="account" element={<Account />} />
+          <Route path="courses" element={<AdminCourses />} />
+          <Route path="courses/:courseId" element={<AdminCourse />} />
+          <Route path="courses/preview/:slug" element={<CourseHome base="/admin/courses/preview" backTo="/admin/courses" backLabel="Course management" />} />
+          <Route path="courses/preview/:slug/lessons/:lessonId" element={<CourseLesson base="/admin/courses/preview" />} />
           <Route path="messages" element={<AdminMessages />} />
           <Route path="motivation" element={<OwnerOnly><AdminMotivation /></OwnerOnly>} />
           <Route path="blog" element={<OwnerOnly><AdminBlog /></OwnerOnly>} />

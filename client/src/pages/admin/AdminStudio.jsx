@@ -39,7 +39,7 @@ function StudioList() {
             {(rows || []).map(r => (
               <tr key={r.attempt_id} className="clickable-row" onClick={() => navigate(`/admin/studio/${r.attempt_id}`)}>
                 <td style={{ fontWeight: 600 }}>{r.student_name}</td>
-                <td>{r.test_title || '—'}{r.mock_id ? <span className="badge neutral" style={{ marginLeft: 6 }}>Mock</span> : null}</td>
+                <td>{r.test_title || '—'}{r.mock_id ? <span className="badge neutral" style={{ marginLeft: 6 }}>Mock</span> : null}{r.course_title ? <span className="badge accent" style={{ marginLeft: 6 }}>Course · {r.course_title}</span> : null}</td>
                 <td style={{ whiteSpace: 'nowrap', color: 'var(--text-muted)' }}>{[r.task1_words != null && `T1 ${r.task1_words}`, r.task2_words != null && `T2 ${r.task2_words}`].filter(Boolean).join(' · ') || '—'}</td>
                 <td style={{ whiteSpace: 'nowrap', color: 'var(--text-muted)' }}>{fmtDate(r.finished_at)}</td>
                 <td>
@@ -261,7 +261,17 @@ function StudioEditor({ attemptId }) {
       <div className="topbar-row">
         <div>
           <div className="welcome-title">{data.student_name}</div>
-          <div className="welcome-sub">{data.test_title || 'Writing'} · submitted {fmtDate(data.finished_at)}{data.band_estimate != null ? ` · auto-estimate ${fmtBand(data.band_estimate)}` : ''}</div>
+          <div className="welcome-sub">{data.course ? `${data.course.title} · ` : ''}{data.test_title || 'Writing'} · submitted {fmtDate(data.finished_at)}{data.band_estimate != null ? ` · auto-estimate ${fmtBand(data.band_estimate)}` : ''}</div>
+          {data.versions?.length > 1 && (
+            <div className="studio-versions">
+              {data.versions.map(v => (
+                <button key={v.id} type="button" className={`cadm-pill ${v.id === data.attempt_id ? 'on' : 'off'}`}
+                  onClick={() => { if (v.id !== data.attempt_id && (!dirty || confirm('Leave without saving?'))) navigate(`/admin/studio/${v.id}`); }}>
+                  v{v.version}{v.overall_band != null ? ` · ${fmtBand(v.overall_band)}` : ''}
+                </button>
+              ))}
+            </div>
+          )}
         </div>
         <div className="studio-status">
           {status === 'published' ? <span className="badge reviewed"><CheckCircle2 size={11} strokeWidth={2.4} /> Published</span>
@@ -272,7 +282,7 @@ function StudioEditor({ attemptId }) {
       </div>
 
       {taskKeys.length > 1 && (
-        <div className="seg-tabs" style={{ marginBottom: 14 }}>
+        <div className="seg-tabs halves" style={{ marginBottom: 14 }}>
           {taskKeys.map(k => (
             <button key={k} className={'seg-tab' + (task === k ? ' active' : '')} onClick={() => { setTask(k); setSel(null); setEditing(null); setActiveId(null); }}>
               {k === 'task1' ? 'Task 1' : 'Task 2'} <span className="seg-tab-band">{fmtBand(bands[k])}</span>
@@ -293,6 +303,7 @@ function StudioEditor({ attemptId }) {
                 <>
                   <p style={{ whiteSpace: 'pre-wrap', margin: '10px 0 0', fontSize: 14 }}>{data.prompts[task]}</p>
                   {task === 'task1' && data.has_task1_image && data.test_id && <img className="writing-task-image" src={`/api/tests/${data.test_id}/task1-image`} alt="Task 1 visual" />}
+                  {(data.prompt_images || []).map(src => <img key={src} className="writing-task-image" src={src} alt="Task visual" />)}
                 </>
               )}
             </div>

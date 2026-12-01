@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import {
   Users, ClipboardList, GraduationCap, BookMarked, FileCheck2,
-  BarChart3, PenSquare, MessageSquare, Zap, Sun, Moon, LogOut, Newspaper, Share2, Menu, X, ClipboardCheck, Mic, Timer
+  BarChart3, PenSquare, MessageSquare, Zap, Sun, Moon, LogOut, Newspaper, Share2, Menu, X, ClipboardCheck, Mic, Timer, UserRound, Library
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
@@ -11,6 +11,7 @@ const NAV_GROUPS = [
   {
     label: 'Content',
     items: [
+      { to: '/admin/courses', label: 'Courses', icon: Library },
       { ownerOnly: true, to: '/admin/tests', label: 'Tests', icon: ClipboardList },
       { ownerOnly: true, to: '/admin/lessons', label: 'Lessons', icon: GraduationCap },
       { ownerOnly: true, to: '/admin/vocabulary', label: 'Vocabulary', icon: BookMarked },
@@ -81,6 +82,7 @@ export default function AdminLayout() {
           ))}
         </nav>
         <div className="bottom-actions">
+          <NavLink to="/admin/account" className="btn secondary"><UserRound size={15} strokeWidth={2} /> Account</NavLink>
           <button className="btn secondary" onClick={toggle}>
             {dark ? <Sun size={15} strokeWidth={2} /> : <Moon size={15} strokeWidth={2} />} {dark ? 'Light mode' : 'Dark mode'}
           </button>

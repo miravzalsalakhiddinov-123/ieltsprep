@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
-import { Sun, Moon, LogOut, LayoutDashboard, BarChart3, ClipboardList, GraduationCap, FileCheck2, BookMarked, Info, Menu, X, MessagesSquare, Timer } from 'lucide-react';
+import { Sun, Moon, LogOut, LayoutDashboard, BarChart3, ClipboardList, GraduationCap, FileCheck2, BookMarked, Info, Menu, X, MessagesSquare, Timer, UserRound, Library } from 'lucide-react';
 import { useStudyTimer, fmtClock, MODES } from '../context/StudyTimerContext';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
@@ -20,6 +20,7 @@ const NAV_GROUPS = [
     label: 'Learning',
     items: [
       // Lessons and the blog live together under Learn.
+      { to: '/courses', label: 'Courses', icon: Library },
       { to: '/lessons', label: 'Learn', icon: GraduationCap, alsoActive: ['/blog'] },
       { to: '/vocabulary', label: 'Vocabulary', icon: BookMarked },
       { to: '/analytics', label: 'Analytics', icon: BarChart3 }
@@ -99,6 +100,7 @@ export default function StudentLayout() {
         </nav>
         <div className="bottom-actions">
           <TimerPill />
+          <NavLink to="/account" className="btn secondary"><UserRound size={15} strokeWidth={2} /> Account</NavLink>
           <button className="btn secondary" onClick={toggle}>
             {dark ? <Sun size={15} strokeWidth={2} /> : <Moon size={15} strokeWidth={2} />} {dark ? 'Light mode' : 'Dark mode'}
           </button>

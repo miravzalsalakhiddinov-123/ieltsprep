@@ -8,6 +8,7 @@ import {
 import { api } from '../api/client';
 import CorrectedText, { AnnotationList } from '../components/CorrectedText';
 import CriteriaScores from '../components/CriteriaScores';
+import VoicePlayer from '../components/VoicePlayer';
 import { WRITING_CRITERIA, SPEAKING_CRITERIA, fmtBand } from '../utils/criteria';
 
 const fmtDate = d => new Date(d).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
@@ -19,7 +20,8 @@ function writingItems(criteria, task) {
 
 // ======================= Writing =======================
 
-function WritingDetail({ attemptId, onBack }) {
+function WritingDetail({ attemptId, onBack, onOpen }) {
+  const navigate = useNavigate();
   const [data, setData] = useState(null);
   const [error, setError] = useState(null);
   const [task, setTask] = useState(null);
@@ -47,7 +49,17 @@ function WritingDetail({ attemptId, onBack }) {
       <div className="section-head">
         <div>
           <div className="section-head-title">{data.test_title || 'Writing'}</div>
-          <div className="section-head-sub">Submitted {fmtDate(data.finished_at)}{r ? ` · corrected ${fmtDate(r.published_at)}` : ''}</div>
+          <div className="section-head-sub">{data.course ? `${data.course.title} · ` : ''}Submitted {fmtDate(data.finished_at)}{r ? ` · corrected ${fmtDate(r.published_at)}` : ''}</div>
+          {(data.course || data.versions?.length > 1) && (
+            <div className="studio-versions">
+              {data.course && <button type="button" className="btn secondary sm" onClick={() => navigate(`/courses/${data.course.slug}/lessons/${data.course.lesson_id}?exercise=${data.course.exercise_id}`)}>Open in the course</button>}
+              {data.versions?.length > 1 && data.versions.map(v => (
+                <button key={v.id} type="button" className={`cadm-pill ${v.id === data.attempt_id ? 'on' : 'off'}`} onClick={() => onOpen?.(v.id)}>
+                  v{v.version}{v.overall_band != null ? ` · ${fmtBand(v.overall_band)}` : ''}
+                </button>
+              ))}
+            </div>
+          )}
         </div>
         {r && (
           <div className="band-badge-lg">
@@ -65,9 +77,8 @@ function WritingDetail({ attemptId, onBack }) {
       )}
 
       {r?.has_audio && (
-        <div className="card voice-card" style={{ marginBottom: 16 }}>
-          <div className="voice-card-head"><Volume2 size={16} strokeWidth={2.2} /> Voice feedback from your teacher</div>
-          <audio controls preload="none" src={`/api/writing/reviews/${data.attempt_id}/audio`} />
+        <div className="card" style={{ marginBottom: 16 }}>
+          <VoicePlayer src={`/api/writing/reviews/${data.attempt_id}/audio`} label="Voice feedback from your teacher" />
         </div>
       )}
 
@@ -79,7 +90,7 @@ function WritingDetail({ attemptId, onBack }) {
       )}
 
       {tasks.length > 1 && (
-        <div className="seg-tabs" style={{ marginBottom: 14 }}>
+        <div className="seg-tabs halves" style={{ marginBottom: 14 }}>
           {tasks.map(t => (
             <button key={t} className={'seg-tab' + (task === t ? ' active' : '')} onClick={() => { setTask(t); setActive(null); }}>
               {t === 'task1' ? 'Task 1' : 'Task 2'}
@@ -108,6 +119,7 @@ function WritingDetail({ attemptId, onBack }) {
               {task === 'task1' && data.has_task1_image && data.test_id && (
                 <img className="writing-task-image" src={`/api/tests/${data.test_id}/task1-image`} alt="Task 1 visual" />
               )}
+              {(data.prompt_images || []).map(src => <img key={src} className="writing-task-image" src={src} alt="Task visual" />)}
             </>
           )}
         </div>
@@ -143,7 +155,7 @@ function WritingTab({ attemptParam, setAttempt }) {
   const navigate = useNavigate();
   useEffect(() => { api.myWriting().then(setRows).catch(() => setRows([])); }, []);
 
-  if (attemptParam) return <WritingDetail attemptId={attemptParam} onBack={() => setAttempt(null)} />;
+  if (attemptParam) return <WritingDetail key={attemptParam} attemptId={attemptParam} onBack={() => setAttempt(null)} onOpen={id => setAttempt(id)} />;
 
   const corrected = (rows || []).filter(r => r.has_review);
   const latest = corrected[0];
@@ -155,7 +167,7 @@ function WritingTab({ attemptParam, setAttempt }) {
           <div className="sw-summary-main">
             <div className="sw-summary-label">Latest writing band</div>
             <div className="sw-summary-band">{fmtBand(latest.overall_band)}</div>
-            <div className="sw-summary-sub">{latest.test_title || 'Writing'} · {fmtDate(latest.finished_at)}</div>
+            <div className="sw-summary-sub">{latest.course_title ? `${latest.course_title} · ` : ''}{latest.test_title || 'Writing'} · {fmtDate(latest.finished_at)}</div>
           </div>
           <div className="sw-summary-crit">
             {latest.criteria?.task2 && <div><div className="sw-crit-title">Task 2</div><CriteriaScores compact items={writingItems(latest.criteria.task2, 'task2')} overall={latest.task2_band} overallLabel="Band" /></div>}
@@ -182,7 +194,7 @@ function WritingTab({ attemptParam, setAttempt }) {
           <button type="button" className="sw-item" key={r.attempt_id} onClick={() => setAttempt(r.attempt_id)}>
             <span className={`sw-item-icon${r.has_review ? ' ok' : ''}`}>{r.has_review ? <CheckCircle2 size={18} strokeWidth={2} /> : <Hourglass size={18} strokeWidth={2} />}</span>
             <span className="sw-item-main">
-              <span className="sw-item-title">{r.test_title || 'Writing'}</span>
+              <span className="sw-item-title">{r.test_title || 'Writing'}{r.course_title && <span className="badge accent" style={{ marginLeft: 8, verticalAlign: 1 }}>Course</span>}</span>
               <span className="sw-item-sub">
                 {fmtDate(r.finished_at)}
                 {r.task1_words != null && ` · Task 1: ${r.task1_words} words`}
@@ -374,10 +386,7 @@ function SpeakingTab() {
                   <CriteriaScores items={SPEAKING_CRITERIA.map(c => ({ short: c.short, label: c.label, value: f[c.key] }))} overall={f.overall} />
                   <div className="crit-legend">{SPEAKING_CRITERIA.map(c => <span key={c.key}><b>{c.short}</b> {c.label}</span>)}</div>
                   {f.has_audio && (
-                    <div className="voice-card-inline">
-                      <div className="voice-card-head"><Volume2 size={15} strokeWidth={2.2} /> Voice feedback</div>
-                      <audio controls preload="none" src={`/api/speaking/feedback/${f.id}/audio`} />
-                    </div>
+                    <div style={{ marginTop: 14 }}><VoicePlayer src={`/api/speaking/feedback/${f.id}/audio`} /></div>
                   )}
                   {f.comments && <p className="fb-comments">{f.comments}</p>}
                 </div>

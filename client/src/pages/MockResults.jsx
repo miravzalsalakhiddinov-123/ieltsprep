@@ -107,9 +107,9 @@ export default function MockResults() {
           </div>
           <h2 style={{ marginBottom: 6 }}>Thank you!</h2>
           <p style={{ color: 'var(--text-muted)', marginBottom: 22 }}>
-            You've submitted every section of <strong>{mock?.title || 'this mock'}</strong>.
-            Your teacher will review your Listening, Reading, and Writing answers and release your
-            results together — you'll get a notification in your Inbox for each one as soon as it's approved.
+            Your answers for <strong>{mock?.title || 'this mock'}</strong> are in.
+            Your teacher will review them and release your results — you'll get a notification in your
+            Inbox for each section as soon as it's approved.
           </p>
           <div className="stat-row" style={{ justifyContent: 'center', marginBottom: 22 }}>
             {SECTION_ORDER.filter(s => s !== 'speaking').map(s => (

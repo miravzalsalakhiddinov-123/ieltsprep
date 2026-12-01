@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { Layers, BookOpen, PenLine, HelpCircle, FolderOpen, X, Check, ArrowLeft, ArrowRight, Bookmark, Download, Maximize2 } from 'lucide-react';
 import { api } from '../api/client';
-import VocabFlashcard from '../components/VocabFlashcard';
+import FlashcardDeck from '../components/FlashcardDeck';
 import { downloadWeakWordsPdf } from '../utils/vocabPdf';
 import { getStoredVocabLang } from '../utils/vocabLang';
 
@@ -64,8 +64,6 @@ export default function VocabularyStudy() {
   const [translationLang, setTranslationLang] = useState(getStoredVocabLang);
 
   // flashcards: one at a time + know/still-learning tracking
-  const [cardIndex, setCardIndex] = useState(0);
-  const [cardFlipped, setCardFlipped] = useState(false);
   const [stillLearning, setStillLearning] = useState({}); // { [wordId]: true }
 
   // texts: shown one at a time
@@ -94,7 +92,7 @@ export default function VocabularyStudy() {
 
   useEffect(() => {
     setSet(null); setStage('flashcards'); setTranslationLang(getStoredVocabLang());
-    setCardIndex(0); setCardFlipped(false); setStillLearning({});
+    setStillLearning({});
     setTextIndex(0);
     setRecallIndex(0); setRecallInput(''); setRecallResults({}); setRecallDone(false);
     setQuizIndex(0); setQuizAnswers({}); setQuizDone(false); setQuizAttempt(0);
@@ -145,20 +143,6 @@ export default function VocabularyStudy() {
   function goToStage(next) {
     setStage(next);
     window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
-
-  // ---- Flashcards ----
-  function markStillLearning() {
-    const word = set.words[cardIndex];
-    setStillLearning(s => ({ ...s, [word.id]: true }));
-    if (cardIndex < set.words.length - 1) {
-      setCardIndex(i => i + 1);
-      setCardFlipped(false);
-    }
-  }
-  function stepCard(delta) {
-    setCardIndex(i => Math.max(0, Math.min(set.words.length - 1, i + delta)));
-    setCardFlipped(false);
   }
 
   // ---- Recall ----
@@ -228,37 +212,16 @@ export default function VocabularyStudy() {
         ))}
       </div>
 
-      {/* ---- STAGE: Flashcards, one at a time ---- */}
+      {/* ---- STAGE: Flashcards ---- */}
       {stage === 'flashcards' && (
-        <div>
-          {set.words.length === 0 ? (
-            <div style={{ color: 'var(--text-muted)' }}>No words added to this set yet — ask your teacher.</div>
-          ) : (
-            <div className="vocab-single-wrap">
-              <div className="vocab-progress-row">
-                <span>{cardIndex + 1} / {set.words.length}</span>
-                <div className="vocab-progress-bar"><div className="vocab-progress-fill" style={{ width: `${((cardIndex + 1) / set.words.length) * 100}%` }} /></div>
-                <span className="vocab-weak-pill icon-text" style={{ gap: 4 }}><X size={12} strokeWidth={2.6} /> Weak: {Object.values(stillLearning).filter(Boolean).length}</span>
-              </div>
-
-              <div className="vocab-flashcard-stage">
-                <VocabFlashcard
-                  english={set.words[cardIndex].english}
-                  translation={set.words[cardIndex][translationLang] || null}
-                  translationLabel={LANG_LABEL[translationLang]}
-                  flipped={cardFlipped}
-                  onFlip={() => setCardFlipped(f => !f)}
-                />
-              </div>
-
-              <div className="vocab-nav-row">
-                <button className="btn secondary" disabled={cardIndex === 0} onClick={() => stepCard(-1)}><ArrowLeft size={14} strokeWidth={2.2} /> Prev</button>
-                <button className="btn danger" onClick={markStillLearning}><X size={14} strokeWidth={2.4} /> Still learning</button>
-                <button className="btn secondary" disabled={cardIndex === set.words.length - 1} onClick={() => stepCard(1)}>Next <ArrowRight size={14} strokeWidth={2.2} /></button>
-              </div>
-            </div>
-          )}
-        </div>
+        <FlashcardDeck
+          words={set.words}
+          lang={translationLang}
+          langLabel={LANG_LABEL[translationLang]}
+          stillLearning={stillLearning}
+          setStillLearning={setStillLearning}
+          onNext={() => goToStage('texts')}
+        />
       )}
 
       {/* ---- STAGE: Reading, one text at a time ---- */}

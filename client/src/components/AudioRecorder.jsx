@@ -6,7 +6,9 @@ const MAX_SECONDS = 8 * 60;
 
 function pickMime() {
   if (typeof MediaRecorder === 'undefined') return null;
-  for (const t of ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg']) {
+  // AAC/MP4 first: it plays on every browser including iPhone Safari.
+  // WebM/Opus is the fallback (older Chrome/Firefox can only record that).
+  for (const t of ['audio/mp4;codecs=mp4a.40.2', 'audio/mp4', 'audio/webm;codecs=opus', 'audio/webm', 'audio/ogg']) {
     if (MediaRecorder.isTypeSupported?.(t)) return t;
   }
   return '';

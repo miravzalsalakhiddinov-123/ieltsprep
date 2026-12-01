@@ -22,7 +22,7 @@ export function StudyTiles({ totals }) {
         <div><div className="metric-tile-value">{fmtDuration(t.today)}</div><div className="metric-tile-label">Today · {t.today_sessions || 0} session{t.today_sessions === 1 ? '' : 's'}</div></div></div>
       <div className="metric-tile"><div className="metric-tile-icon"><CalendarDays size={18} strokeWidth={2} /></div>
         <div><div className="metric-tile-value">{fmtDuration(t.this_week)}</div>
-          <div className="metric-tile-label">This week {t.last_week ? <span style={{ color: diff >= 0 ? 'var(--ok)' : 'var(--bad)' }}>{diff >= 0 ? '+' : '−'}{fmtDuration(Math.abs(diff))} vs last</span> : ''}</div></div></div>
+          <div className="metric-tile-label">This week {t.last_week ? <span style={{ color: diff >= 0 ? 'var(--ok)' : 'var(--bad)' }}>{diff >= 0 ? '+' : '−'}{fmtDuration(Math.abs(diff))} vs last</span> : ''}{t.course_week ? <> · {fmtDuration(t.course_week)} in courses</> : ''}</div></div></div>
       <div className="metric-tile" style={{ '--tile-accent': 'var(--warn)', '--tile-accent-soft': 'var(--warn-soft)' }}><div className="metric-tile-icon"><Flame size={18} strokeWidth={2} /></div>
         <div><div className="metric-tile-value">{t.streak_days || 0} day{t.streak_days === 1 ? '' : 's'}</div><div className="metric-tile-label">Study streak</div></div></div>
       <div className="metric-tile" style={{ '--tile-accent': 'var(--ok)', '--tile-accent-soft': 'var(--ok-soft)' }}><div className="metric-tile-icon"><Trophy size={18} strokeWidth={2} /></div>
@@ -97,7 +97,7 @@ export function RecentSessions({ recent, onDelete }) {
       {recent.map(s => (
         <div className="study-recent-row" key={s.id}>
           <i style={{ background: SKILL[s.skill]?.color }} />
-          <span className="study-recent-skill">{SKILL[s.skill]?.label || s.skill}</span>
+          <span className="study-recent-skill">{SKILL[s.skill]?.label || s.skill}{s.course_title && <span style={{ color: 'var(--text-muted)', fontWeight: 500 }}> · {s.course_title}</span>}</span>
           <span className="study-recent-when">{new Date(s.ended_at).toLocaleString(undefined, { weekday: 'short', hour: '2-digit', minute: '2-digit' })}</span>
           <span className="study-recent-dur">{fmtDuration(s.seconds)}</span>
           {onDelete && <button className="icon-btn" onClick={() => onDelete(s)} aria-label="Delete session" title="Delete"><Trash2 size={13} strokeWidth={2} /></button>}
