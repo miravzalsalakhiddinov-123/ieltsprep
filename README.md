@@ -87,6 +87,10 @@ you in **Admin → Mock Bundles** after a live session (or standalone, outside a
 See the "December 2026 update" section at the end of `DEPLOY.md` for how these
 work and where they live in the app.
 
+## Courses
+
+*Courses* (student sidebar) holds structured courses: modules → lessons → exercises, rebuilt as native pages (no PDF). The first course is the Russian **TASK 1 — Guidebook & Workbook** with every chapter, example, table, chart and practice task. Students request access; the admin approves, sets an optional expiry and can revoke it. Inside a course students study lessons, do exercises (auto-marked where a key exists, otherwise checked by a teacher), submit writing tasks for correction in the Correction Studio, rewrite them, bookmark lessons, keep private notes, search the course, and pick up where they stopped. Lesson time counts toward the study timer reports. Admins build and edit courses, manage access, follow progress, check submissions, reset attempts and preview as a student under *Admin → Courses*.
+
 ## Full mock tests
 
 Create a "mock bundle" in **Admin → Mock Bundles**, then upload reading/listening/

@@ -199,3 +199,31 @@ each student's own browser timezone.
 rounded down to the half band; the overall weights Task 2 twice as much as
 Task 1 and is also rounded down. Speaking: the average of FC, LR, GRA and
 Pronunciation, rounded down.
+
+### Follow-up changes (same update)
+- Students (and staff) can change their password from **Account** in the sidebar.
+  Google-only accounts can set a password there too.
+- Voice feedback is now served with byte-range support, which iPhone/iPad
+  Safari needs to play audio, and new recordings are made in AAC (.m4a)
+  when the browser supports it so they play everywhere. If a browser still
+  can't play a recording, students get a download link instead.
+- Full Mock: students pick a mock, choose which sections to sit, then start.
+
+## Courses update (structured courses + the Task 1 book)
+
+Nothing to configure. The first time the API is hit after deploying, it:
+
+1. creates the course tables (`server/db/migrations/2026-12-02-courses.sql`, also in `db/schema.sql`) and turns on Row Level Security for them, and
+2. imports the bundled course **TASK 1 — Guidebook & Workbook** from `server/course-content/ielts-task1-ru/` (9 modules, 75 lessons, 40 exercises, lesson images).
+
+Both steps run once and are safe to repeat (an advisory lock stops two cold starts importing at the same time). If you prefer, run the migration file yourself in the Supabase SQL editor first.
+
+`vercel.json` already includes `server/course-content/**` in the API function bundle — keep that line if you edit the file.
+
+**Access is closed by default.** Students see the course in *Courses* with a lock and a *Request access* button. Approve requests (optionally with an expiry date), grant or revoke access in *Admin → Courses → Access*. Every lesson, exercise, answer and image is checked on the server against `course_access` on each request, so a copied link or API call doesn't open anything without access. The Supabase `anon` and `authenticated` roles have no rights on the course tables (RLS on, privileges revoked) — the app reads them only through the server.
+
+**Writing tasks** in a course go to the *Correction Studio* labelled with the course name. Score TA/TR, CC, LR, GRA there as usual; publishing sends the student a message that opens the essay right inside the lesson. Students can rewrite after a correction; every version is kept.
+
+**Adding answer keys:** the book only has a key for the tea-process ordering task, so the other short-answer exercises are checked by a teacher in *Admin → Courses → Submissions*. To make one mark itself, open the lesson in *Content*, click *Edit exercise & answers* and fill the key boxes (several accepted answers separated by `|`).
+
+To re-run the book conversion from a new PDF, see `tools/course-import/` (PyMuPDF): `extract.py` → `structure.py` → `curate.py`, then copy `out/<slug>` to `server/course-content/`. An existing course is not overwritten on deploy; delete it in *Settings* first if you want a fresh import.
