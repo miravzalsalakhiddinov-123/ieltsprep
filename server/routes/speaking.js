@@ -17,6 +17,7 @@ const wrapRouter = require('../lib/wrapRouter');
 const { featureSchemaMiddleware } = require('../lib/featureSchema');
 const { uploadTestFile, downloadTestFile, deleteTestFile } = require('../lib/supabaseStorage');
 const { floorHalf, isBand } = require('../lib/bands');
+const { sendMedia, audioType } = require('../lib/sendMedia');
 
 const router = wrapRouter(express.Router());
 router.use(featureSchemaMiddleware);
@@ -179,7 +180,7 @@ router.post('/feedback', ...staff, uploadAudio.single('audio'), async (req, res)
   if (!st[0]) return res.status(400).json({ error: 'Student not found.' });
   const s = readScores(b);
   if (!s) return res.status(400).json({ error: 'Give all four criteria a band from 0 to 9 (half bands allowed).' });
-  if (req.file && !/^audio\//.test(req.file.mimetype) && req.file.mimetype !== 'video/webm') {
+  if (req.file && !/^(audio\/|video\/(webm|mp4))/.test(req.file.mimetype)) {
     return res.status(400).json({ error: 'That file is not an audio recording.' });
   }
   const requestId = b.request_id ? Number(b.request_id) : null;
@@ -255,9 +256,7 @@ router.get('/feedback/:id/audio', requireAuth, async (req, res) => {
   const isStaff = ['admin', 'assistant'].includes(req.user.role);
   if (!f || !f.audio_key || (!isStaff && f.user_id !== req.user.userId)) return res.status(404).send('No voice feedback');
   const { buffer, contentType } = await downloadTestFile(f.audio_key);
-  res.set('Content-Type', contentType || 'audio/webm');
-  res.set('Cache-Control', 'private, max-age=3600');
-  res.send(buffer);
+  sendMedia(req, res, buffer, audioType(f.audio_key, contentType));
 });
 
 module.exports = router;

@@ -16,6 +16,7 @@ const dictationsRoutes = require('./routes/dictations');
 const writingRoutes = require('./routes/writing');
 const speakingRoutes = require('./routes/speaking');
 const studyRoutes = require('./routes/study');
+const coursesRoutes = require('./routes/courses');
 
 // CLIENT_ORIGIN only matters for local dev (Vite on :5173) and for the rare case
 // someone splits client/server into two Vercel projects again. In the normal
@@ -66,6 +67,7 @@ app.use('/api/dictations', dictationsRoutes);
 app.use('/api/writing', writingRoutes);
 app.use('/api/speaking', speakingRoutes);
 app.use('/api/study', studyRoutes);
+app.use('/api/courses', coursesRoutes);
 
 app.get('/api/health', (req, res) => res.json({ ok: true }));
 

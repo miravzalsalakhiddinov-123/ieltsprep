@@ -7,10 +7,10 @@ const express = require('express');
 const { query } = require('../db/db');
 const { requireAuth, requireRole } = require('../middleware/auth');
 const wrapRouter = require('../lib/wrapRouter');
-const { featureSchemaMiddleware } = require('../lib/featureSchema');
+const { courseSchemaMiddleware } = require('../lib/courseSchema');
 
 const router = wrapRouter(express.Router());
-router.use(featureSchemaMiddleware);
+router.use(courseSchemaMiddleware); // study_sessions.course_id comes from the course schema
 
 const SKILLS = ['reading', 'listening', 'writing', 'speaking', 'vocabulary', 'other'];
 const DEFAULT_TZ = process.env.APP_TIMEZONE || 'Asia/Tashkent';
@@ -63,7 +63,8 @@ async function summaryFor(userId, tz) {
          COALESCE(SUM(seconds) FILTER (WHERE ${day} >= ${weekStart} - 7 AND ${day} < ${weekStart}), 0)::int AS last_week,
          COALESCE(SUM(seconds), 0)::int AS all_time,
          COUNT(*)::int AS session_count,
-         COUNT(*) FILTER (WHERE ${day} = ${today})::int AS today_sessions
+         COUNT(*) FILTER (WHERE ${day} = ${today})::int AS today_sessions,
+         COALESCE(SUM(seconds) FILTER (WHERE ${day} >= ${weekStart} AND course_id IS NOT NULL), 0)::int AS course_week
        FROM study_sessions WHERE user_id = $1`,
       [userId, tz]
     ),
@@ -80,7 +81,8 @@ async function summaryFor(userId, tz) {
       [userId, tz]
     ),
     query(
-      'SELECT id, skill, seconds, started_at, ended_at FROM study_sessions WHERE user_id = $1 ORDER BY ended_at DESC LIMIT 12',
+      `SELECT s.id, s.skill, s.seconds, s.started_at, s.ended_at, s.course_id, c.title AS course_title
+       FROM study_sessions s LEFT JOIN courses c ON c.id = s.course_id WHERE s.user_id = $1 ORDER BY s.ended_at DESC LIMIT 12`,
       [userId]
     ),
     query(

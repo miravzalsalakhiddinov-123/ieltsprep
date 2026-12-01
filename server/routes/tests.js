@@ -67,7 +67,7 @@ router.get('/with-progress', requireAuth, async (req, res) => {
 router.get('/mocks', requireAuth, async (req, res) => {
   const { rows: mocks } = await query('SELECT * FROM mocks ORDER BY created_at DESC');
   const result = await Promise.all(mocks.map(async m => {
-    const { rows: tests } = await query('SELECT id, type, title FROM tests WHERE mock_id = $1', [m.id]);
+    const { rows: tests } = await query('SELECT id, type, title, duration_minutes FROM tests WHERE mock_id = $1', [m.id]);
     return { ...m, tests };
   }));
   res.json(result);

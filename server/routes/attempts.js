@@ -90,7 +90,7 @@ router.get('/mine', requireAuth, async (req, res) => {
     : await query(
         `SELECT a.*, t.part_scope, t.part_number
          FROM attempts a LEFT JOIN tests t ON t.id = a.test_id
-         WHERE a.user_id = $1 ORDER BY a.finished_at ASC`,
+         WHERE a.user_id = $1 AND a.test_type <> 'course_writing' ORDER BY a.finished_at ASC`,
         [req.user.userId]);
   res.json(rows);
 });
@@ -270,6 +270,7 @@ router.get('/', requireAuth, requireRole('admin', 'assistant'), async (req, res)
     FROM attempts a
     JOIN users u ON u.id = a.user_id
     LEFT JOIN tests t ON t.id = a.test_id
+    WHERE a.test_type <> 'course_writing'
     ORDER BY a.finished_at DESC
   `);
   res.json(rows);
@@ -305,7 +306,7 @@ router.get('/queue/pending', requireAuth, requireRole('admin', 'assistant'), asy
     FROM attempts a
     JOIN users u ON u.id = a.user_id
     LEFT JOIN tests t ON t.id = a.test_id
-    WHERE a.status = 'pending_review'
+    WHERE a.status = 'pending_review' AND a.test_type <> 'course_writing'
     ORDER BY a.finished_at ASC
   `);
   // Re-derive the auto-estimate from the raw score with the current chart, so

@@ -141,6 +141,40 @@ router.get('/me', requireAuth, async (req, res) => {
   res.json(user);
 });
 
+// GET /api/auth/me/account — profile details for the Account page.
+router.get('/me/account', requireAuth, async (req, res) => {
+  const { rows } = await query(
+    'SELECT id, name, username, email, role, (password_hash IS NOT NULL) AS has_password, created_at FROM users WHERE id = $1',
+    [req.user.userId]
+  );
+  if (!rows[0]) return res.status(401).json({ error: 'Not logged in' });
+  res.json(rows[0]);
+});
+
+// PUT /api/auth/me/password  { current_password, new_password }
+// Any logged-in user changes their own password. Accounts created with Google
+// sign-in have no password yet, so they can set one without a current password.
+router.put('/me/password', requireAuth, async (req, res) => {
+  const { current_password, new_password } = req.body || {};
+  const { rows } = await query('SELECT id, password_hash FROM users WHERE id = $1', [req.user.userId]);
+  const user = rows[0];
+  if (!user) return res.status(401).json({ error: 'Not logged in' });
+  if (!new_password || String(new_password).length < 6) {
+    return res.status(400).json({ error: 'The new password must be at least 6 characters.' });
+  }
+  if (String(new_password).length > 200) return res.status(400).json({ error: 'That password is too long.' });
+  if (user.password_hash) {
+    if (!current_password || !bcrypt.compareSync(String(current_password), user.password_hash)) {
+      return res.status(400).json({ error: 'Your current password is not correct.' });
+    }
+    if (bcrypt.compareSync(String(new_password), user.password_hash)) {
+      return res.status(400).json({ error: 'The new password is the same as the current one.' });
+    }
+  }
+  await query('UPDATE users SET password_hash = $1 WHERE id = $2', [bcrypt.hashSync(String(new_password), 10), user.id]);
+  res.json({ ok: true });
+});
+
 // ---- Admin-only: manage student accounts ----
 
 // GET /api/auth/students

@@ -12,12 +12,14 @@ const multer = require('multer');
 const { query } = require('../db/db');
 const { requireAuth, requireRole } = require('../middleware/auth');
 const wrapRouter = require('../lib/wrapRouter');
-const { featureSchemaMiddleware } = require('../lib/featureSchema');
+const { courseSchemaMiddleware } = require('../lib/courseSchema');
 const { uploadTestFile, downloadTestFile, deleteTestFile } = require('../lib/supabaseStorage');
 const { floorHalf, isBand } = require('../lib/bands');
+const { sendMedia, audioType } = require('../lib/sendMedia');
+const { blocksText } = require('../lib/courseContent');
 
 const router = wrapRouter(express.Router());
-router.use(featureSchemaMiddleware);
+router.use(courseSchemaMiddleware); // also creates the feature tables; course essays join course tables
 
 // Voice notes are small (Opus/WebM is roughly 0.5 MB a minute). Vercel caps a
 // request body at about 4.5 MB, so stay under that.
@@ -93,18 +95,38 @@ function cleanTasks(input, texts) {
   return tasks;
 }
 
+// Course writing (test_type 'course_writing') takes its prompt from the course exercise.
 async function loadAttempt(id) {
   const { rows } = await query(
     `SELECT a.*, u.name AS student_name, u.username AS student_username,
-            t.title AS test_title, t.writing_task1_prompt, t.writing_task2_prompt,
-            (t.writing_task1_image_key IS NOT NULL) AS has_task1_image
+            COALESCE(t.title, ce.title) AS test_title, t.writing_task1_prompt, t.writing_task2_prompt,
+            (t.writing_task1_image_key IS NOT NULL) AS has_task1_image,
+            ce.id AS ce_id, ce.data AS ce_data, ce.lesson_id AS ce_lesson_id, co.id AS course_id, co.slug AS course_slug, co.title AS course_title
      FROM attempts a
      JOIN users u ON u.id = a.user_id
      LEFT JOIN tests t ON t.id = a.test_id
-     WHERE a.id = $1 AND a.test_type = 'writing'`,
+     LEFT JOIN course_exercises ce ON ce.id = a.course_exercise_id
+     LEFT JOIN courses co ON co.id = ce.course_id
+     WHERE a.id = $1 AND a.test_type IN ('writing', 'course_writing')`,
     [id]
   );
-  return rows[0] || null;
+  const a = rows[0] || null;
+  if (a && a.test_type === 'course_writing' && a.ce_data) {
+    const task = a.ce_data.task === 'task2' ? 'task2' : 'task1';
+    const promptBlocks = a.ce_data.prompt || [];
+    a[`writing_${task}_prompt`] = blocksText(promptBlocks) || blocksText(a.ce_data.intro) || null;
+    a.prompt_images = promptBlocks.filter(b => b.type === 'image' && b.src).map(b => `/api/courses/${a.course_id}/assets/${encodeURIComponent(b.src)}`);
+    a.course = { id: a.course_id, slug: a.course_slug, title: a.course_title, lesson_id: a.ce_lesson_id, exercise_id: a.ce_id };
+  }
+  return a;
+}
+
+async function versionsOf(a) {
+  if (a.test_type !== 'course_writing' || !a.course_exercise_id) return [];
+  const { rows } = await query(
+    `SELECT x.id, x.finished_at, r.status AS review_status, r.overall_band FROM attempts x LEFT JOIN writing_reviews r ON r.attempt_id = x.id
+     WHERE x.user_id = $1 AND x.course_exercise_id = $2 AND x.test_type = 'course_writing' ORDER BY x.finished_at`, [a.user_id, a.course_exercise_id]);
+  return rows.map((r, i) => ({ id: r.id, version: i + 1, finished_at: r.finished_at, overall_band: r.review_status === 'published' ? r.overall_band : null }));
 }
 
 async function loadReview(attemptId) {
@@ -120,6 +142,8 @@ function shapeForStudent(attempt, review) {
     finished_at: attempt.finished_at,
     prompts: { task1: attempt.writing_task1_prompt, task2: attempt.writing_task2_prompt },
     has_task1_image: attempt.has_task1_image,
+    prompt_images: attempt.prompt_images || [],
+    course: attempt.course || null,
     texts: taskTexts(attempt),
     review: review && review.status === 'published' ? {
       tasks: review.tasks,
@@ -138,19 +162,21 @@ function shapeForStudent(attempt, review) {
 // GET /api/writing/reviews?filter=todo|draft|published|all
 router.get('/reviews', ...staff, async (req, res) => {
   const filter = req.query.filter || 'todo';
-  const conds = ["a.test_type = 'writing'"];
+  const conds = ["a.test_type IN ('writing', 'course_writing')"];
   if (filter === 'todo') conds.push("(r.status IS NULL OR r.status = 'draft') AND a.status = 'pending_review'");
   if (filter === 'draft') conds.push("r.status = 'draft'");
   if (filter === 'published') conds.push("r.status = 'published'");
   const { rows } = await query(
     `SELECT a.id AS attempt_id, a.status AS attempt_status, a.band_estimate, a.band_final, a.finished_at, a.mock_id,
-            u.name AS student_name, t.title AS test_title,
+            u.name AS student_name, COALESCE(t.title, ce.title) AS test_title, co.title AS course_title, a.test_type,
             r.status AS review_status, r.overall_band, r.updated_at AS review_updated_at,
             (a.detail_json->'part1'->>'wordCount')::int AS task1_words,
             (a.detail_json->'part2'->>'wordCount')::int AS task2_words
      FROM attempts a
      JOIN users u ON u.id = a.user_id
      LEFT JOIN tests t ON t.id = a.test_id
+     LEFT JOIN course_exercises ce ON ce.id = a.course_exercise_id
+     LEFT JOIN courses co ON co.id = ce.course_id
      LEFT JOIN writing_reviews r ON r.attempt_id = a.id
      WHERE ${conds.join(' AND ')}
      ORDER BY a.finished_at ${filter === 'todo' ? 'ASC' : 'DESC'}
@@ -175,6 +201,9 @@ router.get('/reviews/:attemptId', ...staff, async (req, res) => {
     band_estimate: attempt.band_estimate,
     prompts: { task1: attempt.writing_task1_prompt, task2: attempt.writing_task2_prompt },
     has_task1_image: attempt.has_task1_image,
+    prompt_images: attempt.prompt_images || [],
+    course: attempt.course || null,
+    versions: await versionsOf(attempt),
     texts: taskTexts(attempt),
     review: review ? { ...review, has_audio: !!review.audio_key, audio_key: undefined } : null
   });
@@ -216,12 +245,19 @@ router.post('/reviews/:attemptId/publish', ...staff, async (req, res) => {
   const firstTime = review.status !== 'published';
   await query("UPDATE writing_reviews SET status = 'published', published_at = COALESCE(published_at, now()), updated_at = now() WHERE attempt_id = $1", [attempt.id]);
   await query("UPDATE attempts SET band_final = $1, status = 'reviewed' WHERE id = $2", [review.overall_band, attempt.id]);
+  if (attempt.course) {
+    await query("UPDATE course_attempts SET status = 'reviewed', reviewed_by = $1, reviewed_at = now(), updated_at = now() WHERE writing_attempt_id = $2",
+      [req.user.userId, attempt.id]);
+  }
   if (firstTime) {
+    const link = attempt.course
+      ? `/courses/${attempt.course.slug}/lessons/${attempt.course.lesson_id}?exercise=${attempt.course.exercise_id}`
+      : `/speaking-writing?tab=writing&attempt=${attempt.id}`;
     await query(
       'INSERT INTO messages (from_user_id, to_user_id, body, attempt_id, link) VALUES ($1, $2, $3, $4, $5)',
       [req.user.userId, attempt.user_id,
        `Your writing${attempt.test_title ? ` (${attempt.test_title})` : ''} has been corrected: Band ${Number(review.overall_band).toFixed(1)}. Open it to see the corrections and feedback.`,
-       attempt.id, `/speaking-writing?tab=writing&attempt=${attempt.id}`]
+       attempt.id, link]
     );
   }
   res.json({ ok: true });
@@ -230,6 +266,7 @@ router.post('/reviews/:attemptId/publish', ...staff, async (req, res) => {
 // POST /api/writing/reviews/:attemptId/unpublish — hide again (e.g. published by mistake).
 router.post('/reviews/:attemptId/unpublish', ...staff, async (req, res) => {
   await query("UPDATE writing_reviews SET status = 'draft', updated_at = now() WHERE attempt_id = $1", [req.params.attemptId]);
+  await query("UPDATE course_attempts SET status = 'submitted', updated_at = now() WHERE writing_attempt_id = $1", [req.params.attemptId]);
   res.json({ ok: true });
 });
 
@@ -238,7 +275,7 @@ router.post('/reviews/:attemptId/audio', ...staff, uploadAudio.single('audio'), 
   const attempt = await loadAttempt(req.params.attemptId);
   if (!attempt) return res.status(404).json({ error: 'Writing attempt not found' });
   if (!req.file) return res.status(400).json({ error: 'No audio received.' });
-  if (!/^audio\//.test(req.file.mimetype) && req.file.mimetype !== 'video/webm') return res.status(400).json({ error: 'That file is not an audio recording.' });
+  if (!/^(audio\/|video\/(webm|mp4))/.test(req.file.mimetype)) return res.status(400).json({ error: 'That file is not an audio recording.' });
   const { key } = await uploadTestFile(req.file.buffer, `writing-feedback-${attempt.id}-${req.file.originalname || 'voice.webm'}`, req.file.mimetype);
   const existing = await loadReview(attempt.id);
   if (existing?.audio_key) { try { await deleteTestFile(existing.audio_key); } catch (_) { /* ignore */ } }
@@ -272,9 +309,7 @@ router.get('/reviews/:attemptId/audio', requireAuth, async (req, res) => {
     return res.status(404).send('No voice feedback');
   }
   const { buffer, contentType } = await downloadTestFile(r.audio_key);
-  res.set('Content-Type', contentType || 'audio/webm');
-  res.set('Cache-Control', 'private, max-age=3600');
-  res.send(buffer);
+  sendMedia(req, res, buffer, audioType(r.audio_key, contentType));
 });
 
 // ---------------- Student ----------------
@@ -282,7 +317,8 @@ router.get('/reviews/:attemptId/audio', requireAuth, async (req, res) => {
 // GET /api/writing/mine — every writing submission, with its published review summary.
 router.get('/mine', requireAuth, async (req, res) => {
   const { rows } = await query(
-    `SELECT a.id AS attempt_id, a.finished_at, a.status AS attempt_status, a.mock_id, t.title AS test_title,
+    `SELECT a.id AS attempt_id, a.finished_at, a.status AS attempt_status, a.mock_id, COALESCE(t.title, ce.title) AS test_title,
+            co.title AS course_title, co.slug AS course_slug, ce.lesson_id AS course_lesson_id, ce.id AS course_exercise_id,
             (a.detail_json->'part1'->>'wordCount')::int AS task1_words,
             (a.detail_json->'part2'->>'wordCount')::int AS task2_words,
             CASE WHEN r.status = 'published' THEN r.overall_band END AS overall_band,
@@ -294,8 +330,10 @@ router.get('/mine', requireAuth, async (req, res) => {
             CASE WHEN a.status <> 'pending_review' THEN a.band_final END AS band_final
      FROM attempts a
      LEFT JOIN tests t ON t.id = a.test_id
+     LEFT JOIN course_exercises ce ON ce.id = a.course_exercise_id
+     LEFT JOIN courses co ON co.id = ce.course_id
      LEFT JOIN writing_reviews r ON r.attempt_id = a.id
-     WHERE a.user_id = $1 AND a.test_type = 'writing'
+     WHERE a.user_id = $1 AND a.test_type IN ('writing', 'course_writing')
      ORDER BY a.finished_at DESC`,
     [req.user.userId]
   );
@@ -311,7 +349,7 @@ router.get('/mine/:attemptId', requireAuth, async (req, res) => {
   const attempt = await loadAttempt(req.params.attemptId);
   if (!attempt || attempt.user_id !== req.user.userId) return res.status(404).json({ error: 'Not found' });
   const review = await loadReview(attempt.id);
-  res.json(shapeForStudent(attempt, review));
+  res.json({ ...shapeForStudent(attempt, review), versions: await versionsOf(attempt) });
 });
 
 module.exports = router;
