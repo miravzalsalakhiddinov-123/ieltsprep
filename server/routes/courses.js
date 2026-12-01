@@ -608,6 +608,20 @@ admin.delete('/modules/:id', ...adminOnly, async (req, res) => {
   await query('DELETE FROM course_modules WHERE id = $1', [req.params.id]);
   res.json({ ok: true });
 });
+// POST /api/courses/admin/modules/:id/merge  { into } — move every lesson of this
+// module to the end of module `into` (same course), then delete this module.
+admin.post('/modules/:id/merge', ...adminOnly, async (req, res) => {
+  const { rows: [src] } = await query('SELECT * FROM course_modules WHERE id = $1', [req.params.id]);
+  const { rows: [dst] } = await query('SELECT * FROM course_modules WHERE id = $1', [req.body?.into]);
+  if (!src || !dst || src.course_id !== dst.course_id || src.id === dst.id) return res.status(400).json({ error: 'Choose two modules of the same course.' });
+  const { rows: [{ n }] } = await query('SELECT COALESCE(MAX(sort), -1) + 1 AS n FROM course_lessons WHERE module_id = $1', [dst.id]);
+  const { rows: lessons } = await query('SELECT id FROM course_lessons WHERE module_id = $1 ORDER BY sort, id', [src.id]);
+  let next = Number(n);
+  for (const l of lessons) await query('UPDATE course_lessons SET module_id = $1, sort = $2, updated_at = now() WHERE id = $3', [dst.id, next++, l.id]);
+  await query('DELETE FROM course_modules WHERE id = $1', [src.id]);
+  res.json({ ok: true, moved: lessons.length });
+});
+
 admin.post('/courses/:id/modules/reorder', ...adminOnly, async (req, res) => {
   const ids = (req.body?.ids || []).map(Number);
   for (let i = 0; i < ids.length; i++) await query('UPDATE course_modules SET sort = $1 WHERE id = $2 AND course_id = $3', [i, ids[i], req.params.id]);

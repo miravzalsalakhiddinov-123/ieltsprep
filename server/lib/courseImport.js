@@ -66,6 +66,62 @@ async function importCourse(slug) {
 
 async function importBundledCourses() {
   for (const slug of BUNDLED) await importCourse(slug);
+  await applyContentFixes();
+}
+
+// One-time changes to bundled courses that were already imported before the
+// change (fresh installs get the updated course.json directly). Each fix runs
+// once, recorded in course_content_fixes, and skips itself if an admin has
+// already reshaped the modules involved.
+const FIXES = {
+  // Task 1 book: Parts III, IV and V (Change Charts, SDP, whole paragraphs) become
+  // one part; later parts are renumbered IV–VI.
+  async 'task1-merge-change-charts'(client) {
+    const { rows: [course] } = await client.query("SELECT id FROM courses WHERE content_source = 'ielts-task1-ru'");
+    if (!course) return;
+    const { rows: mods } = await client.query('SELECT id, label, title, sort FROM course_modules WHERE course_id = $1 ORDER BY sort, id', [course.id]);
+    const by = l => mods.find(m => String(m.label || '').trim().toUpperCase() === l);
+    const III = by('ЧАСТЬ III'); const IV = by('ЧАСТЬ IV'); const V = by('ЧАСТЬ V');
+    if (!III || !IV || !V || !/^Specific Details/.test(IV.title) || !/Paragraphs/.test(V.title)) return;
+    const { rows: [{ n }] } = await client.query('SELECT COALESCE(MAX(sort), -1) + 1 AS n FROM course_lessons WHERE module_id = $1', [III.id]);
+    let next = Number(n);
+    for (const src of [IV, V]) {
+      const { rows: lessons } = await client.query('SELECT id FROM course_lessons WHERE module_id = $1 ORDER BY sort, id', [src.id]);
+      for (const l of lessons) await client.query('UPDATE course_lessons SET module_id = $1, sort = $2, updated_at = now() WHERE id = $3', [III.id, next++, l.id]);
+      await client.query('DELETE FROM course_modules WHERE id = $1', [src.id]);
+    }
+    const relabel = { 'ЧАСТЬ VI': 'ЧАСТЬ IV', 'ЧАСТЬ VII': 'ЧАСТЬ V', 'ЧАСТЬ VIII': 'ЧАСТЬ VI' };
+    for (const [from, to] of Object.entries(relabel)) {
+      const m = by(from);
+      if (m) await client.query('UPDATE course_modules SET label = $1 WHERE id = $2', [to, m.id]);
+    }
+  }
+};
+
+async function applyContentFixes() {
+  const client = await pool.connect();
+  try {
+    await client.query('CREATE TABLE IF NOT EXISTS course_content_fixes (name TEXT PRIMARY KEY, applied_at TIMESTAMPTZ NOT NULL DEFAULT now())');
+    await client.query('ALTER TABLE course_content_fixes ENABLE ROW LEVEL SECURITY');
+    for (const [name, fix] of Object.entries(FIXES)) {
+      await client.query('BEGIN');
+      try {
+        await client.query('SELECT pg_advisory_xact_lock(424243)');
+        const { rows } = await client.query('SELECT 1 FROM course_content_fixes WHERE name = $1', [name]);
+        if (!rows[0]) {
+          await fix(client);
+          await client.query('INSERT INTO course_content_fixes (name) VALUES ($1)', [name]);
+          console.log(`[courses] applied content fix "${name}"`);
+        }
+        await client.query('COMMIT');
+      } catch (err) {
+        await client.query('ROLLBACK').catch(() => {});
+        console.error(`[courses] content fix "${name}" failed:`, err.message);
+      }
+    }
+  } finally {
+    client.release();
+  }
 }
 
 // Path of a bundled image, or null. Only plain file names are accepted.
