@@ -227,3 +227,20 @@ Both steps run once and are safe to repeat (an advisory lock stops two cold star
 **Adding answer keys:** the book only has a key for the tea-process ordering task, so the other short-answer exercises are checked by a teacher in *Admin → Courses → Submissions*. To make one mark itself, open the lesson in *Content*, click *Edit exercise & answers* and fill the key boxes (several accepted answers separated by `|`).
 
 To re-run the book conversion from a new PDF, see `tools/course-import/` (PyMuPDF): `extract.py` → `structure.py` → `curate.py`, then copy `out/<slug>` to `server/course-content/`. An existing course is not overwritten on deploy; delete it in *Settings* first if you want a fresh import.
+
+## Speaking practice + Speaking & Writing reorganised
+
+Nothing to configure — the `speaking_topics` table is created automatically on first use (same SQL in `server/db/migrations/2026-12-03-speaking-practice.sql`).
+
+- **Admin → Speaking Topics:** add Part 1 / 2 / 3 topics one by one, or paste a whole list ("Paste many": topics separated by an empty line; first line = topic or cue card, next lines = questions or "You should say" points; in Part 2 a line starting with `?` is a rounding-off question). Topics can be hidden without deleting them.
+- **Students → Speaking & Writing** now opens with two choices. *Speaking*: Practice (random topic per part with timers — Part 1 20/25/30 s per question, Part 2 1 min preparation + 2 min talk, Part 3 30/45/60 s; nothing is recorded; practice of a minute or more counts as Speaking time in the study report), Mock interview (the existing booking + feedback), Samples. *Writing*: Practice (writing tests), Essay feedback (corrected essays), Samples. The latest band stays at the top of each.
+- **Learn was removed** (Courses replaces it). Samples moved into Speaking & Writing and are managed in *Admin → Samples* (the old Lessons page). Old `/lessons` and `/blog` links go to Courses. Existing mini-lessons and blog posts stay in the database but are no longer shown.
+- **Practice is now "Listening & Reading"** (Listening, Reading, Listening Dictation). Writing tests are taken from Speaking & Writing → Writing → Practice; old `/practice?skill=writing` links go there, and leaving a writing test returns there too.
+
+## Skill pickers, coming-soon courses, question-type analytics
+
+Nothing to configure; two small tables/columns are created automatically (`courses.coming_soon`, `test_qtypes`; same SQL in `server/db/migrations/2026-12-04-course-coming-soon.sql`).
+
+- **Listening & Reading** and **Speaking & Writing** open with the same centred skill cards. Listening dictations are listed inside Listening, next to the full tests, with their own green dashed card.
+- **Courses → status:** Draft (hidden) · Coming soon (students see the card and a "Coming soon" page, can't request or open lessons) · Published.
+- **Analytics:** average, highest and latest are shown as bands (7.0, 7.5 …; the average is rounded to the nearest half band like an IELTS overall). "Success rate by question type" lists every official Reading/Listening type. Types are read from each test file on the server (cached per test in `test_qtypes`), so past attempts are re-sorted with the new rules automatically — no backfill needed.
