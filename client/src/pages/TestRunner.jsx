@@ -410,6 +410,10 @@ function TestRunnerInner({ reviewMode = false }) {
   const [searchParams] = useSearchParams();
   const mockId = searchParams.get('mock');
   const seq = searchParams.get('seq') === '1'; // part of an auto-advancing full-mock run
+  // Redo of an already-taken practice test: free practice with audio controls
+  // and no time limit. Nothing is saved — no attempt, no draft, no analytics.
+  const redo = !reviewMode && !mockId && (type === 'reading' || type === 'listening') && searchParams.get('redo') === '1';
+  const redoFrom = searchParams.get('from');
   const iframeRef = useRef(null);
   const [meta, setMeta] = useState(null);
   const [reviewAttempt, setReviewAttempt] = useState(null);
@@ -432,7 +436,7 @@ function TestRunnerInner({ reviewMode = false }) {
   // student actively confirms. Applies the same way whether the section is
   // part of a Full Mock or opened directly as standalone practice, and for
   // every type (listening, reading, writing) — nothing starts by accident.
-  const gateActive = true;
+  const gateActive = !redo;
   const [ready, setReady] = useState(!gateActive);
 
   // Writing (native, non-HTML) task state
@@ -618,7 +622,7 @@ function TestRunnerInner({ reviewMode = false }) {
       // pick back up where they left off. Ignored once already submitted, or
       // in review mode where nothing should be written back to the draft.
       if (e.data.kind === 'draft') {
-        if (!reviewMode && !submittedRef.current) writeDraft(testId, e.data.answers);
+        if (!reviewMode && !redo && !submittedRef.current) writeDraft(testId, e.data.answers);
         return;
       }
       if (e.data.kind !== 'result') return;
@@ -626,6 +630,7 @@ function TestRunnerInner({ reviewMode = false }) {
       if (reviewMode) return; // already-graded attempt, don't resave
       if (submittedRef.current) return; // guard against a double submit (manual + timeout racing)
       submittedRef.current = true;
+      if (redo) { setResult(e.data.result); return; } // redo: show the score, save nothing
       // Some uploaded test files open their own "results" modal and reveal
       // the correct answers the instant checkAnswers() runs — before this
       // handler even fires. For a mock section, that must never be visible,
@@ -650,7 +655,7 @@ function TestRunnerInner({ reviewMode = false }) {
     }
     window.addEventListener('message', handleMessage);
     return () => window.removeEventListener('message', handleMessage);
-  }, [type, testId, reviewMode, mockId, seq]);
+  }, [type, testId, reviewMode, mockId, seq, redo]);
 
   function handleIframeLoad() {
     injectedRef.current = false;
@@ -685,7 +690,7 @@ function TestRunnerInner({ reviewMode = false }) {
         const replay = win.document.createElement('script');
         replay.textContent = reviewReplayScript(JSON.stringify(answersMap));
         win.document.body.appendChild(replay);
-      } else if (!reviewMode && type !== 'writing') {
+      } else if (!reviewMode && !redo && type !== 'writing') {
         // A fresh (not-yet-submitted) attempt: if this test has an unsaved
         // draft from an earlier session that got interrupted (reload, lost
         // connection, browser closed), silently put those answers back —
@@ -708,7 +713,7 @@ function TestRunnerInner({ reviewMode = false }) {
   // down every second, and force-submits whatever the student has done so
   // far the instant it hits zero — visible to the student the whole time.
   useEffect(() => {
-    if (reviewMode || !meta || !meta.duration_minutes || !contentReady) return;
+    if (reviewMode || redo || !meta || !meta.duration_minutes || !contentReady) return;
     setTimeLeft(prev => {
       if (prev !== null) return prev;
       const saved = readTimer(testId);
@@ -750,7 +755,7 @@ function TestRunnerInner({ reviewMode = false }) {
   // as the countdown hitting zero. Only active while a test is genuinely in
   // progress (not on the ready screen, not in review mode, not once submitted).
   useEffect(() => {
-    if (reviewMode || !contentReady) return;
+    if (reviewMode || redo || !contentReady) return;
     let armed = false;
     // Short grace period so the fullscreen transition / iframe load right
     // after clicking Start can't trigger a false positive.
@@ -920,7 +925,7 @@ function TestRunnerInner({ reviewMode = false }) {
   return (
     <div className="fullscreen-runner">
       <div className="runner-topbar">
-        <div className="runner-title">{meta?.title || 'Loading test…'}</div>
+        <div className="runner-title">{meta?.title || 'Loading test…'}{redo && <span className="redo-badge">Redo · not saved</span>}</div>
         <div className="runner-actions">
           {timeLeft != null && <div className={timerClass}><Timer size={14} strokeWidth={2.4} /> {formatTime(timeLeft)}</div>}
           <button className="btn secondary" onClick={toggleFullscreen}>
@@ -940,9 +945,9 @@ function TestRunnerInner({ reviewMode = false }) {
                 : meta.audio_url
             }
             label="Recording"
-            controls={!mockId}
-            initialTime={readAudioPos(testId)}
-            onProgress={(t) => writeAudioPos(testId, t)}
+            controls={redo || reviewMode}
+            initialTime={redo || reviewMode ? null : readAudioPos(testId)}
+            onProgress={redo || reviewMode ? null : (t) => writeAudioPos(testId, t)}
           />
         </div>
       )}
@@ -972,7 +977,23 @@ function TestRunnerInner({ reviewMode = false }) {
         )
       )}
 
-      {result && !reviewMode && !seq && !mockId && (
+      {result && redo && (
+        <div className="results-overlay">
+          <div className="results-modal">
+            <h2>Redo complete</h2>
+            <p>Score: <strong>{result.score_raw}/{result.score_total}</strong> · Estimated band: <strong>{formatBand(result.band_estimate) ?? '—'}</strong></p>
+            <p style={{ color: 'var(--text-muted)', fontSize: 13.5 }}>This redo isn't saved and doesn't count in your analytics. Your first attempt and its review stay the same.</p>
+            <div className="actions">
+              <button className="btn secondary" onClick={() => setResult(null)}>See my answers</button>
+              <button className="btn secondary" onClick={() => window.location.reload()}>Redo again</button>
+              {redoFrom && <button className="btn secondary" onClick={() => navigate(`/practice/${type}/${testId}/review/${redoFrom}`, { replace: true })}>Saved review</button>}
+              <button className="btn" onClick={exitToPractice}>Exit</button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {result && !redo && !reviewMode && !seq && !mockId && (
         <div className="results-overlay">
           <div className="results-modal">
             <h2>Test complete</h2>

@@ -136,10 +136,10 @@ export function StudyTimerProvider({ children }) {
 
   const api_ = useMemo(() => ({
     start() {
-      const s = stateRef.current;
-      if (s.running) return;
+      if (stateRef.current.running) return;
       setNow(Date.now());
-      setState({ ...s, running: true, startedAt: Date.now() });
+      // Functional update so a setSkill() called just before start() isn't lost.
+      setState(s => (s.running ? s : { ...s, running: true, startedAt: Date.now() }));
       try { if ('Notification' in window && Notification.permission === 'default') Notification.requestPermission(); } catch (_) { /* ignore */ }
     },
     pause() {

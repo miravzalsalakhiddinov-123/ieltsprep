@@ -114,7 +114,7 @@ function SkillChooser({ onChoose }) {
 }
 
 // ---------------- Test card ----------------
-function TestCard({ t, type, meta, onOpen }) {
+function TestCard({ t, type, meta, onOpen, onRedo }) {
   const isNew = Date.now() - new Date(t.created_at).getTime() < WEEK_MS;
   const done = !!t.attempt_id;
   const pending = done && t.attempt_status === 'pending_review';
@@ -150,11 +150,18 @@ function TestCard({ t, type, meta, onOpen }) {
         </div>
       )}
       {pending && <div className="tcard-result muted"><span>Waiting for your teacher</span></div>}
-      <button className={`tcard-btn${done ? ' secondary' : ''}`} onClick={() => onOpen(t)}>
-        {done
-          ? <><Eye size={14} strokeWidth={2.2} /> {pending ? 'View submission' : 'Review answers'}</>
-          : <><Play size={13} strokeWidth={2.2} fill="currentColor" /> Start {badge || 'test'}</>}
-      </button>
+      {done && !pending && onRedo ? (
+        <div className="tcard-actions">
+          <button className="tcard-btn secondary" onClick={() => onOpen(t)}><Eye size={14} strokeWidth={2.2} /> Review</button>
+          <button className="tcard-btn redo" onClick={() => onRedo(t)} title="Practise again — not saved, doesn't change your results"><RotateCcw size={13} strokeWidth={2.4} /> Redo</button>
+        </div>
+      ) : (
+        <button className={`tcard-btn${done ? ' secondary' : ''}`} onClick={() => onOpen(t)}>
+          {done
+            ? <><Eye size={14} strokeWidth={2.2} /> {pending ? 'View submission' : 'Review answers'}</>
+            : <><Play size={13} strokeWidth={2.2} fill="currentColor" /> Start {badge || 'test'}</>}
+        </button>
+      )}
     </div>
   );
 }
@@ -287,7 +294,8 @@ export function TestList({ skill }) {
         <div className="tcard-grid">
           {filtered.map(t => (skill === 'dictation' || t._dict)
             ? <DictationCard key={`d${t.id}`} d={t} onOpen={() => navigate(`/dictation/${t.id}`)} />
-            : <TestCard key={t.id} t={t} type={skill} meta={meta} onOpen={openTest} />)}
+            : <TestCard key={t.id} t={t} type={skill} meta={meta} onOpen={openTest}
+                onRedo={skill === 'reading' || skill === 'listening' ? x => navigate(`/practice/${skill}/${x.id}?redo=1&from=${x.attempt_id}`) : null} />)}
         </div>
       )}
     </>

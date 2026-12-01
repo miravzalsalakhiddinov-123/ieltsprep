@@ -396,3 +396,5 @@ html.dark .cb-figure { border-color: var(--border); }
 .course-card.soon .course-cover-icon { position: relative; z-index: 1; }
 .course-status { padding: 3px; }
 .course-status .seg-tab { padding: 6px 12px; font-size: 12.5px; }
+.module-num.wide { width: auto; min-width: 34px; padding: 0 7px; font-size: 12px; }
+.module-title-wrap .module-title { line-height: 1.35; }

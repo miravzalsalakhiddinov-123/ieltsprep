@@ -9,6 +9,17 @@ import { fmtDuration } from '../context/StudyTimerContext';
 import { fmtBand } from '../utils/criteria';
 import { ProgressBar, RequestAccess } from './Courses';
 
+// One number per module: the part number from its label ("Часть III" → "III"),
+// or a book icon for unnumbered modules like the preface.
+function ModuleBadge({ m, done }) {
+  const num = String(m.label || '').match(/([IVXLC]+|\d+)\s*$/i)?.[1];
+  return (
+    <span className={`module-num${done ? ' done' : ''}${num && num.length > 2 ? ' wide' : ''}`} title={m.label || undefined}>
+      {done ? <Check size={16} strokeWidth={2.8} /> : num ? num.toUpperCase() : <BookOpen size={15} strokeWidth={2.2} />}
+    </span>
+  );
+}
+
 function Highlight({ text, q }) {
   if (!q) return text;
   const i = text.toLowerCase().indexOf(q.toLowerCase());
@@ -55,9 +66,9 @@ function Module({ m, idx, slug, base, currentId, defaultOpen }) {
   return (
     <div className="module">
       <button className="module-head" onClick={() => setOpen(o => !o)} aria-expanded={open}>
-        <span className={`module-num${all && done === all ? ' done' : ''}`}>{all && done === all ? <Check size={16} strokeWidth={2.8} /> : idx + 1}</span>
+        <ModuleBadge m={m} done={all > 0 && done === all} />
         <span className="module-title-wrap">
-          {m.label && <span className="module-label">{m.label}{m.published === false ? ' · hidden' : ''}</span>}
+          {m.published === false && <span className="module-label">Hidden</span>}
           <div className="module-title">{m.title}</div>
         </span>
         <span className="module-count">{done}/{all}</span>
@@ -91,9 +102,8 @@ function ComingSoon({ course }) {
         {course.modules.map((m, i) => (
           <div className="module" key={m.id}>
             <div className="module-head">
-              <span className="module-num">{i + 1}</span>
+              <ModuleBadge m={m} />
               <span className="module-title-wrap">
-                {m.label && <span className="module-label">{m.label}</span>}
                 <div className="module-title">{m.title}</div>
               </span>
               <Lock size={15} style={{ color: 'var(--text-muted)' }} />
@@ -117,9 +127,8 @@ function LockedCourse({ course, reload }) {
         {course.modules.map((m, i) => (
           <div className="module" key={m.id}>
             <div className="module-head">
-              <span className="module-num">{i + 1}</span>
+              <ModuleBadge m={m} />
               <span className="module-title-wrap">
-                {m.label && <span className="module-label">{m.label}</span>}
                 <div className="module-title">{m.title}</div>
               </span>
               <span className="module-count">{m.lesson_count} lessons</span>

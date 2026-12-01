@@ -162,7 +162,7 @@ export default function AudioPlayer({ src, label = 'Recording', initialTime = nu
 
       <span className="ap-time ap-time-total">{fmt(duration)}</span>
 
-      <div className="ap-speed-wrap">
+      {controls && <div className="ap-speed-wrap">
         <button className="ap-speed-btn" onClick={() => setShowSpeed(s => !s)}>{speed}×</button>
         {showSpeed && (
           <div className="ap-speed-menu" onMouseLeave={() => setShowSpeed(false)}>
@@ -171,7 +171,7 @@ export default function AudioPlayer({ src, label = 'Recording', initialTime = nu
             ))}
           </div>
         )}
-      </div>
+      </div>}
 
       <div className="ap-vol-wrap" onMouseEnter={() => setShowVolume(true)} onMouseLeave={() => setShowVolume(false)}>
         <button className="ap-vol-btn" onClick={toggleMute} aria-label="Mute">

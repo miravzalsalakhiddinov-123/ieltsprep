@@ -412,7 +412,7 @@ const VIEW_SUB = {
     samples: 'Model answers to study before you write.'
   },
   speaking: {
-    practice: 'Random Part 1, 2 and 3 topics with an exam-style timer. Nothing is recorded.',
+    practice: 'Random Part 1, 2 and 3 topics with an exam-style timer. Recording is optional and stays on your device.',
     mock: 'Book a full speaking test with your teacher and get scores and voice feedback.',
     samples: 'Model answers for each part of the test.'
   }
