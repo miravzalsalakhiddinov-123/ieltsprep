@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUp, ArrowDown, Trash2, Plus, Pencil, Eye, ListChecks, Clock } from 'lucide-react';
+import { ArrowUp, ArrowDown, Trash2, Plus, Pencil, Eye, ListChecks, Clock, Combine } from 'lucide-react';
 import { api } from '../../../api/client';
 import LessonEditor from './LessonEditor';
 
@@ -37,6 +37,11 @@ export default function ContentTab({ structure, reload, readOnly }) {
     const l = await api.adminCreateLesson(m.id, { title });
     setEditingLesson(l.id);
   });
+  const mergeUp = run(async (m, i) => {
+    const above = modules[i - 1];
+    if (!confirm(`Merge “${m.title}” into “${above.title}”? Its ${m.lessons.length} lessons move to the end of “${above.title}” and this module is removed.`)) return;
+    await api.adminMergeModule(m.id, above.id);
+  });
   const deleteModule = run(async m => {
     if (!confirm(`Delete the module “${m.title}” with its ${m.lessons.length} lessons? This cannot be undone.`)) return;
     await api.adminDeleteModule(m.id);
@@ -64,6 +69,7 @@ export default function ContentTab({ structure, reload, readOnly }) {
                 <button className={`cadm-pill ${m.published ? 'on' : 'off'}`} onClick={run(() => api.adminUpdateModule(m.id, { published: !m.published }))}>{m.published ? 'Published' : 'Hidden'}</button>
                 <button className="cadm-mini" disabled={i === 0} onClick={() => moveModule(i, -1)} aria-label="Move module up"><ArrowUp size={13} /></button>
                 <button className="cadm-mini" disabled={i === modules.length - 1} onClick={() => moveModule(i, 1)} aria-label="Move module down"><ArrowDown size={13} /></button>
+                <button className="cadm-mini" disabled={i === 0} onClick={() => mergeUp(m, i)} title="Merge into the module above" aria-label="Merge into the module above"><Combine size={13} /></button>
                 <button className="cadm-mini danger" onClick={() => deleteModule(m)} aria-label="Delete module"><Trash2 size={13} /></button>
               </>
             )}

@@ -202,6 +202,7 @@ export const api = {
   adminCreateModule: (cid, data) => request(`/courses/admin/courses/${cid}/modules`, { method: 'POST', body: JSON.stringify(data) }),
   adminUpdateModule: (id, data) => request(`/courses/admin/modules/${id}`, { method: 'PUT', body: JSON.stringify(data) }),
   adminDeleteModule: (id) => request(`/courses/admin/modules/${id}`, { method: 'DELETE' }),
+  adminMergeModule: (id, into) => request(`/courses/admin/modules/${id}/merge`, { method: 'POST', body: JSON.stringify({ into }) }),
   adminReorderModules: (cid, ids) => request(`/courses/admin/courses/${cid}/modules/reorder`, { method: 'POST', body: JSON.stringify({ ids }) }),
   adminCreateLesson: (mid, data) => request(`/courses/admin/modules/${mid}/lessons`, { method: 'POST', body: JSON.stringify(data) }),
   adminGetLesson: (id) => request(`/courses/admin/lessons/${id}`),

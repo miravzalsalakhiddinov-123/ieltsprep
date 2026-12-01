@@ -6,6 +6,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
+import { useSidebarHidden, SidebarHideButton, SidebarRail } from './SidebarToggle';
 
 const NAV_GROUPS = [
   {
@@ -41,6 +42,7 @@ export default function AdminLayout() {
   const { dark, toggle } = useTheme();
   const location = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [sbHidden, toggleSb] = useSidebarHidden();
   const title = isOwner ? 'Admin Panel' : 'Assistant Panel';
 
   // Same mobile drawer behaviour as the student side: close on navigation,
@@ -52,7 +54,7 @@ export default function AdminLayout() {
   }, [menuOpen]);
 
   return (
-    <div className="app-shell">
+    <div className={`app-shell${sbHidden ? ' sb-hidden' : ''}`}>
       <header className="mobile-topbar">
         <div className="brand"><span className="brand-mark">A</span>{title}</div>
         <button className="mobile-menu-btn" aria-label="Open menu" onClick={() => setMenuOpen(true)}>
@@ -62,9 +64,11 @@ export default function AdminLayout() {
 
       {menuOpen && <div className="mobile-drawer-backdrop" onClick={() => setMenuOpen(false)} />}
 
+      {sbHidden && <SidebarRail onShow={toggleSb} mark="A" />}
       <aside className={`sidebar${menuOpen ? ' open' : ''}`}>
         <div className="sidebar-top-row">
           <div className="brand"><span className="brand-mark">A</span>{title}</div>
+          <SidebarHideButton onClick={toggleSb} />
           <button className="mobile-menu-close" aria-label="Close menu" onClick={() => setMenuOpen(false)}>
             <X size={20} strokeWidth={2.2} />
           </button>

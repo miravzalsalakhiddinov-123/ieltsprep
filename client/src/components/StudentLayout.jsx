@@ -4,6 +4,7 @@ import { Sun, Moon, LogOut, LayoutDashboard, BarChart3, Headphones, FileCheck2, 
 import { useStudyTimer, fmtClock, MODES } from '../context/StudyTimerContext';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
+import { useSidebarHidden, SidebarHideButton, SidebarRail } from './SidebarToggle';
 
 const NAV_GROUPS = [
   {
@@ -55,6 +56,7 @@ export default function StudentLayout() {
   const { dark, toggle } = useTheme();
   const location = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [sbHidden, toggleSb] = useSidebarHidden();
 
   // Close the mobile drawer whenever the route changes (e.g. after tapping a link).
   useEffect(() => { setMenuOpen(false); }, [location.pathname]);
@@ -66,7 +68,7 @@ export default function StudentLayout() {
   }, [menuOpen]);
 
   return (
-    <div className="app-shell">
+    <div className={`app-shell${sbHidden ? ' sb-hidden' : ''}`}>
       <header className="mobile-topbar">
         <div className="brand"><span className="brand-mark">I</span>IELTS Prep</div>
         <TimerPill mobile />
@@ -77,9 +79,11 @@ export default function StudentLayout() {
 
       {menuOpen && <div className="mobile-drawer-backdrop" onClick={() => setMenuOpen(false)} />}
 
+      {sbHidden && <SidebarRail onShow={toggleSb} mark="I" />}
       <aside className={`sidebar${menuOpen ? ' open' : ''}`}>
         <div className="sidebar-top-row">
           <div className="brand"><span className="brand-mark">I</span>IELTS Prep</div>
+          <SidebarHideButton onClick={toggleSb} />
           <button className="mobile-menu-close" aria-label="Close menu" onClick={() => setMenuOpen(false)}>
             <X size={20} strokeWidth={2.2} />
           </button>
