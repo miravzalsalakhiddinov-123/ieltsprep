@@ -5,6 +5,8 @@ const { rawToBand } = require('../lib/bands');
 const wrapRouter = require('../lib/wrapRouter');
 const { downloadTestFile } = require('../lib/supabaseStorage');
 const { classifyTestHtml } = require('../lib/classifyQuestions');
+const QT = require('../lib/questionTypes');
+const { ensureFeatureSchema } = require('../lib/featureSchema');
 
 const router = wrapRouter(express.Router());
 
@@ -95,41 +97,84 @@ router.get('/mine', requireAuth, async (req, res) => {
   res.json(rows);
 });
 
-// GET /api/attempts/weak-areas?type=reading — aggregates the logged-in
-// student's own reading/listening attempts by question TYPE (Note
-// Completion, Matching Headings, etc.) so the Analytics page can show which
-// skills need the most work. Types are detected automatically in the
-// browser at grading time (TestRunner's bridge script) from each uploaded
-// test's own DOM structure/instructions — nothing to tag manually on
-// upload. Pending-review attempts (mock sections awaiting a teacher) are
-// excluded, same as everywhere else a raw score would otherwise leak early.
+// Question kinds for one test, from its HTML (cached in test_qtypes). null if the file is gone.
+async function kindsForTest(testId) {
+  const { rows } = await query('SELECT version, kinds FROM test_qtypes WHERE test_id = $1', [testId]);
+  if (rows[0] && rows[0].version === QT.CLASSIFIER_VERSION) return rows[0].kinds;
+  const { rows: t } = await query('SELECT file_path FROM tests WHERE id = $1', [testId]);
+  if (!t[0]?.file_path) return null;
+  try {
+    const { buffer } = await downloadTestFile(t[0].file_path);
+    const kinds = QT.classifyTestHtml(buffer.toString('utf8'));
+    await query(
+      `INSERT INTO test_qtypes (test_id, version, kinds) VALUES ($1, $2, $3)
+       ON CONFLICT (test_id) DO UPDATE SET version = EXCLUDED.version, kinds = EXCLUDED.kinds, classified_at = now()`,
+      [testId, QT.CLASSIFIER_VERSION, JSON.stringify(kinds)]
+    );
+    return kinds;
+  } catch (err) {
+    return null;
+  }
+}
+
+// GET /api/attempts/weak-areas?type=reading — the student's success rate for
+// every IELTS question type (Analytics → "Success rate by question type").
+// Types are worked out from each test file's own structure (no tagging), so
+// all past attempts are re-read with the current rules. Questions the rules
+// can't place fall back to the tag saved with the attempt. Pending-review
+// attempts are left out, as everywhere a raw score could leak early.
 router.get('/weak-areas', requireAuth, async (req, res) => {
   const { type } = req.query;
   if (!type || !['reading', 'listening'].includes(type)) {
     return res.status(400).json({ error: 'type must be reading or listening' });
   }
+  await ensureFeatureSchema();
   const { rows } = await query(
-    `SELECT detail_json FROM attempts
-     WHERE user_id = $1 AND test_type = $2 AND status <> 'pending_review' AND detail_json IS NOT NULL`,
+    `SELECT id, test_id, finished_at, detail_json FROM attempts
+     WHERE user_id = $1 AND test_type = $2 AND status <> 'pending_review' AND detail_json IS NOT NULL
+     ORDER BY finished_at ASC`,
     [req.user.userId, type]
   );
 
-  const stats = {}; // qtype -> { correct, total }
+  // Classify each distinct test once (a few at a time).
+  const testIds = [...new Set(rows.map(r => r.test_id).filter(Boolean))];
+  const kindsByTest = {};
+  for (let i = 0; i < testIds.length; i += 4) {
+    const chunk = testIds.slice(i, i + 4);
+    const res4 = await Promise.all(chunk.map(id => kindsForTest(id)));
+    chunk.forEach((id, k) => { kindsByTest[id] = res4[k]; });
+  }
+
+  const stats = {}; // label -> { correct, total, attempts:Set, recent:[bool] }
   for (const row of rows) {
     const breakdown = row.detail_json?.breakdown;
     if (!Array.isArray(breakdown)) continue;
+    const kinds = kindsByTest[row.test_id] || {};
     for (const q of breakdown) {
-      const t = q.qtype || 'Other';
-      if (!stats[t]) stats[t] = { correct: 0, total: 0 };
-      stats[t].total++;
-      if (q.correct) stats[t].correct++;
+      const kind = kinds[q.q] || kinds[String(q.q)] || QT.legacyKind(q) || 'other';
+      const label = QT.labelFor(kind, type, QT.partOf(q, type));
+      if (!stats[label]) stats[label] = { correct: 0, total: 0, attempts: new Set(), last: [] };
+      const st = stats[label];
+      st.total++;
+      if (q.correct) st.correct++;
+      st.attempts.add(row.id);
+      st.last.push(!!q.correct);
     }
   }
 
-  const result = Object.entries(stats)
-    .map(([qtype, s]) => ({ qtype, correct: s.correct, total: s.total, rate: s.total ? s.correct / s.total : null }))
-    .sort((a, b) => (a.rate ?? 1) - (b.rate ?? 1));
-
+  const all = type === 'reading' ? QT.READING_TYPES : QT.LISTENING_TYPES;
+  const core = type === 'reading' ? QT.READING_TYPES : QT.LISTENING_CORE;
+  const labels = [...core, ...all.filter(l => !core.includes(l) && stats[l]), ...(stats.Other ? ['Other'] : [])];
+  const result = labels.map(label => {
+    const st = stats[label];
+    if (!st) return { qtype: label, correct: 0, total: 0, rate: null, tests: 0, recent_rate: null };
+    const recent = st.last.slice(-10);
+    return {
+      qtype: label, correct: st.correct, total: st.total, rate: st.correct / st.total, tests: st.attempts.size,
+      // Last 10 questions of this type — shows whether it's improving.
+      recent_rate: recent.length >= 5 ? recent.filter(Boolean).length / recent.length : null
+    };
+  });
   res.json(result);
 });
 

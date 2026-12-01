@@ -42,7 +42,7 @@ async function findCourse(idOrSlug) {
 
 async function accessFor(user, course) {
   if (isStaff(user)) return { allowed: true, staff: true };
-  if (!course.published) return { allowed: false, hidden: true };
+  if (!course.published) return course.coming_soon ? { allowed: false, comingSoon: true } : { allowed: false, hidden: true };
   const { rows } = await query('SELECT *, (' + ACTIVE_SQL + ') AS active FROM course_access WHERE course_id = $1 AND user_id = $2', [course.id, user.userId]);
   const grant = rows[0] || null;
   return { allowed: !!grant?.active, grant };
@@ -95,7 +95,7 @@ async function visibleLessons(course, user) {
 router.get('/', requireAuth, async (req, res) => {
   const staff = isStaff(req.user);
   const { rows } = await query(
-    `SELECT c.id, c.slug, c.title, c.subtitle, c.author, c.description, c.language, c.published,
+    `SELECT c.id, c.slug, c.title, c.subtitle, c.author, c.description, c.language, c.published, (c.coming_soon AND NOT c.published) AS coming_soon,
             (SELECT COUNT(*) FROM course_lessons l JOIN course_modules m ON m.id = l.module_id WHERE l.course_id = c.id AND l.published AND m.published)::int AS lesson_count,
             (SELECT COUNT(*) FROM course_modules m WHERE m.course_id = c.id AND m.published)::int AS module_count,
             (SELECT COUNT(*) FROM course_exercises e JOIN course_lessons l ON l.id = e.lesson_id WHERE e.course_id = c.id AND l.published)::int AS exercise_count,
@@ -107,16 +107,17 @@ router.get('/', requireAuth, async (req, res) => {
      FROM courses c
      LEFT JOIN course_access a ON a.course_id = c.id AND a.user_id = $1
      LEFT JOIN course_enrollment_state s ON s.course_id = c.id AND s.user_id = $1
-     ${staff ? '' : 'WHERE c.published'}
-     ORDER BY c.sort, c.id`,
+     ${staff ? '' : 'WHERE c.published OR c.coming_soon'}
+     ORDER BY (c.coming_soon AND NOT c.published), c.sort, c.id`,
     [req.user.userId]
   );
-  res.json(rows.map(r => ({ ...r, has_access: staff ? true : !!r.has_access })));
+  res.json(rows.map(r => ({ ...r, has_access: staff ? true : (!!r.has_access && !r.coming_soon) })));
 });
 
 // POST /api/courses/:courseId/request  { message }
 router.post('/:courseId/request', requireAuth, withCourse(false), async (req, res) => {
   if (req.access.allowed) return res.status(400).json({ error: 'You already have access to this course.' });
+  if (req.access.comingSoon) return res.status(400).json({ error: 'This course isn’t open yet — it’s coming soon.' });
   const { rows: pending } = await query(
     "SELECT id FROM course_access_requests WHERE course_id = $1 AND user_id = $2 AND status = 'pending'", [req.course.id, req.user.userId]
   );
@@ -131,7 +132,7 @@ router.post('/:courseId/request', requireAuth, withCourse(false), async (req, re
 // GET /api/courses/:courseId — course page: outline + my progress (or a locked preview).
 router.get('/:courseId', requireAuth, withCourse(false), async (req, res) => {
   const c = req.course;
-  const base = { id: c.id, slug: c.slug, title: c.title, subtitle: c.subtitle, author: c.author, description: c.description, language: c.language, published: c.published };
+  const base = { id: c.id, slug: c.slug, title: c.title, subtitle: c.subtitle, author: c.author, description: c.description, language: c.language, published: c.published, coming_soon: !!c.coming_soon && !c.published };
   const { rows: modules } = await query(
     `SELECT id, label, title, sort, published FROM course_modules WHERE course_id = $1 ${isStaff(req.user) ? '' : 'AND published'} ORDER BY sort, id`, [c.id]
   );
@@ -142,6 +143,9 @@ router.get('/:courseId', requireAuth, withCourse(false), async (req, res) => {
       [c.id, req.user.userId]
     );
     // Locked: module titles and lesson counts only — no lesson content.
+    if (req.access.comingSoon) {
+      return res.json({ ...base, has_access: false, coming_soon: true, request: null, modules: modules.map(m => ({ id: m.id, label: m.label, title: m.title, lesson_count: lessons.filter(l => l.module_id === m.id).length })) });
+    }
     return res.json({
       ...base, has_access: false,
       expired: !!req.access.grant && !req.access.grant.revoked_at && req.access.grant.expires_at && new Date(req.access.grant.expires_at) < new Date(),
@@ -551,10 +555,13 @@ admin.put('/courses/:id', ...adminOnly, async (req, res) => {
   if (!cur[0]) return res.status(404).json({ error: 'Not found' });
   const b = req.body || {};
   const c = cur[0];
+  // Status: published (open) | coming soon (visible, not openable) | draft (hidden). Publishing clears "coming soon".
+  const published = b.published === undefined ? c.published : !!b.published;
+  const comingSoon = published ? false : (b.coming_soon === undefined ? c.coming_soon : !!b.coming_soon);
   const { rows } = await query(
-    `UPDATE courses SET title = $1, subtitle = $2, author = $3, description = $4, published = $5, sort = $6, updated_at = now() WHERE id = $7 RETURNING *`,
+    `UPDATE courses SET title = $1, subtitle = $2, author = $3, description = $4, published = $5, sort = $6, coming_soon = $8, updated_at = now() WHERE id = $7 RETURNING *`,
     [String(b.title ?? c.title).trim() || c.title, b.subtitle ?? c.subtitle, b.author ?? c.author, b.description ?? c.description,
-     b.published === undefined ? c.published : !!b.published, Number.isInteger(b.sort) ? b.sort : c.sort, c.id]);
+     published, Number.isInteger(b.sort) ? b.sort : c.sort, c.id, comingSoon]);
   res.json(rows[0]);
 });
 

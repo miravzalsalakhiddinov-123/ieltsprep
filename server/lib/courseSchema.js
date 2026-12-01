@@ -22,6 +22,8 @@ CREATE TABLE IF NOT EXISTS courses (
   updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
+ALTER TABLE courses ADD COLUMN IF NOT EXISTS coming_soon BOOLEAN NOT NULL DEFAULT false; -- visible to students as "Coming soon", not openable
+
 CREATE TABLE IF NOT EXISTS course_modules (
   id SERIAL PRIMARY KEY,
   course_id INTEGER NOT NULL REFERENCES courses(id) ON DELETE CASCADE,

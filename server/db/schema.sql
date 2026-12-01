@@ -590,3 +590,35 @@ BEGIN
       course_attempts FROM authenticated;
   END IF;
 END $$;
+
+-- ---- Speaking practice topics (2026-12-03) ----
+CREATE TABLE IF NOT EXISTS speaking_topics (
+  id SERIAL PRIMARY KEY,
+  part SMALLINT NOT NULL CHECK (part IN (1, 2, 3)),
+  title TEXT NOT NULL,
+  -- Part 2: the "You should say" points shown on the cue card.
+  cue_points JSONB NOT NULL DEFAULT '[]',
+  -- Parts 1 and 3: the questions, in order. Part 2: optional follow-up question(s).
+  questions JSONB NOT NULL DEFAULT '[]',
+  published BOOLEAN NOT NULL DEFAULT true,
+  created_by INTEGER REFERENCES users(id) ON DELETE SET NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS idx_speaking_topics_part ON speaking_topics(part, published);
+ALTER TABLE speaking_topics ENABLE ROW LEVEL SECURITY;
+DO $$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN REVOKE ALL ON speaking_topics FROM anon; END IF;
+  IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated') THEN REVOKE ALL ON speaking_topics FROM authenticated; END IF;
+END $$;
+
+-- ---- Courses: coming soon (2026-12-04) ----
+ALTER TABLE courses ADD COLUMN IF NOT EXISTS coming_soon BOOLEAN NOT NULL DEFAULT false; -- visible to students as "Coming soon", not openable
+
+-- Question types per test (Analytics → success rate by question type). Re-built when the classifier changes.
+CREATE TABLE IF NOT EXISTS test_qtypes (
+  test_id INTEGER PRIMARY KEY REFERENCES tests(id) ON DELETE CASCADE,
+  version INTEGER NOT NULL,
+  kinds JSONB NOT NULL DEFAULT '{}',
+  classified_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);

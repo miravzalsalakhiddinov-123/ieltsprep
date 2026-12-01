@@ -15,6 +15,7 @@ const sheetsRoutes = require('./routes/sheets');
 const dictationsRoutes = require('./routes/dictations');
 const writingRoutes = require('./routes/writing');
 const speakingRoutes = require('./routes/speaking');
+const speakingPracticeRoutes = require('./routes/speakingPractice');
 const studyRoutes = require('./routes/study');
 const coursesRoutes = require('./routes/courses');
 
@@ -65,6 +66,7 @@ app.use('/api/blog', blogRoutes);
 app.use('/api/sheets', sheetsRoutes);
 app.use('/api/dictations', dictationsRoutes);
 app.use('/api/writing', writingRoutes);
+app.use('/api/speaking-practice', speakingPracticeRoutes);
 app.use('/api/speaking', speakingRoutes);
 app.use('/api/study', studyRoutes);
 app.use('/api/courses', coursesRoutes);
