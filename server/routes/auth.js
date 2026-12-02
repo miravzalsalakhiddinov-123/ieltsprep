@@ -151,6 +151,17 @@ router.get('/me/account', requireAuth, async (req, res) => {
   res.json(rows[0]);
 });
 
+// PUT /api/auth/me/name  { name } — any logged-in user changes the name shown on the site.
+router.put('/me/name', requireAuth, async (req, res) => {
+  const name = String(req.body?.name ?? '').replace(/\s+/g, ' ').trim();
+  if (name.length < 2) return res.status(400).json({ error: 'Please enter your name (at least 2 characters).' });
+  if (name.length > 60) return res.status(400).json({ error: 'That name is too long — 60 characters at most.' });
+  if (/[<>]/.test(name)) return res.status(400).json({ error: 'The name can’t contain < or >.' });
+  const { rows } = await query('UPDATE users SET name = $1 WHERE id = $2 RETURNING id, name, username, role', [name, req.user.userId]);
+  if (!rows[0]) return res.status(401).json({ error: 'Not logged in' });
+  res.json(rows[0]);
+});
+
 // PUT /api/auth/me/password  { current_password, new_password }
 // Any logged-in user changes their own password. Accounts created with Google
 // sign-in have no password yet, so they can set one without a current password.

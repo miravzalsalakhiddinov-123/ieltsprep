@@ -8,7 +8,7 @@ const { pool } = require('../db/db');
 const { blocksText, exerciseText, estimateMinutes } = require('./courseContent');
 
 const CONTENT_DIR = path.join(__dirname, '..', 'course-content');
-const BUNDLED = ['ielts-task1-ru'];
+const BUNDLED = ['ielts-task1-ru', 'ielts-task1-uz'];
 
 async function importCourse(slug) {
   const file = path.join(CONTENT_DIR, slug, 'course.json');
