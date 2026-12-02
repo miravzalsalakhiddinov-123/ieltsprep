@@ -245,3 +245,12 @@ Nothing to configure; two small tables/columns are created automatically (`cours
 - **Courses → status:** Draft (hidden) · Coming soon (students see the card and a "Coming soon" page, can't request or open lessons) · Published.
 - **Analytics:** average, highest and latest are shown as bands (7.0, 7.5 …; the average is rounded to the nearest half band like an IELTS overall). "Success rate by question type" lists every official Reading/Listening type. Types are read from each test file on the server (cached per test in `test_qtypes`), so past attempts are re-sorted with the new rules automatically — no backfill needed.
 - **Practice tests:** the first attempt plays the Listening recording once (no pause, skip, seek or speed — volume only), like the exam. Finished Listening/Reading tests get a **Redo** button: free practice with full audio controls and no time limit. Redo answers are never saved — no attempt, no draft, nothing in Analytics — and the saved review keeps the first attempt's answers.
+
+## Uzbek course, memory reading, sidebar "Soon", names
+
+Nothing to configure; new tables are created automatically (`memory_texts`, `app_settings`; same SQL in `server/db/migrations/2026-12-05-memory-reading-and-settings.sql`).
+
+- **TASK 1 — Guidebook & Workbook (O‘zbekcha)** is imported automatically from `server/course-content/ielts-task1-uz/` (same 7 parts, 75 lessons and 40 exercises as the Russian course). It's a separate course, so students request/receive access to it separately.
+- **Memory reading** (Admin → Memory Reading): add texts; students find them in Listening & Reading → Reading. Nothing a student writes is saved on the server.
+- **Student sidebar** (Admin → Student Sidebar): mark sections "Coming soon" (Vocabulary is marked by default) or add placeholder sections with a note. Full Mock now comes after Speaking & Writing.
+- Students (and staff) can change their display name in **Account**.
