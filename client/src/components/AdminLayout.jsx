@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import {
   Users, ClipboardList, GraduationCap, BookMarked, FileCheck2,
-  BarChart3, PenSquare, MessageSquare, Zap, Sun, Moon, LogOut, Share2, Menu, X, ClipboardCheck, Mic, Timer, UserRound, Library, MessageCircle
+  BarChart3, PenSquare, MessageSquare, Zap, Sun, Moon, LogOut, Share2, Menu, X, ClipboardCheck, Mic, Timer, UserRound, Library, MessageCircle, Brain, PanelLeft
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
@@ -16,6 +16,7 @@ const NAV_GROUPS = [
       { ownerOnly: true, to: '/admin/tests', label: 'Tests', icon: ClipboardList },
       { ownerOnly: true, to: '/admin/lessons', label: 'Samples', icon: GraduationCap },
       { ownerOnly: true, to: '/admin/speaking-topics', label: 'Speaking Topics', icon: MessageCircle },
+      { ownerOnly: true, to: '/admin/memory-reading', label: 'Memory Reading', icon: Brain },
       { ownerOnly: true, to: '/admin/vocabulary', label: 'Vocabulary', icon: BookMarked },
       { ownerOnly: true, to: '/admin/mocks', label: 'Mock Bundles', icon: FileCheck2 }
     ]
@@ -31,7 +32,8 @@ const NAV_GROUPS = [
       { to: '/admin/speaking', label: 'Speaking', icon: Mic },
       { to: '/admin/study', label: 'Study Time', icon: Timer },
       { to: '/admin/messages', label: 'Messages', icon: MessageSquare },
-      { ownerOnly: true, to: '/admin/motivation', label: 'Daily Boost', icon: Zap }
+      { ownerOnly: true, to: '/admin/motivation', label: 'Daily Boost', icon: Zap },
+      { ownerOnly: true, to: '/admin/sidebar', label: 'Student Sidebar', icon: PanelLeft }
     ]
   }
 ];

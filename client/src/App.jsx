@@ -44,6 +44,10 @@ import CourseLesson from './pages/CourseLesson';
 import AdminCourses from './pages/admin/AdminCourses';
 import AdminCourse from './pages/admin/AdminCourse';
 import AdminSpeakingTopics from './pages/admin/AdminSpeakingTopics';
+import MemoryReading from './pages/MemoryReading';
+import AdminMemoryTexts from './pages/admin/AdminMemoryTexts';
+import AdminSidebar from './pages/admin/AdminSidebar';
+import ComingSoon from './pages/ComingSoon';
 
 // 'full' (default, single combined deploy) | 'admin' | 'student' — set via the
 // VITE_APP_MODE build-time env var when deploying admin and student panels as
@@ -89,6 +93,8 @@ export default function App() {
           <Route path="analytics" element={<Analytics />} />
           <Route path="speaking-writing" element={<SpeakingWriting />} />
           <Route path="speaking-writing/samples/:id" element={<LessonView />} />
+          <Route path="memory-reading/:id" element={<MemoryReading />} />
+          <Route path="soon/:key" element={<ComingSoon />} />
           <Route path="study" element={<StudyTimer />} />
           <Route path="account" element={<Account />} />
           <Route path="practice" element={<Practice />} />
@@ -133,6 +139,9 @@ export default function App() {
           <Route path="messages" element={<AdminMessages />} />
           <Route path="motivation" element={<OwnerOnly><AdminMotivation /></OwnerOnly>} />
           <Route path="speaking-topics" element={<OwnerOnly><AdminSpeakingTopics /></OwnerOnly>} />
+          <Route path="memory-reading" element={<OwnerOnly><AdminMemoryTexts /></OwnerOnly>} />
+          <Route path="memory-reading/:id" element={<MemoryReading backTo="/admin/memory-reading" />} />
+          <Route path="sidebar" element={<OwnerOnly><AdminSidebar /></OwnerOnly>} />
         </Route>
       )}
 

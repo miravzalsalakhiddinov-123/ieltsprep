@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
-import { UserRound, KeyRound, Eye, EyeOff, CheckCircle2 } from 'lucide-react';
+import { UserRound, KeyRound, Eye, EyeOff, CheckCircle2, Pencil, Check } from 'lucide-react';
 import { api } from '../api/client';
+import { useAuth } from '../context/AuthContext';
 
 function PasswordInput({ value, onChange, show, autoComplete, placeholder }) {
   return (
@@ -10,6 +11,40 @@ function PasswordInput({ value, onChange, show, autoComplete, placeholder }) {
 }
 
 // Profile details + change password. Used by students and staff.
+function NameField({ me, onSaved }) {
+  const { updateUser } = useAuth();
+  const [editing, setEditing] = useState(false);
+  const [value, setValue] = useState(me.name);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+  const [saved, setSaved] = useState(false);
+  async function save(e) {
+    e.preventDefault(); setBusy(true); setError('');
+    try {
+      const u = await api.changeName(value);
+      onSaved(u.name); updateUser({ name: u.name }); setEditing(false); setSaved(true); setTimeout(() => setSaved(false), 2500);
+    } catch (err) { setError(err.message); }
+    finally { setBusy(false); }
+  }
+  if (!editing) {
+    return (
+      <span className="name-field">
+        {me.name}
+        <button type="button" className="name-edit-btn" onClick={() => { setValue(me.name); setEditing(true); }}><Pencil size={12} strokeWidth={2.4} /> Change</button>
+        {saved && <span className="name-saved"><Check size={12} strokeWidth={2.6} /> Saved</span>}
+      </span>
+    );
+  }
+  return (
+    <form className="name-form" onSubmit={save}>
+      <input className="input" value={value} onChange={e => setValue(e.target.value)} maxLength={60} autoFocus aria-label="Your name" />
+      <button className="btn sm" disabled={busy || value.trim().length < 2}>Save</button>
+      <button type="button" className="btn secondary sm" onClick={() => { setEditing(false); setError(''); }}>Cancel</button>
+      {error && <div className="error-text" style={{ flexBasis: '100%' }}>{error}</div>}
+    </form>
+  );
+}
+
 export default function Account() {
   const [me, setMe] = useState(null);
   const [current, setCurrent] = useState('');
@@ -46,7 +81,7 @@ export default function Account() {
       <div className="section-head">
         <div>
           <div className="section-head-title">Account</div>
-          <div className="section-head-sub">Your login details.</div>
+          <div className="section-head-sub">Your name and login details.</div>
         </div>
       </div>
 
@@ -55,7 +90,7 @@ export default function Account() {
           <h3 className="icon-text" style={{ gap: 8 }}><UserRound size={16} strokeWidth={2.2} style={{ color: 'var(--accent)' }} /> Profile</h3>
           {!me ? <div className="test-item-skeleton" style={{ height: 90 }} /> : (
             <dl className="account-dl">
-              <dt>Name</dt><dd>{me.name}</dd>
+              <dt>Name</dt><dd><NameField me={me} onSaved={n => setMe(m => ({ ...m, name: n }))} /></dd>
               <dt>Username</dt><dd>{me.username}</dd>
               {me.email && <><dt>Email</dt><dd>{me.email}</dd></>}
               <dt>Member since</dt><dd>{new Date(me.created_at).toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' })}</dd>

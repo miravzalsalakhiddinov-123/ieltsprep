@@ -12,7 +12,7 @@ import { ProgressBar, RequestAccess } from './Courses';
 // One number per module: the part number from its label ("Часть III" → "III"),
 // or a book icon for unnumbered modules like the preface.
 function ModuleBadge({ m, done }) {
-  const num = String(m.label || '').match(/([IVXLC]+|\d+)\s*$/i)?.[1];
+  const num = String(m.label || '').match(/\b([IVXLC]+|\d+)\b/)?.[1]; // "Часть III", "III QISM", "Part 3"
   return (
     <span className={`module-num${done ? ' done' : ''}${num && num.length > 2 ? ' wide' : ''}`} title={m.label || undefined}>
       {done ? <Check size={16} strokeWidth={2.8} /> : num ? num.toUpperCase() : <BookOpen size={15} strokeWidth={2.2} />}

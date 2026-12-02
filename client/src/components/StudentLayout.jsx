@@ -1,37 +1,12 @@
 import { useEffect, useState } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
-import { Sun, Moon, LogOut, LayoutDashboard, BarChart3, Headphones, FileCheck2, BookMarked, Info, Menu, X, MessagesSquare, Timer, UserRound, Library } from 'lucide-react';
+import { Sun, Moon, LogOut, Menu, X, Timer, UserRound } from 'lucide-react';
 import { useStudyTimer, fmtClock, MODES } from '../context/StudyTimerContext';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
 import { useSidebarHidden, SidebarHideButton, SidebarRail } from './SidebarToggle';
-
-const NAV_GROUPS = [
-  {
-    label: 'Main',
-    items: [
-      { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
-      { to: '/practice', label: 'Listening & Reading', icon: Headphones },
-      { to: '/mock', label: 'Full Mock', icon: FileCheck2 },
-      { to: '/speaking-writing', label: 'Speaking & Writing', icon: MessagesSquare },
-      { to: '/study', label: 'Study Timer', icon: Timer }
-    ]
-  },
-  {
-    label: 'Learning',
-    items: [
-      { to: '/courses', label: 'Courses', icon: Library },
-      { to: '/vocabulary', label: 'Vocabulary', icon: BookMarked },
-      { to: '/analytics', label: 'Analytics', icon: BarChart3 }
-    ]
-  },
-  {
-    label: 'More',
-    items: [
-      { to: '/about', label: 'About', icon: Info }
-    ]
-  }
-];
+import { buildNav, useNavSettings } from './navConfig';
+import ComingSoon from '../pages/ComingSoon';
 
 // Small "timer running" pill, shown while a study block is in progress.
 function TimerPill({ mobile }) {
@@ -57,6 +32,9 @@ export default function StudentLayout() {
   const location = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
   const [sbHidden, toggleSb] = useSidebarHidden();
+  const nav = buildNav(useNavSettings());
+  // A section marked "Coming soon" shows the coming-soon page even if opened by its address.
+  const soonItem = nav.flatMap(g => g.items).find(it => it.soon && !it.custom && (location.pathname === it.to || location.pathname.startsWith(it.to + '/')));
 
   // Close the mobile drawer whenever the route changes (e.g. after tapping a link).
   useEffect(() => { setMenuOpen(false); }, [location.pathname]);
@@ -89,12 +67,13 @@ export default function StudentLayout() {
           </button>
         </div>
         <nav className="sidebar-nav">
-          {NAV_GROUPS.map(group => (
+          {nav.map(group => (
             <div className="nav-group" key={group.label}>
               <div className="nav-group-label">{group.label}</div>
               {group.items.map(item => (
-                <NavLink key={item.to} to={item.to} className={({ isActive }) => (isActive || item.alsoActive?.some(p => location.pathname.startsWith(p))) ? 'active' : ''}>
-                  <item.icon size={18} strokeWidth={2} />{item.label}
+                <NavLink key={item.key} to={item.to} className={({ isActive }) => `${(isActive || item.alsoActive?.some(p => location.pathname.startsWith(p))) ? 'active' : ''}${item.soon ? ' is-soon' : ''}`}>
+                  <item.icon size={18} strokeWidth={2} /><span className="nav-label">{item.label}</span>
+                  {item.soon && <span className="nav-soon">Soon</span>}
                 </NavLink>
               ))}
             </div>
@@ -112,7 +91,7 @@ export default function StudentLayout() {
         </div>
       </aside>
       <main className="main-content">
-        <Outlet />
+        {soonItem ? <ComingSoon item={soonItem} /> : <Outlet />}
       </main>
     </div>
   );

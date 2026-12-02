@@ -2,11 +2,11 @@ import { useEffect, useMemo, useState } from 'react';
 import { Navigate, useNavigate, useSearchParams } from 'react-router-dom';
 import {
   BookOpen, Headphones, PenLine, Search, Clock, CheckCircle2, Play, BarChart3, FileText, PackageSearch,
-  AudioLines, ArrowLeft, ArrowRight, RotateCcw, Eye, Hourglass, Puzzle
-} from 'lucide-react';
+  AudioLines, ArrowLeft, ArrowRight, RotateCcw, Eye, Hourglass, Puzzle, Brain } from 'lucide-react';
 import { api } from '../api/client';
 import FilterDropdown from '../components/FilterDropdown';
 import SkillPicker from '../components/SkillPicker';
+import { memoryStats } from './MemoryReading';
 import { formatBand } from '../utils/band';
 
 const TYPES = [
@@ -90,6 +90,9 @@ function SkillChooser({ onChoose }) {
     api.listDictations().then(rows => {
       if (alive) setStats(s => ({ ...s, dictation: { total: rows.length } }));
     }).catch(() => {});
+    api.listMemoryTexts().then(rows => {
+      if (alive) setStats(s => ({ ...s, memory: { total: rows.length } }));
+    }).catch(() => {});
     return () => { alive = false; };
   }, []);
 
@@ -103,7 +106,8 @@ function SkillChooser({ onChoose }) {
           key: t.key, label: t.label, Icon: t.icon, color: t.color, meta: SKILL_META[t.key],
           pills: [
             st ? plural(st.total, 'test') : '…',
-            t.key === 'listening' && stats.dictation?.total ? plural(stats.dictation.total, 'dictation') : null
+            t.key === 'listening' && stats.dictation?.total ? plural(stats.dictation.total, 'dictation') : null,
+            t.key === 'reading' && stats.memory?.total ? plural(stats.memory.total, 'memory text') : null
           ],
           note: st && st.done ? `${st.done} done` : null,
           onClick: () => onChoose(t.key)
@@ -199,6 +203,31 @@ function DictationCard({ d, onOpen }) {
   );
 }
 
+// Memory reading text card (shown among the Reading tests).
+function MemoryCard({ m, onOpen }) {
+  const st = memoryStats(m.id);
+  const fresh = Date.now() - new Date(m.created_at).getTime() < WEEK_MS;
+  return (
+    <div className={`tcard memo${st ? ' done' : ''}`} style={{ '--card-accent': 'var(--warn)' }}>
+      <div className="tcard-top">
+        <span className="tcard-num" aria-hidden="true"><Brain size={18} strokeWidth={2} /></span>
+        <span className="tcard-tags">
+          {m.level && <span className="practice-card-tag">{m.level}</span>}
+          {fresh && !st && <span className="practice-card-tag new">New</span>}
+        </span>
+      </div>
+      <span className="tcard-kind memo"><Brain size={11} strokeWidth={2.4} /> Memory reading</span>
+      <div className="tcard-title" title={m.title}>{m.title}</div>
+      <div className="tcard-meta">
+        <span className="icon-text">{m.word_count} words</span>
+        <span className="icon-text"><Clock size={12} strokeWidth={2.2} />~{Math.max(1, Math.round(m.word_count / 170))} min</span>
+      </div>
+      {st && <div className="tcard-result"><span>Best recall</span><strong>{st.best}% · {st.tries}×</strong></div>}
+      <button className="tcard-btn" onClick={onOpen}><Play size={13} strokeWidth={2.2} fill="currentColor" /> {st ? 'Practise again' : 'Start'}</button>
+    </div>
+  );
+}
+
 // ---------------- Test list for one skill (also used inside Speaking & Writing) ----------------
 export function TestList({ skill }) {
   const [scope, setScope] = useState('full');
@@ -215,13 +244,14 @@ export function TestList({ skill }) {
     const load = skill === 'dictation' ? api.listDictations() : api.testsWithProgress(skill);
     load.then(setItems).catch(() => setItems([]));
     if (skill === 'listening') api.listDictations().then(rows => setDictations(rows.map(d => ({ ...d, _dict: true })))).catch(() => {});
+    if (skill === 'reading') api.listMemoryTexts().then(rows => setDictations(rows.map(d => ({ ...d, _memo: true })))).catch(() => {});
   }, [skill]);
 
   const filtered = useMemo(() => {
     if (!items) return [];
     let rows = skill === 'dictation' ? items : items.filter(t => matchesScope(skill, t, scope));
     // Listening: dictations sit among the full tests (newest first, like everything else).
-    if (skill === 'listening' && scope === 'full') rows = [...rows, ...dictations];
+    if ((skill === 'listening' || skill === 'reading') && scope === 'full') rows = [...rows, ...dictations];
     if (search.trim()) {
       const q = search.trim().toLowerCase();
       rows = rows.filter(t => t.title.toLowerCase().includes(q));
@@ -265,8 +295,8 @@ export function TestList({ skill }) {
           ]}
         />
         {items !== null && (() => {
-          const nd = filtered.filter(t => t._dict).length; const nt = filtered.length - nd;
-          return <span className="lesson-count-pill">{nt} {noun}{nt === 1 ? '' : 's'}{nd ? ` · ${nd} dictation${nd === 1 ? '' : 's'}` : ''} found</span>;
+          const nd = filtered.filter(t => t._dict).length; const nm = filtered.filter(t => t._memo).length; const nt = filtered.length - nd - nm;
+          return <span className="lesson-count-pill">{nt} {noun}{nt === 1 ? '' : 's'}{nd ? ` · ${nd} dictation${nd === 1 ? '' : 's'}` : ''}{nm ? ` · ${nm} memory text${nm === 1 ? '' : 's'}` : ''} found</span>;
         })()}
       </div>
 
@@ -292,7 +322,9 @@ export function TestList({ skill }) {
 
       {items !== null && filtered.length > 0 && (
         <div className="tcard-grid">
-          {filtered.map(t => (skill === 'dictation' || t._dict)
+          {filtered.map(t => t._memo
+            ? <MemoryCard key={`m${t.id}`} m={t} onOpen={() => navigate(`/memory-reading/${t.id}`)} />
+            : (skill === 'dictation' || t._dict)
             ? <DictationCard key={`d${t.id}`} d={t} onOpen={() => navigate(`/dictation/${t.id}`)} />
             : <TestCard key={t.id} t={t} type={skill} meta={meta} onOpen={openTest}
                 onRedo={skill === 'reading' || skill === 'listening' ? x => navigate(`/practice/${skill}/${x.id}?redo=1&from=${x.attempt_id}`) : null} />)}

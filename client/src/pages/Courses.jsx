@@ -3,6 +3,8 @@ import { useNavigate } from 'react-router-dom';
 import { Library, Lock, BookOpen, Layers, ListChecks, Hourglass, ArrowRight, Send, CalendarClock, PlayCircle, Sparkles } from 'lucide-react';
 import { api } from '../api/client';
 
+const LANG = { ru: 'Русский', uz: 'O‘zbekcha', en: 'English' };
+
 export function ProgressBar({ percent }) {
   return (
     <div className="course-progress">
@@ -46,7 +48,7 @@ function CourseCard({ c, reload }) {
   return (
     <div className={`course-card clickable${c.coming_soon ? ' soon' : ''}`} onClick={open} role="link" tabIndex={0} onKeyDown={e => { if (e.key === 'Enter') open(); }}>
       <div className="course-cover">
-        <div className="course-cover-kicker">{c.subtitle || 'Course'}</div>
+        <div className="course-cover-kicker">{c.subtitle || 'Course'}{LANG[c.language] && <span className="course-lang">{LANG[c.language]}</span>}</div>
         {c.coming_soon && <span className="course-soon-ribbon"><Sparkles size={12} strokeWidth={2.4} /> Coming soon</span>}
         <div className="course-cover-icon">{c.coming_soon ? <Sparkles size={19} strokeWidth={2.2} /> : c.has_access ? <BookOpen size={20} strokeWidth={2.2} /> : <Lock size={19} strokeWidth={2.2} />}</div>
       </div>
