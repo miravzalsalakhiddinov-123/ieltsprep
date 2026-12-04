@@ -155,6 +155,18 @@ export const api = {
   // speaking
   requestSpeaking: (preferred_at, note) => request('/speaking/requests', { method: 'POST', body: JSON.stringify({ preferred_at, note }) }),
   mySpeakingRequests: () => request('/speaking/requests/mine'),
+  // speaking simulation
+  speakingSims: () => request('/speaking-sim'),
+  speakingSim: (id) => request(`/speaking-sim/sets/${id}`),
+  speakingSimFinished: (id, seconds) => request(`/speaking-sim/sets/${id}/finished`, { method: 'POST', body: JSON.stringify({ seconds }) }),
+  speakingSimAudioUrl: (key) => `/api/speaking-sim/audio/${encodeURIComponent(key)}`,
+  adminSpeakingSims: () => request('/speaking-sim/admin'),
+  adminSpeakingSim: (id) => request(`/speaking-sim/admin/sets/${id}`),
+  adminCreateSpeakingSim: (data) => request('/speaking-sim/admin/sets', { method: 'POST', body: JSON.stringify(data) }),
+  adminUpdateSpeakingSim: (id, data) => request(`/speaking-sim/admin/sets/${id}`, { method: 'PUT', body: JSON.stringify(data) }),
+  adminDeleteSpeakingSim: (id) => request(`/speaking-sim/admin/sets/${id}`, { method: 'DELETE' }),
+  adminUploadSimAudio: (blob, name = 'clip.webm') => { const f = new FormData(); f.append('file', blob, name); return request('/speaking-sim/admin/audio', { method: 'POST', body: f }); },
+  adminSaveSimSettings: (data) => request('/speaking-sim/admin/settings', { method: 'PUT', body: JSON.stringify(data) }),
   // analysis studio
   getAnalysis: (kind, id) => request(`/analysis/${kind}/${id}`),
   saveAnalysis: (kind, id, data) => request(`/analysis/${kind}/${id}`, { method: 'PUT', body: JSON.stringify({ data }) }),
