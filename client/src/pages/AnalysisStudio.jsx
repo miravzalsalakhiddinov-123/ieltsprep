@@ -243,6 +243,7 @@ export default function AnalysisStudio({ kind = 'test' }) {
           setMarkPop(null);
           setToolMode(null); setDraftText('');
           setSel(d);
+          if (d.tooLong) setTimeout(() => setSel(cur => (cur === d ? null : cur)), 2500);
         } else if (d.kind === 'sel-clear') {
           setSel(s => (s && toolModeRef.current ? s : null));
         } else if (d.kind === 'scroll') {
@@ -443,7 +444,10 @@ export default function AnalysisStudio({ kind = 'test' }) {
       )}
       {pending && (
         <div className="an-pending" style={{ '--pc': pending.color }}>
-          <Link2 size={14} /> Linking <b>K{data.keywords.indexOf(pending) + 1}</b> — select the {pendingPair.need === 'p' ? 'words in the text' : 'words in the question'} that match “{(pending.question || pending.passage).slice(0, 60)}”.
+          <Link2 size={14} />
+          <span className="an-pending-text">
+            Linking <b className="an-pending-tag">K{data.keywords.indexOf(pending) + 1}</b> — now select the {pendingPair.need === 'p' ? 'words in the text' : 'words in the question'} that match <q>{(pending.question || pending.passage).slice(0, 60)}</q>
+          </span>
           <button onClick={() => setPendingPair(null)}>Cancel</button>
         </div>
       )}
