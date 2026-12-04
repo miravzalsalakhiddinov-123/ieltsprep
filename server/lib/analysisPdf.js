@@ -106,7 +106,8 @@ function buildAnalysisPdf({ title, subtitle, student, data }) {
   if (subtitle) doc.font('body').fontSize(10).fillColor(MUTED).text(subtitle, { width: W });
   const meta = [student, new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })];
   if (data.seconds) meta.push(`time spent: ${fmtTime(data.seconds)}`);
-  if (data.result && data.result.total) meta.push(`score: ${data.result.correct}/${data.result.total}`);
+  if (data.attempt && data.attempt.total) meta.push(`test score: ${data.attempt.correct}/${data.attempt.total}`);
+  if (data.result && data.result.total) meta.push(`${data.attempt ? 'studio check' : 'score'}: ${data.result.correct}/${data.result.total}`);
   doc.font('body').fontSize(9).fillColor(MUTED).text(meta.filter(Boolean).join('  ·  '), { width: W });
 
   const marks = Array.isArray(data.marks) ? data.marks : [];
