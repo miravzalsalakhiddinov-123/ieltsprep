@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Navigate, useNavigate, useSearchParams } from 'react-router-dom';
 import {
   BookOpen, Headphones, PenLine, Search, Clock, CheckCircle2, Play, BarChart3, FileText, PackageSearch,
-  AudioLines, ArrowLeft, ArrowRight, RotateCcw, Eye, Hourglass, Puzzle, Brain } from 'lucide-react';
+  AudioLines, ArrowLeft, ArrowRight, RotateCcw, Eye, Hourglass, Puzzle, Brain, Microscope } from 'lucide-react';
 import { api } from '../api/client';
 import FilterDropdown from '../components/FilterDropdown';
 import SkillPicker from '../components/SkillPicker';
@@ -118,7 +118,7 @@ function SkillChooser({ onChoose }) {
 }
 
 // ---------------- Test card ----------------
-function TestCard({ t, type, meta, onOpen, onRedo }) {
+function TestCard({ t, type, meta, onOpen, onRedo, onAnalyze }) {
   const isNew = Date.now() - new Date(t.created_at).getTime() < WEEK_MS;
   const done = !!t.attempt_id;
   const pending = done && t.attempt_status === 'pending_review';
@@ -164,6 +164,11 @@ function TestCard({ t, type, meta, onOpen, onRedo }) {
           {done
             ? <><Eye size={14} strokeWidth={2.2} /> {pending ? 'View submission' : 'Review answers'}</>
             : <><Play size={13} strokeWidth={2.2} fill="currentColor" /> Start {badge || 'test'}</>}
+        </button>
+      )}
+      {onAnalyze && !pending && (
+        <button className="tcard-analyze" onClick={() => onAnalyze(t)} title="Open in Analysis Studio — no time limit, translate words, link paraphrases, mark distractors, download a PDF">
+          <Microscope size={13} strokeWidth={2.2} /> Analyse
         </button>
       )}
     </div>
@@ -327,7 +332,8 @@ export function TestList({ skill }) {
             : (skill === 'dictation' || t._dict)
             ? <DictationCard key={`d${t.id}`} d={t} onOpen={() => navigate(`/dictation/${t.id}`)} />
             : <TestCard key={t.id} t={t} type={skill} meta={meta} onOpen={openTest}
-                onRedo={skill === 'reading' || skill === 'listening' ? x => navigate(`/practice/${skill}/${x.id}?redo=1&from=${x.attempt_id}`) : null} />)}
+                onRedo={skill === 'reading' || skill === 'listening' ? x => navigate(`/practice/${skill}/${x.id}?redo=1&from=${x.attempt_id}`) : null}
+                onAnalyze={skill === 'reading' || skill === 'listening' ? x => navigate(`/practice/${skill}/${x.id}/analyze${x.attempt_id ? `?from=${x.attempt_id}` : ''}`) : null} />)}
         </div>
       )}
     </>

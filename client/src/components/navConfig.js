@@ -1,6 +1,6 @@
 import {
   LayoutDashboard, BarChart3, Headphones, FileCheck2, BookMarked, Info, MessagesSquare, Timer, Library,
-  Sparkles, BookOpen, Mic, PenLine, Trophy, Users, CalendarDays, Video, MessageCircle, Target, Layers
+  Sparkles, BookOpen, Mic, PenLine, Trophy, Users, CalendarDays, Video, MessageCircle, Target, Layers, ListChecks
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { api } from '../api/client';
@@ -14,12 +14,14 @@ export const NAV_GROUPS = [
       { key: 'practice', to: '/practice', label: 'Listening & Reading', icon: Headphones },
       { key: 'speaking-writing', to: '/speaking-writing', label: 'Speaking & Writing', icon: MessagesSquare },
       { key: 'mock', to: '/mock', label: 'Full Mock', icon: FileCheck2 },
-      { key: 'study', to: '/study', label: 'Study Timer', icon: Timer }
+      { key: 'study', to: '/study', label: 'Study Timer', icon: Timer },
+      { key: 'planner', to: '/planner', label: 'Planner', icon: ListChecks }
     ]
   },
   {
     key: 'learning', label: 'Learning',
     items: [
+      { key: 'trainer', to: '/trainer', label: 'Listening & Reading Trainer', icon: Target },
       { key: 'courses', to: '/courses', label: 'Courses', icon: Library },
       { key: 'vocabulary', to: '/vocabulary', label: 'Vocabulary', icon: BookMarked },
       { key: 'analytics', to: '/analytics', label: 'Analytics', icon: BarChart3 }

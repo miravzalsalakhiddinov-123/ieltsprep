@@ -11,7 +11,7 @@ import AudioPlayer from '../components/AudioPlayer';
 // functions the test file already defines, then postMessage the results
 // back to this parent page. Nothing needs to change in the teacher's files.
 
-function readingListeningBridgeScript(kind, isMock) {
+export function readingListeningBridgeScript(kind, isMock) {
   // kind: 'listening' | 'academic' | 'general' — selects which official-style
   // raw-score (out of 40) -> band conversion table to use. IELTS itself
   // equates each individual test administration slightly differently and
@@ -174,7 +174,7 @@ function readingListeningBridgeScript(kind, isMock) {
 // (from localStorage, round-tripped through the parent) without touching
 // grading in any way: no checkAnswers() call, no correctness reveal, just
 // the raw values put back where the student left them.
-function draftRestoreScript(prevAnswersJson) {
+export function draftRestoreScript(prevAnswersJson) {
   return `
 (function(prev){
   function setAnswer(q, val){
@@ -364,7 +364,7 @@ function clearTimer(testId) {
 // (including permission checks), so for Drive links we embed that instead of
 // using a plain <audio> tag. Any other hosting (S3, direct .mp3 link, etc.)
 // keeps working exactly as before via a normal <audio> element.
-function extractDriveFileId(url) {
+export function extractDriveFileId(url) {
   if (!url) return null;
   let m = url.match(/drive\.google\.com\/file\/d\/([^/?#]+)/);
   if (m) return m[1];
@@ -372,7 +372,7 @@ function extractDriveFileId(url) {
   if (m) return m[1];
   return null;
 }
-function isGoogleDriveUrl(url) {
+export function isGoogleDriveUrl(url) {
   return !!url && /drive\.google\.com|docs\.google\.com/.test(url);
 }
 

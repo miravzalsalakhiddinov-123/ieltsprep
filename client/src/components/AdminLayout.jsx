@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import {
   Users, ClipboardList, GraduationCap, BookMarked, FileCheck2,
-  BarChart3, PenSquare, MessageSquare, Zap, Sun, Moon, LogOut, Share2, Menu, X, ClipboardCheck, Mic, Timer, UserRound, Library, MessageCircle, Brain, PanelLeft
+  BarChart3, PenSquare, MessageSquare, Zap, Sun, Moon, LogOut, Share2, Menu, X, ClipboardCheck, Mic, Timer, UserRound, Library, MessageCircle, Brain, PanelLeft, Trophy, Target
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
@@ -17,6 +17,8 @@ const NAV_GROUPS = [
       { ownerOnly: true, to: '/admin/lessons', label: 'Samples', icon: GraduationCap },
       { ownerOnly: true, to: '/admin/speaking-topics', label: 'Speaking Topics', icon: MessageCircle },
       { ownerOnly: true, to: '/admin/memory-reading', label: 'Memory Reading', icon: Brain },
+      { ownerOnly: true, to: '/admin/trainer', label: 'L&R Trainer', icon: Target },
+      { ownerOnly: true, to: '/admin/challenges', label: 'Challenges', icon: Trophy },
       { ownerOnly: true, to: '/admin/vocabulary', label: 'Vocabulary', icon: BookMarked },
       { ownerOnly: true, to: '/admin/mocks', label: 'Mock Bundles', icon: FileCheck2 }
     ]

@@ -36,6 +36,11 @@ import StudyTimer from './pages/StudyTimer';
 import AdminStudio from './pages/admin/AdminStudio';
 import AdminSpeaking from './pages/admin/AdminSpeaking';
 import AdminStudy from './pages/admin/AdminStudy';
+import AnalysisStudio from './pages/AnalysisStudio';
+import Trainer, { TrainerType } from './pages/Trainer';
+import Planner from './pages/Planner';
+import AdminTrainer, { AdminTrainerTask } from './pages/admin/AdminTrainer';
+import AdminChallenges from './pages/admin/AdminChallenges';
 import { StudyTimerProvider } from './context/StudyTimerContext';
 import Account from './pages/Account';
 import Courses from './pages/Courses';
@@ -78,6 +83,12 @@ export default function App() {
       {SHOW_STUDENT && <Route path="/practice/:type/:testId" element={
         <ProtectedRoute role="student"><TestRunner /></ProtectedRoute>
       } />}
+      {SHOW_STUDENT && <Route path="/practice/:type/:testId/analyze" element={
+        <ProtectedRoute role="student"><AnalysisStudio kind="test" /></ProtectedRoute>
+      } />}
+      {SHOW_STUDENT && <Route path="/trainer/task/:taskId" element={
+        <ProtectedRoute role="student"><AnalysisStudio kind="trainer" /></ProtectedRoute>
+      } />}
       {SHOW_STUDENT && <Route path="/dictation/:id" element={
         <ProtectedRoute role="student"><DictationRunner /></ProtectedRoute>
       } />}
@@ -96,6 +107,9 @@ export default function App() {
           <Route path="memory-reading/:id" element={<MemoryReading />} />
           <Route path="soon/:key" element={<ComingSoon />} />
           <Route path="study" element={<StudyTimer />} />
+          <Route path="trainer" element={<Trainer />} />
+          <Route path="trainer/:typeId" element={<TrainerType />} />
+          <Route path="planner" element={<Planner />} />
           <Route path="account" element={<Account />} />
           <Route path="practice" element={<Practice />} />
           <Route path="about" element={<About />} />
@@ -142,6 +156,10 @@ export default function App() {
           <Route path="memory-reading" element={<OwnerOnly><AdminMemoryTexts /></OwnerOnly>} />
           <Route path="memory-reading/:id" element={<MemoryReading backTo="/admin/memory-reading" />} />
           <Route path="sidebar" element={<OwnerOnly><AdminSidebar /></OwnerOnly>} />
+          <Route path="trainer" element={<OwnerOnly><AdminTrainer /></OwnerOnly>} />
+          <Route path="trainer/:typeId" element={<OwnerOnly><AdminTrainer /></OwnerOnly>} />
+          <Route path="trainer/:typeId/task/:taskId" element={<OwnerOnly><AdminTrainerTask /></OwnerOnly>} />
+          <Route path="challenges" element={<OwnerOnly><AdminChallenges /></OwnerOnly>} />
         </Route>
       )}
 
