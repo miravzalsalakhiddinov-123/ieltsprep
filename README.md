@@ -103,6 +103,12 @@ Students see it under **Full Mock** and can take all three components back-to-ba
 speaking shows as "scored by your teacher" until you enter it manually. All three
 (four) scores combine into the mock's overall band on the student's dashboard.
 
+## Analysis Studio, Trainer & Planner
+
+- **Analyse** on any Reading/Listening test opens the Analysis Studio: no time limit, translations above words, keyword ↔ paraphrase table, distractors with reasons, highlights, notes, and a small PDF export (“Test N - Reading.pdf”).
+- **Listening & Reading Trainer:** one page per question type (text explanation + optional YouTube video) with practice tasks built in the admin question studio or uploaded as HTML; tasks open in the Analysis Studio and export as “Test N - <question type>.pdf”.
+- **Planner:** daily to-do list plus 7/10/20/30-day challenges (students' own or ready-made from Admin → Challenges).
+
 ## Adding more tests later
 
 Just keep uploading more HTML files from **Admin → Tests** in the same format as the

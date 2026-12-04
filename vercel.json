@@ -14,7 +14,7 @@
   ],
   "functions": {
     "api/index.js": {
-      "includeFiles": "server/course-content/**"
+      "includeFiles": "server/{course-content,assets,node_modules/pdfkit/js/data}/**"
     }
   }
 }
