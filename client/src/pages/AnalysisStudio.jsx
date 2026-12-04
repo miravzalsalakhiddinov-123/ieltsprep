@@ -84,6 +84,7 @@ export default function AnalysisStudio({ kind = 'test' }) {
   const toolModeRef = useRef(null);
   const lastPopAt = useRef(0);
   const snapWait = useRef({});
+  const pendingRestore = useRef([]);
 
   // ---------- load ----------
   useEffect(() => {
@@ -115,13 +116,20 @@ export default function AnalysisStudio({ kind = 'test' }) {
         const saved = await api.getAnalysis(kind, refId).catch(() => ({ data: null }));
         let d = { ...EMPTY, ...(saved?.data || {}) };
         // Analysing a test already taken: start from the student's own answers.
+        // Answers missing from the studio are filled from that attempt, and its
+        // real score is kept so the header always shows the true test result.
         const from = search.get('from');
-        if (kind === 'test' && from && !Object.keys(d.answers || {}).length) {
+        if (kind === 'test' && from) {
           try {
             const att = await api.getAttempt(from);
-            const ans = {};
-            (att?.detail_json?.breakdown || []).forEach(r => { if (r.answer != null && r.answer !== '') ans[r.q] = r.answer; });
-            d = { ...d, answers: ans };
+            if (att && String(att.test_id) === String(refId)) {
+              const ans = {};
+              (att?.detail_json?.breakdown || []).forEach(r => { if (r.answer != null && r.answer !== '') ans[r.q] = r.answer; });
+              d = { ...d, answers: { ...ans, ...(d.answers || {}) } };
+              if (att.score_total) {
+                d.attempt = { id: att.id, correct: att.score_raw, total: att.score_total, band: att.band_final ?? att.band_estimate ?? null };
+              }
+            }
           } catch { /* fine — start blank */ }
         }
         if (!alive) return;
@@ -272,6 +280,8 @@ export default function AnalysisStudio({ kind = 'test' }) {
           lastPopAt.current = Date.now();
           setSel(null); setToolMode(null);
           setMarkPop({ id: d.id, rect: d.rect });
+        } else if (d.kind === 'restore') {
+          pendingRestore.current = (d.pending || []).map(String);
         } else if (d.kind === 'snapshot') {
           const r = snapWait.current[d.id];
           if (r) { delete snapWait.current[d.id]; r(d.blocks || []); }
@@ -280,12 +290,19 @@ export default function AnalysisStudio({ kind = 'test' }) {
         }
       } else if (d.source === 'ielts-bridge') {
         if (d.kind === 'draft') {
-          const prev = JSON.stringify(dataRef.current?.answers || {});
-          if (JSON.stringify(d.answers || {}) !== prev) update(x => ({ ...x, answers: d.answers || {} }));
+          // answers that haven't been put back on the page yet must not be
+          // dropped just because the page can't report them
+          const prevAns = dataRef.current?.answers || {};
+          const merged = { ...(d.answers || {}) };
+          pendingRestore.current.forEach(q => { if (merged[q] == null && prevAns[q] != null) merged[q] = prevAns[q]; });
+          if (JSON.stringify(merged) !== JSON.stringify(prevAns)) update(x => ({ ...x, answers: merged }));
         } else if (d.kind === 'result' && d.result) {
           const r = { correct: d.result.score_raw, total: d.result.score_total, band: d.result.band_estimate };
           update(x => ({ ...x, result: r }));
-          setToast(`Checked: ${r.correct}/${r.total} correct`);
+          const miss = pendingRestore.current;
+          setToast(miss.length
+            ? `Checked: ${r.correct}/${r.total}. ${miss.length > 1 ? `${miss.length} answers` : '1 answer'} from your test (Q${miss.slice(0, 6).join(', Q')}${miss.length > 6 ? '…' : ''}) ${miss.length > 1 ? 'aren’t' : 'isn’t'} on the page yet — open that part, then check again.`
+            : `Checked: ${r.correct}/${r.total} correct`);
           if (kind === 'trainer' && r.total) api.trainerProgress(refId, r.correct, r.total).catch(() => {});
         }
       }
@@ -295,7 +312,7 @@ export default function AnalysisStudio({ kind = 'test' }) {
   }, [send, update, kind, refId]);
 
   useEffect(() => { toolModeRef.current = toolMode; }, [toolMode]);
-  useEffect(() => { if (!toast) return; const t = setTimeout(() => setToast(''), 3200); return () => clearTimeout(t); }, [toast]);
+  useEffect(() => { if (!toast) return; const t = setTimeout(() => setToast(''), toast.length > 60 ? 8000 : 3200); return () => clearTimeout(t); }, [toast]);
 
   // ---------- actions ----------
   const anchor = s => ({ quote: s.quote, prefix: s.prefix, suffix: s.suffix });
@@ -449,9 +466,14 @@ export default function AnalysisStudio({ kind = 'test' }) {
           <button className={`an-timer${running ? '' : ' paused'}`} onClick={() => setRunning(r => !r)} title={running ? 'Pause the timer' : 'Resume the timer'}>
             {running ? <Pause size={14} /> : <Play size={14} />}<span>{clock(seconds)}</span>
           </button>
+          {data.attempt && (
+            <span className="an-score official" title="Your real score when you did this test">
+              Test: {data.attempt.correct}/{data.attempt.total}{data.attempt.band != null ? ` · ${formatBand(data.attempt.band)}` : ''}
+            </span>
+          )}
           {data.result && (
-            <span className="an-score" title="Your last check — not saved as a test attempt">
-              {data.result.correct}/{data.result.total}{data.result.band != null && kind === 'test' ? ` · ${formatBand(data.result.band)}` : ''}
+            <span className="an-score" title="Your last check in the studio — not saved as a test attempt">
+              {data.attempt ? 'Check: ' : ''}{data.result.correct}/{data.result.total}{data.result.band != null && kind === 'test' && !data.attempt ? ` · ${formatBand(data.result.band)}` : ''}
             </span>
           )}
           <button className="btn secondary an-btn" onClick={checkAnswers}><CheckCircle2 size={15} /> <span>Check answers</span></button>
