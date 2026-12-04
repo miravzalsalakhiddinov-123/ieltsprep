@@ -3,8 +3,9 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 import {
   PenLine, Mic, ArrowLeft, CalendarClock, CalendarPlus, Hourglass, CheckCircle2, XCircle, Clock, Inbox,
-  MessageSquareText, Volume2, ChevronDown, FileText, Plus, Loader2, Ban, ArrowRight, Dumbbell, BookOpenCheck, Users
+  MessageSquareText, Volume2, ChevronDown, FileText, Plus, Loader2, Ban, ArrowRight, Dumbbell, BookOpenCheck, Users, AudioLines
 } from 'lucide-react';
+import { SimulationList } from './SpeakingSimulation';
 import SpeakingPractice from '../components/speaking/SpeakingPractice';
 import SamplesList from '../components/speaking/SamplesList';
 import { TestList } from './Practice';
@@ -402,6 +403,7 @@ const WRITING_VIEWS = [
 ];
 const SPEAKING_VIEWS = [
   { key: 'practice', label: 'Practice', Icon: Dumbbell },
+  { key: 'simulation', label: 'Test simulation', Icon: AudioLines },
   { key: 'mock', label: 'Mock interview', Icon: Users },
   { key: 'samples', label: 'Samples', Icon: BookOpenCheck }
 ];
@@ -413,6 +415,7 @@ const VIEW_SUB = {
   },
   speaking: {
     practice: 'Random Part 1, 2 and 3 topics with an exam-style timer. Recording is optional and stays on your device.',
+    simulation: 'A full recorded Speaking test, Parts 1–3, asked by your teacher’s voice. Download the recording at the end and send it to your teacher.',
     mock: 'Book a full speaking test with your teacher and get scores and voice feedback.',
     samples: 'Model answers for each part of the test.'
   }
@@ -491,6 +494,7 @@ export default function SpeakingWriting() {
       {tab === 'writing' && view === 'practice' && <TestList skill="writing" />}
       {tab === 'writing' && view === 'feedback' && <EssayFeedback rows={writingRows} setAttempt={setAttempt} onWrite={() => go('writing', 'practice')} />}
       {tab === 'speaking' && view === 'practice' && <SpeakingPractice />}
+      {tab === 'speaking' && view === 'simulation' && <SimulationList />}
       {tab === 'speaking' && view === 'mock' && <MockInterviews key={feedback ? 'loaded' : 'loading'} requests={requests} feedback={feedback} load={loadSpeaking} />}
       {view === 'samples' && <SamplesList key={tab} skill={tab} />}
     </div>

@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate, useParams, useSearchParams, Link } from 'react-router-dom';
 import {
   ArrowLeft, Languages, Link2, Ban, Highlighter, StickyNote, Download, Pause, Play, CheckCircle2, Loader2,
-  PanelRightClose, PanelRightOpen, Plus, Trash2, Headphones, BookOpen, ChevronLeft, ChevronRight, X, Microscope, Check, Info
+  PanelRightClose, PanelRightOpen, Plus, Trash2, Headphones, BookOpen, ChevronLeft, ChevronRight, X, Microscope, Check, Info, Maximize2, Minimize2
 } from 'lucide-react';
 import { api } from '../api/client';
 import { useStudyTimer } from '../context/StudyTimerContext';
@@ -57,6 +57,21 @@ export default function AnalysisStudio({ kind = 'test' }) {
   const [toast, setToast] = useState('');
   const [showTip, setShowTip] = useState(() => { try { return !localStorage.getItem(TIP_KEY); } catch { return true; } });
   const [pdfBusy, setPdfBusy] = useState(false);
+  const [isFull, setIsFull] = useState(() => !!document.fullscreenElement);
+  useEffect(() => {
+    const h = () => setIsFull(!!document.fullscreenElement);
+    document.addEventListener('fullscreenchange', h);
+    return () => {
+      document.removeEventListener('fullscreenchange', h);
+      try { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); } catch { /* ignore */ }
+    };
+  }, []);
+  function toggleFull() {
+    try {
+      if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+      else document.documentElement.requestFullscreen?.().catch(() => {});
+    } catch { /* not supported (e.g. iPhone) */ }
+  }
 
   const iframeRef = useRef(null);
   const frameWrapRef = useRef(null);
@@ -68,6 +83,7 @@ export default function AnalysisStudio({ kind = 'test' }) {
   const injected = useRef(false);
   const toolModeRef = useRef(null);
   const lastPopAt = useRef(0);
+  const snapWait = useRef({});
 
   // ---------- load ----------
   useEffect(() => {
@@ -256,6 +272,9 @@ export default function AnalysisStudio({ kind = 'test' }) {
           lastPopAt.current = Date.now();
           setSel(null); setToolMode(null);
           setMarkPop({ id: d.id, rect: d.rect });
+        } else if (d.kind === 'snapshot') {
+          const r = snapWait.current[d.id];
+          if (r) { delete snapWait.current[d.id]; r(d.blocks || []); }
         } else if (d.kind === 'rendered') {
           setMissing(d.missing || []);
         }
@@ -298,7 +317,7 @@ export default function AnalysisStudio({ kind = 'test' }) {
     const mk = { id: uid(), type: 'pair', pair: id, role: isQ ? 'q' : 'p', ...anchor(sel) };
     update(d => ({ ...d, keywords: [...d.keywords, row], marks: [...d.marks, mk] }));
     setPendingPair({ id, need: isQ ? 'p' : 'q' });
-    setTab('keywords'); setPanelOpen(p => p || window.innerWidth > 900);
+    if (panelOpen) setTab('keywords'); // a hidden panel stays hidden — the row is just added to the table
     closeSel();
     setToast(isQ ? 'Now select the matching words in the text' : 'Now select the words in the question it matches');
   }
@@ -315,13 +334,15 @@ export default function AnalysisStudio({ kind = 'test' }) {
     }));
     setPendingPair(null);
     closeSel();
+    if (!panelOpen) setToast(`K${dataRef.current.keywords.findIndex(k => k.id === id) + 1} added to the keyword table`);
   }
   function saveTool() {
     const text = draftText.trim();
     if (toolMode === 'translation' && !text) return;
     addMark(toolMode, { text });
-    if (toolMode === 'distractor') setTab('distractors');
-    if (toolMode === 'translation') setTab('translations');
+    // switch tabs only while the panel is open; a hidden panel stays as it was
+    if (panelOpen && toolMode === 'distractor') setTab('distractors');
+    if (panelOpen && toolMode === 'translation') setTab('translations');
   }
   function deleteMark(id) {
     update(d => {
@@ -350,8 +371,24 @@ export default function AnalysisStudio({ kind = 'test' }) {
     try { w?.__ieltsForceSubmit?.(); } catch { /* the file's own check can throw */ }
   }
 
+  // Ask the test page for its text (with every translation and mark) so the
+  // PDF can print the passage and questions the way the student sees them.
+  function snapshotText() {
+    return new Promise(resolve => {
+      const id = uid();
+      const t = setTimeout(() => { delete snapWait.current[id]; resolve(null); }, 2500);
+      snapWait.current[id] = blocks => { clearTimeout(t); resolve(blocks); };
+      send({ cmd: 'snapshot', id });
+    });
+  }
+
   async function downloadPdf() {
     setPdfBusy(true);
+    const blocks = await snapshotText();
+    if (blocks && blocks.length) {
+      dataRef.current = { ...dataRef.current, doc: blocks };
+      setData(dataRef.current);
+    }
     dirty.current = true;
     await flush();
     const a = document.createElement('a');
@@ -422,6 +459,11 @@ export default function AnalysisStudio({ kind = 'test' }) {
             {pdfBusy ? <Loader2 className="spin" size={15} /> : <Download size={15} />} <span>PDF</span>
           </button>
           <span className={`an-save ${saveState}`}>{saveState === 'saving' ? 'Saving…' : saveState === 'error' ? 'Not saved' : saveState === 'saved' ? 'Saved' : ''}</span>
+          {document.fullscreenEnabled && (
+            <button className="an-icon" onClick={toggleFull} title={isFull ? 'Exit full screen (Esc)' : 'Full screen'}>
+              {isFull ? <Minimize2 size={17} /> : <Maximize2 size={17} />}
+            </button>
+          )}
           <button className="an-icon" onClick={() => setPanelOpen(o => !o)} title={panelOpen ? 'Hide the panel' : 'Show the panel'}>
             {panelOpen ? <PanelRightClose size={18} /> : <PanelRightOpen size={18} />}
           </button>

@@ -208,6 +208,91 @@ export function analysisKit() {
     post({ kind: 'mark', id: t.getAttribute('data-an'), rect: { left: r.left, top: r.top, bottom: r.bottom, width: r.width } });
   }, true);
 
+
+  // ---- snapshot of the whole text with marks, for the PDF ----
+  var BLOCK_SKIP = { SCRIPT: 1, STYLE: 1, NOSCRIPT: 1, BUTTON: 1, AUDIO: 1, VIDEO: 1, svg: 1, SVG: 1, OPTION: 1, TEMPLATE: 1, HEAD: 1 };
+  var SHORT = { translation: 'tr', distractor: 'dis', highlight: 'hl', pair: 'pair', note: 'note', tr: 'tr', dis: 'dis', hl: 'hl' };
+  function markInfo(node) {
+    var out = { s: [], l: null, g: null, c: null };
+    for (var p = node.parentNode; p && p !== doc.body; p = p.parentNode) {
+      if (p.nodeName !== 'MARK' || !p.classList || !p.classList.contains('an-m')) continue;
+      for (var i = 0; i < p.classList.length; i++) {
+        var k = p.classList[i].slice(3);
+        if (p.classList[i].indexOf('an-') === 0 && k !== 'm' && k !== 'flash' && out.s.indexOf(SHORT[k] || k) < 0) out.s.push(SHORT[k] || k);
+      }
+      var c = p.style.getPropertyValue('--an-c');
+      if (c && !out.c) out.c = c.trim();
+      if (p.title && out.s.indexOf('note') >= 0 && !out.n) out.n = p.title;
+      var firstText = null, lastText = null;
+      var tw = doc.createTreeWalker(p, NodeFilter.SHOW_TEXT);
+      var t; while ((t = tw.nextNode())) { if (!firstText) firstText = t; lastText = t; }
+      if (p.hasAttribute('data-tr') && firstText === node && !out.l) out.l = p.getAttribute('data-tr');
+      if (p.hasAttribute('data-tag') && lastText === node && !out.g) out.g = p.getAttribute('data-tag');
+    }
+    return out;
+  }
+  function headingLike(el) {
+    if (!el) return false;
+    if (/^H[1-4]$/.test(el.nodeName)) return true;
+    var cs = window.getComputedStyle(el);
+    return (parseInt(cs.fontWeight, 10) >= 600 && parseFloat(cs.fontSize) >= 17);
+  }
+  function snapshot() {
+    var blocks = [], curBlk = undefined, cur = null, total = 0;
+    function push(seg, blk) {
+      if (total > 90000) return;
+      if (blk !== curBlk || !cur) {
+        curBlk = blk;
+        cur = { h: headingLike(blk) ? 1 : 0, segs: [] };
+        blocks.push(cur);
+      }
+      var last = cur.segs[cur.segs.length - 1];
+      if (last && !seg.l && !last.g && !seg.a && !last.a && (last.s || '') === (seg.s || '') && (last.c || '') === (seg.c || '') && !seg.n && !last.n) last.t += seg.t;
+      else cur.segs.push(seg);
+      total += seg.t.length;
+    }
+    var w = doc.createTreeWalker(doc.body, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, {
+      acceptNode: function (n) {
+        if (n.nodeType === 1 && (BLOCK_SKIP[n.nodeName] || n.classList.contains('an-ui'))) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var n;
+    while ((n = w.nextNode())) {
+      if (n.nodeType === 1) {
+        var tag = n.nodeName;
+        if (tag === 'INPUT') {
+          var type = (n.type || 'text').toLowerCase();
+          if ((type === 'radio' || type === 'checkbox')) { if (n.checked) push({ t: ' [✓] ', a: 1 }, blockOf(n) || doc.body); }
+          else if (['text', 'search', ''].indexOf(type) >= 0) push({ t: n.value ? ' [' + n.value + '] ' : ' [____] ', a: 1 }, blockOf(n) || doc.body);
+        } else if (tag === 'SELECT') {
+          push({ t: n.value ? ' [' + n.value + '] ' : ' [____] ', a: 1 }, blockOf(n) || doc.body);
+        } else if (tag === 'BR') {
+          cur = null;
+        } else if (tag === 'LABEL' && cur && cur.segs.length) {
+          push({ t: '   ' }, blockOf(n) || doc.body);   // keep answer options apart
+        }
+        continue;
+      }
+      var text = n.nodeValue.replace(/\s+/g, ' ');
+      if (!text.trim() && !(cur && cur.segs.length)) continue;
+      var mi = markInfo(n);
+      var seg = { t: text };
+      if (mi.s.length) seg.s = mi.s.join(' ');
+      if (mi.l) seg.l = mi.l;
+      if (mi.g) seg.g = mi.g;
+      if (mi.c) seg.c = mi.c;
+      if (mi.n) seg.n = mi.n;
+      push(seg, blockOf(n) || doc.body);
+    }
+    return blocks.map(function (b) {
+      b.segs.forEach(function (sg) { sg.t = sg.t.replace(/\s+/g, ' '); });
+      if (b.segs.length) { b.segs[0].t = b.segs[0].t.replace(/^\s+/, ''); var e = b.segs[b.segs.length - 1]; e.t = e.t.replace(/\s+$/, ''); }
+      b.segs = b.segs.filter(function (sg) { return sg.t; });
+      return b;
+    }).filter(function (b) { return b.segs.some(function (sg) { return sg.t.trim(); }); });
+  }
+
   // ---- answers (restore) ----
   function setAnswer(q, val) {
     if (val === null || val === undefined || val === '') return;
@@ -232,6 +317,10 @@ export function analysisKit() {
         el.classList.add('an-flash');
         setTimeout(function () { el.classList.remove('an-flash'); }, 1400);
       }
+    } else if (d.cmd === 'snapshot') {
+      var blocks = [];
+      try { blocks = snapshot(); } catch (x) { blocks = []; }
+      post({ kind: 'snapshot', id: d.id, blocks: blocks });
     } else if (d.cmd === 'answers') {
       var a = d.answers || {};
       Object.keys(a).forEach(function (q) { setAnswer(q, a[q]); });

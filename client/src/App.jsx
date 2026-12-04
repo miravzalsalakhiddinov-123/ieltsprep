@@ -37,6 +37,8 @@ import AdminStudio from './pages/admin/AdminStudio';
 import AdminSpeaking from './pages/admin/AdminSpeaking';
 import AdminStudy from './pages/admin/AdminStudy';
 import AnalysisStudio from './pages/AnalysisStudio';
+import SpeakingSimulation from './pages/SpeakingSimulation';
+import AdminSpeakingSim from './pages/admin/AdminSpeakingSim';
 import Trainer, { TrainerType } from './pages/Trainer';
 import Planner from './pages/Planner';
 import AdminTrainer, { AdminTrainerTask } from './pages/admin/AdminTrainer';
@@ -85,6 +87,9 @@ export default function App() {
       } />}
       {SHOW_STUDENT && <Route path="/practice/:type/:testId/analyze" element={
         <ProtectedRoute role="student"><AnalysisStudio kind="test" /></ProtectedRoute>
+      } />}
+      {SHOW_STUDENT && <Route path="/speaking-sim/:id" element={
+        <ProtectedRoute role="student"><SpeakingSimulation /></ProtectedRoute>
       } />}
       {SHOW_STUDENT && <Route path="/trainer/task/:taskId" element={
         <ProtectedRoute role="student"><AnalysisStudio kind="trainer" /></ProtectedRoute>
@@ -159,6 +164,8 @@ export default function App() {
           <Route path="trainer" element={<OwnerOnly><AdminTrainer /></OwnerOnly>} />
           <Route path="trainer/:typeId" element={<OwnerOnly><AdminTrainer /></OwnerOnly>} />
           <Route path="trainer/:typeId/task/:taskId" element={<OwnerOnly><AdminTrainerTask /></OwnerOnly>} />
+          <Route path="speaking-sim" element={<OwnerOnly><AdminSpeakingSim /></OwnerOnly>} />
+          <Route path="speaking-sim/:id" element={<OwnerOnly><AdminSpeakingSim /></OwnerOnly>} />
           <Route path="challenges" element={<OwnerOnly><AdminChallenges /></OwnerOnly>} />
         </Route>
       )}
