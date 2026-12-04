@@ -294,16 +294,90 @@ export function analysisKit() {
   }
 
   // ---- answers (restore) ----
+  // Puts the student's answers back (from their finished attempt or an
+  // earlier studio session). Every answer is checked with the file's own
+  // getUserAnswer(); anything that didn't land yet (e.g. Part 3 is only
+  // built when its tab is opened) stays pending and is retried whenever the
+  // page changes, so nothing is silently lost.
+  var pending = {};
+  var retryUntil = 0;
+  function normA(v) { return String(v == null ? '' : v).replace(/\s+/g, ' ').trim().toLowerCase(); }
+  function numsOf(str) { var m = String(str || '').match(/\d+/g); return m ? m.map(Number) : []; }
+  function labelText(inp) {
+    var l = inp.closest ? inp.closest('label') : null;
+    if (!l && inp.id) l = doc.querySelector('label[for="' + inp.id + '"]');
+    return l ? l.textContent : '';
+  }
+  function fire(el) {
+    try { el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })); } catch (x) {}
+  }
+  function choose(list, val) {
+    var v = normA(val), hit = null;
+    for (var i = 0; i < list.length && !hit; i++) if (normA(list[i].value) === v) hit = list[i];
+    for (var k = 0; k < list.length && !hit; k++) {
+      var t = normA(labelText(list[k])).replace(/^[a-z]\s*[.)]?\s+/, '');
+      if (t && (t === v || normA(labelText(list[k])) === v)) hit = list[k];
+    }
+    return hit;
+  }
   function setAnswer(q, val) {
     if (val === null || val === undefined || val === '') return;
     if (typeof window.__ttSetAnswer === 'function') { window.__ttSetAnswer(q, val); return; }
     var el = doc.getElementById('q' + q);
-    if (el && (el.tagName === 'INPUT' || el.tagName === 'SELECT')) { el.value = val; return; }
-    var radios = doc.querySelectorAll('input[name="q' + q + '"]');
-    if (radios.length) { for (var i = 0; i < radios.length; i++) radios[i].checked = radios[i].value === val; return; }
+    if (el && (el.tagName === 'INPUT' && !/^(radio|checkbox)$/i.test(el.type) || el.tagName === 'TEXTAREA')) { el.value = val; fire(el); return; }
+    if (el && el.tagName === 'SELECT') {
+      var opt = choose(el.options, val);
+      el.value = opt ? opt.value : val; fire(el); return;
+    }
+    var group = doc.querySelectorAll('input[name="q' + q + '"]');
+    if (!group.length) {
+      // multi-answer groups named like "q21_22" / "q21-22"
+      var all = doc.querySelectorAll('input[type="checkbox"], input[type="radio"]');
+      var g = [];
+      for (var i = 0; i < all.length; i++) if (numsOf(all[i].name).indexOf(Number(q)) >= 0) g.push(all[i]);
+      group = g;
+    }
+    if (group.length) {
+      var hit = choose(group, val);
+      if (hit && !hit.checked) { hit.checked = true; fire(hit); }
+      return;
+    }
     var slot = doc.getElementById('slot' + q);
     if (slot) { slot.textContent = val; slot.classList.add('filled'); slot.dataset.usedChip = val; }
   }
+  function landed(q, val) {
+    if (typeof window.getUserAnswer !== 'function') return true;
+    var cur;
+    try { cur = window.getUserAnswer(Number(q)); } catch (x) { return false; }
+    if (cur === undefined) return true;
+    return normA(cur) === normA(val);
+  }
+  var reportTimer = null;
+  function tryPending() {
+    Object.keys(pending).forEach(function (q) {
+      setAnswer(q, pending[q]);
+      if (landed(q, pending[q])) delete pending[q];
+    });
+    if (typeof window.updateAllCounts === 'function') try { window.updateAllCounts(); } catch (x) {}
+    if (typeof window.refreshQNav === 'function') try { window.refreshQNav(); } catch (x) {}
+    clearTimeout(reportTimer);
+    reportTimer = setTimeout(function () { post({ kind: 'restore', pending: Object.keys(pending) }); }, 50);
+  }
+  var moTimer = null;
+  var mo = new MutationObserver(function () {
+    if (!Object.keys(pending).length || Date.now() > retryUntil) return;
+    clearTimeout(moTimer);
+    moTimer = setTimeout(tryPending, 250);
+  });
+  mo.observe(doc.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'style', 'hidden'] });
+  // once the student changes an answer themselves, stop restoring it
+  doc.addEventListener('input', function (ev) {
+    if (!ev.isTrusted || !ev.target) return;
+    numsOf(ev.target.id || ev.target.name).forEach(function (n) { delete pending[n]; });
+  }, true);
+  doc.addEventListener('click', function () {
+    if (Object.keys(pending).length && Date.now() < retryUntil) setTimeout(tryPending, 300);
+  }, true);
 
   window.addEventListener('message', function (ev) {
     var d = ev.data;
@@ -323,9 +397,11 @@ export function analysisKit() {
       post({ kind: 'snapshot', id: d.id, blocks: blocks });
     } else if (d.cmd === 'answers') {
       var a = d.answers || {};
-      Object.keys(a).forEach(function (q) { setAnswer(q, a[q]); });
-      if (typeof window.updateAllCounts === 'function') try { window.updateAllCounts(); } catch (x) {}
-      if (typeof window.refreshQNav === 'function') try { window.refreshQNav(); } catch (x) {}
+      pending = {};
+      Object.keys(a).forEach(function (q) { if (a[q] !== null && a[q] !== undefined && a[q] !== '') pending[q] = a[q]; });
+      retryUntil = Date.now() + 10 * 60 * 1000;
+      tryPending();
+      [300, 1000, 2500, 5000].forEach(function (t) { setTimeout(function () { if (Object.keys(pending).length) tryPending(); }, t); });
     }
   });
   post({ kind: 'ready' });
