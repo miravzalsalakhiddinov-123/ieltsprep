@@ -19,6 +19,70 @@ const fmtTime = secs => {
   return h ? `${h} h ${m} min` : `${m} min ${s % 60} s`;
 };
 
+
+// ---- the test text with the student's marks ----
+// blocks: [{ h, segs: [{ t, s: 'tr pair dis hl note', l: label above, g: tag, c: colour, a: answer, n: note }] }]
+const MARK_STYLE = { hl: '#fde68a', pair: null, dis: '#dc2626', note: '#0284c7' };
+function drawMarkedText(doc, blocks, W, ensureFn) {
+  const X0 = 40, SIZE = 10.2, LABEL = 6.8, LH = SIZE * 1.42;
+  for (const b of blocks.slice(0, 1500)) {
+    const size = b.h ? 12 : SIZE;
+    // break each segment into words, remembering which segment they came from
+    const toks = [];
+    b.segs.forEach(sg => {
+      const words = String(sg.t || '').match(/\S+\s*|\s+/g) || [];
+      words.forEach((w, i) => toks.push({ w, sg, first: i === 0, last: i === words.length - 1 }));
+    });
+    // lay out lines
+    const lines = []; let line = []; let x = 0;
+    for (const tk of toks) {
+      const font = b.h || tk.sg.a ? 'bold' : 'body';
+      doc.font(font).fontSize(size);
+      const wFull = doc.widthOfString(tk.w);
+      const wWord = doc.widthOfString(tk.w.trimEnd());
+      if (line.length && x + wWord > W) { lines.push(line); line = []; x = 0; if (!tk.w.trim()) continue; }
+      line.push({ ...tk, x, wWord, font });
+      x += wFull;
+      if (tk.last && tk.sg.g) { doc.font('bold').fontSize(6.5); x += doc.widthOfString(tk.sg.g) + 1.5; }
+    }
+    if (line.length) lines.push(line);
+    for (const ln of lines) {
+      const hasLabel = ln.some(t => t.first && t.sg.l);
+      const h = (b.h ? 12 * 1.4 : LH) + (hasLabel ? LABEL + 2.5 : 0);
+      ensureFn(h + 2);
+      const top = doc.y;
+      const base = top + (hasLabel ? LABEL + 2.5 : 0);
+      let labelEnd = -Infinity;
+      for (const t of ln) {
+        const st = (t.sg.s || '').split(' ');
+        const x = X0 + t.x;
+        const col = t.sg.c || '#5651c9';
+        if (st.includes('hl')) doc.rect(x - 0.5, base - 0.5, t.wWord + 1, size * 1.2).fill(MARK_STYLE.hl);
+        if (st.includes('pair')) doc.rect(x - 0.5, base - 0.5, t.wWord + 1, size * 1.2).fillOpacity(0.16).fill(col).fillOpacity(1);
+        if (st.includes('tr')) doc.rect(x - 0.5, base - 0.5, t.wWord + 1, size * 1.2).fillOpacity(0.08).fill('#5651c9').fillOpacity(1);
+        doc.font(t.font).fontSize(size).fillColor(t.sg.a ? '#1d4ed8' : '#1c1b19').text(t.w, x, base, { lineBreak: false });
+        const uy = base + size * 1.12;
+        if (st.includes('pair')) doc.moveTo(x, uy).lineTo(x + t.wWord, uy).lineWidth(1.1).strokeColor(col).stroke();
+        if (st.includes('tr')) doc.moveTo(x, uy).lineTo(x + t.wWord, uy).lineWidth(0.6).dash(1, { space: 1.2 }).strokeColor('#5651c9').stroke().undash();
+        if (st.includes('note')) doc.moveTo(x, uy).lineTo(x + t.wWord, uy).lineWidth(0.9).dash(1.5, { space: 1.5 }).strokeColor(MARK_STYLE.note).stroke().undash();
+        if (st.includes('dis')) { const my = base + size * 0.58; doc.moveTo(x, my).lineTo(x + t.wWord, my).lineWidth(1.1).strokeColor(MARK_STYLE.dis).stroke(); }
+        if (t.first && t.sg.l) {
+          doc.font('bold').fontSize(LABEL);
+          const lx = Math.max(x, labelEnd + 3);
+          const lw = doc.widthOfString(t.sg.l);
+          doc.fillColor('#4338ca').text(t.sg.l, lx, top, { lineBreak: false });
+          labelEnd = lx + lw;
+        }
+        if (t.last && t.sg.g) {
+          doc.font('bold').fontSize(6.5).fillColor(col).text(t.sg.g, x + t.wWord + 1, base - 2, { lineBreak: false });
+        }
+      }
+      doc.x = X0; doc.y = top + h;
+    }
+    doc.y += b.h ? 4 : 5;
+  }
+}
+
 function buildAnalysisPdf({ title, subtitle, student, data }) {
   const doc = new PDFDocument({ size: 'A4', margin: 40, compress: true, info: { Title: title, Author: student || 'IELTS Prep' } });
   doc.registerFont('body', FONT);
@@ -98,7 +162,16 @@ function buildAnalysisPdf({ title, subtitle, student, data }) {
     heading('My notes');
     doc.font('body').fontSize(9.5).fillColor('#1c1b19').text(String(data.notes).trim(), { width: W });
   }
-  if (!keywords.length && !marks.length && !clean(data.notes)) {
+  const blocks = Array.isArray(data.doc) ? data.doc.filter(b => b && Array.isArray(b.segs)) : [];
+  if (blocks.length) {
+    doc.addPage();
+    doc.font('bold').fontSize(12).fillColor(ACCENT).text('The text with my notes', 40, doc.y);
+    doc.font('body').fontSize(7.5).fillColor(MUTED).text('Translations are printed above the words · coloured underline = keyword ↔ paraphrase (K1, K2…) · crossed out = distractor · yellow = highlight · [blue] = my answers', { width: W });
+    doc.moveTo(40, doc.y + 3).lineTo(40 + W, doc.y + 3).lineWidth(0.6).strokeColor(LINE).stroke();
+    doc.y += 10;
+    drawMarkedText(doc, blocks, W, ensure);
+  }
+  if (!keywords.length && !marks.length && !clean(data.notes) && !blocks.length) {
     doc.moveDown(1).font('body').fontSize(10).fillColor(MUTED).text('No notes yet — add translations, synonym pairs or notes in the analysis studio, then download again.', { width: W });
   }
 
