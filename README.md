@@ -107,6 +107,7 @@ speaking shows as "scored by your teacher" until you enter it manually. All thre
 
 - **Analyse** on any Reading/Listening test opens the Analysis Studio: no time limit, translations above words, keyword ↔ paraphrase table, distractors with reasons, highlights, notes, and a small PDF export (“Test N - Reading.pdf”).
 - **Listening & Reading Trainer:** one page per question type (text explanation + optional YouTube video) with practice tasks built in the admin question studio or uploaded as HTML; tasks open in the Analysis Studio and export as “Test N - <question type>.pdf”.
+- **Speaking test simulation:** full Parts 1–3 asked in the teacher's recorded voice, timed like the exam, full screen; students download an MP3 of their whole performance and send it on Telegram.
 - **Planner:** daily to-do list plus 7/10/20/30-day challenges (students' own or ready-made from Admin → Challenges).
 
 ## Adding more tests later
