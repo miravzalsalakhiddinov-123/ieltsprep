@@ -385,7 +385,10 @@ export default function AnalysisStudio({ kind = 'test' }) {
 
   function checkAnswers() {
     const w = iframeRef.current?.contentWindow;
-    try { w?.__ieltsForceSubmit?.(); } catch { /* the file's own check can throw */ }
+    try {
+      if (typeof w?.__ieltsCheckOnly === 'function') w.__ieltsCheckOnly();
+      else w?.__ieltsForceSubmit?.();
+    } catch { /* the file's own check can throw */ }
   }
 
   // Ask the test page for its text (with every translation and mark) so the
