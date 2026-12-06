@@ -416,6 +416,7 @@ function TestRunnerInner({ reviewMode = false }) {
   const redoFrom = searchParams.get('from');
   const iframeRef = useRef(null);
   const [meta, setMeta] = useState(null);
+  const [metaError, setMetaError] = useState('');
   const [reviewAttempt, setReviewAttempt] = useState(null);
   const [result, setResult] = useState(null);
   const [savedAttemptId, setSavedAttemptId] = useState(null);
@@ -478,7 +479,8 @@ function TestRunnerInner({ reviewMode = false }) {
   // Per-section state resets whenever we move to a new test (either the
   // student navigated manually, or a mock auto-advanced to the next section).
   useEffect(() => {
-    api.testMeta(testId).then(setMeta);
+    setMetaError('');
+    api.testMeta(testId).then(setMeta).catch(e => setMetaError(e.message || 'This test could not be opened.'));
     setResult(null);
     setSavedAttemptId(null);
     setReviewAttempt(null);
@@ -914,6 +916,20 @@ function TestRunnerInner({ reviewMode = false }) {
     if (reviewAttempt.mock_id) {
       return <AnswerListReview attempt={reviewAttempt} type={type} onExit={exitToPractice} />;
     }
+  }
+
+  // e.g. a mock the teacher hasn't opened for this student yet
+  if (metaError) {
+    return (
+      <div className="main-content" style={{ maxWidth: 560, margin: '60px auto' }}>
+        <div className="card" style={{ textAlign: 'center', padding: '40px 28px' }}>
+          <div className="auth-icon bad"><AlertTriangle size={24} strokeWidth={2} /></div>
+          <h3 style={{ marginBottom: 6 }}>Can’t open this test</h3>
+          <p style={{ color: 'var(--text-muted)', marginBottom: 18 }}>{metaError}</p>
+          <button className="btn" onClick={() => navigate(mockId ? '/mock' : '/practice')}>{mockId ? 'Go to Mock Center' : 'Back to practice'}</button>
+        </div>
+      </div>
+    );
   }
 
   if (!reviewMode && gateActive && !ready) {

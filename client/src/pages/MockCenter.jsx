@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { BookOpen, Headphones, PenLine, Mic, PlayCircle, CheckCircle2, FileStack, Eye, AlertTriangle, Loader2, ArrowLeft, CalendarDays, ChevronRight } from 'lucide-react';
+import { BookOpen, Headphones, PenLine, Mic, PlayCircle, CheckCircle2, FileStack, Eye, AlertTriangle, Loader2, ArrowLeft, CalendarDays, ChevronRight, Lock, Clock, KeyRound, Send } from 'lucide-react';
 import { api } from '../api/client';
 
 const SECTION_ORDER = ['listening', 'reading', 'writing'];
@@ -23,14 +23,16 @@ export default function MockCenter() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [selectedId, setSelectedId] = useState(null);
+  const [access, setAccess] = useState({});
   const navigate = useNavigate();
 
   function refresh() {
     setLoading(true);
     setError(null);
-    Promise.all([api.listMocks(), api.myAttempts()])
-      .then(([rows, all]) => {
+    Promise.all([api.listMocks(), api.myAttempts(), api.myMockAccess().catch(() => ({}))])
+      .then(([rows, all, acc]) => {
         setMocks(rows);
+        setAccess(acc || {});
         const map = {};
         all.forEach(a => { if (a.test_id) map[a.test_id] = a; });
         setAttemptsByTest(map);
@@ -81,7 +83,8 @@ export default function MockCenter() {
 
   const selected = mocks.find(m => m.id === selectedId);
   if (selected) {
-    return <MockSetup mock={selected} attemptsByTest={attemptsByTest} onBack={() => setSelectedId(null)} onStart={startMock}
+    return <MockSetup mock={selected} attemptsByTest={attemptsByTest} access={access[selected.id]} onAccessChange={a => setAccess(x => ({ ...x, [selected.id]: a }))}
+      onBack={() => setSelectedId(null)} onStart={startMock}
       onResults={() => navigate(`/mock/results/${selected.id}`)} onSpeaking={() => navigate('/speaking-writing?tab=speaking')} />;
   }
 
@@ -90,7 +93,7 @@ export default function MockCenter() {
       <div className="section-head">
         <div>
           <div className="section-head-title">Full Mock Tests</div>
-          <div className="section-head-sub">Choose a mock, pick the sections you want to sit, then start. Scores are revealed once your teacher has reviewed them.</div>
+          <div className="section-head-sub">Choose a mock and ask your teacher to open it. Once it’s open, pick the sections you want to sit and start. Scores are revealed once your teacher has reviewed them.</div>
         </div>
       </div>
 
@@ -128,10 +131,13 @@ export default function MockCenter() {
                 </div>
                 <div className="vocab-progress-bar" style={{ height: 5 }}><div className="vocab-progress-fill" style={{ width: `${pct}%` }} /></div>
               </div>
-              <span className={`mock-card-cta${finished ? ' done' : ''}`}>
-                {finished ? <><Eye size={14} strokeWidth={2.2} /> Results</> : doneCount ? 'Continue' : 'Choose'}
-                <ChevronRight size={16} strokeWidth={2.2} />
-              </span>
+              {(() => {
+                const st = access[mock.id]?.status;
+                if (finished) return <span className="mock-card-cta done"><Eye size={14} strokeWidth={2.2} /> Results<ChevronRight size={16} strokeWidth={2.2} /></span>;
+                if (st === 'approved') return <span className="mock-card-cta">{doneCount ? 'Continue' : 'Choose'}<ChevronRight size={16} strokeWidth={2.2} /></span>;
+                if (st === 'pending') return <span className="mock-card-cta waiting"><Clock size={14} strokeWidth={2.2} /> Requested</span>;
+                return <span className="mock-card-cta locked"><Lock size={14} strokeWidth={2.2} /> {st === 'denied' ? 'Request again' : 'Request access'}</span>;
+              })()}
             </button>
           );
         })}
@@ -140,8 +146,58 @@ export default function MockCenter() {
   );
 }
 
-function MockSetup({ mock, attemptsByTest, onBack, onStart, onResults, onSpeaking }) {
+function AccessPanel({ mock, access, onChange }) {
+  const [note, setNote] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+  const status = access?.status;
+  async function request() {
+    setBusy(true); setError('');
+    try { const r = await api.requestMockAccess(mock.id, note.trim()); onChange({ status: r.status, note: r.note, requested_at: r.requested_at }); setNote(''); }
+    catch (e) { setError(e.message); }
+    setBusy(false);
+  }
+  async function cancel() {
+    setBusy(true); setError('');
+    try { await api.cancelMockAccess(mock.id); onChange(undefined); } catch (e) { setError(e.message); }
+    setBusy(false);
+  }
+  if (status === 'pending') {
+    return (
+      <div className="mock-access waiting">
+        <span className="mock-access-icon"><Clock size={20} strokeWidth={2} /></span>
+        <div className="mock-access-main">
+          <strong>Request sent — waiting for your teacher</strong>
+          <span>Sent {new Date(access.requested_at).toLocaleString(undefined, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}. You’ll get a message as soon as the mock is opened for you.</span>
+          {access.note && <span className="mock-access-note">Your note: “{access.note}”</span>}
+        </div>
+        <button className="btn secondary sm" onClick={cancel} disabled={busy}>Cancel request</button>
+        {error && <div className="error-text">{error}</div>}
+      </div>
+    );
+  }
+  return (
+    <div className={`mock-access${status === 'denied' ? ' denied' : ''}`}>
+      <span className="mock-access-icon"><KeyRound size={20} strokeWidth={2} /></span>
+      <div className="mock-access-main">
+        <strong>{status === 'denied' ? 'Your last request wasn’t approved' : 'Your teacher opens this mock for you'}</strong>
+        <span>{status === 'denied'
+          ? (access.reply ? `Teacher’s note: “${access.reply}”` : 'You can ask again — add a note if it helps.')
+          : 'Send a request and you’ll be able to start as soon as your teacher approves it.'}</span>
+        <textarea className="input mock-access-input" rows={2} maxLength={500} value={note} onChange={e => setNote(e.target.value)}
+          placeholder="Optional note, e.g. “I’d like to sit it on Saturday morning”" />
+        {error && <div className="error-text">{error}</div>}
+      </div>
+      <button className="btn" onClick={request} disabled={busy}>
+        {busy ? <Loader2 size={15} className="spin" /> : <Send size={15} strokeWidth={2.2} />} {status === 'denied' ? 'Request again' : 'Request access'}
+      </button>
+    </div>
+  );
+}
+
+function MockSetup({ mock, attemptsByTest, access, onAccessChange, onBack, onStart, onResults, onSpeaking }) {
   const sections = orderedTests(mock);
+  const open = access?.status === 'approved';
   const available = sections.filter(t => !attemptsByTest[t.id]);
   const [chosen, setChosen] = useState(() => available.map(t => t.id));
   const toggle = id => setChosen(c => (c.includes(id) ? c.filter(x => x !== id) : [...c, id]));
@@ -163,17 +219,18 @@ function MockSetup({ mock, attemptsByTest, onBack, onStart, onResults, onSpeakin
       </div>
 
       <div className="card">
-        <h3>{allDone ? 'All sections done' : 'Which sections do you want to sit?'}</h3>
-        {!allDone && <p className="card-sub">They run back to back in exam order. Each section can only be taken once.</p>}
+        {!allDone && !open && <AccessPanel mock={mock} access={access} onChange={onAccessChange} />}
+        <h3>{allDone ? 'All sections done' : open ? 'Which sections do you want to sit?' : 'Sections in this mock'}</h3>
+        {!allDone && open && <p className="card-sub">They run back to back in exam order. Each section can only be taken once.</p>}
         <div className="mock-setup-list">
           {sections.map(t => {
             const meta = SECTION_META[t.type] || SECTION_META.reading;
             const Icon = meta.icon;
             const attempt = attemptsByTest[t.id];
-            const on = !attempt && chosen.includes(t.id);
+            const on = open && !attempt && chosen.includes(t.id);
             return (
               <label key={t.id} className={`mock-setup-item${attempt ? ' done' : ''}${on ? ' on' : ''}`} style={{ '--card-accent': meta.color }}>
-                <input type="checkbox" checked={on} disabled={!!attempt} onChange={() => toggle(t.id)} />
+                <input type="checkbox" checked={on} disabled={!!attempt || !open} onChange={() => toggle(t.id)} />
                 <span className="mock-setup-icon"><Icon size={17} strokeWidth={2} /></span>
                 <span className="mock-setup-main">
                   <span className="mock-setup-title">{t.type[0].toUpperCase() + t.type.slice(1)}</span>
@@ -198,7 +255,7 @@ function MockSetup({ mock, attemptsByTest, onBack, onStart, onResults, onSpeakin
           </div>
         </div>
 
-        {!allDone && (
+        {!allDone && open && (
           <div className="mock-setup-foot">
             <div className="mock-setup-summary">
               {picked.length
@@ -211,7 +268,7 @@ function MockSetup({ mock, attemptsByTest, onBack, onStart, onResults, onSpeakin
           </div>
         )}
       </div>
-      {!allDone && (
+      {!allDone && open && (
         <div className="card notice-card" style={{ marginTop: 14 }}>
           <AlertTriangle size={16} strokeWidth={2} className="notice-card-icon" style={{ color: 'var(--warn)' }} />
           <div>Once you start, stay in this window: switching tabs submits the section automatically, just like the real exam.</div>

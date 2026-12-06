@@ -2,8 +2,9 @@ import { useEffect, useState } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import {
   Users, ClipboardList, GraduationCap, BookMarked, FileCheck2,
-  BarChart3, PenSquare, MessageSquare, Zap, Sun, Moon, LogOut, Share2, Menu, X, ClipboardCheck, Mic, Timer, UserRound, Library, MessageCircle, Brain, PanelLeft, Trophy, Target, AudioLines
+  BarChart3, PenSquare, MessageSquare, Zap, Sun, Moon, LogOut, Share2, Menu, X, ClipboardCheck, Mic, Timer, UserRound, Library, MessageCircle, Brain, PanelLeft, Trophy, Target, AudioLines, KeyRound
 } from 'lucide-react';
+import { api } from '../api/client';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
 import { useSidebarHidden, SidebarHideButton, SidebarRail } from './SidebarToggle';
@@ -28,6 +29,7 @@ const NAV_GROUPS = [
     label: 'Operations',
     items: [
       { to: '/admin/students', label: 'Students', icon: Users },
+      { to: '/admin/mock-access', label: 'Mock Access', icon: KeyRound, badge: 'mockAccess' },
       { to: '/admin/results', label: 'Results', icon: BarChart3 },
       { to: '/admin/sheets', label: 'Result Sheets', icon: Share2 },
       { to: '/admin/grading', label: 'Review Queue', icon: ClipboardCheck },
@@ -49,6 +51,16 @@ export default function AdminLayout() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [sbHidden, toggleSb] = useSidebarHidden();
   const title = isOwner ? 'Admin Panel' : 'Assistant Panel';
+  // pending mock-access requests → badge in the sidebar
+  const [badges, setBadges] = useState({});
+  useEffect(() => {
+    let alive = true;
+    const load = () => api.mockAccessCount().then(r => { if (alive) setBadges(b => ({ ...b, mockAccess: r.pending })); }).catch(() => {});
+    load();
+    const iv = setInterval(load, 60000);
+    window.addEventListener('mock-access-changed', load);
+    return () => { alive = false; clearInterval(iv); window.removeEventListener('mock-access-changed', load); };
+  }, [location.pathname]);
 
   // Same mobile drawer behaviour as the student side: close on navigation,
   // lock page scroll while open.
@@ -85,6 +97,7 @@ export default function AdminLayout() {
               {group.items.map(item => (
                 <NavLink key={item.to} to={item.to} className={({ isActive }) => isActive ? 'active' : ''}>
                   <item.icon size={18} strokeWidth={2} />{item.label}
+                  {item.badge && badges[item.badge] > 0 && <span className="nav-badge">{badges[item.badge]}</span>}
                 </NavLink>
               ))}
             </div>
