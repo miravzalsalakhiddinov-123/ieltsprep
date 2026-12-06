@@ -96,7 +96,11 @@ router.get('/mine', requireAuth, async (req, res) => {
          FROM attempts a LEFT JOIN tests t ON t.id = a.test_id
          WHERE a.user_id = $1 AND a.test_type <> 'course_writing' ORDER BY a.finished_at ASC`,
         [req.user.userId]);
-  res.json(rows);
+  // A Full Mock section stays secret until the teacher has reviewed it: the
+  // student's own list never carries its score, band or marked answers.
+  res.json(rows.map(a => (a.mock_id && a.status === 'pending_review')
+    ? { ...a, score_raw: null, band_estimate: null, band_final: null, detail_json: null }
+    : a));
 });
 
 // Question kinds for one test, from its HTML (cached in test_qtypes). null if the file is gone.
