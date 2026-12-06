@@ -28,7 +28,7 @@ const NAV_GROUPS = [
   {
     label: 'Operations',
     items: [
-      { to: '/admin/students', label: 'Students', icon: Users },
+      { to: '/admin/students', label: 'Students', icon: Users, badge: 'students' },
       { to: '/admin/mock-access', label: 'Mock Access', icon: KeyRound, badge: 'mockAccess' },
       { to: '/admin/results', label: 'Results', icon: BarChart3 },
       { to: '/admin/sheets', label: 'Result Sheets', icon: Share2 },
@@ -55,11 +55,15 @@ export default function AdminLayout() {
   const [badges, setBadges] = useState({});
   useEffect(() => {
     let alive = true;
-    const load = () => api.mockAccessCount().then(r => { if (alive) setBadges(b => ({ ...b, mockAccess: r.pending })); }).catch(() => {});
+    const load = () => {
+      api.mockAccessCount().then(r => { if (alive) setBadges(b => ({ ...b, mockAccess: r.pending })); }).catch(() => {});
+      api.newStudentsCount().then(r => { if (alive) setBadges(b => ({ ...b, students: r.count })); }).catch(() => {});
+    };
     load();
     const iv = setInterval(load, 60000);
     window.addEventListener('mock-access-changed', load);
-    return () => { alive = false; clearInterval(iv); window.removeEventListener('mock-access-changed', load); };
+    window.addEventListener('students-seen', load);
+    return () => { alive = false; clearInterval(iv); window.removeEventListener('mock-access-changed', load); window.removeEventListener('students-seen', load); };
   }, [location.pathname]);
 
   // Same mobile drawer behaviour as the student side: close on navigation,
@@ -97,7 +101,7 @@ export default function AdminLayout() {
               {group.items.map(item => (
                 <NavLink key={item.to} to={item.to} className={({ isActive }) => isActive ? 'active' : ''}>
                   <item.icon size={18} strokeWidth={2} />{item.label}
-                  {item.badge && badges[item.badge] > 0 && <span className="nav-badge">{badges[item.badge]}</span>}
+                  {item.badge && badges[item.badge] > 0 && <span className={`nav-badge${item.badge === 'students' ? ' new' : ''}`} title={item.badge === 'students' ? 'New students since you last looked' : undefined}>{item.badge === 'students' ? `+${badges[item.badge]}` : badges[item.badge]}</span>}
                 </NavLink>
               ))}
             </div>

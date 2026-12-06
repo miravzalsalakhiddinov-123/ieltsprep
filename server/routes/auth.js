@@ -191,9 +191,36 @@ router.put('/me/password', requireAuth, async (req, res) => {
 // GET /api/auth/students
 router.get('/students', requireAuth, requireRole('admin', 'assistant'), async (req, res) => {
   const { rows } = await query(
-    "SELECT id, name, username, created_at FROM users WHERE role = 'student' ORDER BY name"
+    "SELECT id, name, username, email, created_at FROM users WHERE role = 'student' ORDER BY name"
   );
   res.json(rows);
+});
+
+// "New students" for each teacher: everyone who joined since that teacher
+// last opened the Students page (remembered per account, so it works on any
+// device). The first time, the last 7 days count as new.
+const seenKey = uid => `students_seen:${uid}`;
+async function lastSeen(uid) {
+  const { rows } = await query('SELECT value FROM app_settings WHERE key = $1', [seenKey(uid)]);
+  const at = rows[0]?.value?.at;
+  return at ? new Date(at) : new Date(Date.now() - 7 * 86400000);
+}
+
+// GET /api/auth/students/new-count → { count, since }
+router.get('/students/new-count', requireAuth, requireRole('admin', 'assistant'), async (req, res) => {
+  const since = await lastSeen(req.user.userId);
+  const { rows } = await query("SELECT COUNT(*)::int AS n FROM users WHERE role = 'student' AND created_at > $1", [since]);
+  res.json({ count: rows[0].n, since });
+});
+
+// POST /api/auth/students/seen → marks everyone as seen; returns the previous time
+router.post('/students/seen', requireAuth, requireRole('admin', 'assistant'), async (req, res) => {
+  const previous = await lastSeen(req.user.userId);
+  await query(
+    `INSERT INTO app_settings (key, value, updated_at) VALUES ($1, $2, now())
+     ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value, updated_at = now()`,
+    [seenKey(req.user.userId), JSON.stringify({ at: new Date().toISOString() })]);
+  res.json({ previous });
 });
 
 // POST /api/auth/students  { name, username, password }
