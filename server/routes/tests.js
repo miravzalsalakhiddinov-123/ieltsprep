@@ -6,6 +6,7 @@ const { uploadTestFile, downloadTestFile, deleteTestFile } = require('../lib/sup
 const { fetchDriveFile } = require('../lib/driveAudio');
 const wrapRouter = require('../lib/wrapRouter');
 
+const { hasMockAccess, NO_ACCESS } = require('../lib/mockAccess');
 const router = wrapRouter(express.Router());
 
 // Mirrors the client-side helper in TestRunner.jsx — extracts a Drive file
@@ -283,9 +284,10 @@ router.delete('/:id', requireAuth, requireRole('admin'), async (req, res) => {
 // audio_url is a Drive link — direct audio URLs are played straight from
 // their own host as before.
 router.get('/:id/audio', requireAuth, async (req, res) => {
-  const { rows } = await query('SELECT audio_url FROM tests WHERE id = $1', [req.params.id]);
+  const { rows } = await query('SELECT audio_url, mock_id FROM tests WHERE id = $1', [req.params.id]);
   const test = rows[0];
   if (!test || !test.audio_url) return res.status(404).send('No recording set for this test');
+  if (!(await hasMockAccess(req.user, test.mock_id))) return res.status(403).send(NO_ACCESS.message);
 
   const fileId = extractDriveFileId(test.audio_url);
   if (!fileId) return res.status(400).send('audio_url is not a recognizable Google Drive link');
@@ -320,6 +322,7 @@ router.get('/:id/meta', requireAuth, async (req, res) => {
     [req.params.id]
   );
   if (!rows[0]) return res.status(404).json({ error: 'Not found' });
+  if (!(await hasMockAccess(req.user, rows[0].mock_id))) return res.status(403).json(NO_ACCESS);
   res.json(rows[0]);
 });
 
@@ -332,6 +335,7 @@ router.get('/:id/file', requireAuth, async (req, res) => {
   const { rows } = await query('SELECT * FROM tests WHERE id = $1', [req.params.id]);
   const test = rows[0];
   if (!test || !test.file_path) return res.status(404).send('Test file not found');
+  if (!(await hasMockAccess(req.user, test.mock_id))) return res.status(403).send(NO_ACCESS.message);
   try {
     const { buffer } = await downloadTestFile(test.file_path);
     res.set('Content-Type', 'text/html; charset=utf-8');
@@ -343,9 +347,10 @@ router.get('/:id/file', requireAuth, async (req, res) => {
 
 // GET /api/tests/:id/task1-image — streams the Writing Task 1 image (chart/letter/diagram)
 router.get('/:id/task1-image', requireAuth, async (req, res) => {
-  const { rows } = await query('SELECT writing_task1_image_key FROM tests WHERE id = $1', [req.params.id]);
+  const { rows } = await query('SELECT writing_task1_image_key, mock_id FROM tests WHERE id = $1', [req.params.id]);
   const test = rows[0];
   if (!test || !test.writing_task1_image_key) return res.status(404).send('Image not found');
+  if (!(await hasMockAccess(req.user, test.mock_id))) return res.status(403).send(NO_ACCESS.message);
   try {
     const { buffer, contentType } = await downloadTestFile(test.writing_task1_image_key);
     res.set('Content-Type', contentType || 'image/png');

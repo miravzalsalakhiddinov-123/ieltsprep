@@ -8,6 +8,7 @@ const { classifyTestHtml } = require('../lib/classifyQuestions');
 const QT = require('../lib/questionTypes');
 const { ensureFeatureSchema } = require('../lib/featureSchema');
 
+const { hasMockAccess, NO_ACCESS } = require('../lib/mockAccess');
 const router = wrapRouter(express.Router());
 
 // ---- Student: submit a completed attempt (called by TestRunner after postMessage from iframe) ----
@@ -27,6 +28,7 @@ router.post('/', requireAuth, async (req, res) => {
     const { rows: testRows } = await query('SELECT mock_id FROM tests WHERE id = $1', [test_id]);
     const test = testRows[0];
     if (test && test.mock_id) {
+      if (!(await hasMockAccess(req.user, test.mock_id))) return res.status(403).json(NO_ACCESS);
       const { rows: existing } = await query(
         'SELECT id FROM attempts WHERE user_id = $1 AND test_id = $2 LIMIT 1',
         [req.user.userId, test_id]
