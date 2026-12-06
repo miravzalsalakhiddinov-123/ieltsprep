@@ -965,3 +965,18 @@ html.dark .nav-badge.new { color: var(--bg); }
 html.dark .stu-pill { color: var(--bg); }
 .stu-joined { font-size: 13px; color: var(--text-muted); white-space: nowrap; }
 @media (max-width: 1100px) { .stu-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .stu-chart { grid-column: span 2; } }
+
+/* ================= Practice tab-leave notice / mock screenshot shield ================= */
+.ready-gate-note { display: flex; gap: 8px; align-items: flex-start; text-align: left; font-size: 13.5px; color: var(--text-muted); background: var(--surface-alt); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; margin: 0 0 16px; }
+.ready-gate-note svg { flex-shrink: 0; margin-top: 2px; color: var(--warn); }
+.leave-toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 80; display: flex; align-items: flex-start; gap: 10px; max-width: min(560px, calc(100vw - 24px)); background: #1f2030; color: #fff; padding: 12px 16px; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,.25); font-size: 13.5px; line-height: 1.45; }
+.leave-toast svg { flex-shrink: 0; color: #fbbf24; margin-top: 1px; }
+.shot-shield { position: fixed; inset: 0; z-index: 9999; background: #000; color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; padding: 20px; }
+.shot-shield svg { color: #f87171; }
+.shot-shield strong { font: 800 22px/1.3 var(--font-display); }
+.shot-shield span { color: #d4d4d8; font-size: 14px; }
+.integ-row { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.integ { display: inline-block; font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 999px; white-space: nowrap; }
+.integ.warn { background: var(--warn-soft); color: var(--warn); }
+.integ.bad { background: var(--bad-soft); color: var(--bad); }
+.integ.ok { background: var(--ok-soft); color: var(--ok); }

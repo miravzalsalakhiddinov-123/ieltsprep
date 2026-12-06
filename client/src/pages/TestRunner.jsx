@@ -503,6 +503,15 @@ function TestRunnerInner({ reviewMode = false }) {
   const [masked, setMasked] = useState(false); // instantly covers the iframe the moment a mock section is submitted
   const [submitError, setSubmitError] = useState(null); // set if saving the attempt to the server fails
   const [autoReason, setAutoReason] = useState(null); // set if the section was auto-submitted because the student left the test window
+  // Reading/Listening PRACTICE has no auto-submit: leaving the page is only
+  // counted and reported to the teacher. Mocks (and writing) stay strict,
+  // and mocks also try to stop screenshots and copying.
+  const practiceRL = !mockId && (type === 'reading' || type === 'listening');
+  const integrityRef = useRef({ tab_switches: 0, away_seconds: 0, screenshot_attempts: 0, copy_attempts: 0 });
+  const awaySinceRef = useRef(null);
+  const autoReasonRef = useRef(null);
+  const [leftNotice, setLeftNotice] = useState(0);   // practice: shown after coming back
+  const [shield, setShield] = useState(false);       // mock: black screen on a screenshot attempt
   const forceSubmitRef = useRef(null); // always points at the latest forceSubmit (avoids stale answers in event listeners)
   const pendingSubmitRef = useRef(null); // { payload, rForDisplay } — lets the Retry button resend the exact same submission
   const injectedRef = useRef(false);
@@ -573,6 +582,11 @@ function TestRunnerInner({ reviewMode = false }) {
     setMasked(false);
     setSubmitError(null);
     setAutoReason(null);
+    autoReasonRef.current = null;
+    integrityRef.current = { tab_switches: 0, away_seconds: 0, screenshot_attempts: 0, copy_attempts: 0 };
+    awaySinceRef.current = null;
+    setLeftNotice(0);
+    setShield(false);
     pendingSubmitRef.current = null;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [testId]);
@@ -646,6 +660,18 @@ function TestRunnerInner({ reviewMode = false }) {
   // server error — it shows a retry screen instead of leaving the student
   // stuck forever behind the "Submitting…" mask with no way forward.
   function trySubmitAttempt(payload, rForDisplay) {
+    if (!pendingSubmitRef.current && payload && !redo) {
+      // what the teacher sees next to the result
+      if (awaySinceRef.current) {
+        integrityRef.current.away_seconds += Math.round((Date.now() - awaySinceRef.current) / 1000);
+        awaySinceRef.current = null;
+      }
+      payload = { ...payload, detail: { ...(payload.detail || {}), integrity: {
+        ...integrityRef.current,
+        mode: practiceRL ? 'practice' : 'strict',
+        auto_submitted: autoReasonRef.current || null
+      } } };
+    }
     pendingSubmitRef.current = { payload, rForDisplay };
     setSubmitError(null);
     api.submitAttempt(payload).then(saved => {
@@ -847,22 +873,38 @@ function TestRunnerInner({ reviewMode = false }) {
       baseHeight = window.innerHeight;
     }, 2000);
 
+    // practice: count each time the student leaves, and for how long
+    function leave() {
+      if (!armed || submittedRef.current || awaySinceRef.current) return;
+      awaySinceRef.current = Date.now();
+      integrityRef.current.tab_switches += 1;
+    }
+    function back() {
+      if (!awaySinceRef.current) return;
+      integrityRef.current.away_seconds += Math.round((Date.now() - awaySinceRef.current) / 1000);
+      awaySinceRef.current = null;
+      if (!submittedRef.current) setLeftNotice(integrityRef.current.tab_switches);
+    }
     function trip(reason) {
       if (!armed || submittedRef.current) return;
+      if (practiceRL) return;          // no auto-submit in Reading/Listening practice
       setAutoReason(reason);
+      autoReasonRef.current = reason;
       forceSubmitRef.current && forceSubmitRef.current();
     }
     function onVisibility() {
-      if (document.hidden) trip('You switched to another tab or minimised the window.');
+      if (document.hidden) { if (practiceRL) leave(); trip('You switched to another tab or minimised the window.'); }
+      else if (practiceRL && document.hasFocus()) back();
     }
     function onBlur() {
       // Clicking inside the test iframe also blurs the parent window, but
       // document.hasFocus() stays true when focus is inside a child frame.
       // So wait a tick and only trip if focus has really left the page.
       setTimeout(() => {
-        if (!document.hasFocus()) trip('You switched to another window or application.');
+        if (!document.hasFocus()) { if (practiceRL) leave(); trip('You switched to another window or application.'); }
       }, 150);
     }
+    function onFocus() { if (practiceRL && !document.hidden) back(); }
     // Browser-built-in assistants (e.g. Gemini in Chrome) open as a SIDE PANEL
     // that shrinks the page, and are unavailable in true fullscreen. A web
     // page cannot detect or disable them directly, so we catch the side
@@ -902,6 +944,7 @@ function TestRunnerInner({ reviewMode = false }) {
     }
     document.addEventListener('visibilitychange', onVisibility);
     window.addEventListener('blur', onBlur);
+    window.addEventListener('focus', onFocus);
     window.addEventListener('resize', onResize);
     document.addEventListener('fullscreenchange', onFsTransition);
     window.addEventListener('orientationchange', onFsTransition);
@@ -909,12 +952,86 @@ function TestRunnerInner({ reviewMode = false }) {
       clearTimeout(armTimer);
       document.removeEventListener('visibilitychange', onVisibility);
       window.removeEventListener('blur', onBlur);
+      window.removeEventListener('focus', onFocus);
       window.removeEventListener('resize', onResize);
       document.removeEventListener('fullscreenchange', onFsTransition);
       window.removeEventListener('orientationchange', onFsTransition);
       clearTimeout(fsTimer);
     };
-  }, [reviewMode, contentReady, testId]);
+  }, [reviewMode, contentReady, testId, practiceRL]);
+
+  // ---- Mock: no screenshots, printing or copying ----
+  // A web page can't fully stop a screenshot (phones, other devices, some OS
+  // tools), but it can: hide the test the moment a screenshot key is pressed,
+  // overwrite what the Print Screen key put on the clipboard, block printing
+  // and copying — and report every attempt to the teacher. Snipping tools that
+  // take focus away (Win+Shift+S) already end the section via the rule above.
+  useEffect(() => {
+    if (!mockId || reviewMode || !contentReady) return;
+    let shieldTimer = null;
+    const say = 'Screenshots are not allowed during the mock test.';
+    let lastShot = 0;
+    function protect() {
+      if (submittedRef.current) return;
+      // one key press fires keydown + keyup (and both frames may hear it): count it once
+      if (Date.now() - lastShot > 1000) integrityRef.current.screenshot_attempts += 1;
+      lastShot = Date.now();
+      setShield(true);
+      clearTimeout(shieldTimer);
+      shieldTimer = setTimeout(() => setShield(false), 2500);
+      try { navigator.clipboard?.writeText(say).catch(() => {}); } catch { /* not allowed */ }
+    }
+    function onKey(e) {
+      const k = (e.key || '').toLowerCase();
+      const isShot = k === 'printscreen' || e.keyCode === 44 ||
+        (e.metaKey && e.shiftKey && /^(digit)?[3456]$/.test((e.code || '').toLowerCase().replace('digit', '') )) ||
+        (e.metaKey && e.shiftKey && k === 's');
+      if (isShot) { e.preventDefault?.(); protect(); return; }
+      if ((e.ctrlKey || e.metaKey) && ['p', 's', 'u'].includes(k)) { e.preventDefault(); if (k === 'p') protect(); }
+    }
+    function onCopy(e) {
+      const t = e.target;
+      if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA')) return;   // their own answers are fine
+      e.preventDefault();
+      integrityRef.current.copy_attempts += 1;
+    }
+    const printCss = '@media print { html, body { display: none !important; } }';
+    const targets = [window];
+    const styleEls = [];
+    function attach(win) {
+      try {
+        win.addEventListener('keydown', onKey, true);
+        win.addEventListener('keyup', onKey, true);
+        win.document.addEventListener('copy', onCopy, true);
+        win.document.addEventListener('cut', onCopy, true);
+        const st = win.document.createElement('style');
+        st.textContent = printCss;
+        (win.document.head || win.document.documentElement).appendChild(st);
+        styleEls.push(st);
+      } catch { /* cross-origin frame */ }
+    }
+    attach(window);
+    const frameWin = iframeRef.current?.contentWindow;
+    if (frameWin && frameWin !== window) { attach(frameWin); targets.push(frameWin); }
+    return () => {
+      clearTimeout(shieldTimer);
+      targets.forEach(win => {
+        try {
+          win.removeEventListener('keydown', onKey, true);
+          win.removeEventListener('keyup', onKey, true);
+          win.document.removeEventListener('copy', onCopy, true);
+          win.document.removeEventListener('cut', onCopy, true);
+        } catch { /* gone */ }
+      });
+      styleEls.forEach(st => { try { st.remove(); } catch { /* gone */ } });
+    };
+  }, [mockId, reviewMode, contentReady, testId]);
+
+  useEffect(() => {
+    if (!leftNotice) return;
+    const t = setTimeout(() => setLeftNotice(0), 6000);
+    return () => clearTimeout(t);
+  }, [leftNotice]);
 
   function submitWriting() {
     if (submittedRef.current) return;
@@ -1010,7 +1127,7 @@ function TestRunnerInner({ reviewMode = false }) {
   }
 
   if (!reviewMode && gateActive && !ready) {
-    return <ReadyGate type={type} meta={meta} onReady={confirmReady} onExit={exitToPractice} />;
+    return <ReadyGate type={type} meta={meta} onReady={confirmReady} onExit={exitToPractice} practice={practiceRL} mock={!!mockId} />;
   }
 
   const timerClass = timeLeft == null ? '' : timeLeft <= 60 ? 'timer-pill danger' : timeLeft <= 300 ? 'timer-pill warn' : 'timer-pill';
@@ -1068,6 +1185,20 @@ function TestRunnerInner({ reviewMode = false }) {
             onLoad={handleIframeLoad}
           />
         )
+      )}
+
+      {leftNotice > 0 && practiceRL && !result && (
+        <div className="leave-toast" role="status">
+          <AlertTriangle size={16} strokeWidth={2.2} />
+          <span>You left the test{leftNotice > 1 ? ` (${leftNotice} times)` : ''}. Practice isn’t submitted automatically, but your teacher can see how many times you leave.</span>
+        </div>
+      )}
+      {shield && (
+        <div className="shot-shield" role="alert">
+          <AlertTriangle size={30} strokeWidth={2} />
+          <strong>Screenshots aren’t allowed during the mock test.</strong>
+          <span>This attempt has been reported to your teacher.</span>
+        </div>
       )}
 
       {result && redo && (
@@ -1147,7 +1278,7 @@ const SECTION_NOTES = {
   writing: 'You\u2019ll write your response(s) directly in the box provided. Make sure you\u2019re ready to focus for the full time.'
 };
 
-function ReadyGate({ type, meta, onReady, onExit }) {
+function ReadyGate({ type, meta, onReady, onExit, practice = false, mock = false }) {
   const [panelOpen, setPanelOpen] = useState(sidePanelOpen());
   useEffect(() => {
     const id = setInterval(() => setPanelOpen(sidePanelOpen()), 500);
@@ -1172,15 +1303,21 @@ function ReadyGate({ type, meta, onReady, onExit }) {
             </p>
           )}
           <p style={{ color: 'var(--text-muted)', marginBottom: 12 }}>{SECTION_NOTES[type] || ''}</p>
-          <p className="ready-gate-warning">
-            <AlertTriangle size={16} strokeWidth={2.2} /> <span>Do not switch tabs, open a new tab, or leave this window. Your test will be submitted automatically.</span>
-          </p>
-          {panelOpen && (
+          {practice ? (
+            <p className="ready-gate-note">
+              <AlertTriangle size={16} strokeWidth={2.2} /> <span>Practice isn’t submitted automatically if you leave this tab — but your teacher can see how many times you switched tabs or windows.</span>
+            </p>
+          ) : (
+            <p className="ready-gate-warning">
+              <AlertTriangle size={16} strokeWidth={2.2} /> <span>Do not switch tabs, open a new tab, or leave this window. Your test will be submitted automatically.{mock ? ' Screenshots, printing and copying are blocked and reported to your teacher.' : ''}</span>
+            </p>
+          )}
+          {panelOpen && !practice && (
             <p className="ready-gate-warning">
               A browser side panel (such as Gemini) is open. Close it to start — opening it during the test will submit your answers automatically.
             </p>
           )}
-          <button className="btn" onClick={onReady} disabled={panelOpen}>I'm ready — Start {label}</button>
+          <button className="btn" onClick={onReady} disabled={panelOpen && !practice}>I'm ready — Start {label}</button>
         </div>
       </div>
     </div>

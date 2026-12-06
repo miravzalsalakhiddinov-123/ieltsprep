@@ -136,7 +136,7 @@ export default function AdminResults() {
                   <tr className={isOpen ? 'result-row-open' : ''}>
                     <td><input type="checkbox" checked={selected.has(a.id)} onChange={() => toggle(a.id)} aria-label="Select result" /></td>
                     <td>{a.student_name}</td>
-                    <td>{a.test_title || '—'}</td>
+                    <td>{a.test_title || '—'}<IntegrityBadges i={d.integrity} /></td>
                     <td><SectionLabel type={a.test_type} label={TYPE_META[a.test_type]?.label} /></td>
                     <td>{a.score_total != null && a.score_raw != null ? `${a.score_raw}/${a.score_total}` : '—'}</td>
                     <td style={{ fontWeight: 700, color: 'var(--accent)' }}>{formatBand(bandOf(a)) ?? '—'}</td>
@@ -189,4 +189,18 @@ export default function AdminResults() {
       </div>
     </div>
   );
+}
+
+// How the student behaved during the test: tab switches in practice (no
+// auto-submit there), screenshot/copy attempts and auto-submits in mocks.
+function IntegrityBadges({ i }) {
+  if (!i) return null;
+  const out = [];
+  const mins = s => s >= 60 ? `${Math.round(s / 60)} min` : `${s} s`;
+  if (i.tab_switches > 0) out.push(<span key="t" className="integ warn" title={`Away from the test for about ${mins(i.away_seconds || 0)} in total`}>Left the tab {i.tab_switches}×{i.away_seconds ? ` · ${mins(i.away_seconds)}` : ''}</span>);
+  if (i.screenshot_attempts > 0) out.push(<span key="s" className="integ bad">Screenshot attempt{i.screenshot_attempts > 1 ? `s ×${i.screenshot_attempts}` : ''}</span>);
+  if (i.copy_attempts > 0) out.push(<span key="c" className="integ bad">Tried to copy ×{i.copy_attempts}</span>);
+  if (i.auto_submitted) out.push(<span key="a" className="integ bad" title={i.auto_submitted}>Auto-submitted (left the test)</span>);
+  if (!out.length && i.mode === 'practice') out.push(<span key="ok" className="integ ok">Stayed on the test</span>);
+  return out.length ? <div className="integ-row">{out}</div> : null;
 }
