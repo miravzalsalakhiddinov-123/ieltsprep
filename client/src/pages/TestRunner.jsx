@@ -101,6 +101,23 @@ export function readingListeningBridgeScript(kind, isMock) {
     var band = (b === null || b === undefined || isNaN(b)) ? null : b;
     return { score_raw: correct, score_total: total, band_estimate: band, detail: { answered: answered, breakdown: breakdown } };
   }
+  // Some files declare checkAnswers with let/const, so it isn't on window —
+  // find it anyway so it can be wrapped like every other file.
+  if (typeof window.checkAnswers !== 'function') {
+    var lexical = readGlobal('checkAnswers');
+    if (typeof lexical === 'function') window.checkAnswers = lexical;
+  }
+  // Files without checkAnswers grade in their own function — e.g. the
+  // Inspera-style files: ✓ → confirm box → doSubmit() → results window.
+  // Use that function as the grading step so submits are always caught.
+  var GRADE_NAME = null;
+  if (typeof window.checkAnswers !== 'function') {
+    var CANDIDATES = ['doSubmit', 'submitTest', 'submitAnswers', 'finishTest', 'submitExam', 'handleSubmit', 'gradeTest', 'showResults'];
+    for (var ci = 0; ci < CANDIDATES.length; ci++) {
+      var fn = readGlobal(CANDIDATES[ci]);
+      if (typeof fn === 'function') { GRADE_NAME = CANDIDATES[ci]; window.checkAnswers = fn; break; }
+    }
+  }
   if (typeof window.checkAnswers === 'function' && !window.__ieltsBridged) {
     window.__ieltsBridged = true;
     var original = window.checkAnswers;
@@ -122,7 +139,67 @@ export function readingListeningBridgeScript(kind, isMock) {
       window.parent.postMessage({ source: 'ielts-bridge', kind: 'result', result: result }, '*');
       return r;
     };
+    // the file's own buttons call its function by name — point that name at the wrapper too
+    if (GRADE_NAME) {
+      try { window[GRADE_NAME] = window.checkAnswers; } catch (e) {}
+      try { if (readGlobal(GRADE_NAME) !== window.checkAnswers) eval(GRADE_NAME + ' = window.checkAnswers'); } catch (e) {}
+    }
   }
+  // Grade without running the file's own submit (which may lock the inputs
+  // or open its results window) — used by the Analysis Studio's Check button.
+  window.__ieltsCheckOnly = function(){
+    var result = collect();
+    window.parent.postMessage({ source: 'ielts-bridge', kind: 'result', result: result }, '*');
+  };
+  // ---- Full Mock: the test file must never show its own result ----
+  // Many files wire their Submit button straight to their own grading code
+  // when the page loads (addEventListener('click', checkAnswers)), so that
+  // code would run and paint the score/answer key before the platform could
+  // hide it. In a mock section every submit-like click is caught FIRST (capture
+  // phase), the page is hidden, and the platform grades and submits instead;
+  // buttons that would reveal answers do nothing.
+  if (window.__ieltsMock && !window.__ieltsMockGuard) {
+    window.__ieltsMockGuard = true;
+    // let/const versions of checkAnswers that couldn't be put on window: rebind
+    try { if (window.__ieltsBridged && readGlobal('checkAnswers') !== window.checkAnswers) eval('checkAnswers = window.checkAnswers'); } catch (e) {}
+    var SUBMIT_RE = /(^|[^a-z])(submit|finish|end (the )?test|check (my |your |the )?answers?|get (my )?results?|show (my )?(results?|score)|see (my )?(results?|score)|mark (my )?answers?)([^a-z]|$)/i;
+    var REVEAL_RE = /(^|[^a-z])(show|reveal|see|view) (the |all )?(correct )?(answers?|answer key|key|solutions?|explanations?)([^a-z]|$)/i;
+    var mockSubmitted = false;
+    function labelOf(el) {
+      return String(el.innerText || el.value || el.getAttribute('aria-label') || el.getAttribute('title') || '').replace(/\\s+/g, ' ').trim();
+    }
+    function mockSubmit() {
+      if (mockSubmitted) return;
+      mockSubmitted = true;
+      try { document.documentElement.style.visibility = 'hidden'; } catch (e) {}
+      if (window.__ieltsBridged && typeof window.checkAnswers === 'function') { window.checkAnswers(); return; }
+      var r;
+      try { r = collect(); } catch (e) { r = { score_raw: 0, score_total: 0, band_estimate: null, detail: { answered: 0, breakdown: [] } }; }
+      window.parent.postMessage({ source: 'ielts-bridge', kind: 'result', result: r }, '*');
+    }
+    window.__ieltsMockSubmit = mockSubmit;
+    function intercept(ev) {
+      var t = ev.target;
+      var el = t && t.closest ? t.closest('button, input[type="submit"], input[type="button"], a, [role="button"], [onclick]') : null;
+      if (!el) return;
+      var label = labelOf(el);
+      if (REVEAL_RE.test(label) || /^check( it| this)?$/i.test(label)) { ev.preventDefault(); ev.stopImmediatePropagation(); return; }
+      var isSubmit = SUBMIT_RE.test(label) || (el.tagName === 'INPUT' && el.type === 'submit');
+      if (!isSubmit || label.length > 40) return;
+      ev.preventDefault(); ev.stopImmediatePropagation();
+      if (mockSubmitted) return;
+      var sure = true;
+      try { sure = window.confirm('Submit this section? You can’t change your answers afterwards.'); } catch (e) {}
+      if (sure) mockSubmit();
+    }
+    // capture on window runs before any listener the file attached itself
+    window.addEventListener('click', intercept, true);
+    window.addEventListener('submit', function (ev) {
+      ev.preventDefault(); ev.stopImmediatePropagation();
+      if (!mockSubmitted && window.confirm('Submit this section? You can’t change your answers afterwards.')) mockSubmit();
+    }, true);
+  }
+
   // Exposed so the parent page can force a submit when the countdown timer
   // hits zero, even if the student never clicked the test's own submit button.
   window.__ieltsForceSubmit = function(){
