@@ -330,11 +330,24 @@ export function analysisKit() {
       el.value = opt ? opt.value : val; fire(el); return;
     }
     var group = doc.querySelectorAll('input[name="q' + q + '"]');
+    if (!group.length && doc.getElementById('slot' + q)) { fillSlot(q, val); return; }
     if (!group.length) {
-      // multi-answer groups named like "q21_22" / "q21-22"
+      // multi-answer groups: named like "q21_22" / "q21-22", marked with
+      // data-qwrap-multi="23,24", or named after their first question ("m23" holds 23 and 24)
       var all = doc.querySelectorAll('input[type="checkbox"], input[type="radio"]');
       var g = [];
       for (var i = 0; i < all.length; i++) if (numsOf(all[i].name).indexOf(Number(q)) >= 0) g.push(all[i]);
+      if (!g.length) {
+        var wraps = doc.querySelectorAll('[data-qwrap-multi]');
+        for (var w = 0; w < wraps.length && !g.length; w++) {
+          if (numsOf(wraps[w].getAttribute('data-qwrap-multi')).indexOf(Number(q)) >= 0) g = Array.prototype.slice.call(wraps[w].querySelectorAll('input[type="checkbox"], input[type="radio"]'));
+        }
+      }
+      if (!g.length) {
+        for (var back = 1; back <= 2 && !g.length; back++) {
+          for (var j = 0; j < all.length; j++) if (all[j].type === 'checkbox' && numsOf(all[j].name).indexOf(Number(q) - back) >= 0) g.push(all[j]);
+        }
+      }
       group = g;
     }
     if (group.length) {
@@ -342,8 +355,25 @@ export function analysisKit() {
       if (hit && !hit.checked) { hit.checked = true; fire(hit); }
       return;
     }
+    fillSlot(q, val);
+  }
+  function fillSlot(q, val) {
     var slot = doc.getElementById('slot' + q);
-    if (slot) { slot.textContent = val; slot.classList.add('filled'); slot.dataset.usedChip = val; }
+    if (slot) {
+      // drag-and-drop: copy the matching option into the gap the way the file does
+      var opts = doc.querySelectorAll('[data-val]');
+      var chip = null;
+      for (var o = 0; o < opts.length && !chip; o++) {
+        var op = opts[o];
+        if (op === slot || op.id === slot.id || op.classList.contains('drop')) continue;
+        if (normA(op.getAttribute('data-val')) === normA(val) && (!slot.dataset.group || !op.dataset.group || op.dataset.group === slot.dataset.group)) chip = op;
+      }
+      slot.dataset.val = chip ? chip.getAttribute('data-val') : val;
+      slot.dataset.usedChip = slot.dataset.val;
+      if (chip) { slot.innerHTML = chip.innerHTML; if (slot.dataset.group) { var grp = doc.querySelector('[data-noreuse="' + slot.dataset.group + '"]'); if (grp) chip.classList.add('used'); } }
+      else slot.textContent = val;
+      slot.classList.add('filled');
+    }
   }
   function landed(q, val) {
     if (typeof window.getUserAnswer !== 'function') return true;
