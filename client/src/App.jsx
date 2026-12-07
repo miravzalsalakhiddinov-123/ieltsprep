@@ -38,6 +38,8 @@ import AdminSpeaking from './pages/admin/AdminSpeaking';
 import AdminStudy from './pages/admin/AdminStudy';
 import AnalysisStudio from './pages/AnalysisStudio';
 import AdminMockAccess from './pages/admin/AdminMockAccess';
+import VocabBook, { VocabBookTest } from './pages/VocabBook';
+import AdminVocabBook from './pages/admin/AdminVocabBook';
 import SpeakingSimulation from './pages/SpeakingSimulation';
 import AdminSpeakingSim from './pages/admin/AdminSpeakingSim';
 import Trainer, { TrainerType } from './pages/Trainer';
@@ -128,6 +130,8 @@ export default function App() {
           <Route path="lessons/view/:id" element={<LessonView />} />
           <Route path="lessons/*" element={<Navigate to="/courses" replace />} />
           <Route path="vocabulary" element={<VocabularyHub />} />
+          <Route path="vocabulary/book" element={<VocabBook />} />
+          <Route path="vocabulary/book/:n" element={<VocabBookTest />} />
           <Route path="vocabulary/set/:setId" element={<VocabularyStudy />} />
           <Route path="vocabulary/:categoryId" element={<VocabularySets />} />
           <Route path="mock" element={<MockCenter />} />
@@ -145,6 +149,7 @@ export default function App() {
           <Route path="vocabulary" element={<OwnerOnly><AdminVocabulary /></OwnerOnly>} />
           <Route path="mocks" element={<OwnerOnly><AdminMocks /></OwnerOnly>} />
           <Route path="mock-access" element={<AdminMockAccess />} />
+          <Route path="vocab-book" element={<AdminVocabBook />} />
           <Route path="results" element={<AdminResults />} />
           <Route path="sheets" element={<AdminSheets />} />
           <Route path="grading" element={<AdminGrading />} />

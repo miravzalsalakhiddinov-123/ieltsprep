@@ -14,7 +14,7 @@
   ],
   "functions": {
     "api/index.js": {
-      "includeFiles": "server/{course-content,assets,node_modules/pdfkit/js/data}/**"
+      "includeFiles": "server/{course-content,assets,vocab-content,node_modules/pdfkit/js/data}/**"
     }
   }
 }

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { BookOpen, Layers, Puzzle, Sprout, Rocket, Target, Type, Building2, Globe2, Briefcase, Languages, BookMarked } from 'lucide-react';
 import { api } from '../api/client';
+import { VocabBookCard } from './VocabBook';
 
 const ICONS = [BookOpen, Layers, Puzzle, Sprout, Rocket, Target, Type, Building2, Globe2, Briefcase];
 const ACCENTS = ['#7c3aed', '#0ea5c8', '#e0a30a', '#e0403a', '#16a34a', '#db2777'];
@@ -17,12 +18,14 @@ export default function VocabularyHub() {
       <div className="lessons-hero">
         <span className="lessons-hero-eyebrow"><Languages size={12} strokeWidth={2.4} /> Vocab Trainer</span>
         <div className="welcome-title">Vocabulary</div>
-        <div className="welcome-sub">Pick a category to start.</div>
+        <div className="welcome-sub">Work through the book word by word, or pick a category below.</div>
       </div>
+
+      <VocabBookCard />
 
       {categories === null && <div className="vocab-hub-grid">{[0, 1, 2, 3].map(i => <div className="practice-card-skeleton" key={i} style={{ height: 130 }} />)}</div>}
 
-      {categories && categories.length === 0 && (
+      {categories && categories.length === 0 && false && (
         <div className="card">
           <div className="empty-state">
             <div className="empty-state-icon"><BookMarked size={22} strokeWidth={2} /></div>

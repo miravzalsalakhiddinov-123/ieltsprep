@@ -165,6 +165,17 @@ export const api = {
   // speaking
   requestSpeaking: (preferred_at, note) => request('/speaking/requests', { method: 'POST', body: JSON.stringify({ preferred_at, note }) }),
   mySpeakingRequests: () => request('/speaking/requests/mine'),
+  // vocabulary book ("Vocabulary = Success")
+  vocabBook: () => request('/vocab-book'),
+  vocabBookEnroll: (lang) => request('/vocab-book/enroll', { method: 'POST', body: JSON.stringify({ lang }) }),
+  vocabBookTest: (n) => request(`/vocab-book/tests/${n}`),
+  vocabBookSave: (n, w, example) => request(`/vocab-book/tests/${n}/words/${w}`, { method: 'PUT', body: JSON.stringify({ example }) }),
+  vocabBookPdfUrl: (n) => `/api/vocab-book/tests/${n}/pdf`,
+  adminVocabBookStudents: () => request('/vocab-book/admin/students'),
+  adminVocabBookSetLang: (id, lang) => request(`/vocab-book/admin/students/${id}`, { method: 'PUT', body: JSON.stringify({ lang }) }),
+  adminVocabBookStudent: (id) => request(`/vocab-book/admin/students/${id}`),
+  adminVocabBookStudentTest: (id, n) => request(`/vocab-book/admin/students/${id}/tests/${n}`),
+  adminVocabBookPdfUrl: (id, n) => `/api/vocab-book/admin/students/${id}/tests/${n}/pdf`,
   // speaking simulation
   speakingSims: () => request('/speaking-sim'),
   speakingSim: (id) => request(`/speaking-sim/sets/${id}`),

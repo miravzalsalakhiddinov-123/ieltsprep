@@ -30,6 +30,7 @@ const NAV_GROUPS = [
     items: [
       { to: '/admin/students', label: 'Students', icon: Users, badge: 'students' },
       { to: '/admin/mock-access', label: 'Mock Access', icon: KeyRound, badge: 'mockAccess' },
+      { to: '/admin/vocab-book', label: 'Vocabulary Book', icon: BookMarked },
       { to: '/admin/results', label: 'Results', icon: BarChart3 },
       { to: '/admin/sheets', label: 'Result Sheets', icon: Share2 },
       { to: '/admin/grading', label: 'Review Queue', icon: ClipboardCheck },
