@@ -980,3 +980,10 @@ html.dark .stu-pill { color: var(--bg); }
 .integ.warn { background: var(--warn-soft); color: var(--warn); }
 .integ.bad { background: var(--bad-soft); color: var(--bad); }
 .integ.ok { background: var(--ok-soft); color: var(--ok); }
+.integ-timeline { margin: 4px 0 14px; padding: 10px 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-alt); }
+.integ-timeline strong { font-size: 13px; }
+.integ-timeline ul { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-direction: column; gap: 3px; }
+.integ-timeline li { font-size: 13px; display: flex; gap: 10px; }
+.integ-timeline .ev-at { font-variant-numeric: tabular-nums; color: var(--text-muted); min-width: 42px; }
+.integ-timeline .ev-screenshot, .integ-timeline .ev-copy, .integ-timeline .ev-print, .integ-timeline .ev-auto_submit { color: var(--bad); }
+.integ-timeline .ev-left, .integ-timeline .ev-paste { color: var(--warn); }

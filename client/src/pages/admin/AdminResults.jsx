@@ -170,7 +170,10 @@ export default function AdminResults() {
                             </div>
                           ))
                         ) : (
-                          <AnswersTable breakdown={d.breakdown || []} />
+                          <>
+                            <IntegrityTimeline i={d.integrity} />
+                            <AnswersTable breakdown={d.breakdown || []} />
+                          </>
                         )}
                       </td>
                     </tr>
@@ -192,15 +195,42 @@ export default function AdminResults() {
 }
 
 // How the student behaved during the test: tab switches in practice (no
-// auto-submit there), screenshot/copy attempts and auto-submits in mocks.
+// auto-submit there), screenshot / copy / paste / print attempts, and
+// auto-submits in mocks.
+const mins = x => x >= 60 ? `${Math.floor(x / 60)} min${x % 60 ? ` ${x % 60} s` : ''}` : `${x} s`;
 function IntegrityBadges({ i }) {
   if (!i) return null;
   const out = [];
-  const mins = s => s >= 60 ? `${Math.round(s / 60)} min` : `${s} s`;
-  if (i.tab_switches > 0) out.push(<span key="t" className="integ warn" title={`Away from the test for about ${mins(i.away_seconds || 0)} in total`}>Left the tab {i.tab_switches}×{i.away_seconds ? ` · ${mins(i.away_seconds)}` : ''}</span>);
-  if (i.screenshot_attempts > 0) out.push(<span key="s" className="integ bad">Screenshot attempt{i.screenshot_attempts > 1 ? `s ×${i.screenshot_attempts}` : ''}</span>);
-  if (i.copy_attempts > 0) out.push(<span key="c" className="integ bad">Tried to copy ×{i.copy_attempts}</span>);
-  if (i.auto_submitted) out.push(<span key="a" className="integ bad" title={i.auto_submitted}>Auto-submitted (left the test)</span>);
-  if (!out.length && i.mode === 'practice') out.push(<span key="ok" className="integ ok">Stayed on the test</span>);
+  if (i.tab_switches > 0) out.push(<span key="t" className="integ warn" title={`Away from the test for ${mins(i.away_seconds || 0)} in total`}>Left the test {i.tab_switches}×{i.away_seconds ? ` · ${mins(i.away_seconds)}` : ''}</span>);
+  if (i.screenshot_attempts > 0) out.push(<span key="s" className="integ bad">Screenshot{i.screenshot_attempts > 1 ? ` ×${i.screenshot_attempts}` : ''}</span>);
+  if (i.copy_attempts > 0) out.push(<span key="c" className="integ bad">Copied text ×{i.copy_attempts}</span>);
+  if (i.paste_count > 0) out.push(<span key="p" className="integ warn">Pasted ×{i.paste_count}</span>);
+  if (i.print_attempts > 0) out.push(<span key="pr" className="integ bad">Tried to print</span>);
+  if (i.auto_submitted) out.push(<span key="a" className="integ bad" title={i.auto_submitted}>Auto-submitted</span>);
+  if (!out.length && i.mode) out.push(<span key="ok" className="integ ok">No issues</span>);
   return out.length ? <div className="integ-row">{out}</div> : null;
+}
+
+const EVENT_TEXT = {
+  left: e => `Left the test (${e.how === 'tab' ? 'another tab / minimised' : 'another window or app'})${e.secs ? ` for ${mins(e.secs)}` : ''}`,
+  screenshot: e => `Screenshot attempt — ${e.how || 'shortcut'}`,
+  copy: e => `Copied${e.how === 'drag' ? ' (dragged)' : ''}: “${e.text || ''}${(e.text || '').length >= 80 ? '…' : ''}”`,
+  paste: e => `Pasted into an answer: “${e.text || ''}${(e.text || '').length >= 60 ? '…' : ''}”`,
+  print: () => 'Tried to print the test',
+  auto_submit: e => `Test auto-submitted: ${e.reason || ''}`
+};
+function IntegrityTimeline({ i }) {
+  const ev = (i && i.events) || [];
+  if (!ev.length) return null;
+  const clock = x => `${Math.floor(x / 60)}:${String(x % 60).padStart(2, '0')}`;
+  return (
+    <div className="integ-timeline">
+      <strong>Activity during the test</strong>
+      <ul>
+        {ev.map((e, k) => (
+          <li key={k} className={`ev-${e.type}`}><span className="ev-at">{clock(e.at || 0)}</span>{(EVENT_TEXT[e.type] || (() => e.type))(e)}</li>
+        ))}
+      </ul>
+    </div>
+  );
 }

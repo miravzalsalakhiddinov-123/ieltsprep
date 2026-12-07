@@ -11,6 +11,17 @@ import AudioPlayer from '../components/AudioPlayer';
 // functions the test file already defines, then postMessage the results
 // back to this parent page. Nothing needs to change in the teacher's files.
 
+// What the student did during a test (tab switches, screenshots, copying)
+// survives a page reload, so reloading can't wipe it.
+const INTEGRITY_KEY = id => `ielts_integrity_${id}`;
+function freshIntegrity() { return { tab_switches: 0, away_seconds: 0, screenshot_attempts: 0, copy_attempts: 0, paste_count: 0, print_attempts: 0, events: [], t0: null }; }
+function loadIntegrity(id) {
+  try { const v = JSON.parse(localStorage.getItem(INTEGRITY_KEY(id)) || 'null'); if (v && typeof v === 'object') return { ...freshIntegrity(), ...v }; } catch { /* ignore */ }
+  return freshIntegrity();
+}
+function saveIntegrity(id, v) { try { localStorage.setItem(INTEGRITY_KEY(id), JSON.stringify(v)); } catch { /* ignore */ } }
+function clearIntegrity(id) { try { localStorage.removeItem(INTEGRITY_KEY(id)); } catch { /* ignore */ } }
+
 export function readingListeningBridgeScript(kind, isMock) {
   // kind: 'listening' | 'academic' | 'general' — selects which official-style
   // raw-score (out of 40) -> band conversion table to use. IELTS itself
@@ -507,7 +518,7 @@ function TestRunnerInner({ reviewMode = false }) {
   // counted and reported to the teacher. Mocks (and writing) stay strict,
   // and mocks also try to stop screenshots and copying.
   const practiceRL = !mockId && (type === 'reading' || type === 'listening');
-  const integrityRef = useRef({ tab_switches: 0, away_seconds: 0, screenshot_attempts: 0, copy_attempts: 0 });
+  const integrityRef = useRef(freshIntegrity());
   const awaySinceRef = useRef(null);
   const autoReasonRef = useRef(null);
   const [leftNotice, setLeftNotice] = useState(0);   // practice: shown after coming back
@@ -583,7 +594,7 @@ function TestRunnerInner({ reviewMode = false }) {
     setSubmitError(null);
     setAutoReason(null);
     autoReasonRef.current = null;
-    integrityRef.current = { tab_switches: 0, away_seconds: 0, screenshot_attempts: 0, copy_attempts: 0 };
+    integrityRef.current = (reviewMode || redo) ? freshIntegrity() : loadIntegrity(testId);
     awaySinceRef.current = null;
     setLeftNotice(0);
     setShield(false);
@@ -666,8 +677,9 @@ function TestRunnerInner({ reviewMode = false }) {
         integrityRef.current.away_seconds += Math.round((Date.now() - awaySinceRef.current) / 1000);
         awaySinceRef.current = null;
       }
+      const { t0, ...integ } = integrityRef.current;   // eslint-disable-line no-unused-vars
       payload = { ...payload, detail: { ...(payload.detail || {}), integrity: {
-        ...integrityRef.current,
+        ...integ,
         mode: practiceRL ? 'practice' : 'strict',
         auto_submitted: autoReasonRef.current || null
       } } };
@@ -676,6 +688,7 @@ function TestRunnerInner({ reviewMode = false }) {
     setSubmitError(null);
     api.submitAttempt(payload).then(saved => {
       clearDraft(testId);
+      clearIntegrity(testId);
       clearAudioPos(testId);
       clearTimer(testId);
       if (mockId) {
@@ -854,178 +867,225 @@ function TestRunnerInner({ reviewMode = false }) {
 
   forceSubmitRef.current = forceSubmit;
 
-  // ---- Anti-cheat: leaving the test window auto-submits ----
-  // Opening a new tab, switching tabs, minimising, or alt-tabbing to another
-  // app immediately submits whatever the student has done so far — same path
-  // as the countdown hitting zero. Only active while a test is genuinely in
-  // progress (not on the ready screen, not in review mode, not once submitted).
+  // ---- Test integrity monitor ----
+  // Practice (Reading/Listening): nothing is blocked or auto-submitted — every
+  // time the student leaves the test, takes a screenshot, copies or pastes
+  // text is counted and shown to the teacher with the result.
+  // Mocks (and writing): leaving the test auto-submits (as before); in mocks
+  // screenshots, printing and copying are also blocked, and everything is
+  // reported too.
+  //
+  // Why polling: when the cursor is inside the test (an iframe), the page
+  // gets NO blur/focus events on Alt+Tab, so events alone miss app switches.
+  // document.hidden + document.hasFocus() checked a few times a second is
+  // reliable in every case (hasFocus stays true while the iframe has focus).
   useEffect(() => {
     if (reviewMode || redo || !contentReady) return;
+    const strict = !practiceRL;
+    const isMock = !!mockId;
+    const I = integrityRef.current;
+    if (!I.t0) I.t0 = Date.now();
     let armed = false;
-    // Short grace period so the fullscreen transition / iframe load right
-    // after clicking Start can't trigger a false positive.
-    // Baselines captured when armed, for the two extra checks below.
     let baseWidth = window.innerWidth;
-    let baseHeight = window.innerHeight;
-    const armTimer = setTimeout(() => {
-      armed = true;
-      baseWidth = window.innerWidth;
-      baseHeight = window.innerHeight;
-    }, 2000);
-
-    // practice: count each time the student leaves, and for how long
-    function leave() {
-      if (!armed || submittedRef.current || awaySinceRef.current) return;
-      awaySinceRef.current = Date.now();
-      integrityRef.current.tab_switches += 1;
+    // grace period so the fullscreen switch / iframe load can't count
+    const armTimer = setTimeout(() => { armed = true; baseWidth = window.innerWidth; }, 2000);
+    let shotKeyAt = 0, lastShot = 0, shieldTimer = null, awayKind = null;
+    const save = () => saveIntegrity(testId, I);
+    const sec = () => Math.round((Date.now() - I.t0) / 1000);
+    function log(type, extra) {
+      I.events = I.events || [];
+      if (I.events.length < 200) I.events.push({ at: sec(), type, ...(extra || {}) });
+      save();
     }
-    function back() {
-      if (!awaySinceRef.current) return;
-      integrityRef.current.away_seconds += Math.round((Date.now() - awaySinceRef.current) / 1000);
-      awaySinceRef.current = null;
-      if (!submittedRef.current) setLeftNotice(integrityRef.current.tab_switches);
+    function shieldOn() {
+      if (!isMock) return;
+      setShield(true);
+      clearTimeout(shieldTimer);
+      shieldTimer = setTimeout(() => setShield(false), 2500);
+    }
+    function shot(how) {
+      if (submittedRef.current) return;
+      if (Date.now() - lastShot > 1500) { I.screenshot_attempts += 1; log('screenshot', { how }); }
+      lastShot = Date.now();
+      if (isMock) {
+        shieldOn();
+        try { navigator.clipboard?.writeText('Screenshots are not allowed during the mock test.').catch(() => {}); } catch { /* not allowed */ }
+      }
     }
     function trip(reason) {
-      if (!armed || submittedRef.current) return;
-      if (practiceRL) return;          // no auto-submit in Reading/Listening practice
+      if (!armed || submittedRef.current || !strict) return;
       setAutoReason(reason);
       autoReasonRef.current = reason;
+      log('auto_submit', { reason });
       forceSubmitRef.current && forceSubmitRef.current();
     }
-    function onVisibility() {
-      if (document.hidden) { if (practiceRL) leave(); trip('You switched to another tab or minimised the window.'); }
-      else if (practiceRL && document.hasFocus()) back();
+
+    // --- presence (tab / window / app switches) ---
+    function check() {
+      if (!armed || submittedRef.current) return;
+      const gone = document.hidden || !document.hasFocus();
+      if (gone && !awayKind) {
+        if (Date.now() - shotKeyAt < 2500) {
+          // a screen-capture tool took focus right after a screenshot key
+          awayKind = 'shot';
+          shot('screen-capture tool');
+          trip('You tried to take a screenshot.');
+          return;
+        }
+        awayKind = 'left';
+        if (strict) { trip(document.hidden ? 'You switched to another tab or minimised the window.' : 'You switched to another window or application.'); return; }
+        I.tab_switches += 1;
+        awaySinceRef.current = Date.now();
+        log('left', { how: document.hidden ? 'tab' : 'window' });
+      } else if (!gone && awayKind) {
+        if (awayKind === 'left' && awaySinceRef.current) {
+          const secs = Math.max(1, Math.round((Date.now() - awaySinceRef.current) / 1000));
+          I.away_seconds += secs;
+          const last = [...(I.events || [])].reverse().find(e => e.type === 'left' && e.secs == null);
+          if (last) last.secs = secs;
+          awaySinceRef.current = null;
+          save();
+          setLeftNotice(I.tab_switches);
+        }
+        awayKind = null;
+      }
     }
-    function onBlur() {
-      // Clicking inside the test iframe also blurs the parent window, but
-      // document.hasFocus() stays true when focus is inside a child frame.
-      // So wait a tick and only trip if focus has really left the page.
-      setTimeout(() => {
-        if (!document.hasFocus()) { if (practiceRL) leave(); trip('You switched to another window or application.'); }
-      }, 150);
+    const poll = setInterval(check, 400);
+    const soon = () => setTimeout(check, 120);
+    document.addEventListener('visibilitychange', check);
+    window.addEventListener('blur', soon);
+    window.addEventListener('focus', soon);
+
+    // --- keys, copy, paste, drag: on the page AND inside the test frame ---
+    function onKey(e) {
+      if (!armed || submittedRef.current) return;
+      const k = (e.key || '').toLowerCase();
+      if (k === 'printscreen' || e.keyCode === 44) {
+        shotKeyAt = Date.now();
+        if (isMock) e.preventDefault();
+        shot('Print Screen key');
+        return;
+      }
+      const meta = e.metaKey || k === 'meta' || k === 'os';
+      if (e.type === 'keydown' && meta && e.shiftKey) {
+        // Win+Shift+S (Snipping Tool) / Cmd+Shift+3,4,5 (Mac): the OS usually
+        // swallows the last key, so react to Cmd/Win+Shift itself
+        shotKeyAt = Date.now();
+        shieldOn();
+        if (/^[3456s]$/.test(k) || /^digit[3456]$/i.test(e.code || '') || e.code === 'KeyS') shot('screenshot shortcut');
+        return;
+      }
+      if (e.type === 'keydown' && (e.ctrlKey || e.metaKey) && k === 'p') {
+        if (isMock) e.preventDefault();
+        I.print_attempts = (I.print_attempts || 0) + 1;
+        log('print');
+        return;
+      }
+      if (isMock && e.type === 'keydown' && (e.ctrlKey || e.metaKey) && (k === 's' || k === 'u')) e.preventDefault();
     }
-    function onFocus() { if (practiceRL && !document.hidden) back(); }
-    // Browser-built-in assistants (e.g. Gemini in Chrome) open as a SIDE PANEL
-    // that shrinks the page, and are unavailable in true fullscreen. A web
-    // page cannot detect or disable them directly, so we catch the side
-    // effects instead: the viewport getting
-    // noticeably narrower/shorter than when the test started.
-    // Entering/exiting fullscreen legitimately changes the viewport size, so
-    // pause the resize check during the transition and re-take the baseline.
-    let fsSettling = false;
-    let fsTimer = null;
+    function isField(t) { return t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable); }
+    function selText(t) {
+      try { return ((t && t.ownerDocument) || document).getSelection().toString().replace(/\s+/g, ' ').trim(); } catch { return ''; }
+    }
+    function onCopy(e) {
+      if (!armed || submittedRef.current || isField(e.target)) return;   // copying inside their own answer is fine
+      const text = selText(e.target);
+      if (!text) return;
+      I.copy_attempts += 1;
+      log(e.type === 'cut' ? 'copy' : 'copy', { text: text.slice(0, 80) });
+      if (isMock) e.preventDefault();
+    }
+    function onDrag(e) {
+      if (!armed || submittedRef.current || isField(e.target)) return;
+      const text = selText(e.target);
+      if (!text) return;
+      I.copy_attempts += 1;
+      log('copy', { text: text.slice(0, 80), how: 'drag' });
+      if (isMock) e.preventDefault();
+    }
+    function onPaste(e) {
+      if (!armed || submittedRef.current) return;
+      let text = '';
+      try { text = (e.clipboardData && e.clipboardData.getData('text')) || ''; } catch { /* empty */ }
+      if (!text.trim()) return;
+      I.paste_count = (I.paste_count || 0) + 1;
+      log('paste', { text: text.replace(/\s+/g, ' ').trim().slice(0, 60) });
+    }
+    const printCss = '@media print { html, body { display: none !important; } }';
+    const attached = [];
+    function attach(win) {
+      if (!win || attached.some(a => a.win === win)) return;
+      try {
+        const d = win.document;
+        win.addEventListener('keydown', onKey, true);
+        win.addEventListener('keyup', onKey, true);
+        win.addEventListener('blur', soon);
+        win.addEventListener('focus', soon);
+        d.addEventListener('copy', onCopy, true);
+        d.addEventListener('cut', onCopy, true);
+        d.addEventListener('dragstart', onDrag, true);
+        d.addEventListener('paste', onPaste, true);
+        let st = null;
+        if (isMock) {
+          st = d.createElement('style');
+          st.textContent = printCss;
+          (d.head || d.documentElement).appendChild(st);
+        }
+        attached.push({ win, d, st });
+      } catch { /* cross-origin */ }
+    }
+    attach(window);
+    const frameEl = iframeRef.current;
+    const attachFrame = () => attach(frameEl?.contentWindow);
+    attachFrame();
+    frameEl?.addEventListener('load', attachFrame);
+
+    // --- strict only: side panels (Gemini etc.) / shrinking the window ---
+    let fsSettling = false, fsTimer = null;
     function onFsTransition() {
       fsSettling = true;
       clearTimeout(fsTimer);
-      clearInterval(panelTimer);
-      fsTimer = setTimeout(() => {
-        baseWidth = window.innerWidth;
-        baseHeight = window.innerHeight;
-        fsSettling = false;
-      }, 800);
+      fsTimer = setTimeout(() => { baseWidth = window.innerWidth; fsSettling = false; }, 800);
     }
-    // Touch devices (tablets/phones) have no browser side-panel assistants,
-    // and their on-screen keyboard / rotation resize the page constantly, so
-    // the size-based checks are skipped there.
     const touchDevice = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
     function checkPanel() {
-      if (touchDevice || !armed || fsSettling) return;
+      if (!strict || touchDevice || !armed || fsSettling) return;
       if (sidePanelOpen()) trip('A browser side panel (e.g. an AI assistant) was opened.');
     }
     const panelTimer = setInterval(checkPanel, 1000);
     function onResize() {
-      if (touchDevice || !armed || fsSettling) return;
+      if (!strict || touchDevice || !armed || fsSettling) return;
       checkPanel();
-      // Width only: the on-screen keyboard on tablets/phones shrinks the
-      // HEIGHT while typing, which must never count as cheating.
-      if (baseWidth - window.innerWidth > 60) {
-        trip('The window was resized or a browser side panel (e.g. an AI assistant) was opened.');
-      }
+      if (baseWidth - window.innerWidth > 60) trip('The window was resized or a browser side panel (e.g. an AI assistant) was opened.');
     }
-    document.addEventListener('visibilitychange', onVisibility);
-    window.addEventListener('blur', onBlur);
-    window.addEventListener('focus', onFocus);
     window.addEventListener('resize', onResize);
     document.addEventListener('fullscreenchange', onFsTransition);
     window.addEventListener('orientationchange', onFsTransition);
+
     return () => {
-      clearTimeout(armTimer);
-      document.removeEventListener('visibilitychange', onVisibility);
-      window.removeEventListener('blur', onBlur);
-      window.removeEventListener('focus', onFocus);
+      clearTimeout(armTimer); clearInterval(poll); clearInterval(panelTimer); clearTimeout(fsTimer); clearTimeout(shieldTimer);
+      document.removeEventListener('visibilitychange', check);
+      window.removeEventListener('blur', soon);
+      window.removeEventListener('focus', soon);
       window.removeEventListener('resize', onResize);
       document.removeEventListener('fullscreenchange', onFsTransition);
       window.removeEventListener('orientationchange', onFsTransition);
-      clearTimeout(fsTimer);
-    };
-  }, [reviewMode, contentReady, testId, practiceRL]);
-
-  // ---- Mock: no screenshots, printing or copying ----
-  // A web page can't fully stop a screenshot (phones, other devices, some OS
-  // tools), but it can: hide the test the moment a screenshot key is pressed,
-  // overwrite what the Print Screen key put on the clipboard, block printing
-  // and copying — and report every attempt to the teacher. Snipping tools that
-  // take focus away (Win+Shift+S) already end the section via the rule above.
-  useEffect(() => {
-    if (!mockId || reviewMode || !contentReady) return;
-    let shieldTimer = null;
-    const say = 'Screenshots are not allowed during the mock test.';
-    let lastShot = 0;
-    function protect() {
-      if (submittedRef.current) return;
-      // one key press fires keydown + keyup (and both frames may hear it): count it once
-      if (Date.now() - lastShot > 1000) integrityRef.current.screenshot_attempts += 1;
-      lastShot = Date.now();
-      setShield(true);
-      clearTimeout(shieldTimer);
-      shieldTimer = setTimeout(() => setShield(false), 2500);
-      try { navigator.clipboard?.writeText(say).catch(() => {}); } catch { /* not allowed */ }
-    }
-    function onKey(e) {
-      const k = (e.key || '').toLowerCase();
-      const isShot = k === 'printscreen' || e.keyCode === 44 ||
-        (e.metaKey && e.shiftKey && /^(digit)?[3456]$/.test((e.code || '').toLowerCase().replace('digit', '') )) ||
-        (e.metaKey && e.shiftKey && k === 's');
-      if (isShot) { e.preventDefault?.(); protect(); return; }
-      if ((e.ctrlKey || e.metaKey) && ['p', 's', 'u'].includes(k)) { e.preventDefault(); if (k === 'p') protect(); }
-    }
-    function onCopy(e) {
-      const t = e.target;
-      if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA')) return;   // their own answers are fine
-      e.preventDefault();
-      integrityRef.current.copy_attempts += 1;
-    }
-    const printCss = '@media print { html, body { display: none !important; } }';
-    const targets = [window];
-    const styleEls = [];
-    function attach(win) {
-      try {
-        win.addEventListener('keydown', onKey, true);
-        win.addEventListener('keyup', onKey, true);
-        win.document.addEventListener('copy', onCopy, true);
-        win.document.addEventListener('cut', onCopy, true);
-        const st = win.document.createElement('style');
-        st.textContent = printCss;
-        (win.document.head || win.document.documentElement).appendChild(st);
-        styleEls.push(st);
-      } catch { /* cross-origin frame */ }
-    }
-    attach(window);
-    const frameWin = iframeRef.current?.contentWindow;
-    if (frameWin && frameWin !== window) { attach(frameWin); targets.push(frameWin); }
-    return () => {
-      clearTimeout(shieldTimer);
-      targets.forEach(win => {
+      frameEl?.removeEventListener('load', attachFrame);
+      attached.forEach(({ win, d, st }) => {
         try {
           win.removeEventListener('keydown', onKey, true);
           win.removeEventListener('keyup', onKey, true);
-          win.document.removeEventListener('copy', onCopy, true);
-          win.document.removeEventListener('cut', onCopy, true);
-        } catch { /* gone */ }
+          win.removeEventListener('blur', soon);
+          win.removeEventListener('focus', soon);
+          d.removeEventListener('copy', onCopy, true);
+          d.removeEventListener('cut', onCopy, true);
+          d.removeEventListener('dragstart', onDrag, true);
+          d.removeEventListener('paste', onPaste, true);
+          if (st) st.remove();
+        } catch { /* frame gone */ }
       });
-      styleEls.forEach(st => { try { st.remove(); } catch { /* gone */ } });
     };
-  }, [mockId, reviewMode, contentReady, testId]);
+  }, [reviewMode, contentReady, testId, practiceRL, mockId]);
 
   useEffect(() => {
     if (!leftNotice) return;
