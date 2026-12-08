@@ -170,13 +170,20 @@ export function GuestBanner() {
   const usedN = status ? areas.reduce((a, k) => a + Math.min(status.limits?.[k] || 0, (status.used?.[k] || []).length), 0) : 0;
   return (
     <section className="guest-banner">
+      <span className="guest-banner-ic"><Sparkles size={16} /></span>
       <span className="guest-banner-text">
-        <Sparkles size={15} />
-        <span><b>Free trial</b> — you’re exploring as a guest{status ? ` · ${usedN} of ${total} free tests tried` : ''}. Sign up to unlock everything; your progress is kept.</span>
+        <strong>You’re on a free trial</strong>
+        <small>Sign up free to unlock everything — your progress is kept.</small>
       </span>
+      {status && total > 0 && (
+        <span className="guest-banner-meter" title={`${usedN} of ${total} free tests tried`}>
+          <span className="guest-banner-meter-num"><b>{total - usedN}</b> free tests left</span>
+          <span className="guest-banner-bar"><span style={{ width: `${(usedN / total) * 100}%` }} /></span>
+        </span>
+      )}
       <span className="guest-banner-actions">
-        <button className="btn sm" onClick={() => navigate('/signup')}>Create free account</button>
         <button className="btn secondary sm" onClick={() => navigate('/login')}>Log in</button>
+        <button className="btn sm" onClick={() => navigate('/signup')}>Create free account</button>
       </span>
     </section>
   );
