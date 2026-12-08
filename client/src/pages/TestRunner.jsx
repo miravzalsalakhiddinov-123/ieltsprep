@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useParams, useNavigate, useSearchParams } from 'react-router-dom';
-import { CheckCircle2, XCircle, Loader2, Timer, Maximize2, Minimize2, Headphones, BookOpen, PenLine, FileText, AlertTriangle } from 'lucide-react';
+import { CheckCircle2, XCircle, Loader2, Timer, Maximize2, Minimize2, Headphones, BookOpen, PenLine, FileText, AlertTriangle, Sparkles, Lock } from 'lucide-react';
+import { useAuth } from '../context/AuthContext';
 import { formatBand } from '../utils/band';
 import { api } from '../api/client';
 import { classifyKinds } from '../utils/questionTypes';
@@ -505,6 +506,8 @@ function TestRunnerInner({ reviewMode = false }) {
   const iframeRef = useRef(null);
   const [meta, setMeta] = useState(null);
   const [metaError, setMetaError] = useState('');
+  const [metaErrCode, setMetaErrCode] = useState(null);
+  const { isGuest } = useAuth();
   const [reviewAttempt, setReviewAttempt] = useState(null);
   const [result, setResult] = useState(null);
   const [savedAttemptId, setSavedAttemptId] = useState(null);
@@ -576,8 +579,8 @@ function TestRunnerInner({ reviewMode = false }) {
   // Per-section state resets whenever we move to a new test (either the
   // student navigated manually, or a mock auto-advanced to the next section).
   useEffect(() => {
-    setMetaError('');
-    api.testMeta(testId).then(setMeta).catch(e => setMetaError(e.message || 'This test could not be opened.'));
+    setMetaError(''); setMetaErrCode(null);
+    api.testMeta(testId).then(setMeta).catch(e => { setMetaErrCode(e.code || null); setMetaError(e.message || 'This test could not be opened.'); });
     setResult(null);
     setSavedAttemptId(null);
     setReviewAttempt(null);
@@ -1138,6 +1141,10 @@ function TestRunnerInner({ reviewMode = false }) {
         else navigate('/mock', { replace: true });
         return;
       }
+      if (err?.code === 'signup_required') {
+        setSubmitError('Your essay is saved on this device. Create a free account (then log in here) to send it to your teacher for a band score and feedback.');
+        return;
+      }
       setSubmitError(msg || 'Could not save your response. Check your connection and try again.');
     });
   }
@@ -1173,6 +1180,22 @@ function TestRunnerInner({ reviewMode = false }) {
   }
 
   // e.g. a mock the teacher hasn't opened for this student yet
+  if (metaError && (metaErrCode === 'trial_limit' || metaErrCode === 'signup_required')) {
+    return (
+      <div className="main-content" style={{ maxWidth: 560, margin: '60px auto' }}>
+        <div className="card" style={{ textAlign: 'center', padding: '40px 28px' }}>
+          <div className="auth-icon"><Lock size={24} strokeWidth={2} /></div>
+          <h3 style={{ marginBottom: 6 }}>Unlock this {mockId ? 'mock test' : 'test'} — free</h3>
+          <p style={{ color: 'var(--text-muted)', marginBottom: 18 }}>{metaError}</p>
+          <div style={{ display: 'flex', gap: 10, justifyContent: 'center', flexWrap: 'wrap' }}>
+            <button className="btn" onClick={() => navigate('/signup')}><Sparkles size={15} /> Create free account</button>
+            <button className="btn secondary" onClick={() => navigate(mockId ? '/mock' : '/practice')}>Back</button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   if (metaError) {
     return (
       <div className="main-content" style={{ maxWidth: 560, margin: '60px auto' }}>
@@ -1287,11 +1310,29 @@ function TestRunnerInner({ reviewMode = false }) {
             ) : (
               <p>Estimated band: <strong>{formatBand(result.band_estimate) ?? '—'}</strong> (your teacher will confirm the final band and leave feedback)</p>
             )}
+            {isGuest && (
+              <div className="trial-result-cta">
+                <Sparkles size={16} />
+                <span>Nice work! Create a free account to keep this score, track your band over time and unlock every test.</span>
+                <button className="btn sm" onClick={() => navigate('/signup')}>Save my progress</button>
+              </div>
+            )}
             <div className="actions">
               <button className="btn" onClick={goAnalyze} disabled={!savedAttemptId}>Analyze</button>
               <button className="btn secondary" onClick={exitToPractice}>Exit</button>
             </div>
           </div>
+        </div>
+      )}
+
+      {!masked && submitError && (
+        <div className="submit-error-toast">
+          <AlertTriangle size={18} />
+          <span>{submitError}</span>
+          {isGuest
+            ? <button className="btn sm" onClick={() => navigate('/signup')}>Create free account</button>
+            : <button className="btn sm" onClick={retrySubmit}>Try again</button>}
+          <button className="btn secondary sm" onClick={() => setSubmitError(null)}>Close</button>
         </div>
       )}
 

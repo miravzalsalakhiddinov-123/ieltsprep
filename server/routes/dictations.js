@@ -7,6 +7,7 @@
 // student only receives the transcript with gaps, and POST /:id/check marks
 // their answers on the server and only then returns the correct words.
 const express = require('express');
+const trial = require('../lib/trial');
 const { query } = require('../db/db');
 const { requireAuth, requireRole } = require('../middleware/auth');
 const wrapRouter = require('../lib/wrapRouter');
@@ -128,6 +129,7 @@ router.delete('/:id', requireAuth, requireRole('admin'), async (req, res) => {
 // GET /api/dictations/:id — what the student needs to take it: text with
 // gaps (no answers), plus where to stream the audio from.
 router.get('/:id', requireAuth, async (req, res) => {
+  if (!(await trial.gate(req, res, 'dictation', req.params.id))) return;
   const { rows } = await query('SELECT * FROM dictations WHERE id = $1', [req.params.id]);
   const d = rows[0];
   if (!d) return res.status(404).json({ error: 'Not found' });

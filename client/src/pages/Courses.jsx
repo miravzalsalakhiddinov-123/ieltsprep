@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Library, Lock, BookOpen, Layers, ListChecks, Hourglass, ArrowRight, Send, CalendarClock, PlayCircle, Sparkles } from 'lucide-react';
 import { api } from '../api/client';
+import { useAuth } from '../context/AuthContext';
 
 const LANG = { ru: 'Русский', uz: 'O‘zbekcha', en: 'English' };
 
@@ -15,6 +16,8 @@ export function ProgressBar({ percent }) {
 }
 
 export function RequestAccess({ course, onDone, compact }) {
+  const { isGuest } = useAuth();
+  const navigate = useNavigate();
   const [open, setOpen] = useState(false);
   const [message, setMessage] = useState('');
   const [busy, setBusy] = useState(false);
@@ -25,6 +28,9 @@ export function RequestAccess({ course, onDone, compact }) {
     try { await api.requestCourse(course.slug || course.id, message); onDone?.(); }
     catch (err) { setError(err.message); }
     finally { setBusy(false); }
+  }
+  if (isGuest) {
+    return <button className={`btn${compact ? ' sm' : ''}`} onClick={e => { e.stopPropagation(); navigate('/signup'); }}><Sparkles size={14} strokeWidth={2.2} /> Sign up to unlock</button>;
   }
   if (!open) {
     return <button className={`btn${compact ? ' sm' : ''}`} onClick={e => { e.stopPropagation(); setOpen(true); }}><Send size={14} strokeWidth={2.2} /> Request access</button>;
@@ -75,6 +81,11 @@ function CourseCard({ c, reload }) {
           </>
         ) : c.request_status === 'pending' ? (
           <span className="badge pending"><Hourglass size={11} strokeWidth={2.4} /> Request sent — waiting for approval</span>
+        ) : c.preview_lessons > 0 && !c.revoked_at && !c.expires_at ? (
+          <>
+            <span className="badge accent"><PlayCircle size={11} strokeWidth={2.4} /> First {c.preview_lessons} lesson{c.preview_lessons > 1 ? 's' : ''} free</span>
+            <button className="btn sm" onClick={e => { e.stopPropagation(); open(); }}>Try free <ArrowRight size={14} strokeWidth={2.2} /></button>
+          </>
         ) : (
           <>
             <span className="badge locked"><Lock size={11} strokeWidth={2.4} /> {c.revoked_at || c.expires_at ? 'Access ended' : c.request_status === 'declined' ? 'Request declined' : 'Locked'}</span>

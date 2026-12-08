@@ -4,6 +4,7 @@
 // an HTML test file. Students do them in the analysis studio (no time limit,
 // no auto-submit); their best score per task is kept.
 const express = require('express');
+const trial = require('../lib/trial');
 const multer = require('multer');
 const { query } = require('../db/db');
 const { requireAuth, requireRole } = require('../middleware/auth');
@@ -75,6 +76,7 @@ async function loadTask(id, user) {
 }
 
 router.get('/tasks/:id', requireAuth, async (req, res) => {
+  if (!(await trial.gate(req, res, 'trainer', req.params.id))) return;
   const k = await loadTask(req.params.id, req.user);
   if (!k) return res.status(404).json({ error: 'Task not found' });
   const { rows: sib } = await query(
@@ -86,6 +88,7 @@ router.get('/tasks/:id', requireAuth, async (req, res) => {
 });
 
 router.get('/tasks/:id/file', requireAuth, async (req, res) => {
+  if (!(await trial.gate(req, res, 'trainer', req.params.id))) return;
   const k = await loadTask(req.params.id, req.user);
   if (!k || !k.file_path) return res.status(404).send('Not found');
   try {

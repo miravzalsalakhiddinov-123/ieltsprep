@@ -4,6 +4,7 @@ import {
   ChevronLeft, ChevronDown, Check, Lock, PlayCircle, Search, Bookmark, StickyNote, Clock, ListChecks, BookOpen,
   Hourglass, Target, PenLine, Eye, CalendarClock, Sparkles
 } from 'lucide-react';
+import { useTrial } from '../context/TrialContext';
 import { api } from '../api/client';
 import { fmtDuration } from '../context/StudyTimerContext';
 import { fmtBand } from '../utils/criteria';
@@ -120,11 +121,22 @@ function ComingSoon({ course }) {
   );
 }
 
-function LockedCourse({ course, reload }) {
+function LockedCourse({ course, reload, base }) {
+  const navigate = useNavigate();
+  const trial = useTrial();
+  const freeN = course.preview_count || 0;
+  const firstFree = course.modules.flatMap(m => m.lessons || []).find(l => l.free);
+  const lastSeen = course.modules.flatMap(m => m.lessons || []).filter(l => l.free && l.visited).pop();
+  const ask = () => trial.ask({
+    code: 'preview_locked', area: 'course_lessons',
+    message: course.guest
+      ? `The first ${freeN} lesson${freeN > 1 ? 's are' : ' is'} free. Create a free account, then request access to unlock all ${course.total_lessons} lessons — your progress is kept.`
+      : `The first ${freeN} lesson${freeN > 1 ? 's are' : ' is'} free. Request access to unlock all ${course.total_lessons} lessons.`
+  });
   return (
     <div className="course-layout">
       <div className="locked-list">
-        {course.modules.map((m, i) => (
+        {course.modules.map((m) => (
           <div className="module" key={m.id}>
             <div className="module-head">
               <ModuleBadge m={m} />
@@ -132,18 +144,54 @@ function LockedCourse({ course, reload }) {
                 <div className="module-title">{m.title}</div>
               </span>
               <span className="module-count">{m.lesson_count} lessons</span>
-              <Lock size={15} style={{ color: 'var(--text-muted)' }} />
+              {!(m.lessons || []).some(l => l.free) && <Lock size={15} style={{ color: 'var(--text-muted)' }} />}
             </div>
+            {(m.lessons || []).some(l => l.free) && (
+              <div className="module-lessons">
+                {m.lessons.map(l => l.free ? (
+                  <Link key={l.id} to={`${base}/${course.slug}/lessons/${l.id}`} className="lesson-row">
+                    <span className={`lesson-dot${l.completed ? ' done' : l.visited ? ' visited' : ''}`}><Check size={10} strokeWidth={3} /></span>
+                    <span className="lesson-row-title">{l.title}</span>
+                    <span className="lesson-free-tag">Free</span>
+                    {l.minutes ? <span className="lesson-row-meta"><Clock size={11} /> {l.minutes} min</span> : null}
+                  </Link>
+                ) : (
+                  <button key={l.id} type="button" className="lesson-row locked" onClick={ask}>
+                    <span className="lesson-dot"><Lock size={9} strokeWidth={3} /></span>
+                    <span className="lesson-row-title">{l.title}</span>
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
         ))}
       </div>
       <div className="card locked-panel">
-        <div className="locked-panel-icon"><Lock size={24} strokeWidth={2.2} /></div>
-        <h3 style={{ marginBottom: 6 }}>{course.expired ? 'Your access has ended' : 'This course is locked'}</h3>
+        {freeN > 0 && !course.expired ? (
+          <>
+            <div className="locked-panel-icon"><PlayCircle size={24} strokeWidth={2.2} /></div>
+            <h3 style={{ marginBottom: 6 }}>Start with {freeN} free lesson{freeN > 1 ? 's' : ''}</h3>
+            <p className="card-sub" style={{ margin: '0 0 14px' }}>
+              Try the course before you commit. {course.guest
+                ? 'Create a free account to request access to all ' + course.total_lessons + ' lessons — what you do now is kept.'
+                : 'When you’re ready, request access to unlock all ' + course.total_lessons + ' lessons.'}
+            </p>
+            {firstFree && (
+              <button className="btn block" style={{ marginBottom: 12 }} onClick={() => navigate(`${base}/${course.slug}/lessons/${(lastSeen || firstFree).id}`)}>
+                <PlayCircle size={15} /> {lastSeen ? 'Continue free preview' : 'Start free lesson'}
+              </button>
+            )}
+          </>
+        ) : (
+          <>
+            <div className="locked-panel-icon"><Lock size={24} strokeWidth={2.2} /></div>
+            <h3 style={{ marginBottom: 6 }}>{course.expired ? 'Your access has ended' : 'This course is locked'}</h3>
+          </>
+        )}
         <p className="card-sub" style={{ margin: '0 0 14px' }}>
           {course.request?.status === 'pending'
             ? 'Your request has been sent. You’ll get a message as soon as your teacher approves it.'
-            : 'Lessons open once your teacher approves your access.'}
+            : course.guest ? '' : 'Lessons open once your teacher approves your access.'}
         </p>
         {course.request?.status === 'pending'
           ? <span className="badge pending"><Hourglass size={11} strokeWidth={2.4} /> Waiting for approval</span>
@@ -213,7 +261,7 @@ export default function CourseHome({ base = '/courses', backTo = '/courses', bac
 
       {course.description && !course.has_access && <p className="card-sub" style={{ margin: '0 0 16px', fontSize: 14 }}>{course.description}</p>}
 
-      {course.coming_soon && !course.has_access ? <ComingSoon course={course} /> : !course.has_access ? <LockedCourse course={course} reload={load} /> : (
+      {course.coming_soon && !course.has_access ? <ComingSoon course={course} /> : !course.has_access ? <LockedCourse course={course} reload={load} base={base} /> : (
         <div className="course-layout">
           <div>
             {course.modules.map((m, i) => (

@@ -2,7 +2,9 @@ const express = require('express');
 const bcrypt = require('bcryptjs');
 const crypto = require('crypto');
 const { query } = require('../db/db');
-const { requireAuth, requireRole, setAuthCookie, clearAuthCookie } = require('../middleware/auth');
+const { requireAuth, requireRole, setAuthCookie, clearAuthCookie, readUser } = require('../middleware/auth');
+const trial = require('../lib/trial');
+const { ensureFeatureSchema } = require('../lib/featureSchema');
 const wrapRouter = require('../lib/wrapRouter');
 const { sendVerificationEmail } = require('../lib/mailer');
 const { getAppUrl } = require('../lib/appUrl');
@@ -32,6 +34,47 @@ async function generateUsernameFromEmail(email) {
 // credentials they just created, same as the assistant described. The
 // account starts unverified; a verification link is emailed and login is
 // blocked until it's clicked (see /login and /verify below).
+// ---- Free trial: guest accounts ----
+// POST /api/auth/guest — a first-time visitor starts exploring without signing
+// up. A light account is created so their tries, scores and examples are
+// saved — and kept when they register (the guest account is converted).
+const ipHash = req => crypto.createHash('sha256').update(String((req.headers['x-forwarded-for'] || req.ip || '').split(',')[0].trim()) + '|ielts').digest('hex').slice(0, 24);
+let lastCleanup = 0;
+async function cleanupGuests() {
+  if (Date.now() - lastCleanup < 6 * 3600 * 1000) return;
+  lastCleanup = Date.now();
+  // guests who never signed up, untouched for 30 days
+  const { rows } = await query(
+    `SELECT id FROM users WHERE role = 'guest' AND created_at < now() - interval '30 days' LIMIT 500`);
+  const ids = rows.map(r => r.id);
+  if (!ids.length) return;
+  await query('DELETE FROM attempts WHERE user_id = ANY($1)', [ids]).catch(() => {});
+  await query('DELETE FROM messages WHERE from_user_id = ANY($1) OR to_user_id = ANY($1)', [ids]).catch(() => {});
+  for (const id of ids) await query('DELETE FROM users WHERE id = $1', [id]).catch(() => {});
+}
+router.post('/guest', async (req, res) => {
+  await ensureFeatureSchema();
+  const s = await trial.settings();
+  if (!s.enabled) return res.status(403).json({ error: 'The free trial is closed — please sign up.' });
+  const current = readUser(req);
+  if (current && current.role !== 'guest') return res.status(400).json({ error: 'You are already signed in.' });
+  if (current && current.role === 'guest') {
+    const { rows } = await query("SELECT id, name, username, role FROM users WHERE id = $1 AND role = 'guest'", [current.userId]);
+    if (rows[0]) return res.json(rows[0]);
+  }
+  const ip = ipHash(req);
+  const { rows: recent } = await query(
+    "SELECT COUNT(*)::int AS n FROM users WHERE role = 'guest' AND guest_ip = $1 AND created_at > now() - interval '1 hour'", [ip]);
+  if (recent[0].n >= 30) return res.status(429).json({ error: 'Too many trial sessions from this network — please sign up or try again later.' });
+  const username = 'guest_' + crypto.randomBytes(5).toString('hex');
+  const { rows } = await query(
+    `INSERT INTO users (name, username, role, is_verified, was_guest, guest_ip) VALUES ('Guest', $1, 'guest', true, true, $2)
+     RETURNING id, name, username, role`, [username, ip]);
+  setAuthCookie(res, rows[0]);
+  cleanupGuests().catch(() => {});
+  res.status(201).json(rows[0]);
+});
+
 router.post('/register', async (req, res) => {
   const { name, username, password, email } = req.body || {};
   if (!name || !name.trim() || !username || !username.trim() || !password || !email || !email.trim()) {
@@ -64,18 +107,36 @@ router.post('/register', async (req, res) => {
 
   const hash = bcrypt.hashSync(password, 10);
   const token = crypto.randomBytes(32).toString('hex');
-  const { rows } = await query(
-    `INSERT INTO users (name, username, password_hash, role, email, is_verified, verification_token, verification_sent_at)
-     VALUES ($1, $2, $3, $4, $5, false, $6, now()) RETURNING id`,
-    [name.trim(), cleanUsername, hash, 'student', cleanEmail, token]
-  );
+  // Signing up from a free-trial session: turn that guest account into the
+  // real one, so every test, example and lesson they tried stays theirs.
+  const current = readUser(req);
+  let rows;
+  let converted = false;
+  if (current && current.role === 'guest') {
+    ({ rows } = await query(
+      `UPDATE users SET name = $1, username = $2, password_hash = $3, role = 'student', email = $4, is_verified = false,
+              verification_token = $5, verification_sent_at = now(), converted_at = now(), created_at = now()
+       WHERE id = $6 AND role = 'guest' RETURNING id`,
+      [name.trim(), cleanUsername, hash, cleanEmail, token, current.userId]));
+    converted = !!rows[0];
+  }
+  if (!converted) {
+    ({ rows } = await query(
+      `INSERT INTO users (name, username, password_hash, role, email, is_verified, verification_token, verification_sent_at)
+       VALUES ($1, $2, $3, $4, $5, false, $6, now()) RETURNING id`,
+      [name.trim(), cleanUsername, hash, 'student', cleanEmail, token]
+    ));
+  } else {
+    // they verify by email and then log in (unverified accounts can't stay signed in)
+    clearAuthCookie(res);
+  }
   const user = { id: rows[0].id, name: name.trim(), email: cleanEmail };
   try {
     await sendVerificationEmail(user, token);
   } catch (err) {
     console.error('[register] failed to send verification email', err);
   }
-  res.status(201).json({ id: user.id, name: user.name, username: cleanUsername, role: 'student' });
+  res.status(201).json({ id: user.id, name: user.name, username: cleanUsername, role: 'student', converted });
 });
 
 // GET /api/auth/verify?token=... — public, called from the link in the
@@ -405,6 +466,17 @@ router.get('/google/callback', async (req, res) => {
     if (byEmail.rows[0]) {
       user = byEmail.rows[0];
       await query('UPDATE users SET google_id = $1, is_verified = true WHERE id = $2', [googleId, user.id]);
+    }
+  }
+
+  if (!user) {
+    const current = readUser(req);
+    if (current && current.role === 'guest') {
+      const username = await generateUsernameFromEmail(email);
+      const { rows: conv } = await query(
+        `UPDATE users SET name = $1, username = $2, role = 'student', email = $3, is_verified = true, google_id = $4, converted_at = now(), created_at = now()
+         WHERE id = $5 AND role = 'guest' RETURNING *`, [name, username, email, googleId, current.userId]);
+      user = conv[0] || null;
     }
   }
 

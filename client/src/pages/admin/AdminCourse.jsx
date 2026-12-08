@@ -10,7 +10,7 @@ import SubmissionsTab from './course/SubmissionsTab';
 
 function SettingsTab({ course, reload }) {
   const navigate = useNavigate();
-  const [f, setF] = useState({ title: course.title, subtitle: course.subtitle || '', author: course.author || '', description: course.description || '' });
+  const [f, setF] = useState({ title: course.title, subtitle: course.subtitle || '', author: course.author || '', description: course.description || '', free_lessons: course.free_lessons ?? '' });
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState('');
   async function save(e) {
@@ -32,6 +32,11 @@ function SettingsTab({ course, reload }) {
         <div className="field"><label>Subtitle</label><input className="input" value={f.subtitle} onChange={e => setF({ ...f, subtitle: e.target.value })} /></div>
         <div className="field"><label>Author</label><input className="input" value={f.author} onChange={e => setF({ ...f, author: e.target.value })} /></div>
         <div className="field"><label>Description</label><textarea className="input" rows={4} value={f.description} onChange={e => setF({ ...f, description: e.target.value })} /></div>
+        <div className="field">
+          <label>Free preview lessons</label>
+          <input className="input" type="number" min={0} max={200} style={{ maxWidth: 140 }} placeholder="Default" value={f.free_lessons} onChange={e => setF({ ...f, free_lessons: e.target.value })} />
+          <div className="field-hint">How many first lessons visitors and students without access can open for free. Leave empty to use the Free Trial default; 0 = fully locked.</div>
+        </div>
         <div className="row-actions" style={{ justifyContent: 'space-between' }}>
           <span className="field-hint" style={{ margin: 0 }}>{msg}</span>
           <button className="btn" disabled={busy}>Save</button>

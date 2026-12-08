@@ -8,6 +8,7 @@ import ErrorBoundary from './components/ErrorBoundary.jsx';
 import './styles/global.css';
 import './styles/course.css';
 import './styles/sw.css';
+import './styles/trial.css';
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>

@@ -10,6 +10,7 @@
 // 'speaking' attempt, so the band shows on the dashboard, mocks and result
 // sheets exactly like a score entered under Mock Bundles.
 const express = require('express');
+const trial = require('../lib/trial');
 const multer = require('multer');
 const { query } = require('../db/db');
 const { requireAuth, requireRole } = require('../middleware/auth');
@@ -46,7 +47,7 @@ async function notify(from, to, body, link) {
 // ---------------- Requests ----------------
 
 // POST /api/speaking/requests  { preferred_at, note }
-router.post('/requests', requireAuth, async (req, res) => {
+router.post('/requests', requireAuth, trial.noGuest('Create a free account to book a speaking session with your teacher.'), async (req, res) => {
   const when = validDate(req.body?.preferred_at);
   if (!when) return res.status(400).json({ error: 'Pick a date and time.' });
   if (when.getTime() < Date.now() - 5 * 60 * 1000) return res.status(400).json({ error: 'That time is in the past.' });

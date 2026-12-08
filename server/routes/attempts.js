@@ -9,6 +9,7 @@ const QT = require('../lib/questionTypes');
 const { ensureFeatureSchema } = require('../lib/featureSchema');
 
 const { hasMockAccess, NO_ACCESS } = require('../lib/mockAccess');
+const trial = require('../lib/trial');
 const router = wrapRouter(express.Router());
 
 // ---- Student: submit a completed attempt (called by TestRunner after postMessage from iframe) ----
@@ -17,6 +18,10 @@ const router = wrapRouter(express.Router());
 router.post('/', requireAuth, async (req, res) => {
   const { test_id, test_type, score_raw, score_total, band_estimate, detail, started_at, mock_id } = req.body || {};
   if (!test_type) return res.status(400).json({ error: 'test_type required' });
+  // Free trial: writing goes to a teacher for marking — that needs a real account.
+  if (trial.isGuest(req.user) && /writing/.test(String(test_type))) {
+    return res.status(403).json(trial.SIGNUP('Create a free account to send your writing to your teacher for marking. Your essay is kept on this page while you sign up.'));
+  }
 
   // Mock sections are one-shot: once a student has any attempt recorded
   // against a test that belongs to a mock bundle, block a second submission
@@ -296,7 +301,7 @@ router.get('/leaderboard', requireAuth, async (req, res) => {
        SELECT DISTINCT ON (a.user_id)
          a.user_id, u.name, a.score_raw, a.score_total, a.finished_at
        FROM attempts a JOIN users u ON u.id = a.user_id
-       WHERE a.test_type = $1 AND a.status <> 'pending_review' AND a.score_raw IS NOT NULL
+       WHERE a.test_type = $1 AND a.status <> 'pending_review' AND a.score_raw IS NOT NULL AND u.role <> 'guest'
        ORDER BY a.user_id, a.score_raw DESC, a.finished_at DESC
      ) best
      ORDER BY score_raw DESC, finished_at ASC
@@ -321,7 +326,7 @@ router.get('/', requireAuth, requireRole('admin', 'assistant'), async (req, res)
     FROM attempts a
     JOIN users u ON u.id = a.user_id
     LEFT JOIN tests t ON t.id = a.test_id
-    WHERE a.test_type <> 'course_writing'
+    WHERE a.test_type <> 'course_writing' AND u.role <> 'guest'
     ORDER BY a.finished_at DESC
   `);
   res.json(rows);
@@ -357,7 +362,7 @@ router.get('/queue/pending', requireAuth, requireRole('admin', 'assistant'), asy
     FROM attempts a
     JOIN users u ON u.id = a.user_id
     LEFT JOIN tests t ON t.id = a.test_id
-    WHERE a.status = 'pending_review' AND a.test_type <> 'course_writing'
+    WHERE a.status = 'pending_review' AND a.test_type <> 'course_writing' AND u.role <> 'guest'
     ORDER BY a.finished_at ASC
   `);
   // Re-derive the auto-estimate from the raw score with the current chart, so

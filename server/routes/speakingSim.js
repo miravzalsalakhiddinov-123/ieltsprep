@@ -4,6 +4,7 @@
 // encoded in the browser and downloaded — nothing the student says is
 // uploaded; only a small "finished" record is kept.
 const express = require('express');
+const trial = require('../lib/trial');
 const multer = require('multer');
 const { query } = require('../db/db');
 const { requireAuth, requireRole } = require('../middleware/auth');
@@ -101,6 +102,7 @@ router.get('/', requireAuth, async (req, res) => {
 });
 
 router.get('/sets/:id(\\d+)', requireAuth, async (req, res) => {
+  if (!(await trial.gate(req, res, 'speaking_sim', req.params.id))) return;
   const { rows } = await query('SELECT * FROM speaking_sim_sets WHERE id = $1', [req.params.id]);
   const s = rows[0];
   const staff = ['admin', 'assistant'].includes(req.user.role);

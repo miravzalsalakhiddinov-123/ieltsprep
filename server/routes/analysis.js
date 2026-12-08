@@ -3,6 +3,7 @@
 // words, distractor notes, keyword table) are saved per user and can be
 // downloaded as a small PDF.
 const express = require('express');
+const trial = require('../lib/trial');
 const { query } = require('../db/db');
 const { requireAuth } = require('../middleware/auth');
 const wrapRouter = require('../lib/wrapRouter');
@@ -15,6 +16,16 @@ router.use(featureSchemaMiddleware);
 const SKILL = { reading: 'Reading', listening: 'Listening' };
 
 // Resolves what is being analysed; null if it doesn't exist or isn't allowed.
+// Free trial: analysing counts as opening that test / trainer task.
+async function trialOk(req, res) {
+  if (!trial.isGuest(req.user)) return true;
+  const { kind, refId } = req.params;
+  if (kind === 'trainer') return trial.gate(req, res, 'trainer', refId);
+  const { rows } = await query('SELECT type, mock_id FROM tests WHERE id = $1', [refId]);
+  if (!rows[0] || rows[0].mock_id) { res.status(403).json(trial.SIGNUP()); return false; }
+  return trial.gate(req, res, rows[0].type, refId);
+}
+
 async function source(kind, refId, user) {
   const staff = ['admin', 'assistant'].includes(user.role);
   if (kind === 'test') {
@@ -57,6 +68,7 @@ function params(req, res) {
 }
 
 router.get('/:kind/:refId', requireAuth, async (req, res) => {
+  if (!(await trialOk(req, res))) return;
   const p = params(req, res); if (!p) return;
   if (!(await source(p.kind, p.refId, req.user))) return res.status(404).json({ error: 'Not found' });
   const { rows } = await query('SELECT data, updated_at FROM analysis_notes WHERE user_id = $1 AND kind = $2 AND ref_id = $3', [req.user.userId, p.kind, p.refId]);
@@ -64,6 +76,7 @@ router.get('/:kind/:refId', requireAuth, async (req, res) => {
 });
 
 router.put('/:kind/:refId', requireAuth, async (req, res) => {
+  if (!(await trialOk(req, res))) return;
   const p = params(req, res); if (!p) return;
   if (!(await source(p.kind, p.refId, req.user))) return res.status(404).json({ error: 'Not found' });
   const data = req.body?.data;
@@ -79,6 +92,7 @@ router.put('/:kind/:refId', requireAuth, async (req, res) => {
 });
 
 router.get('/:kind/:refId/pdf', requireAuth, async (req, res) => {
+  if (!(await trialOk(req, res))) return;
   const p = params(req, res); if (!p) return;
   const src = await source(p.kind, p.refId, req.user);
   if (!src) return res.status(404).json({ error: 'Not found' });

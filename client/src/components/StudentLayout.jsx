@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
-import { NavLink, Outlet, useLocation } from 'react-router-dom';
-import { Sun, Moon, LogOut, Menu, X, Timer, UserRound } from 'lucide-react';
+import { NavLink, Outlet, useLocation, Navigate } from 'react-router-dom';
+import { Sun, Moon, LogOut, Menu, X, Timer, UserRound, Sparkles, LogIn } from 'lucide-react';
+import { GuestBanner } from '../context/TrialContext';
 import { useStudyTimer, fmtClock, MODES } from '../context/StudyTimerContext';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
@@ -27,7 +28,7 @@ function TimerPill({ mobile }) {
 }
 
 export default function StudentLayout() {
-  const { logout } = useAuth();
+  const { logout, isGuest } = useAuth();
   const { dark, toggle } = useTheme();
   const location = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -81,17 +82,24 @@ export default function StudentLayout() {
         </nav>
         <div className="bottom-actions">
           <TimerPill />
-          <NavLink to="/account" className="btn secondary"><UserRound size={15} strokeWidth={2} /> Account</NavLink>
+          {isGuest
+            ? <NavLink to="/signup" className="btn"><Sparkles size={15} strokeWidth={2} /> Create free account</NavLink>
+            : <NavLink to="/account" className="btn secondary"><UserRound size={15} strokeWidth={2} /> Account</NavLink>}
           <button className="btn secondary" onClick={toggle}>
             {dark ? <Sun size={15} strokeWidth={2} /> : <Moon size={15} strokeWidth={2} />} {dark ? 'Light mode' : 'Dark mode'}
           </button>
-          <button className="btn secondary" onClick={logout}>
-            <LogOut size={15} strokeWidth={2} /> Log out
-          </button>
+          {isGuest ? (
+            <NavLink to="/login" className="btn secondary"><LogIn size={15} strokeWidth={2} /> Log in</NavLink>
+          ) : (
+            <button className="btn secondary" onClick={logout}>
+              <LogOut size={15} strokeWidth={2} /> Log out
+            </button>
+          )}
         </div>
       </aside>
       <main className="main-content">
-        {soonItem ? <ComingSoon item={soonItem} /> : <Outlet />}
+        <GuestBanner />
+        {isGuest && location.pathname === '/account' ? <Navigate to="/signup" replace /> : soonItem ? <ComingSoon item={soonItem} /> : <Outlet />}
       </main>
     </div>
   );

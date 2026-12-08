@@ -1,4 +1,5 @@
 const express = require('express');
+const trial = require('../lib/trial');
 const { query } = require('../db/db');
 const { requireAuth, requireRole } = require('../middleware/auth');
 const wrapRouter = require('../lib/wrapRouter');
@@ -17,6 +18,7 @@ router.get('/', requireAuth, async (req, res) => {
 
 // GET /api/blog/:id
 router.get('/:id', requireAuth, async (req, res) => {
+  if (!(await trial.gate(req, res, 'samples', req.params.id))) return;
   const { rows } = await query(
     'SELECT b.*, u.name AS author_name FROM blog_posts b LEFT JOIN users u ON u.id = b.created_by WHERE b.id = $1',
     [req.params.id]

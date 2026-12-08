@@ -47,6 +47,8 @@ import Planner from './pages/Planner';
 import AdminTrainer, { AdminTrainerTask } from './pages/admin/AdminTrainer';
 import AdminChallenges from './pages/admin/AdminChallenges';
 import { StudyTimerProvider } from './context/StudyTimerContext';
+import { TrialProvider } from './context/TrialContext';
+import AdminTrial from './pages/admin/AdminTrial';
 import Account from './pages/Account';
 import Courses from './pages/Courses';
 import CourseHome from './pages/CourseHome';
@@ -75,6 +77,7 @@ function OwnerOnly({ children }) {
 
 export default function App() {
   return (
+    <TrialProvider>
     <StudyTimerProvider>
     <Routes>
       <Route path="/login" element={<Login />} />
@@ -174,11 +177,13 @@ export default function App() {
           <Route path="speaking-sim" element={<OwnerOnly><AdminSpeakingSim /></OwnerOnly>} />
           <Route path="speaking-sim/:id" element={<OwnerOnly><AdminSpeakingSim /></OwnerOnly>} />
           <Route path="challenges" element={<OwnerOnly><AdminChallenges /></OwnerOnly>} />
+          <Route path="trial" element={<OwnerOnly><AdminTrial /></OwnerOnly>} />
         </Route>
       )}
 
       <Route path="*" element={<Navigate to={MODE === 'admin' ? '/admin' : '/'} replace />} />
     </Routes>
     </StudyTimerProvider>
+    </TrialProvider>
   );
 }

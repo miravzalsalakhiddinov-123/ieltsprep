@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import {
   Users, ClipboardList, GraduationCap, BookMarked, FileCheck2,
-  BarChart3, PenSquare, MessageSquare, Zap, Sun, Moon, LogOut, Share2, Menu, X, ClipboardCheck, Mic, Timer, UserRound, Library, MessageCircle, Brain, PanelLeft, Trophy, Target, AudioLines, KeyRound
+  BarChart3, PenSquare, MessageSquare, Zap, Sun, Moon, LogOut, Share2, Menu, X, ClipboardCheck, Mic, Timer, UserRound, Library, MessageCircle, Brain, PanelLeft, Trophy, Target, AudioLines, KeyRound, Gift
 } from 'lucide-react';
 import { api } from '../api/client';
 import { useAuth } from '../context/AuthContext';
@@ -38,6 +38,7 @@ const NAV_GROUPS = [
       { to: '/admin/speaking', label: 'Speaking', icon: Mic },
       { to: '/admin/study', label: 'Study Time', icon: Timer },
       { to: '/admin/messages', label: 'Messages', icon: MessageSquare },
+      { ownerOnly: true, to: '/admin/trial', label: 'Free Trial', icon: Gift },
       { ownerOnly: true, to: '/admin/motivation', label: 'Daily Boost', icon: Zap },
       { ownerOnly: true, to: '/admin/sidebar', label: 'Student Sidebar', icon: PanelLeft }
     ]

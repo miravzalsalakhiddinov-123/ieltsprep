@@ -2,6 +2,7 @@
 // teacher (owner or assistant) approves or declines. The student gets a
 // message either way. Enforcement lives in routes/tests.js + attempts.js.
 const express = require('express');
+const trial = require('../lib/trial');
 const { query } = require('../db/db');
 const { requireAuth, requireRole } = require('../middleware/auth');
 const wrapRouter = require('../lib/wrapRouter');
@@ -31,7 +32,7 @@ router.get('/mine', async (req, res) => {
   res.json(out);
 });
 
-router.post('/:mockId(\\d+)/request', async (req, res) => {
+router.post('/:mockId(\\d+)/request', trial.noGuest('Full mock tests are for registered students. Create a free account, then request this mock.'), async (req, res) => {
   const { rows: m } = await query('SELECT id, title FROM mocks WHERE id = $1', [req.params.mockId]);
   if (!m[0]) return res.status(404).json({ error: 'Mock not found' });
   const { rows: cur } = await query('SELECT status FROM mock_access WHERE mock_id = $1 AND user_id = $2', [m[0].id, req.user.userId]);

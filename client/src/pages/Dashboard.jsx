@@ -5,6 +5,7 @@ import { Bell, Flame, Target, CheckCircle2, BookOpen, ArrowUpRight, Timer } from
 import { fmtDuration } from '../context/StudyTimerContext';
 import { useAuth } from '../context/AuthContext';
 import { api } from '../api/client';
+import { TrialChecklist } from '../context/TrialContext';
 import { roundBand, displayBand, formatBand } from '../utils/band';
 
 const SECTION_COLORS = { reading: '#5651c9', listening: '#2e9aa6', writing: '#b97a1f' };
@@ -80,7 +81,7 @@ export default function Dashboard() {
   const pct = progress?.overallPercent ?? 0;
   const testsCompleted = progress ? Object.values(progress.byType).reduce((a, t) => a + t.done, 0) : 0;
   const initial = (user?.name || '?').trim().charAt(0).toUpperCase();
-  const firstName = (user?.name || '').trim().split(/\s+/)[0] || 'there';
+  const firstName = user?.role === 'guest' ? 'there' : ((user?.name || '').trim().split(/\s+/)[0] || 'there');
 
   const hour = new Date().getHours();
   const greeting = hour < 5 ? 'Good night' : hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening';
@@ -133,6 +134,8 @@ export default function Dashboard() {
           </div>
         </div>
       </div>
+
+      <TrialChecklist />
 
       {/* ---- "What should I study next?" — surfaces the weakest scored skill ---- */}
       {focusSection && (

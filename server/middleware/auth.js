@@ -64,4 +64,11 @@ function requireRole(...roles) {
   };
 }
 
-module.exports = { requireAuth, requireRole, setAuthCookie, clearAuthCookie, COOKIE_NAME };
+// The signed-in user if there is one (no error when there isn't).
+function readUser(req) {
+  const token = req.cookies && req.cookies[COOKIE_NAME];
+  if (!token) return null;
+  try { const p = jwt.verify(token, JWT_SECRET); return { userId: p.userId, role: p.role }; } catch { return null; }
+}
+
+module.exports = { requireAuth, requireRole, setAuthCookie, clearAuthCookie, readUser, COOKIE_NAME };

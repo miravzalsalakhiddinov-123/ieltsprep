@@ -3,6 +3,7 @@
 // away word by word, then they write down what they remember and compare it
 // with the original. There are no fixed answers and nothing is stored.
 const express = require('express');
+const trial = require('../lib/trial');
 const { query } = require('../db/db');
 const { requireAuth, requireRole } = require('../middleware/auth');
 const wrapRouter = require('../lib/wrapRouter');
@@ -32,6 +33,7 @@ router.get('/', requireAuth, async (req, res) => {
 });
 
 router.get('/:id(\\d+)', requireAuth, async (req, res) => {
+  if (!(await trial.gate(req, res, 'memory', req.params.id))) return;
   const staff = ['admin', 'assistant'].includes(req.user.role);
   const { rows } = await query(`SELECT id, title, level, body, published FROM memory_texts WHERE id = $1 ${staff ? '' : 'AND published'}`, [req.params.id]);
   if (!rows[0]) return res.status(404).json({ error: 'Text not found' });

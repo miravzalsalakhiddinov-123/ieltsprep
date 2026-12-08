@@ -9,6 +9,7 @@ const { requireAuth, requireRole } = require('../middleware/auth');
 const wrapRouter = require('../lib/wrapRouter');
 const { featureSchemaMiddleware } = require('../lib/featureSchema');
 const VB = require('../lib/vocabBook');
+const trial = require('../lib/trial');
 const { buildVocabPdf } = require('../lib/vocabPdf');
 
 const router = wrapRouter(express.Router());
@@ -96,6 +97,7 @@ async function guard(req, res) {
   if (!en) { res.status(403).json({ error: 'Start the book first.' }); return null; }
   const done = await doneSet(req.user.userId);
   if (!unlocked(n, done)) { res.status(403).json({ error: `Finish Test ${currentTest(done)} first — the tests open one after another.` }); return null; }
+  if (trial.isGuest(req.user) && n > 1) { res.status(403).json(trial.limitError('vocab_book_words', (await trial.settings()).limits.vocab_book_words)); return null; }
   return { n, en, done };
 }
 
@@ -112,6 +114,10 @@ router.put('/tests/:n(\\d+)/words/:w(\\d+)', async (req, res) => {
   if (!(w >= 1 && w <= all.length)) return res.status(404).json({ error: 'Word not found' });
   const before = await testState(req.user.userId, g.n, g.en.lang);
   if (w > before.words.length) return res.status(403).json({ error: 'Write an example for the current word first.' });
+  if (trial.isGuest(req.user)) {
+    const lim = (await trial.settings()).limits.vocab_book_words;
+    if (w > lim) return res.status(403).json(trial.limitError('vocab_book_words', lim));
+  }
   const text = cleanExample(req.body?.example);
   const problem = exampleProblem(text);
   if (problem) return res.status(400).json({ error: problem });
@@ -119,6 +125,7 @@ router.put('/tests/:n(\\d+)/words/:w(\\d+)', async (req, res) => {
     `INSERT INTO vocab_book_examples (user_id, test_n, word_n, example) VALUES ($1, $2, $3, $4)
      ON CONFLICT (user_id, test_n, word_n) DO UPDATE SET example = EXCLUDED.example, updated_at = now()`,
     [req.user.userId, g.n, w, text]);
+  if (trial.isGuest(req.user)) query('INSERT INTO trial_usage (user_id, area, ref) VALUES ($1, $2, $3) ON CONFLICT DO NOTHING', [req.user.userId, 'vocab_book_words', `${g.n}:${w}`]).catch(() => {});
   const after = await testState(req.user.userId, g.n, g.en.lang);
   let completed_at = g.done.get(g.n) || null;
   if (after.finished && !completed_at) {

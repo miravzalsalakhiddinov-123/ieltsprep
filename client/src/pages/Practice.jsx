@@ -2,12 +2,13 @@ import { useEffect, useMemo, useState } from 'react';
 import { Navigate, useNavigate, useSearchParams } from 'react-router-dom';
 import {
   BookOpen, Headphones, PenLine, Search, Clock, CheckCircle2, Play, BarChart3, FileText, PackageSearch,
-  AudioLines, ArrowLeft, ArrowRight, RotateCcw, Eye, Hourglass, Puzzle, Brain, Microscope } from 'lucide-react';
+  AudioLines, ArrowLeft, ArrowRight, RotateCcw, Eye, Hourglass, Puzzle, Brain, Microscope, Lock, Sparkles } from 'lucide-react';
 import { api } from '../api/client';
 import FilterDropdown from '../components/FilterDropdown';
 import SkillPicker from '../components/SkillPicker';
 import { memoryStats } from './MemoryReading';
 import { formatBand } from '../utils/band';
+import { useTrial, areaLabel } from '../context/TrialContext';
 
 const TYPES = [
   { key: 'listening', label: 'Listening', icon: Headphones, color: 'var(--accent-2)', blurb: 'Full tests and single parts with the real recording.' },
@@ -118,7 +119,7 @@ function SkillChooser({ onChoose }) {
 }
 
 // ---------------- Test card ----------------
-function TestCard({ t, type, meta, onOpen, onRedo, onAnalyze }) {
+function TestCard({ t, type, meta, onOpen, onRedo, onAnalyze, trialTag }) {
   const isNew = Date.now() - new Date(t.created_at).getTime() < WEEK_MS;
   const done = !!t.attempt_id;
   const pending = done && t.attempt_status === 'pending_review';
@@ -140,6 +141,8 @@ function TestCard({ t, type, meta, onOpen, onRedo, onAnalyze }) {
               ? <span className="practice-card-tag pending"><Hourglass size={10} strokeWidth={2.6} /> In review</span>
               : <span className="practice-card-tag done"><CheckCircle2 size={10} strokeWidth={2.6} /> Done</span>)
             : isNew ? <span className="practice-card-tag new">New</span> : null}
+          {trialTag === 'free' && <span className="practice-card-tag trial-free"><Sparkles size={10} strokeWidth={2.6} /> Free</span>}
+          {trialTag === 'locked' && <span className="practice-card-tag trial-lock"><Lock size={10} strokeWidth={2.6} /> Sign up</span>}
         </span>
       </div>
       <div className="tcard-title" title={t.title}>{t.title}</div>
@@ -242,6 +245,15 @@ export function TestList({ skill }) {
   const navigate = useNavigate();
   const meta = TYPES.find(t => t.key === skill);
   const scopeTabs = SCOPE_TABS[skill];
+  const trial = useTrial();
+  // Free trial: a guest can open a few items of each kind; the rest show a
+  // lock and open the sign-up prompt instead of a dead-end error page.
+  const guard = (area, ref, go) => () => {
+    if (trial.canOpen(area, ref)) return go();
+    trial.ask({ code: 'trial_limit', area, message: 'Create a free account to open all of them — it takes 30 seconds, and the tests you’ve done stay in your account.' });
+  };
+  const tagFor = (area, ref) => !trial.isGuest || !trial.status ? null
+    : trial.hasUsed(area, ref) ? 'free' : trial.canOpen(area, ref) ? null : 'locked';
 
   const [dictations, setDictations] = useState([]);
   useEffect(() => {
@@ -325,15 +337,26 @@ export function TestList({ skill }) {
         </div>
       )}
 
+      {trial.isGuest && trial.status && ['reading', 'listening', 'writing', 'dictation'].includes(skill) && (
+        <div className="trial-hint">
+          <Sparkles size={15} />
+          <span>{trial.left(skill) > 0
+            ? <><b>{trial.left(skill)} of {trial.limit(skill)}</b> free {areaLabel(skill, trial.limit(skill))} left to try{skill === 'writing' ? ' — sign up to have your teacher mark it' : ''}.</>
+            : <>You’ve used your free {areaLabel(skill, trial.limit(skill))}. Sign up free to open all {items?.length || ''} of them.</>}</span>
+          <button className="btn sm" onClick={() => navigate('/signup')}>Unlock all</button>
+        </div>
+      )}
+
       {items !== null && filtered.length > 0 && (
         <div className="tcard-grid">
           {filtered.map(t => t._memo
-            ? <MemoryCard key={`m${t.id}`} m={t} onOpen={() => navigate(`/memory-reading/${t.id}`)} />
+            ? <MemoryCard key={`m${t.id}`} m={t} onOpen={guard('memory', t.id, () => navigate(`/memory-reading/${t.id}`))} />
             : (skill === 'dictation' || t._dict)
-            ? <DictationCard key={`d${t.id}`} d={t} onOpen={() => navigate(`/dictation/${t.id}`)} />
-            : <TestCard key={t.id} t={t} type={skill} meta={meta} onOpen={openTest}
-                onRedo={skill === 'reading' || skill === 'listening' ? x => navigate(`/practice/${skill}/${x.id}?redo=1&from=${x.attempt_id}`) : null}
-                onAnalyze={skill === 'reading' || skill === 'listening' ? x => navigate(`/practice/${skill}/${x.id}/analyze${x.attempt_id ? `?from=${x.attempt_id}` : ''}`) : null} />)}
+            ? <DictationCard key={`d${t.id}`} d={t} onOpen={guard('dictation', t.id, () => navigate(`/dictation/${t.id}`))} />
+            : <TestCard key={t.id} t={t} type={skill} meta={meta} trialTag={tagFor(skill, t.id)}
+                onOpen={x => guard(skill, x.id, () => openTest(x))()}
+                onRedo={skill === 'reading' || skill === 'listening' ? x => guard(skill, x.id, () => navigate(`/practice/${skill}/${x.id}?redo=1&from=${x.attempt_id}`))() : null}
+                onAnalyze={skill === 'reading' || skill === 'listening' ? x => guard(skill, x.id, () => navigate(`/practice/${skill}/${x.id}/analyze${x.attempt_id ? `?from=${x.attempt_id}` : ''}`))() : null} />)}
         </div>
       )}
     </>

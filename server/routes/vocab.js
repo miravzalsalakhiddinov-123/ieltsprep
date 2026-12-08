@@ -1,4 +1,5 @@
 const express = require('express');
+const trial = require('../lib/trial');
 const { query } = require('../db/db');
 const { requireAuth, requireRole } = require('../middleware/auth');
 const wrapRouter = require('../lib/wrapRouter');
@@ -84,6 +85,7 @@ router.get('/categories/:id/sets', requireAuth, async (req, res) => {
 // GET /api/vocab/sets/:id — full set for studying/editing: metadata, the two
 // texts, and every word. Any logged-in user.
 router.get('/sets/:id', requireAuth, async (req, res) => {
+  if (!(await trial.gate(req, res, 'vocab_set', req.params.id))) return;
   const { rows } = await query(
     `SELECT s.id, s.name, s.category_id, c.name AS category_name,
             s.text1_title, s.text1_body, s.text2_title, s.text2_body

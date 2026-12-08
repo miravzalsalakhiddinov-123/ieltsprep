@@ -11,9 +11,17 @@ async function request(path, options = {}) {
     ...options
   });
   if (!res.ok) {
-    let msg = 'Request failed';
-    try { msg = (await res.json()).error || msg; } catch (_) {}
-    throw new Error(msg);
+    let msg = 'Request failed', body = null;
+    try { body = await res.json(); msg = body.error || msg; } catch (_) {}
+    const err = new Error(msg);
+    err.status = res.status;
+    err.code = body?.code;
+    err.area = body?.area;
+    // Free trial: anything a guest can't do opens the sign-up prompt, wherever it happens.
+    if (['trial_limit', 'signup_required', 'preview_locked'].includes(err.code)) {
+      try { window.dispatchEvent(new CustomEvent('trial-block', { detail: { code: err.code, area: err.area, message: msg } })); } catch (_) { /* old browser */ }
+    }
+    throw err;
   }
   if (res.status === 204) return null;
   return res.json();
@@ -27,6 +35,10 @@ export const api = {
   resendVerification: (username) => request('/auth/resend-verification', { method: 'POST', body: JSON.stringify({ username }) }),
   logout: () => request('/auth/logout', { method: 'POST' }),
   me: () => request('/auth/me'),
+  startGuest: () => request('/auth/guest', { method: 'POST' }),
+  trialStatus: () => request('/trial'),
+  adminTrial: () => request('/trial/admin'),
+  adminSaveTrial: (data) => request('/trial/admin', { method: 'PUT', body: JSON.stringify(data) }),
   myAccount: () => request('/auth/me/account'),
   changeName: (name) => request('/auth/me/name', { method: 'PUT', body: JSON.stringify({ name }) }),
   changePassword: (current_password, new_password) => request('/auth/me/password', { method: 'PUT', body: JSON.stringify({ current_password, new_password }) }),

@@ -2,8 +2,9 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import {
   ChevronLeft, ChevronRight, Bookmark, Check, CheckCircle2, Circle, Clock, ListChecks, Maximize2, Minimize2,
-  PanelLeft, StickyNote, Timer, Pause, Play, Eye, Cloud, Loader2
+  PanelLeft, StickyNote, Timer, Pause, Play, Eye, Cloud, Loader2, Lock, Sparkles
 } from 'lucide-react';
+import { useTrial } from '../context/TrialContext';
 import { api } from '../api/client';
 import Blocks from '../components/course/Blocks';
 import CourseExercise from '../components/course/CourseExercise';
@@ -49,7 +50,7 @@ function useActiveTime(enabled, onFlush) {
   }, [enabled]);
 }
 
-function Toc({ course, lessonId, base, open }) {
+function Toc({ course, lessonId, base, open, onLocked }) {
   const ref = useRef(null);
   useEffect(() => {
     const box = ref.current; const cur = box?.querySelector('.lesson-row.current');
@@ -69,10 +70,16 @@ function Toc({ course, lessonId, base, open }) {
       {course.modules.map(m => (
         <div key={m.id}>
           <div className="lesson-toc-module">{m.label || m.title}</div>
-          {m.lessons.map(l => (
+          {m.lessons.map(l => (!course.has_access && !l.free) ? (
+            <button key={l.id} type="button" className="lesson-row locked" onClick={onLocked}>
+              <span className="lesson-dot"><Lock size={9} strokeWidth={3} /></span>
+              <span className="lesson-row-title">{l.title}</span>
+            </button>
+          ) : (
             <Link key={l.id} to={`${base}/${course.slug}/lessons/${l.id}`} className={`lesson-row${l.id === lessonId ? ' current' : ''}${l.published === false ? ' unpublished' : ''}`}>
               <span className={`lesson-dot${l.completed ? ' done' : l.visited ? ' visited' : ''}`}><Check size={10} strokeWidth={3} /></span>
               <span className="lesson-row-title">{l.title}</span>
+              {!course.has_access && <span className="lesson-free-tag">Free</span>}
             </Link>
           ))}
         </div>
@@ -120,11 +127,20 @@ export default function CourseLesson({ base = '/courses' }) {
   const [noteState, setNoteState] = useState('');
   const noteTimer = useRef(null);
   const [secs, setSecs] = useState(0);
+  const trial = useTrial();
+  // Free preview (no course access yet): only the first lessons open.
+  const isOpen = (c, id) => !!c && (c.has_access || c.modules.some(m => (m.lessons || []).some(l => l.id === Number(id) && l.free)));
+  const askUnlock = () => trial.ask({
+    code: 'preview_locked', area: 'course_lessons',
+    message: trial.isGuest
+      ? `You’ve seen the free preview of “${course?.title || 'this course'}”. Create a free account, then request access to unlock all ${course?.total_lessons || ''} lessons — your progress is kept.`.replace('  ', ' ')
+      : `The free preview of this course ends here. Request access on the course page to unlock all ${course?.total_lessons || ''} lessons.`.replace('  ', ' ')
+  });
 
   const loadCourse = useCallback(() => api.getCourse(slug).then(setCourse).catch(() => {}), [slug]);
   const loadLesson = useCallback(async (keepScroll) => {
     const c = course && course.slug === slug ? course : await api.getCourse(slug);
-    if (!c.has_access) { navigate(`${base}/${slug}`, { replace: true }); return; }
+    if (!isOpen(c, lessonId)) { navigate(`${base}/${slug}`, { replace: true }); return; }
     if (c !== course) setCourse(c);
     const l = await api.getCourseLesson(c.id, lessonId);
     setLesson(l);
@@ -169,6 +185,10 @@ export default function CourseLesson({ base = '/courses' }) {
     } catch { setLesson(l => ({ ...l, completed: !done })); }
   }
   async function completeAndNext() {
+    if (!isOpen(course, lesson.next.id)) {
+      if (!lesson.completed && !preview) await api.completeLesson(cid, lesson.id, true).catch(() => {});
+      loadCourse(); setLesson(l => ({ ...l, completed: true })); askUnlock(); return;
+    }
     if (!lesson.completed && !preview) await api.completeLesson(cid, lesson.id, true).catch(() => {});
     loadCourse();
     navigate(`${base}/${slug}/lessons/${lesson.next.id}`);
@@ -193,7 +213,7 @@ export default function CourseLesson({ base = '/courses' }) {
 
   return (
     <div className={`lesson-shell${focus ? ' focus' : ''}`}>
-      <Toc course={course} lessonId={Number(lessonId)} base={base} open={tocOpen} />
+      <Toc course={course} lessonId={Number(lessonId)} base={base} open={tocOpen} onLocked={askUnlock} />
       <div style={{ minWidth: 0 }}>
         <div className="lesson-bar">
           <button className="lb-btn hide-desktop" onClick={() => setTocOpen(o => !o)} aria-label="Lessons"><PanelLeft size={15} /></button>
@@ -220,6 +240,13 @@ export default function CourseLesson({ base = '/courses' }) {
         ) : (
           <>
             {preview && <div className="cadm-preview-banner"><Eye size={15} /> Preview as a student — your progress and answers aren't saved.</div>}
+            {course && !course.has_access && !preview && (
+              <div className="trial-hint" style={{ marginBottom: 14 }}>
+                <Sparkles size={15} />
+                <span><b>Free preview</b> — {course.preview_count} of {course.total_lessons} lessons are open. {trial.isGuest ? 'Create a free account and request access to unlock the whole course.' : 'Request access on the course page to unlock the rest.'}</span>
+                <button className="btn sm" onClick={() => navigate(trial.isGuest ? '/signup' : `${base}/${slug}`)}>{trial.isGuest ? 'Create free account' : 'Request access'}</button>
+              </div>
+            )}
             <article className="lesson-paper">
               <div className="lesson-kicker">{lesson.module.label ? `${lesson.module.label} · ` : ''}Lesson {lesson.position.index} of {lesson.position.total}</div>
               <h1 className="lesson-title">{lesson.title}</h1>
@@ -254,7 +281,9 @@ export default function CourseLesson({ base = '/courses' }) {
 
             <nav className="lesson-nav">
               {lesson.prev && <Link className="prev" to={`${base}/${slug}/lessons/${lesson.prev.id}`}><small><ChevronLeft size={12} /> Previous</small><b>{lesson.prev.title}</b></Link>}
-              {lesson.next && <Link className="next" to={`${base}/${slug}/lessons/${lesson.next.id}`}><small>Next <ChevronRight size={12} /></small><b>{lesson.next.title}</b></Link>}
+              {lesson.next && (isOpen(course, lesson.next.id)
+                ? <Link className="next" to={`${base}/${slug}/lessons/${lesson.next.id}`}><small>Next <ChevronRight size={12} /></small><b>{lesson.next.title}</b></Link>
+                : <a className="next" href="#unlock" onClick={e => { e.preventDefault(); askUnlock(); }}><small><Lock size={11} /> Next — full course</small><b>{lesson.next.title}</b></a>)}
             </nav>
 
             <div className="card compact lesson-notes" id="notes">

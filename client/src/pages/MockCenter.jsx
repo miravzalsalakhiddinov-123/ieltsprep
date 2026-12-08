@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { BookOpen, Headphones, PenLine, Mic, PlayCircle, CheckCircle2, FileStack, Eye, AlertTriangle, Loader2, ArrowLeft, CalendarDays, ChevronRight, Lock, Clock, KeyRound, Send } from 'lucide-react';
 import { api } from '../api/client';
+import { useAuth } from '../context/AuthContext';
 
 const SECTION_ORDER = ['listening', 'reading', 'writing'];
 const SECTION_META = {
@@ -18,6 +19,7 @@ function orderedTests(mock) {
 }
 
 export default function MockCenter() {
+  const { isGuest } = useAuth();
   const [mocks, setMocks] = useState([]);
   const [attemptsByTest, setAttemptsByTest] = useState({});
   const [loading, setLoading] = useState(true);
@@ -96,6 +98,14 @@ export default function MockCenter() {
           <div className="section-head-sub">Choose a mock and ask your teacher to open it. Once it’s open, pick the sections you want to sit and start. Scores are revealed once your teacher has reviewed them.</div>
         </div>
       </div>
+
+      {isGuest && (
+        <div className="trial-hint" style={{ marginBottom: 16 }}>
+          <KeyRound size={15} />
+          <span><b>Full mock tests are for members.</b> Create a free account, then ask your teacher to open a mock — the real exam experience with all four sections, marked by your teacher.</span>
+          <button className="btn sm" onClick={() => navigate('/signup')}>Create free account</button>
+        </div>
+      )}
 
       {mocks.length === 0 && (
         <div className="card">

@@ -7,6 +7,7 @@
 // including unpublished content, for previewing. Answer keys never leave the
 // server for students; marking happens here.
 const express = require('express');
+const trial = require('../lib/trial');
 const multer = require('multer');
 const fs = require('fs');
 const { query, pool } = require('../db/db');
@@ -45,7 +46,22 @@ async function accessFor(user, course) {
   if (!course.published) return course.coming_soon ? { allowed: false, comingSoon: true } : { allowed: false, hidden: true };
   const { rows } = await query('SELECT *, (' + ACTIVE_SQL + ') AS active FROM course_access WHERE course_id = $1 AND user_id = $2', [course.id, user.userId]);
   const grant = rows[0] || null;
-  return { allowed: !!grant?.active, grant };
+  if (grant?.active) return { allowed: true, grant };
+  // No access yet: the first lessons are a free preview (guests and students alike).
+  const n = course.free_lessons != null ? course.free_lessons : ((await trial.settings()).limits.course_lessons || 0);
+  const previewIds = new Set(n > 0 ? (await visibleLessons(course, user)).slice(0, n).map(l => l.id) : []);
+  return { allowed: false, grant, previewIds };
+}
+
+// Is this request about a lesson / exercise inside the free preview?
+async function inPreview(req, access) {
+  if (!access.previewIds || !access.previewIds.size) return false;
+  if (req.params.lessonId) return access.previewIds.has(Number(req.params.lessonId));
+  if (req.params.exId) {
+    const { rows } = await query('SELECT lesson_id FROM course_exercises WHERE id = $1', [req.params.exId]);
+    return !!rows[0] && access.previewIds.has(rows[0].lesson_id);
+  }
+  return !!req.params.name;   // images used inside the preview lessons
 }
 
 // Loads req.course and checks permission. requireAccess=false still hides unpublished courses from students.
@@ -55,7 +71,15 @@ function withCourse(requireAccess = true) {
     if (!course) return res.status(404).json({ error: 'Course not found' });
     const access = await accessFor(req.user, course);
     if (access.hidden) return res.status(404).json({ error: 'Course not found' });
-    if (requireAccess && !access.allowed) return res.status(403).json({ error: 'You don’t have access to this course yet.', code: 'no_access' });
+    if (requireAccess && !access.allowed) {
+      if (await inPreview(req, access)) access.preview = true;
+      else return res.status(403).json({
+        error: access.previewIds?.size
+          ? `This lesson is part of the full course. The first ${access.previewIds.size} lesson${access.previewIds.size > 1 ? 's are' : ' is'} free — ${trial.isGuest(req.user) ? 'create a free account and ' : ''}request access to unlock the rest.`
+          : 'You don’t have access to this course yet.',
+        code: access.previewIds?.size ? 'preview_locked' : 'no_access'
+      });
+    }
     req.course = course;
     req.access = access;
     next();
@@ -95,7 +119,7 @@ async function visibleLessons(course, user) {
 router.get('/', requireAuth, async (req, res) => {
   const staff = isStaff(req.user);
   const { rows } = await query(
-    `SELECT c.id, c.slug, c.title, c.subtitle, c.author, c.description, c.language, c.published, (c.coming_soon AND NOT c.published) AS coming_soon,
+    `SELECT c.id, c.slug, c.title, c.subtitle, c.author, c.description, c.language, c.published, (c.coming_soon AND NOT c.published) AS coming_soon, c.free_lessons,
             (SELECT COUNT(*) FROM course_lessons l JOIN course_modules m ON m.id = l.module_id WHERE l.course_id = c.id AND l.published AND m.published)::int AS lesson_count,
             (SELECT COUNT(*) FROM course_modules m WHERE m.course_id = c.id AND m.published)::int AS module_count,
             (SELECT COUNT(*) FROM course_exercises e JOIN course_lessons l ON l.id = e.lesson_id WHERE e.course_id = c.id AND l.published)::int AS exercise_count,
@@ -111,11 +135,15 @@ router.get('/', requireAuth, async (req, res) => {
      ORDER BY (c.coming_soon AND NOT c.published), c.sort, c.id`,
     [req.user.userId]
   );
-  res.json(rows.map(r => ({ ...r, has_access: staff ? true : (!!r.has_access && !r.coming_soon) })));
+  const freeN = (await trial.settings()).limits.course_lessons || 0;
+  res.json(rows.map(r => {
+    const has = staff ? true : (!!r.has_access && !r.coming_soon);
+    return { ...r, has_access: has, preview_lessons: has || r.coming_soon ? 0 : Math.min(r.free_lessons != null ? r.free_lessons : freeN, r.lesson_count) };
+  }));
 });
 
 // POST /api/courses/:courseId/request  { message }
-router.post('/:courseId/request', requireAuth, withCourse(false), async (req, res) => {
+router.post('/:courseId/request', requireAuth, trial.noGuest('Create a free account to request access to the full course — your preview progress is kept.'), withCourse(false), async (req, res) => {
   if (req.access.allowed) return res.status(400).json({ error: 'You already have access to this course.' });
   if (req.access.comingSoon) return res.status(400).json({ error: 'This course isn’t open yet — it’s coming soon.' });
   const { rows: pending } = await query(
@@ -146,11 +174,23 @@ router.get('/:courseId', requireAuth, withCourse(false), async (req, res) => {
     if (req.access.comingSoon) {
       return res.json({ ...base, has_access: false, coming_soon: true, request: null, modules: modules.map(m => ({ id: m.id, label: m.label, title: m.title, lesson_count: lessons.filter(l => l.module_id === m.id).length })) });
     }
+    const free = req.access.previewIds || new Set();
+    const { rows: seen } = free.size ? await query(
+      'SELECT lesson_id, completed_at FROM course_lesson_progress WHERE user_id = $1 AND lesson_id = ANY($2::int[])', [req.user.userId, [...free]]) : { rows: [] };
     return res.json({
       ...base, has_access: false,
       expired: !!req.access.grant && !req.access.grant.revoked_at && req.access.grant.expires_at && new Date(req.access.grant.expires_at) < new Date(),
       request: reqs[0] || null,
-      modules: modules.map(m => ({ id: m.id, label: m.label, title: m.title, lesson_count: lessons.filter(l => l.module_id === m.id).length }))
+      guest: trial.isGuest(req.user),
+      preview_count: free.size,
+      total_lessons: lessons.length,
+      modules: modules.map(m => ({
+        id: m.id, label: m.label, title: m.title, lesson_count: lessons.filter(l => l.module_id === m.id).length,
+        lessons: lessons.filter(l => l.module_id === m.id).map(l => ({
+          id: l.id, title: l.title, minutes: l.minutes, free: free.has(l.id),
+          visited: seen.some(x => x.lesson_id === l.id), completed: seen.some(x => x.lesson_id === l.id && x.completed_at)
+        }))
+      }))
     });
   }
   const uid = req.user.userId;
@@ -264,6 +304,7 @@ router.get('/:courseId/lessons/:lessonId', requireAuth, withCourse(), async (req
   const lesson = await loadLesson(req, req.params.lessonId);
   if (!lesson) return res.status(404).json({ error: 'Lesson not found' });
   const uid = req.user.userId;
+  if (trial.isGuest(req.user)) query('INSERT INTO trial_usage (user_id, area, ref) VALUES ($1, $2, $3) ON CONFLICT DO NOTHING', [uid, 'course_lessons', String(lesson.id)]).catch(() => {});
   const lessons = await visibleLessons(req.course, req.user);
   const idx = lessons.findIndex(l => l.id === lesson.id);
   const refs = (lesson.blocks || []).filter(b => b.type === 'exercise').map(b => b.ref);
@@ -443,6 +484,7 @@ router.post('/:courseId/exercises/:exId/submit', requireAuth, withCourse(), asyn
   const version = (prev[0]?.version || 0) + 1;
 
   if (ex.type === 'writing') {
+    if (trial.isGuest(req.user)) return res.status(403).json(trial.SIGNUP('Create a free account to send your writing to your teacher — your answer is kept as a draft.'));
     const text = answers.text.trim();
     const words = countWords(text);
     if (words < 20) return res.status(400).json({ error: 'Write your answer before submitting (at least 20 words).' });
@@ -558,10 +600,13 @@ admin.put('/courses/:id', ...adminOnly, async (req, res) => {
   // Status: published (open) | coming soon (visible, not openable) | draft (hidden). Publishing clears "coming soon".
   const published = b.published === undefined ? c.published : !!b.published;
   const comingSoon = published ? false : (b.coming_soon === undefined ? c.coming_soon : !!b.coming_soon);
+  // free preview lessons: '' / null → use the Free Trial default
+  const freeLessons = b.free_lessons === undefined ? c.free_lessons
+    : (b.free_lessons === null || b.free_lessons === '' ? null : Math.max(0, Math.min(200, parseInt(b.free_lessons, 10) || 0)));
   const { rows } = await query(
-    `UPDATE courses SET title = $1, subtitle = $2, author = $3, description = $4, published = $5, sort = $6, coming_soon = $8, updated_at = now() WHERE id = $7 RETURNING *`,
+    `UPDATE courses SET title = $1, subtitle = $2, author = $3, description = $4, published = $5, sort = $6, coming_soon = $8, free_lessons = $9, updated_at = now() WHERE id = $7 RETURNING *`,
     [String(b.title ?? c.title).trim() || c.title, b.subtitle ?? c.subtitle, b.author ?? c.author, b.description ?? c.description,
-     published, Number.isInteger(b.sort) ? b.sort : c.sort, c.id, comingSoon]);
+     published, Number.isInteger(b.sort) ? b.sort : c.sort, c.id, comingSoon, freeLessons]);
   res.json(rows[0]);
 });
 
@@ -929,7 +974,7 @@ admin.get('/courses/:id/submissions', ...staffOnly, async (req, res) => {
             r.status AS review_status, r.overall_band
      FROM course_attempts t JOIN users u ON u.id = t.user_id JOIN course_exercises e ON e.id = t.exercise_id
      LEFT JOIN course_lessons l ON l.id = t.lesson_id LEFT JOIN writing_reviews r ON r.attempt_id = t.writing_attempt_id
-     WHERE t.course_id = $1 AND t.status <> 'draft' ${st === 'all' ? '' : 'AND t.status = $2'}
+     WHERE t.course_id = $1 AND t.status <> 'draft' AND u.role <> 'guest' ${st === 'all' ? '' : 'AND t.status = $2'}
      ORDER BY t.submitted_at ${st === 'submitted' ? 'ASC' : 'DESC'} LIMIT 300`,
     st === 'all' ? [req.params.id] : [req.params.id, st]);
   res.json(rows.map(({ exercise_data, ...r }) => ({

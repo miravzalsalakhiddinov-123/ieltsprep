@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import {
-  BookMarked, Lock, Check, ArrowLeft, ArrowRight, Download, Volume2, Pencil, Languages, PenLine, Eye, Trophy, Loader2, X
+  BookMarked, Lock, Check, ArrowLeft, ArrowRight, Download, Volume2, Pencil, Languages, PenLine, Eye, Trophy, Loader2, X, Sparkles
 } from 'lucide-react';
 import { api } from '../api/client';
+import { useTrial } from '../context/TrialContext';
 
 const LANG_NAME = { uz: 'Uzbek', ru: 'Russian' };
 const LANG_NATIVE = { uz: 'O‘zbekcha', ru: 'Русский' };
@@ -55,6 +56,14 @@ export default function VocabBook() {
   const [pick, setPick] = useState(null);
   const [busy, setBusy] = useState(false);
   const navigate = useNavigate();
+  const trial = useTrial();
+  const guestHint = trial.isGuest && trial.status ? (
+    <div className="trial-hint" style={{ margin: '0 0 16px' }}>
+      <Sparkles size={15} />
+      <span><b>Free trial:</b> the first {trial.limit('vocab_book_words')} words of Test 1 ({Math.max(0, trial.left('vocab_book_words'))} left). Sign up free to unlock all {d?.book?.total_words?.toLocaleString() || ''} words and the PDF downloads.</span>
+      <button className="btn sm" onClick={() => navigate('/signup')}>Unlock the book</button>
+    </div>
+  ) : null;
   const load = () => api.vocabBook().then(setD).catch(e => setError(e.message));
   useEffect(() => { load(); }, []);
 
@@ -81,6 +90,7 @@ export default function VocabBook() {
             <p>{total} tests · {d.book.total_words.toLocaleString()} words and phrases from real IELTS texts, each with its translation.</p>
           </div>
         </div>
+        {guestHint}
         <div className="vb-how">
           <div><span>1</span><b>One word at a time</b><small>Open a test — you see the first word and its translation.</small></div>
           <div><span>2</span><b>Write your own example</b><small>Make a sentence with it. It isn’t marked — it’s your practice. The next word appears after you save.</small></div>
@@ -127,6 +137,7 @@ export default function VocabBook() {
           : <span className="vb-finished"><Trophy size={18} /> Book finished!</span>}
       </div>
 
+      {guestHint}
       <div className="card vb-checklist">
         <div className="vb-checklist-head">
           <h3>Progress checklist</h3>

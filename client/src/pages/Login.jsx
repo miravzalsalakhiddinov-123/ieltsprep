@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate, useSearchParams, Link } from 'react-router-dom';
-import { Eye, EyeOff } from 'lucide-react';
+import { Eye, EyeOff, Sparkles } from 'lucide-react';
 import GoogleIcon from '../components/GoogleIcon';
 import { useAuth } from '../context/AuthContext';
 import { api } from '../api/client';
@@ -27,7 +27,14 @@ const GOOGLE_ERROR_MESSAGES = {
 };
 
 export default function Login() {
-  const { login, logout } = useAuth();
+  const { login, logout, startGuest, user } = useAuth();
+  const [trying, setTrying] = useState(false);
+  async function tryFree() {
+    setTrying(true); setError('');
+    try { if (user?.role !== 'guest') await startGuest(); navigate('/dashboard'); }
+    catch (err) { setError(err.message || 'Free trial is not available right now.'); }
+    finally { setTrying(false); }
+  }
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const [username, setUsername] = useState('');
@@ -131,6 +138,11 @@ export default function Login() {
               Sign in with Google
             </a>
           </>
+        )}
+        {SHOW_SIGNUP_LINK && (
+          <button type="button" className="btn block trial-try" onClick={tryFree} disabled={trying}>
+            <Sparkles size={16} /> {user?.role === 'guest' ? 'Back to exploring free' : trying ? 'Opening…' : 'Try it free — no sign-up needed'}
+          </button>
         )}
         {SHOW_SIGNUP_LINK && (
           <p className="auth-foot">
