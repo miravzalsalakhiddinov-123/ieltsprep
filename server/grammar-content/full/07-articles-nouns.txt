@@ -1,0 +1,403 @@
+# Full explanations: units 69–91 (articles, nouns, pronouns, determiners). Own wording and examples.
+
+@ 69
+tbl: | Countable | Uncountable
+row: singular | a book, an apple | water, money, rice
+row: plural | books, apples | — (no plural)
+row: with | a, many, a few, number | much, a little, amount
+row: both | some, any, a lot of, the | some, any, a lot of, the
+§ru Что можно и нельзя посчитать
+§uz Nimani sanash mumkin va mumkin emas
+*ru Исчисляемые существительные — то, что можно посчитать по одному: a chair, two chairs. Неисчисляемые — вещества, массы, абстрактные понятия: water, sugar, money, music, love, information.
+*uz Sanaladigan otlar — birma-bir sanash mumkin bo‘lgan narsalar: a chair, two chairs. Sanalmaydigan otlar — moddalar, massalar, mavhum tushunchalar: water, sugar, money, music, love, information.
+e: Can I have some water, please? || Можно мне воды? || Menga suv bera olasizmi?
+e: I bought two new chairs for my room. || Я купил два новых стула в комнату. || Xonamga ikkita yangi stul oldim.
+§ru Исчисляемое в единственном числе — с a/an
+§uz Birlikdagi sanaladigan ot — a/an bilan
+*ru Исчисляемое существительное в единственном числе не может стоять «голым» — ему нужен a/an, the, my, this и т. п.
+*uz Birlikdagi sanaladigan ot «yalang‘och» turolmaydi — unga a/an, the, my, this va hokazo kerak.
+e: My brother has a car. (not: has car) || У моего брата есть машина. || Akamning mashinasi bor.
+§ru Одно слово — два значения
+§uz Bir so‘z — ikki ma’no
+*ru Некоторые слова бывают и исчисляемыми, и неисчисляемыми с разным смыслом: a paper (газета) / paper (бумага); a hair (волосок) / hair (волосы); a glass (стакан) / glass (стекло); a room (комната) / room (место).
+*uz Ba’zi so‘zlar ham sanaladigan, ham sanalmaydigan bo‘lib, ma’nosi farq qiladi: a paper (gazeta) / paper (qog‘oz); a hair (bitta soch tolasi) / hair (soch); a glass (stakan) / glass (shisha); a room (xona) / room (joy).
+e: There's a hair in my tea! / She has long dark hair. || В моём чае волос! / У неё длинные тёмные волосы. || Choyimda soch bor! / Uning sochi uzun va qora.
+x: She has long hairs. => She has long hair.
+x: I need an advice. => I need some advice.
+
+@ 70
+§ru Неисчисляемые в английском — исчисляемые в нашем языке
+§uz Ingliz tilida sanalmaydi — bizning tilimizda sanaladi
+*ru Эти слова в английском неисчисляемые: нет a/an, нет -s, глагол в единственном числе. advice, information, news, furniture, luggage, baggage, equipment, homework, research, progress, knowledge, accommodation, traffic, weather, scenery, work.
+*uz Bu so‘zlar ingliz tilida sanalmaydi: a/an yo‘q, -s yo‘q, fe’l birlikda. advice, information, news, furniture, luggage, baggage, equipment, homework, research, progress, knowledge, accommodation, traffic, weather, scenery, work.
+e: The information on this website is out of date. || Информация на этом сайте устарела. || Bu saytdagi ma’lumot eskirgan.
+e: We had terrible weather on our trip. || В поездке у нас была ужасная погода. || Safarimizda ob-havo juda yomon edi.
+§ru Как посчитать: a piece of…
+§uz Qanday sanash mumkin: a piece of…
+e: Let me give you a piece of advice. || Позволь дать тебе совет. || Senga bitta maslahat beray.
+e: We bought three pieces of furniture. || Мы купили три предмета мебели. || Uchta mebel sotib oldik.
+§ru work / job, travel / trip
+§uz work / job, travel / trip
+*ru work (работа вообще) — неисчисляемое; a job — исчисляемое. travel — неисчисляемое; a trip, a journey — исчисляемые.
+*uz work (umuman ish) — sanalmaydi; a job — sanaladi. travel — sanalmaydi; a trip, a journey — sanaladi.
+e: She's looking for a job. / She's looking for work. || Она ищет работу. || U ish qidiryapti.
+^ru В эссе часто встречаются research, evidence, knowledge, information — никогда не ставьте их во множественное число.
+^uz Insholarda research, evidence, knowledge, information ko‘p uchraydi — ularni hech qachon ko‘plikda ishlatmang.
+x: The informations are wrong. => The information is wrong.
+x: I'm looking for a work. => I'm looking for a job.
+
+@ 71
+§ru a / an — «один, какой-то»
+§uz a / an — «bitta, qandaydir»
+*ru a/an — с исчисляемым в единственном числе, когда говорим о каком-то одном предмете, не конкретном. a — перед согласным звуком (a book, a university), an — перед гласным звуком (an apple, an hour).
+*uz a/an — birlikdagi sanaladigan ot bilan, aniq bo‘lmagan bitta narsa haqida. a — undosh tovushdan oldin (a book, a university), an — unli tovushdan oldin (an apple, an hour).
+e: I saw an interesting documentary last night. || Вчера я посмотрел интересный документальный фильм. || Kecha qiziqarli hujjatli film ko‘rdim.
+§ru Профессии и «что это / кто это»
+§uz Kasblar va «bu nima / bu kim»
+e: My mother is a nurse. || Моя мама — медсестра. || Onam hamshira.
+e: That was a great idea! || Это была отличная идея! || Bu ajoyib fikr edi!
+§ru Множественное число: some или ничего
+§uz Ko‘plik: some yoki hech narsa
+*ru Во множественном числе a/an нет. some — «несколько, какое-то количество». Без some — когда говорим о чём-то в целом или описываем.
+*uz Ko‘plikda a/an bo‘lmaydi. some — «bir nechta, ma’lum miqdor». some siz — umuman yoki tasvirlashda.
+e: I've got some friends in Seoul. || У меня есть несколько друзей в Сеуле. || Seulda bir nechta do‘stlarim bor.
+e: Horses are beautiful animals. || Лошади — красивые животные. || Otlar chiroyli hayvonlar.
+!ru В русском и узбекском нет артиклей, поэтому их часто пропускают. Правило: исчисляемое в ед. числе почти всегда требует a/an или the.
+!uz O‘zbek tilida artikl yo‘q, shuning uchun ular ko‘pincha tushirib qoldiriladi. Qoida: birlikdagi sanaladigan ot deyarli doim a/an yoki the talab qiladi.
+x: He is engineer. => He is an engineer.
+x: I have a good news. => I have some good news.
+
+@ 72
+§ru a/an — впервые, the — уже понятно какой
+§uz a/an — birinchi marta, the — qaysi ekani tushunarli
+*ru a/an — упоминаем впервые, или это «один из многих». the — слушатель знает, о каком именно речь.
+*uz a/an — birinchi marta tilga olamiz yoki «ko‘pdan biri». the — tinglovchi aynan qaysi biri haqida gap borayotganini biladi.
+e: We stayed in a small hotel. The hotel had a beautiful garden. || Мы остановились в небольшой гостинице. У гостиницы был красивый сад. || Kichik mehmonxonada to‘xtadik. Mehmonxonaning chiroyli bog‘i bor edi.
+§ru the — единственный в ситуации
+§uz the — vaziyatda yagona
+*ru Если в данной ситуации такой предмет один и все понимают какой — the: the door, the kitchen, the teacher (наш учитель).
+*uz Agar shu vaziyatda bunday narsa bitta bo‘lsa va hamma qaysi ekanini tushunsa — the: the door, the kitchen, the teacher (bizning o‘qituvchi).
+e: Can you turn off the light, please? || Выключи свет, пожалуйста. || Chiroqni o‘chirib qo‘ya olasanmi?
+e: Is there a bank near here? — Yes, the bank is next to the post office. || Здесь рядом есть банк? — Да, банк рядом с почтой. || Bu yerda bank bormi? — Ha, bank pochta yonida.
+x: Can you close a door? (the door of this room) => Can you close the door?
+
+@ 73
+§ru Единственные в своём роде
+§uz O‘z turida yagona narsalar
+*ru the sun, the moon, the earth, the world, the sky, the sea, the environment, the internet, the government (нашей страны), the capital.
+*uz the sun, the moon, the earth, the world, the sky, the sea, the environment, the internet, the government (mamlakatimizniki), the capital.
+e: The sun was shining all day. || Весь день светило солнце. || Kun bo‘yi quyosh charaqlab turdi.
+e: What's the capital of Kazakhstan? || Какая столица Казахстана? || Qozog‘istonning poytaxti qaysi?
+§ru the + same / best / first / only
+§uz the + same / best / first / only
+e: We went to the same school. || Мы учились в одной школе. || Bir maktabda o‘qiganmiz.
+e: It was the best day of the holiday. || Это был лучший день каникул. || Bu ta’tilning eng yaxshi kuni edi.
+§ru Без the
+§uz the siz
+*ru breakfast, lunch, dinner; watch TV (но listen to the radio, go to the cinema/theatre); номера: Room 205, Gate 3, page 12, Platform 4.
+*uz breakfast, lunch, dinner; watch TV (lekin listen to the radio, go to the cinema/theatre); raqamlar: Room 205, Gate 3, page 12, Platform 4.
+e: What did you have for lunch? || Что ты ел на обед? || Tushlikka nima yeding?
+x: I watched the TV all evening. => I watched TV all evening.
+
+@ 74
+§ru Учреждения по назначению — без the
+§uz Muassasaga vazifasi bo‘yicha — the siz
+*ru school, university, hospital, prison, church, college, bed, work, home — без the, когда человек там по прямому назначению: учится, лечится, сидит, молится, спит, работает.
+*uz school, university, hospital, prison, church, college, bed, work, home — odam u yerda asosiy maqsad bilan bo‘lsa, the siz: o‘qiydi, davolanadi, jazo o‘taydi, ibodat qiladi, uxlaydi, ishlaydi.
+e: My little sister starts school next year. || Моя младшая сестра идёт в школу в следующем году. || Singlim kelasi yil maktabga boradi.
+e: Her father was in hospital for two weeks. || Её отец две недели лежал в больнице. || Uning otasi ikki hafta kasalxonada yotdi.
+§ru Здание или другая цель — с the
+§uz Bino yoki boshqa maqsad — the bilan
+e: I went to the school to talk to my son's teacher. || Я пошёл в школу поговорить с учителем сына. || O‘g‘limning o‘qituvchisi bilan gaplashish uchun maktabga bordim.
+e: We visited my uncle in the hospital. || Мы навестили дядю в больнице. || Amakimni kasalxonada ko‘rgani bordik.
+§ru home — без to
+§uz home — to siz
+e: Let's go home. / She's at home. || Пойдём домой. / Она дома. || Uyga ketaylik. / U uyda.
+x: I go to the home at 6. => I go home at 6.
+
+@ 75
+§ru Об общем — без the
+§uz Umumiy narsa haqida — the siz
+*ru Когда говорим о людях, вещах или понятиях вообще, the не нужен: children, people, cars, music, life, education, crime.
+*uz Odamlar, narsalar yoki tushunchalar haqida umuman gapirganda the kerak emas: children, people, cars, music, life, education, crime.
+e: Children need a lot of sleep. || Детям нужно много спать. || Bolalarga ko‘p uyqu kerak.
+e: Education is the key to success. || Образование — ключ к успеху. || Ta’lim — muvaffaqiyat kaliti.
+§ru О конкретном — the
+§uz Aniq narsa haqida — the
+e: The children in my neighbourhood play football every evening. || Дети в нашем районе каждый вечер играют в футбол. || Mahallamizdagi bolalar har kech futbol o‘ynaydi.
+e: The education I received at university was excellent. || Образование, которое я получил в университете, было отличным. || Universitetda olgan ta’limim a’lo darajada edi.
+^ru Одна из самых частых ошибок в Writing Task 2 — лишний the: пишите «Technology affects society», а не «The technology affects the society».
+^uz Writing Task 2 dagi eng ko‘p xatolardan biri — ortiqcha the: «The technology affects the society» emas, «Technology affects society» deb yozing.
+x: The people need water to live. => People need water to live.
+x: I love the music. (in general) => I love music.
+
+@ 76
+§ru the + единственное число = весь вид
+§uz the + birlik = butun tur
+*ru Говоря о виде животных, растений или изобретении в целом, можно сказать the + ед. число: the tiger, the computer, the wheel.
+*uz Hayvon, o‘simlik turi yoki ixtiro haqida umuman gapirganda the + birlik ishlatish mumkin: the tiger, the computer, the wheel.
+e: The snow leopard lives in the mountains of Central Asia. || Снежный барс живёт в горах Центральной Азии. || Qor qoploni Markaziy Osiyo tog‘larida yashaydi.
+e: The smartphone has changed how we communicate. || Смартфон изменил то, как мы общаемся. || Smartfon muloqot usulimizni o‘zgartirdi.
+§ru the + прилагательное = группа людей
+§uz the + sifat = odamlar guruhi
+*ru the rich, the poor, the young, the old, the elderly, the unemployed, the disabled — глагол во множественном числе.
+*uz the rich, the poor, the young, the old, the elderly, the unemployed, the disabled — fe’l ko‘plikda.
+e: The elderly often need more medical care. || Пожилым людям часто нужно больше медицинской помощи. || Keksalarga ko‘pincha ko‘proq tibbiy yordam kerak.
+§ru Национальности
+§uz Millatlar
+*ru На -sh, -ch, -ese, -ss: the French, the Chinese, the Swiss. Остальные — во множественном числе: Uzbeks, Americans, Koreans.
+*uz -sh, -ch, -ese, -ss bilan tugaydiganlar: the French, the Chinese, the Swiss. Qolganlari ko‘plikda: Uzbeks, Americans, Koreans.
+^ru В эссе: «Governments should do more to help the poor» — правильная форма, а не «the poor people» и не «poors».
+^uz Insholarda: «Governments should do more to help the poor» — to‘g‘ri shakl, «the poor people» yoki «poors» emas.
+x: The rich has a lot of power. => The rich have a lot of power.
+
+@ 77
+tbl: | without the | with the
+row: places | Asia, Uzbekistan, Paris, Navoi Street | the USA, the UK, the Netherlands, the Philippines
+row: nature | Lake Issyk-Kul, Mount Everest | the Pacific, the Amu Darya, the Sahara, the Alps
+§ru Без the
+§uz the siz
+*ru Люди, континенты, большинство стран, города, улицы, отдельные горы и озёра.
+*uz Odamlar, qit’alar, ko‘p davlatlar, shaharlar, ko‘chalar, alohida tog‘ va ko‘llar.
+e: My cousin lives in Canada. || Мой двоюродный брат живёт в Канаде. || Amakivachcham Kanadada yashaydi.
+§ru С the
+§uz the bilan
+*ru Страны со словами Republic, States, Kingdom, Union или во мн. числе; моря, океаны, реки, каналы, пустыни, горные цепи, группы островов.
+*uz Republic, States, Kingdom, Union so‘zli yoki ko‘plikdagi davlatlar; dengizlar, okeanlar, daryolar, kanallar, cho‘llar, tog‘ tizmalari, orollar guruhi.
+e: The Syr Darya flows through three countries. || Сырдарья протекает через три страны. || Sirdaryo uchta davlat hududidan oqib o‘tadi.
+e: We crossed the Kyzylkum Desert by train. || Мы пересекли пустыню Кызылкум на поезде. || Qizilqum cho‘lini poyezdda kesib o‘tdik.
+x: I'd like to visit Netherlands. => I'd like to visit the Netherlands.
+
+@ 78
+§ru С the: гостиницы, музеи, театры, названия с of
+§uz the bilan: mehmonxonalar, muzeylar, teatrlar, of li nomlar
+e: We stayed at the Hilton. || Мы остановились в «Хилтоне». || Biz «Hilton»da to‘xtadik.
+e: Have you been to the State Museum of Applied Arts? || Ты был в Государственном музее прикладного искусства? || Amaliy san’at davlat muzeyida bo‘lganmisan?
+e: She studies at the University of Edinburgh. || Она учится в Эдинбургском университете. || U Edinburg universitetida o‘qiydi.
+§ru Без the: аэропорты, вокзалы, университеты с названием места, магазины с 's
+§uz the siz: aeroportlar, vokzallar, joy nomli universitetlar, ’s li do‘konlar
+e: Our flight leaves from Tashkent International Airport. || Наш рейс вылетает из Ташкентского международного аэропорта. || Reysimiz Toshkent xalqaro aeroportidan uchadi.
+e: He got a place at Oxford University. || Он поступил в Оксфордский университет. || U Oksford universitetiga o‘qishga kirdi.
+§ru Организации и газеты — обычно с the
+§uz Tashkilotlar va gazetalar — odatda the bilan
+e: She works for the United Nations. || Она работает в ООН. || U BMTda ishlaydi.
+x: He works for United Nations. => He works for the United Nations.
+
+@ 79
+§ru Всегда множественное число
+§uz Doim ko‘plikda
+*ru police, people, cattle, clothes; предметы «из двух частей»: trousers, jeans, shorts, glasses, scissors (a pair of…).
+*uz police, people, cattle, clothes; «ikki qismli» narsalar: trousers, jeans, shorts, glasses, scissors (a pair of…).
+e: The police are investigating the accident. || Полиция расследует аварию. || Politsiya avariyani tekshirmoqda.
+e: I need a new pair of jeans. || Мне нужны новые джинсы. || Menga yangi jinsi shim kerak.
+§ru Единственное число, хотя на -s
+§uz -s bilan tugasa ham birlikda
+*ru news, maths, physics, economics, politics, athletics: «Economics is difficult».
+*uz news, maths, physics, economics, politics, athletics: «Economics is difficult».
+§ru Группы людей
+§uz Odamlar guruhlari
+*ru team, family, government, staff, class, audience — глагол может быть и в ед., и во мн. числе (в британском английском чаще мн.).
+*uz team, family, government, staff, class, audience — fe’l birlikda ham, ko‘plikda ham bo‘lishi mumkin (britancha ko‘proq ko‘plik).
+§ru Суммы и количества как одно целое
+§uz Bir butun sifatidagi miqdorlar
+e: Two hundred dollars is too much for a pair of shoes. || Двести долларов — слишком много за обувь. || Ikki yuz dollar bir juft oyoq kiyim uchun juda ko‘p.
+x: The people is very friendly here. => The people are very friendly here.
+x: Physics are my favourite subject. => Physics is my favourite subject.
+
+@ 80
+§ru Первое существительное работает как прилагательное
+§uz Birinchi ot sifat vazifasini bajaradi
+*ru В сочетании «существительное + существительное» первое описывает второе: a bus driver (водитель автобуса), a city centre, a phone number, a road accident, a coffee cup.
+*uz «Ot + ot» birikmasida birinchisi ikkinchisini tasvirlaydi: a bus driver (avtobus haydovchisi), a city centre, a phone number, a road accident, a coffee cup.
+e: Can I have your phone number? || Можно твой номер телефона? || Telefon raqamingni bera olasanmi?
+e: There was a long traffic jam on the ring road. || На кольцевой была длинная пробка. || Halqa yo‘lida uzun tirbandlik bor edi.
+§ru Первое — обычно в единственном числе
+§uz Birinchisi odatda birlikda
+e: a shoe shop (not: a shoes shop), a ticket office, a toothbrush || обувной магазин, касса, зубная щётка || poyabzal do‘koni, kassa, tish cho‘tkasi
+§ru Число + существительное через дефис
+§uz Son + ot defis bilan
+e: a two-hour exam, a five-star hotel, a ten-year-old girl || двухчасовой экзамен, пятизвёздочный отель, десятилетняя девочка || ikki soatlik imtihon, besh yulduzli mehmonxona, o‘n yoshli qiz
+x: It was a two-hours exam. => It was a two-hour exam.
+
+@ 81
+§ru 's — для людей и животных
+§uz ’s — odamlar va hayvonlar uchun
+*ru 's показывает, кому что принадлежит: my sister's laptop, the cat's bowl. Во мн. числе на -s — только апостроф: my parents' house. Неправильное мн. число: children's, women's.
+*uz ’s kimga tegishli ekanini ko‘rsatadi: my sister's laptop, the cat's bowl. -s bilan tugaydigan ko‘plikda — faqat apostrof: my parents' house. Noto‘g‘ri ko‘plik: children's, women's.
+e: This is Jasur's bag. || Это сумка Жасура. || Bu Jasurning sumkasi.
+e: My grandparents' village is near Kokand. || Деревня бабушки и дедушки рядом с Кокандом. || Buvim va bobomning qishlog‘i Qo‘qon yaqinida.
+§ru of — для вещей и мест
+§uz of — narsalar va joylar uchun
+e: the end of the film, the top of the page, the name of the street || конец фильма, верх страницы, название улицы || filmning oxiri, sahifaning yuqori qismi, ko‘chaning nomi
+§ru Время с 's
+§uz Vaqt bilan ’s
+e: today's news, last year's results, a week's holiday, two hours' drive || сегодняшние новости, результаты прошлого года, недельный отпуск, два часа езды || bugungi yangiliklar, o‘tgan yilgi natijalar, bir haftalik ta’til, ikki soatlik yo‘l
+x: the film's end => the end of the film
+x: my parents house => my parents' house
+
+@ 82
+tbl: | singular | plural
+row: 1st | myself | ourselves
+row: 2nd | yourself | yourselves
+row: 3rd | himself / herself / itself | themselves
+§ru Когда действие направлено на себя
+§uz Harakat o‘ziga qaratilganda
+*ru Если подлежащее и дополнение — один и тот же человек, используем -self / -selves.
+*uz Ega va to‘ldiruvchi bir shaxs bo‘lsa, -self / -selves ishlatiladi.
+e: Be careful with that knife — don't cut yourself. || Осторожно с ножом — не порежься. || Pichoq bilan ehtiyot bo‘l — qo‘lingni kesib olma.
+e: Help yourselves to some fruit. || Угощайтесь фруктами. || Mevalardan oling.
+§ru Где -self не нужен
+§uz -self kerak bo‘lmagan joylar
+*ru С feel, relax, concentrate, meet, wash, dress, shave обычно без -self: «I feel great», «Let's meet at six».
+*uz feel, relax, concentrate, meet, wash, dress, shave bilan odatda -self siz: «I feel great», «Let's meet at six».
+§ru each other ≠ themselves
+§uz each other ≠ themselves
+e: They looked at themselves in the mirror. / They looked at each other. || Они посмотрели на себя в зеркало. / Они посмотрели друг на друга. || Ular ko‘zguda o‘zlariga qarashdi. / Ular bir-biriga qarashdi.
+§ru Для усиления: «сам»
+§uz Kuchaytirish uchun: «o‘zi»
+e: I built this website myself. || Я сам сделал этот сайт. || Bu saytni o‘zim yaratdim.
+x: I must concentrate myself. => I must concentrate.
+
+@ 83
+§ru a friend of mine
+§uz a friend of mine
+*ru «Один из моих друзей» — a friend of mine / of yours / of his / of ours. Не «a friend of me».
+*uz «Do‘stlarimdan biri» — a friend of mine / of yours / of his / of ours. «a friend of me» emas.
+e: A cousin of mine works in Seoul. || Один мой двоюродный брат работает в Сеуле. || Amakivachchalarimdan biri Seulda ishlaydi.
+§ru my own — свой собственный
+§uz my own — o‘zimning
+e: I'd love to have my own room. / She runs a business of her own. || Я бы очень хотел свою комнату. / У неё свой бизнес. || O‘z xonam bo‘lishini juda xohlardim. / Uning o‘z biznesi bor.
+§ru on my own / by myself — один, без помощи
+§uz on my own / by myself — yolg‘iz, yordamsiz
+e: He lives on his own. || Он живёт один. || U yolg‘iz yashaydi.
+e: Did you prepare this meal by yourself? || Ты сам приготовил этот обед? || Bu ovqatni o‘zing tayyorladingmi?
+x: He's a friend of me. => He's a friend of mine.
+
+@ 84
+§ru there is / there are — что-то есть, существует
+§uz there is / there are — nimadir bor, mavjud
+*ru Сообщаем, что что-то существует или находится где-то, обычно впервые упоминаем.
+*uz Nimadir mavjudligi yoki qayerdadir borligini aytamiz, odatda birinchi marta tilga olamiz.
+e: There's a new café opposite the university. || Напротив университета открылось новое кафе. || Universitet qarshisida yangi kafe bor.
+e: There were a lot of people at the concert. || На концерте было много людей. || Konsertda odam ko‘p edi.
+§ru there в разных временах
+§uz there turli zamonlarda
+e: There will be a meeting at ten. / There has been an accident. / There used to be a cinema here. || В десять будет собрание. / Произошла авария. / Здесь раньше был кинотеатр. || Soat o‘nda yig‘ilish bo‘ladi. / Avariya bo‘ldi. / Bu yerda ilgari kinoteatr bor edi.
+§ru it — о конкретной вещи, погоде, времени, расстоянии
+§uz it — aniq narsa, ob-havo, vaqt, masofa haqida
+e: It's a nice café. It's very cosy. || Хорошее кафе. Очень уютное. || Yaxshi kafe. Juda shinam.
+e: It's raining. It's ten o'clock. It's 300 km to Samarkand. || Идёт дождь. Десять часов. До Самарканда 300 км. || Yomg‘ir yog‘yapti. Soat o‘n. Samarqandgacha 300 km.
+§ru it как формальное подлежащее
+§uz it rasmiy ega sifatida
+e: It's difficult to find a cheap flat in the centre. || В центре трудно найти дешёвую квартиру. || Markazda arzon kvartira topish qiyin.
+!ru В русском и узбекском подлежащее можно опустить («Идёт дождь», «Qiyin»). В английском подлежащее нужно всегда: It's raining. It's difficult.
+!uz O‘zbek tilida ega tushib qolishi mumkin («Qiyin»). Ingliz tilida ega doim kerak: It's raining. It's difficult.
+x: Is a problem with my phone. => There's a problem with my phone.
+x: There is difficult to find a job. => It is difficult to find a job.
+
+@ 85
+§ru some — в утверждениях, предложениях и просьбах
+§uz some — darak gaplar, takliflar va iltimoslarda
+e: I need some help with my essay. || Мне нужна помощь с эссе. || Inshom bo‘yicha biroz yordam kerak.
+e: Would you like some more tea? || Хотите ещё чаю? || Yana choy ichasizmi?
+§ru any — в отрицаниях и вопросах
+§uz any — inkor va so‘roqda
+e: I haven't got any money left. || У меня не осталось денег. || Pulim qolmadi.
+e: Are there any questions? || Есть вопросы? || Savollar bormi?
+§ru any в утверждении = «любой»
+§uz Darak gapda any = «istalgan»
+e: You can call me any time. || Звони мне в любое время. || Istalgan vaqtda qo‘ng‘iroq qilishing mumkin.
+§ru somebody / anybody, something / anything, somewhere / anywhere
+§uz somebody / anybody, something / anything, somewhere / anywhere
+e: Is anybody there? / Somebody left their phone here. || Здесь кто-нибудь есть? / Кто-то оставил здесь телефон. || U yerda kimdir bormi? / Kimdir telefonini shu yerda qoldiribdi.
+x: I don't have some money. => I don't have any money.
+
+@ 86
+§ru no + существительное = not any
+§uz no + ot = not any
+e: There's no milk in the fridge. = There isn't any milk. || В холодильнике нет молока. || Muzlatgichda sut yo‘q.
+§ru none — без существительного
+§uz none — otsiz
+e: "How many tickets are left?" "None." / None of my friends could come. || «Сколько осталось билетов?» — «Ни одного.» / Никто из моих друзей не смог прийти. || «Nechta chipta qoldi?» — «Bittayam yo‘q.» / Do‘stlarimdan hech biri kela olmadi.
+§ru Одно отрицание в предложении
+§uz Gapda bitta inkor
+*ru В английском два отрицания вместе не ставят: «I didn't see anybody» или «I saw nobody», но не «I didn't see nobody».
+*uz Ingliz tilida ikki inkor birga qo‘yilmaydi: «I didn't see anybody» yoki «I saw nobody», «I didn't see nobody» emas.
+!ru По-русски «Я никого не видел» — двойное отрицание, это нормально. По-английски — только одно.
+!uz O‘zbekcha «Hech kimni ko‘rmadim» — ikki inkor, bu normal. Ingliz tilida — faqat bitta.
+e: Nobody knows the answer. / Nothing happened. || Никто не знает ответа. / Ничего не случилось. || Javobni hech kim bilmaydi. / Hech narsa bo‘lmadi.
+x: I don't know nothing. => I don't know anything.
+
+@ 87
+tbl: | countable (plural) | uncountable
+row: a large amount | many, a lot of, plenty of | much, a lot of, plenty of
+row: a small amount (positive) | a few | a little
+row: almost none (negative) | few | little
+§ru many / much / a lot of
+§uz many / much / a lot of
+*ru many — с исчисляемыми, much — с неисчисляемыми. В утверждениях обычно a lot of; much и many — чаще в вопросах и отрицаниях.
+*uz many — sanaladiganlar bilan, much — sanalmaydiganlar bilan. Darak gaplarda odatda a lot of; much va many ko‘proq so‘roq va inkorda.
+e: How many languages do you speak? || На скольких языках ты говоришь? || Nechta tilda gaplashasan?
+e: We don't have much time. || У нас мало времени. || Vaqtimiz ko‘p emas.
+§ru a few / a little — немного (достаточно)
+§uz a few / a little — biroz (yetarli)
+e: I've got a few friends in Bukhara, so I won't be lonely. || У меня есть несколько друзей в Бухаре, так что мне не будет одиноко. || Buxoroda bir nechta do‘stlarim bor, shuning uchun zerikmayman.
+§ru few / little — мало (почти нет)
+§uz few / little — kam (deyarli yo‘q)
+e: Few people know about this place. || Мало кто знает об этом месте. || Bu joy haqida kam odam biladi.
+x: I don't have much friends. => I don't have many friends.
+
+@ 88
+§ru Без of — о людях и вещах вообще
+§uz of siz — umuman odamlar va narsalar haqida
+e: Most people enjoy travelling. || Большинство людей любят путешествовать. || Ko‘pchilik odamlar sayohatni yoqtiradi.
+§ru С of — о конкретной группе
+§uz of bilan — aniq guruh haqida
+*ru most / some / all / none / many of + the / my / these + существительное: «most of my friends».
+*uz most / some / all / none / many of + the / my / these + ot: «most of my friends».
+e: Most of the students in my group are from Fergana. || Большинство студентов моей группы из Ферганы. || Guruhimdagi talabalarning ko‘pi Farg‘onadan.
+§ru С местоимениями — только of
+§uz Olmoshlar bilan — faqat of
+e: All of us were tired. / Some of them didn't come. || Мы все устали. / Некоторые из них не пришли. || Hammamiz charchadik. / Ulardan ba’zilari kelmadi.
+x: Most of people use smartphones. => Most people use smartphones.
+
+@ 89
+§ru both / either / neither — о двух
+§uz both / either / neither — ikkitasi haqida
+*ru both — оба; either — любой из двух (или «ни один» в отрицании); neither — ни один из двух.
+*uz both — ikkalasi ham; either — ikkalasidan istalgani (inkorda «hech biri»); neither — ikkalasidan hech biri.
+e: Both restaurants are good. || Оба ресторана хорошие. || Ikkala restoran ham yaxshi.
+e: You can sit in either chair. || Можешь сесть на любой из двух стульев. || Ikkala stuldan istalganiga o‘tirishing mumkin.
+e: Neither answer is correct. || Ни один из двух ответов не верен. || Ikkala javobdan hech biri to‘g‘ri emas.
+§ru Парные союзы
+§uz Juft bog‘lovchilar
+e: Both Ali and Bekzod passed. / Neither Ali nor Bekzod passed. / You can pay either by card or in cash. || И Али, и Бекзод сдали. / Ни Али, ни Бекзод не сдали. / Можно заплатить картой или наличными. || Ali ham, Bekzod ham o‘tdi. / Ali ham, Bekzod ham o‘tmadi. / Karta yoki naqd pul bilan to‘lashingiz mumkin.
+x: I don't like neither of them. => I don't like either of them.
+
+@ 90
+§ru every + ед. число, all + мн. число
+§uz every + birlik, all + ko‘plik
+e: Every student has a laptop. = All students have laptops. || У каждого студента есть ноутбук. || Har bir talabaning noutbuki bor.
+§ru all day / the whole day vs every day
+§uz all day / the whole day va every day
+*ru all day = the whole day — весь день; every day — каждый день.
+*uz all day = the whole day — kun bo‘yi; every day — har kuni.
+e: I was in the library all day. / I go to the library every day. || Я весь день был в библиотеке. / Я хожу в библиотеку каждый день. || Kun bo‘yi kutubxonada edim. / Har kuni kutubxonaga boraman.
+§ru everything / everybody — ед. число
+§uz everything / everybody — birlikda
+e: Everybody is ready. / Everything is fine. || Все готовы. / Всё в порядке. || Hamma tayyor. / Hammasi joyida.
+x: All is ready. (= everyone) => Everybody is ready.
+
+@ 91
+§ru each — каждый по отдельности; every — все вместе
+§uz each — har biri alohida; every — hammasi birga
+*ru Часто подходят оба. each — когда думаем о каждом отдельно (особенно о небольшом числе); every — когда думаем о всей группе.
+*uz Ko‘pincha ikkalasi ham mos. each — har birini alohida o‘ylaganda (ayniqsa kam sonli); every — butun guruhni o‘ylaganda.
+e: Each student had five minutes to speak. || Каждому студенту дали пять минут на выступление. || Har bir talabaga gapirish uchun besh daqiqa berildi.
+§ru Для двух — только each
+§uz Ikkitasi uchun — faqat each
+e: She was holding a bag in each hand. || В каждой руке у неё было по сумке. || Uning har bir qo‘lida sumka bor edi.
+§ru each of / every + число
+§uz each of / every + son
+e: Each of the rooms has a balcony. / The bus comes every fifteen minutes. || В каждой из комнат есть балкон. / Автобус ходит каждые пятнадцать минут. || Har bir xonada balkon bor. / Avtobus har o‘n besh daqiqada keladi.
+x: Every of the students passed. => Each of the students passed.

@@ -1,0 +1,250 @@
+# Full explanations: units 26–37 (modals). Own wording and examples.
+
+@ 26
+tbl: | Present | Past | Other forms
+row: can | can / can't | could / couldn't | —
+row: be able to | am/is/are able to | was/were able to | will be able to, have been able to, to be able to
+§ru Умение и возможность сейчас: can
+§uz Hozirgi qobiliyat va imkoniyat: can
+*ru can + глагол (без to) — умею или есть возможность. Отрицание — can't (cannot).
+*uz can + fe’l (to siz) — qila olaman yoki imkoniyat bor. Inkori — can't (cannot).
+e: My sister can play the dutar. || Моя сестра умеет играть на дутаре. || Opam dutor chala oladi.
+e: I can't come tonight — I have to work. || Я не смогу прийти вечером — мне нужно работать. || Bugun kechqurun kela olmayman — ishlashim kerak.
+§ru Умение в прошлом: could
+§uz O‘tmishdagi qobiliyat: could
+*ru could — общая способность в прошлом: «I could read when I was four».
+*uz could — o‘tmishdagi umumiy qobiliyat: «I could read when I was four».
+§ru Удалось в конкретной ситуации: was able to / managed to
+§uz Aniq vaziyatda uddalash: was able to / managed to
+*ru Если речь об одном конкретном случае, когда что-то удалось (несмотря на трудности), используем was able to или managed to, а не could. В отрицании couldn't подходит всегда.
+*uz Agar qiyinchilikka qaramay biror aniq holatda uddalagan bo‘lsa, could emas, was able to yoki managed to ishlatiladi. Inkorda couldn't har doim mos.
+e: The exam was hard, but I was able to answer every question. || Экзамен был трудный, но я смог ответить на все вопросы. || Imtihon qiyin edi, lekin hamma savollarga javob bera oldim.
+e: We couldn't find a taxi, so we walked. || Мы не смогли найти такси и пошли пешком. || Taksi topa olmadik, shuning uchun piyoda bordik.
+§ru be able to — где can не работает
+§uz be able to — can ishlamaydigan joyda
+*ru У can нет форм будущего, Perfect и инфинитива — тогда нужен be able to.
+*uz can ning kelasi zamon, Perfect va infinitiv shakllari yo‘q — unda be able to kerak.
+e: I haven't been able to sleep well recently. || В последнее время я не могу нормально спать. || So‘nggi paytda yaxshi uxlay olmayapman.
+e: One day I'd like to be able to speak Chinese. || Когда-нибудь я хотел бы уметь говорить по-китайски. || Bir kun xitoy tilida gapira olishni xohlardim.
+x: I will can help you tomorrow. => I'll be able to help you tomorrow.
+x: The fire was big but everybody could escape. => …everybody was able to escape.
+
+@ 27
+§ru could — возможность и предложение сейчас/в будущем
+§uz could — hozir/kelajakdagi imkoniyat va taklif
+*ru could делает предложение мягким: «We could…». Также could = «возможно»: «It could rain».
+*uz could taklifni yumshatadi: «We could…». Shuningdek could = «ehtimol»: «It could rain».
+e: We could go to Chorsu Bazaar on Sunday. || Мы могли бы сходить на Чорсу в воскресенье. || Yakshanba kuni Chorsu bozoriga borsak bo‘ladi.
+e: Take an umbrella — it could rain later. || Возьми зонт — может пойти дождь. || Soyabon ol — keyinroq yomg‘ir yog‘ishi mumkin.
+§ru could have done — могло быть, но не было
+§uz could have done — bo‘lishi mumkin edi, lekin bo‘lmadi
+*ru Была возможность в прошлом, но её не использовали (часто упрёк или облегчение).
+*uz O‘tmishda imkoniyat bor edi, lekin foydalanilmadi (ko‘pincha gina yoki yengil tortish).
+e: Why did you take the bus? You could have asked me for a lift. || Зачем ты поехал на автобусе? Мог бы попросить меня подвезти. || Nega avtobusda kelding? Mendan olib borishni so‘rasang bo‘lardi.
+e: That was dangerous — you could have been hurt. || Это было опасно — ты мог пострадать. || Bu xavfli edi — jarohatlanishing mumkin edi.
+§ru couldn't have done — было невозможно
+§uz couldn't have done — imkonsiz edi
+e: I couldn't have passed without your help. || Без твоей помощи я бы не сдал. || Sening yordamingsiz o‘ta olmasdim.
+§ru «так сильно, что мог бы…»
+§uz «shunchalik… ki, … qilishim mumkin edi»
+e: I'm so tired I could sleep for a week. || Я так устал, что мог бы проспать неделю. || Shunchalik charchadimki, bir hafta uxlashim mumkin.
+x: You could called me! => You could have called me!
+
+@ 28
+§ru must — уверенный вывод «наверняка да»
+§uz must — ishonchli xulosa «albatta shunday»
+*ru must здесь не обязанность, а логический вывод: мы уверены, что это правда, исходя из фактов.
+*uz Bu yerda must majburiyat emas, mantiqiy xulosa: faktlarga asoslanib, buning to‘g‘riligiga ishonamiz.
+e: You've been travelling all day. You must be exhausted. || Ты весь день в дороге. Ты, должно быть, без сил. || Kun bo‘yi yo‘ldasan. Charchagan bo‘lsang kerak.
+e: The restaurant is always full. The food must be good. || В ресторане всегда полно людей. Наверное, кормят хорошо. || Restoran doim to‘la. Taomlari yaxshi bo‘lsa kerak.
+§ru can't — уверенный вывод «наверняка нет»
+§uz can't — ishonchli xulosa «bo‘lishi mumkin emas»
+*ru Противоположность must в этом значении — can't (не mustn't!).
+*uz Bu ma’noda must ning teskarisi — can't (mustn't emas!).
+e: She can't be at home. Her car isn't there. || Она не может быть дома. Её машины нет. || U uyda bo‘lishi mumkin emas. Mashinasi yo‘q.
+§ru О прошлом: must have / can't have done
+§uz O‘tmish haqida: must have / can't have done
+e: The streets are wet. It must have rained in the night. || Улицы мокрые. Ночью, должно быть, шёл дождь. || Ko‘chalar ho‘l. Tunda yomg‘ir yog‘gan bo‘lsa kerak.
+e: He can't have seen me — he didn't say hello. || Он не мог меня видеть — не поздоровался. || U meni ko‘rmagan bo‘lsa kerak — salom bermadi.
+^ru В Speaking Part 3 эти формы помогают рассуждать: «It must have been difficult for people in the past…».
+^uz Speaking Part 3 da bu shakllar mulohaza yuritishga yordam beradi: «It must have been difficult for people in the past…».
+x: She mustn't be at work — it's Sunday. => She can't be at work — it's Sunday.
+x: He must forget about the meeting. (past) => He must have forgotten about the meeting.
+
+@ 29
+§ru may / might — возможно, не уверены
+§uz may / might — ehtimol, ishonch yo‘q
+*ru may и might значат «возможно». might звучит чуть менее уверенно, но в разговоре разница небольшая.
+*uz may va might «ehtimol» degani. might biroz kamroq ishonchli eshitiladi, lekin so‘zlashuvda farq kichik.
+e: Ask Laziz — he might know the answer. || Спроси Лазиза — может, он знает ответ. || Lazizdan so‘ra — balki javobni bilar.
+e: I may be late tonight. || Возможно, я сегодня задержусь. || Bugun kechikishim mumkin.
+e: She might not come to the party. || Возможно, она не придёт на вечеринку. || Ehtimol, u ziyofatga kelmas.
+§ru О прошлом: may / might have done
+§uz O‘tmish haqida: may / might have done
+e: I can't find my keys. I might have left them at work. || Не могу найти ключи. Может, оставил их на работе. || Kalitlarimni topolmayapman. Ishda qoldirgan bo‘lishim mumkin.
+§ru could и couldn't
+§uz could va couldn't
+*ru could тоже значит «возможно». Но couldn't = «невозможно»: «It couldn't be true» (это точно неправда).
+*uz could ham «ehtimol» ma’nosida. Lekin couldn't = «imkonsiz»: «It couldn't be true» (bu aniq rost emas).
+^ru may / might — отличный способ смягчить утверждение в эссе: «This might lead to higher unemployment».
+^uz may / might insholarda fikrni yumshatishning yaxshi usuli: «This might lead to higher unemployment».
+x: Maybe she will might come. => She might come. / Maybe she'll come.
+
+@ 30
+§ru might — планы под вопросом
+§uz might — hali aniq bo‘lmagan rejalar
+e: I might go to Samarkand next weekend — I haven't decided yet. || Возможно, я поеду в Самарканд на выходных — ещё не решил. || Kelasi dam olish kuni Samarqandga borishim mumkin — hali qaror qilmadim.
+§ru might be doing
+§uz might be doing
+e: Don't call at eight — we might be having dinner. || Не звони в восемь — мы, возможно, будем ужинать. || Soat sakkizda qo‘ng‘iroq qilma — kechki ovqatda bo‘lishimiz mumkin.
+§ru may / might as well — «можно и…, всё равно»
+§uz may / might as well — «… qilsak ham bo‘laveradi»
+*ru Используем, когда нет причины не делать что-то, потому что лучшего варианта нет.
+*uz Boshqa yaxshiroq yo‘l bo‘lmagani uchun biror narsani qilmaslikka sabab yo‘q bo‘lganda ishlatiladi.
+e: The last bus has gone. We might as well walk. || Последний автобус ушёл. Можно и пешком пойти. || Oxirgi avtobus ketib qoldi. Piyoda ketaversak ham bo‘ladi.
+§ru may — разрешение (официально)
+§uz may — ruxsat (rasmiy)
+e: May I come in? || Можно войти? || Kirsam maylimi?
+x: I might to go. => I might go.
+
+@ 31
+§ru must — личная необходимость, мнение говорящего
+§uz must — shaxsiy zarurat, so‘zlovchining fikri
+*ru must часто показывает, что говорящий сам считает это необходимым. Также в письменных правилах.
+*uz must ko‘pincha so‘zlovchining o‘zi buni zarur deb bilishini ko‘rsatadi. Yozma qoidalarda ham uchraydi.
+e: I must call my grandmother — I haven't spoken to her for a week. || Мне нужно позвонить бабушке — я не говорил с ней неделю. || Buvimga qo‘ng‘iroq qilishim kerak — bir haftadan beri gaplashmadim.
+e: Passengers must wear seat belts. || Пассажиры обязаны пристегнуться. || Yo‘lovchilar xavfsizlik kamarini taqishi shart.
+§ru have to — внешняя необходимость, правила
+§uz have to — tashqi zarurat, qoidalar
+*ru have to — обязанность из-за обстоятельств, правил, других людей.
+*uz have to — sharoit, qoidalar yoki boshqa odamlar tufayli majburiyat.
+e: I have to wear a uniform at school. || В школе я должен носить форму. || Maktabda forma kiyishim kerak.
+§ru Прошедшее и будущее — только have to
+§uz O‘tgan va kelasi zamon — faqat have to
+e: I had to wait two hours at the airport. || Мне пришлось ждать два часа в аэропорту. || Aeroportda ikki soat kutishga majbur bo‘ldim.
+e: You'll have to show your passport. || Тебе придётся показать паспорт. || Pasportingni ko‘rsatishing kerak bo‘ladi.
+e: Do you have to work on Saturdays? || Тебе нужно работать по субботам? || Shanba kunlari ishlashing kerakmi?
+>ru have got to — разговорный вариант have to: «I've got to go».
+>uz have got to — have to ning so‘zlashuvdagi shakli: «I've got to go».
+x: I must to go now. => I must go now.
+x: Yesterday I must work late. => Yesterday I had to work late.
+
+@ 32
+§ru mustn't — нельзя
+§uz mustn't — mumkin emas
+*ru mustn't — запрет: это делать нельзя.
+*uz mustn't — taqiq: buni qilish mumkin emas.
+e: You mustn't use your phone during the exam. || Во время экзамена нельзя пользоваться телефоном. || Imtihon vaqtida telefondan foydalanish mumkin emas.
+§ru don't have to / needn't — не нужно
+§uz don't have to / needn't — shart emas
+*ru don't have to и needn't — нет необходимости; можно делать, можно не делать. Это совсем не то же, что mustn't!
+*uz don't have to va needn't — zarurat yo‘q; qilsa ham, qilmasa ham bo‘ladi. Bu mustn't bilan umuman bir xil emas!
+e: You don't have to come if you're busy. || Можешь не приходить, если занят. || Band bo‘lsang, kelishing shart emas.
+e: You needn't shout — I can hear you. || Не нужно кричать — я тебя слышу. || Baqirishing shart emas — eshityapman.
+§ru needn't have done / didn't need to
+§uz needn't have done / didn't need to
+*ru needn't have done — сделал, но оказалось, что было не нужно. didn't need to — не было нужно (и обычно не делал).
+*uz needn't have done — qildim, lekin keragi yo‘q ekan. didn't need to — kerak emas edi (odatda qilinmagan).
+e: I needn't have cooked so much — only three people came. || Зря я столько наготовил — пришли всего трое. || Shuncha ko‘p ovqat qilmasam ham bo‘lardi — faqat uch kishi keldi.
+e: I didn't need to take a taxi; my friend drove me. || Мне не нужно было брать такси, друг меня подвёз. || Taksi olishim kerak bo‘lmadi, do‘stim olib bordi.
+!ru Ловушка: «не должен» по-русски можно понять и как «нельзя», и как «не обязан». В английском это разные слова: mustn't (нельзя) / don't have to (не обязан).
+!uz Tuzoq: «shart emas» va «mumkin emas» — ingliz tilida ham ikki xil: don't have to (shart emas) / mustn't (mumkin emas).
+x: You mustn't come to the party if you don't want. => You don't have to come to the party if you don't want.
+
+@ 33
+§ru should — совет, как правильно
+§uz should — maslahat, qanday qilish to‘g‘ri
+*ru should — хорошая идея, так правильно поступить. shouldn't — так делать неправильно.
+*uz should — yaxshi fikr, shunday qilish to‘g‘ri. shouldn't — bunday qilish noto‘g‘ri.
+e: You should drink more water. || Тебе стоит пить больше воды. || Ko‘proq suv ichishing kerak.
+e: You shouldn't stay up so late before an exam. || Не стоит так поздно ложиться перед экзаменом. || Imtihondan oldin bunchalik kech yotmasliging kerak.
+e: Do you think I should apply? || Как думаешь, мне стоит подать заявку? || Sencha, hujjat topshirishim kerakmi?
+§ru should — ожидание
+§uz should — kutish
+e: She left an hour ago, so she should be home by now. || Она ушла час назад, так что уже должна быть дома. || U bir soat oldin chiqib ketdi, hozir uyda bo‘lishi kerak.
+§ru should have done — надо было (сожаление)
+§uz should have done — qilish kerak edi (afsus)
+e: I should have revised more. || Надо было больше повторять. || Ko‘proq takrorlashim kerak edi.
+e: You shouldn't have said that to her. || Не надо было ей это говорить. || Unga buni aytmasliging kerak edi.
+>ru ought to = should (чуть официальнее): «You ought to apologise».
+>uz ought to = should (biroz rasmiyroq): «You ought to apologise».
+^ru should — главный способ давать рекомендации в Writing Task 2: «Governments should invest more in public transport».
+^uz should — Writing Task 2 da tavsiya berishning asosiy usuli: «Governments should invest more in public transport».
+x: You should to rest. => You should rest.
+
+@ 34
+§ru should после insist, suggest, recommend…
+§uz insist, suggest, recommend… dan keyin should
+*ru После insist, suggest, recommend, demand, propose, it's important / essential that можно (should) + глагол или просто глагол в начальной форме.
+*uz insist, suggest, recommend, demand, propose, it's important / essential that dan keyin (should) + fe’l yoki shunchaki bosh shakldagi fe’l keladi.
+e: The doctor recommended that she (should) rest for a few days. || Врач порекомендовал ей несколько дней отдохнуть. || Shifokor unga bir necha kun dam olishni tavsiya qildi.
+e: It's essential that every student (should) register online. || Важно, чтобы каждый студент зарегистрировался онлайн. || Har bir talaba onlayn ro‘yxatdan o‘tishi muhim.
+§ru suggest: правильные конструкции
+§uz suggest: to‘g‘ri tuzilmalar
+*ru suggest + -ing или suggest + that + предложение. Нельзя «suggest somebody to do».
+*uz suggest + -ing yoki suggest + that + gap. «suggest somebody to do» bo‘lmaydi.
+e: She suggested going for a walk. / She suggested that we go for a walk. || Она предложила прогуляться. || U sayr qilishni taklif qildi.
+§ru If … should — «если вдруг»
+§uz If … should — «agar mabodo»
+e: If anyone should call, tell them I'm busy. || Если вдруг кто-то позвонит, скажи, что я занят. || Agar mabodo kimdir qo‘ng‘iroq qilsa, bandman deb ayt.
+x: He suggested me to apply. => He suggested that I (should) apply.
+
+@ 35
+§ru had better — лучше (иначе будут проблемы)
+§uz had better — yaxshisi (aks holda muammo bo‘ladi)
+*ru 'd better + глагол (без to) — сильный совет на конкретную ситуацию. Отрицание — 'd better not.
+*uz 'd better + fe’l (to siz) — aniq vaziyat uchun kuchli maslahat. Inkori — 'd better not.
+e: It's getting late. We'd better go. || Уже поздно. Нам лучше идти. || Kech bo‘lyapti. Yaxshisi, ketaylik.
+e: You'd better not be late again. || Тебе лучше больше не опаздывать. || Yaxshisi, boshqa kechikma.
+>ru should — общий совет; had better — конкретная ситуация, есть риск. «You should eat vegetables» / «You'd better take a coat — it's freezing».
+>uz should — umumiy maslahat; had better — aniq vaziyat, xavf bor. «You should eat vegetables» / «You'd better take a coat — it's freezing».
+§ru It's time…
+§uz It's time…
+*ru It's time to do — пора что-то сделать. It's (high) time + подлежащее + Past — «давно пора» (с оттенком критики).
+*uz It's time to do — biror narsa qilish vaqti keldi. It's (high) time + ega + Past — «allaqachon vaqti bo‘lgan» (tanqid ohangida).
+e: It's time to leave. || Пора уходить. || Ketish vaqti bo‘ldi.
+e: It's time you started taking your studies seriously. || Пора тебе отнестись к учёбе серьёзно. || O‘qishga jiddiy qarash vaqting allaqachon keldi.
+x: You'd better to hurry. => You'd better hurry.
+x: It's time we go home. => It's time we went home.
+
+@ 36
+§ru Воображаемые ситуации
+§uz Xayoliy vaziyatlar
+*ru would — когда представляем ситуацию, которой нет: «It would be nice to…».
+*uz would — mavjud bo‘lmagan vaziyatni tasavvur qilganda: «It would be nice to…».
+e: It would be great to live near the mountains. || Было бы здорово жить у гор. || Tog‘ yonida yashash ajoyib bo‘lardi.
+e: I wouldn't buy that phone — it's too expensive. || Я бы не стал покупать этот телефон — слишком дорогой. || Men bu telefonni olmagan bo‘lardim — juda qimmat.
+e: I would have helped you, but I didn't know. || Я бы помог, но не знал. || Yordam bergan bo‘lardim, lekin bilmagandim.
+§ru Будущее в прошлом
+§uz O‘tmishdagi kelajak
+e: He promised he would call. (He said: "I will call.") || Он обещал, что позвонит. || U qo‘ng‘iroq qilishini va’da qildi.
+§ru wouldn't — отказывался
+§uz wouldn't — rozi bo‘lmadi
+e: My little brother wouldn't eat his soup. || Младший брат никак не хотел есть суп. || Ukam sho‘rvasini yeyishni xohlamadi.
+§ru Привычки в прошлом
+§uz O‘tmishdagi odatlar
+*ru would = used to для повторяющихся действий в прошлом (но не для состояний).
+*uz would o‘tmishda takrorlangan harakatlar uchun used to bilan bir xil (holatlar uchun emas).
+e: Every summer my grandfather would take us to the village. || Каждое лето дедушка возил нас в деревню. || Har yozda bobom bizni qishloqqa olib borardi.
+x: When I was a child, I would have long hair. => When I was a child, I used to have long hair.
+
+@ 37
+§ru Просьбы
+§uz Iltimoslar
+*ru Can you…? — просто; Could you…? — вежливее; Would you mind + -ing? — очень вежливо.
+*uz Can you…? — oddiy; Could you…? — xushmuomalaroq; Would you mind + -ing? — juda xushmuomala.
+e: Could you speak a bit more slowly, please? || Не могли бы вы говорить чуть медленнее? || Biroz sekinroq gapira olasizmi?
+e: Would you mind closing the door? || Вы не против закрыть дверь? || Eshikni yopib qo‘ysangiz maylimi?
+§ru Попросить вещь, разрешение
+§uz Narsa yoki ruxsat so‘rash
+e: Can I have a glass of water? || Можно стакан воды? || Bir stakan suv olsam bo‘ladimi?
+e: May I use your charger? || Можно воспользоваться вашей зарядкой? || Zaryadlagichingizdan foydalansam maylimi?
+§ru Предложения и приглашения
+§uz Taklif va taklifnomalar
+e: Can I help you? || Вам помочь? || Yordam beraymi?
+e: Would you like some tea? || Хотите чаю? || Choy ichasizmi?
+e: Would you like to join us for dinner? || Не хотите поужинать с нами? || Biz bilan kechki ovqatga qo‘shilasizmi?
+!ru В английском просьба без please и без could звучит резко. «Give me…» → лучше «Could I have…?».
+!uz Ingliz tilida please va could siz iltimos qo‘pol eshitiladi. «Give me…» o‘rniga «Could I have…?» deng.
+x: Do you mind to wait? => Do you mind waiting?
+x: Would you like go out? => Would you like to go out?

@@ -1,0 +1,369 @@
+# Full explanations: units 113–136 (conjunctions and prepositions). Own wording and examples.
+
+@ 113
+tbl: | + clause (subject + verb) | + noun / -ing
+row: contrast | although, though, even though | in spite of, despite
+§ru although / even though + предложение
+§uz although / even though + gap
+*ru although и even though («хотя», even though сильнее) — после них подлежащее и глагол.
+*uz although va even though («garchi», even though kuchliroq) — ulardan keyin ega va fe’l keladi.
+e: Although the flat is small, it's very comfortable. || Хотя квартира маленькая, она очень уютная. || Kvartira kichik bo‘lsa ham, juda qulay.
+§ru in spite of / despite + существительное или -ing
+§uz in spite of / despite + ot yoki -ing
+e: Despite the traffic, we arrived on time. || Несмотря на пробки, мы приехали вовремя. || Tirbandlikka qaramay, vaqtida yetib keldik.
+e: In spite of feeling ill, she went to work. || Несмотря на плохое самочувствие, она пошла на работу. || Mazasi yo‘qligiga qaramay, u ishga bordi.
+§ru despite the fact that + предложение
+§uz despite the fact that + gap
+e: Despite the fact that he studied hard, he didn't pass. || Несмотря на то что он усердно учился, он не сдал. || Qattiq o‘qiganiga qaramay, u o‘ta olmadi.
+§ru though в конце = «однако»
+§uz Oxiridagi though = «biroq»
+e: The course is expensive. It's worth it, though. || Курс дорогой. Но он того стоит. || Kurs qimmat. Biroq bunga arziydi.
+^ru Эти связки показывают «coherence and cohesion» в Writing Task 2 — используйте их вместо постоянного but.
+^uz Bu bog‘lovchilar Writing Task 2 da matn izchilligini ko‘rsatadi — doim but o‘rniga ularni ishlating.
+x: Despite of the rain, we played. => Despite the rain, we played.
+x: Although the bad weather, we went out. => Although the weather was bad, we went out.
+
+@ 114
+§ru in case — на случай, если
+§uz in case — … bo‘lib qolsa deb
+*ru Делаем что-то заранее, потому что что-то может произойти.
+*uz Nimadir bo‘lib qolishi mumkinligi uchun oldindan biror ish qilamiz.
+e: Take a jacket in case it gets cold. || Возьми куртку на случай, если похолодает. || Sovuq bo‘lib qolsa deb kurtka ol.
+e: I saved the file twice in case the laptop crashed. || Я сохранил файл дважды на случай, если ноутбук сломается. || Noutbuk buzilib qolsa deb faylni ikki marta saqladim.
+§ru in case ≠ if
+§uz in case ≠ if
+>ru «I'll buy snacks in case our guests are hungry» — куплю сейчас, заранее. «I'll buy snacks if our guests are hungry» — куплю, только если они проголодаются.
+>uz «I'll buy snacks in case our guests are hungry» — hozir, oldindan olaman. «I'll buy snacks if our guests are hungry» — faqat mehmonlar och qolsa olaman.
+§ru in case of + существительное
+§uz in case of + ot
+e: In case of fire, do not use the lift. || В случае пожара не пользуйтесь лифтом. || Yong‘in bo‘lsa, liftdan foydalanmang.
+x: Take a map in case you will get lost. => Take a map in case you get lost.
+
+@ 115
+§ru unless = if … not
+§uz unless = if … not
+e: You won't improve unless you practise. || Ты не улучшишь результат, если не будешь практиковаться. || Mashq qilmasang, natijang yaxshilanmaydi.
+e: I'll be there at six unless my train is late. || Я буду в шесть, если поезд не опоздает. || Poyezdim kechikmasa, soat oltida bo‘laman.
+§ru as long as / provided (that) — только при условии
+§uz as long as / provided (that) — faqat … sharti bilan
+e: You can borrow my car as long as you drive carefully. || Можешь взять мою машину, только езди аккуратно. || Ehtiyot bo‘lib haydasang, mashinamni olishing mumkin.
+e: Provided that you finish on time, you can leave early. || При условии, что закончишь вовремя, можешь уйти пораньше. || Vaqtida tugatsang, ertaroq ketishing mumkin.
+>ru После unless, as long as, provided о будущем — Present, а не will.
+>uz unless, as long as, provided dan keyin kelajak haqida — will emas, Present.
+x: I'll come unless it won't rain. => I'll come unless it rains.
+
+@ 116
+§ru as — одновременно, «когда / пока»
+§uz as — bir vaqtda, «…ayotganda»
+e: As I was leaving the house, the phone rang. || Когда я выходил из дома, зазвонил телефон. || Uydan chiqayotganimda telefon jiringladi.
+e: She sang as she cooked. || Она пела, пока готовила. || U ovqat pishirayotib qo‘shiq aytardi.
+§ru as — «по мере того как»
+§uz as — «… sari»
+e: As time went on, the situation improved. || Со временем ситуация улучшилась. || Vaqt o‘tgan sari vaziyat yaxshilandi.
+§ru as — «так как, потому что»
+§uz as — «chunki»
+e: As it was getting late, we took a taxi. || Так как становилось поздно, мы взяли такси. || Kech bo‘layotgani uchun taksi oldik.
+x: Like I was walking, I saw him. => As I was walking, I saw him.
+
+@ 117
+§ru like — похоже на (но это не так)
+§uz like — … kabi (aslida unday emas)
+e: She dances like a professional. (She isn't one.) || Она танцует как профессионал. (Но она не профессионал.) || U professional kabi raqs tushadi. (Aslida professional emas.)
+§ru as — в качестве (реальная роль)
+§uz as — … sifatida (haqiqiy vazifa)
+e: He works as a tour guide in Bukhara. || Он работает гидом в Бухаре. || U Buxoroda gid bo‘lib ishlaydi.
+e: I used the box as a table. || Я использовал коробку как стол. || Qutini stol sifatida ishlatdim.
+§ru as + предложение
+§uz as + gap
+e: As you know, the exam is next week. / Do as I say. || Как вы знаете, экзамен на следующей неделе. / Делай, как я говорю. || Bilganingizdek, imtihon kelasi hafta. / Men aytgandek qil.
+§ru Примеры: such as / like
+§uz Misollar: such as / like
+e: Team sports, such as football and basketball, build confidence. || Командные виды спорта, такие как футбол и баскетбол, развивают уверенность. || Futbol va basketbol kabi jamoaviy sport turlari ishonchni oshiradi.
+x: She works like a nurse. (she is a nurse) => She works as a nurse.
+
+@ 118
+§ru as if / as though — как будто
+§uz as if / as though — go‘yo
+*ru После look, sound, feel, seem, act, behave: описываем впечатление.
+*uz look, sound, feel, seem, act, behave dan keyin: taassurotni tasvirlaymiz.
+e: You look as if you haven't slept all night. || Ты выглядишь так, будто не спал всю ночь. || Tun bo‘yi uxlamaganga o‘xshaysan.
+e: It sounds as though they're having a party next door. || Похоже, у соседей вечеринка. || Qo‘shnilarda ziyofat bo‘layotganga o‘xshaydi.
+§ru Нереальное — Past
+§uz Noreal — Past
+e: He talks as if he knew everything. (He doesn't.) || Он говорит так, будто всё знает. (Но не знает.) || U go‘yo hamma narsani biladigandek gapiradi. (Aslida bilmaydi.)
+§ru like в разговорной речи
+§uz So‘zlashuvda like
+e: It looks like it's going to rain. || Похоже, будет дождь. || Yomg‘ir yog‘adiganga o‘xshaydi.
+x: It looks as it will rain. => It looks as if it's going to rain.
+
+@ 119
+tbl: | + | answers | example
+row: during | noun | when? | during the film
+row: for | period of time | how long? | for two hours
+row: while | subject + verb | when? | while I was sleeping
+§ru during + существительное
+§uz during + ot
+e: My phone rang during the lecture. || Мой телефон зазвонил во время лекции. || Ma’ruza vaqtida telefonim jiringladi.
+§ru for + период
+§uz for + davr
+e: We stayed in Khiva for three days. || Мы пробыли в Хиве три дня. || Xivada uch kun qoldik.
+§ru while + подлежащее + глагол
+§uz while + ega + fe’l
+e: Somebody called while you were out. || Кто-то звонил, пока тебя не было. || Sen yo‘qligingda kimdir qo‘ng‘iroq qildi.
+x: I fell asleep while the film. => I fell asleep during the film.
+x: I lived there during five years. => I lived there for five years.
+
+@ 120
+§ru by — не позже
+§uz by — kechiktirmasdan, …gacha
+*ru by + время: действие должно случиться в этот момент или раньше.
+*uz by + vaqt: harakat shu paytda yoki undan oldin bo‘lishi kerak.
+e: Please submit your essay by Friday. || Пожалуйста, сдайте эссе до пятницы. || Iltimos, inshoni jumagacha topshiring.
+§ru until — до (длится до этого момента)
+§uz until — gacha (shu paytgacha davom etadi)
+e: The library is open until nine. / I'll wait until you come back. || Библиотека работает до девяти. / Я подожду, пока ты вернёшься. || Kutubxona soat to‘qqizgacha ochiq. / Qaytguningcha kutaman.
+§ru by the time — к тому времени как
+§uz by the time — … paytga kelib
+e: By the time we arrived, everyone had left. || К тому времени, как мы приехали, все уже ушли. || Biz yetib kelgunimizcha hamma ketib bo‘lgan edi.
+§ru not … until — только тогда
+§uz not … until — faqat … da
+e: I didn't go to bed until two o'clock. || Я лёг спать только в два часа. || Soat ikkigacha uxlamadim.
+x: I'll stay here by six o'clock. => I'll stay here until six o'clock.
+
+@ 121
+tbl: | at | on | in
+row: examples | at 7 o'clock, at noon, at night, at the weekend | on Monday, on 5 May, on my birthday | in June, in 2025, in winter, in the morning
+§ru at — точное время
+§uz at — aniq vaqt
+e: The lesson starts at 8.30. || Урок начинается в 8:30. || Dars 8:30 da boshlanadi.
+e: I usually read at night. || Обычно я читаю по ночам. || Odatda kechasi kitob o‘qiyman.
+§ru on — дни и даты
+§uz on — kunlar va sanalar
+e: My birthday is on 14 March. / See you on Friday evening. || Мой день рождения 14 марта. / Увидимся в пятницу вечером. || Tug‘ilgan kunim 14-martda. / Juma kuni kechqurun ko‘rishamiz.
+§ru in — месяцы, годы, сезоны, части дня
+§uz in — oylar, yillar, fasllar, kun qismlari
+e: Navruz is in March. / I was born in 2007. || Навруз — в марте. / Я родился в 2007 году. || Navro‘z mart oyida. / Men 2007-yilda tug‘ilganman.
+§ru Без предлога и in = «через»
+§uz Predlogsiz va in = «… dan keyin»
+*ru next, last, this, every — без предлога. in two days = через два дня.
+*uz next, last, this, every — predlogsiz. in two days = ikki kundan keyin.
+e: I'll call you back in ten minutes. || Перезвоню через десять минут. || O‘n daqiqadan keyin qayta qo‘ng‘iroq qilaman.
+x: I'll see you on next Monday. => I'll see you next Monday.
+x: We met in Monday. => We met on Monday.
+
+@ 122
+§ru on time — вовремя, по графику
+§uz on time — o‘z vaqtida, jadval bo‘yicha
+e: The train left exactly on time. || Поезд отправился точно по расписанию. || Poyezd aynan o‘z vaqtida jo‘nadi.
+§ru in time — успеть, не опоздать
+§uz in time — ulgurmoq, kech qolmaslik
+e: We got to the cinema just in time for the start. || Мы успели в кино как раз к началу. || Kinoga aynan boshlanishiga ulgurdik.
+§ru at the end of — в конце чего-то
+§uz at the end of — biror narsaning oxirida
+e: There's a test at the end of each unit. || В конце каждого юнита есть тест. || Har bir bo‘lim oxirida test bor.
+§ru in the end — в конце концов
+§uz in the end — oxir-oqibat
+e: We looked at many flats, and in the end we chose the first one. || Мы посмотрели много квартир и в итоге выбрали первую. || Ko‘p kvartiralarni ko‘rdik va oxir-oqibat birinchisini tanladik.
+x: In the end of the film, they get married. => At the end of the film, they get married.
+
+@ 123
+§ru in — внутри
+§uz in — ichida
+e: The keys are in my bag. / There are fish in the river. || Ключи в моей сумке. / В реке есть рыба. || Kalitlar sumkamda. / Daryoda baliq bor.
+§ru on — на поверхности
+§uz on — yuzasida
+e: There's a map on the wall. / Your book is on the table. || На стене карта. / Твоя книга на столе. || Devorda xarita bor. / Kitobing stol ustida.
+§ru at — в точке
+§uz at — nuqtada
+e: Someone is at the door. / Turn left at the traffic lights. || Кто-то у двери. / Поверните налево на светофоре. || Eshik oldida kimdir bor. / Svetoforda chapga buriling.
+x: There's a picture in the wall. => There's a picture on the wall.
+
+@ 124
+§ru Устойчивые сочетания с in
+§uz in bilan turg‘un birikmalar
+e: in a photo, in a book, in the newspaper, in the sky, in the world, in a queue, in the back of the car || на фото, в книге, в газете, в небе, в мире, в очереди, на заднем сиденье || suratda, kitobda, gazetada, osmonda, dunyoda, navbatda, mashinaning orqa o‘rindig‘ida
+§ru Устойчивые сочетания с on
+§uz on bilan turg‘un birikmalar
+e: on the left, on the second floor, on a map, on the menu, on the way, on a farm, on the coast || слева, на втором этаже, на карте, в меню, по пути, на ферме, на побережье || chapda, ikkinchi qavatda, xaritada, menyuda, yo‘lda, fermada, sohilda
+§ru Устойчивые сочетания с at
+§uz at bilan turg‘un birikmalar
+e: at home, at work, at school, at university, at a party, at a concert, at the station || дома, на работе, в школе, в университете, на вечеринке, на концерте, на вокзале || uyda, ishda, maktabda, universitetda, ziyofatda, konsertda, vokzalda
+x: I saw your photo on the newspaper. => I saw your photo in the newspaper.
+
+@ 125
+§ru Здания: at или in
+§uz Binolar: at yoki in
+*ru at — место события или цели (at the airport, at the cinema). in — именно внутри здания (it's cold in the shop).
+*uz at — voqea yoki maqsad joyi (at the airport, at the cinema). in — aynan bino ichida (it's cold in the shop).
+e: I'll meet you at the station. / It was very noisy in the restaurant. || Встретимся на вокзале. / В ресторане было очень шумно. || Vokzalda ko‘rishamiz. / Restoran ichida juda shovqin edi.
+§ru Транспорт
+§uz Transport
+*ru in a car / a taxi; on a bus / a train / a plane / a bike / a ship.
+*uz in a car / a taxi; on a bus / a train / a plane / a bike / a ship.
+e: I left my umbrella on the bus. || Я забыл зонт в автобусе. || Soyabonimni avtobusda qoldirdim.
+§ru Города и адреса
+§uz Shaharlar va manzillar
+e: She lives in Namangan, at 12 Navoi Street. || Она живёт в Намангане, на улице Навои, 12. || U Namanganda, Navoiy ko‘chasi, 12-uyda yashaydi.
+x: I'm in the bus. => I'm on the bus.
+
+@ 126
+§ru to — движение к месту
+§uz to — joyga harakat
+e: I'm going to the market. / We flew to Dubai. || Я иду на рынок. / Мы полетели в Дубай. || Bozorga ketyapman. / Dubayga uchdik.
+§ru arrive in / arrive at
+§uz arrive in / arrive at
+*ru arrive in + город, страна; arrive at + здание, место. Никогда не «arrive to».
+*uz arrive in + shahar, davlat; arrive at + bino, joy. Hech qachon «arrive to» emas.
+e: We arrived in Tashkent at midnight. / What time did you arrive at the hotel? || Мы прибыли в Ташкент в полночь. / Во сколько ты приехал в гостиницу? || Toshkentga yarim tunda yetib keldik. / Mehmonxonaga soat nechada kelding?
+§ru into / out of; get on / off
+§uz into / out of; get on / off
+e: She walked into the room. / Get into the car. / Get off the bus at the next stop. || Она вошла в комнату. / Садись в машину. / Выйди из автобуса на следующей остановке. || U xonaga kirdi. / Mashinaga o‘tir. / Keyingi bekatda avtobusdan tush.
+§ru home — без to
+§uz home — to siz
+x: We arrived to London at eight. => We arrived in London at eight.
+x: Let's go to home. => Let's go home.
+
+@ 127
+§ru in — состояния и способы
+§uz in — holat va usullar
+e: in love, in a hurry, in danger, in pen, in cash, in English, in my opinion || влюблён, в спешке, в опасности, ручкой, наличными, по-английски, по-моему || sevib qolgan, shoshib, xavf ostida, ruchka bilan, naqd pulda, inglizcha, menimcha
+§ru on — занятия, средства
+§uz on — mashg‘ulot, vositalar
+e: on holiday, on business, on TV, on the radio, on the phone, on the internet, on purpose, on a diet || в отпуске, в командировке, по телевизору, по радио, по телефону, в интернете, нарочно, на диете || ta’tilda, xizmat safarida, televizorda, radioda, telefonda, internetda, ataylab, parhezda
+§ru at — возраст, скорость, температура
+§uz at — yosh, tezlik, harorat
+e: She got married at the age of twenty-five. / The car was going at 120 km an hour. || Она вышла замуж в 25 лет. / Машина ехала со скоростью 120 км/ч. || U 25 yoshida turmushga chiqdi. / Mashina soatiga 120 km tezlikda ketayotgan edi.
+x: I'll pay by cash. => I'll pay in cash.
+
+@ 128
+§ru by — способ и транспорт
+§uz by — usul va transport
+e: by car, by train, by email, by card, by post || на машине, на поезде, по почте (электронной), картой, почтой || mashinada, poyezdda, elektron pochta orqali, karta bilan, pochta orqali
+*ru Но: on foot, in my car (с притяжательным местоимением).
+*uz Lekin: on foot, in my car (egalik olmoshi bilan).
+§ru by chance / by mistake / by accident
+§uz by chance / by mistake / by accident
+e: I deleted the file by mistake. || Я случайно удалил файл. || Faylni adashib o‘chirib yubordim.
+§ru by + -ing — как достичь
+§uz by + -ing — qanday erishish
+e: You can save money by cooking at home. || Можно экономить, готовя дома. || Uyda ovqat pishirib pul tejash mumkin.
+§ru by в пассиве и изменениях
+§uz Majhulda va o‘zgarishlarda by
+e: a novel by Abdulla Qodiriy / Sales rose by 12%. || роман Абдуллы Кадыри / Продажи выросли на 12%. || Abdulla Qodiriy romani / Sotuvlar 12% ga oshdi.
+^ru Writing Task 1: «rose by 12%» (на сколько) и «rose to 40%» (до какого уровня) — не путайте.
+^uz Writing Task 1: «rose by 12%» (qanchaga) va «rose to 40%» (qaysi darajagacha) — adashtirmang.
+x: I went there by my car. => I went there in my car.
+
+@ 129
+§ru for / of / to / with / between / in
+§uz for / of / to / with / between / in
+*ru for: reason for, demand for, need for. of: cause of, advantage of, example of. to: solution to, answer to, reaction to, invitation to. with: problem with, relationship with, contact with. between: difference between, link between. in: increase / decrease / rise / fall / change in.
+*uz for: reason for, demand for, need for. of: cause of, advantage of, example of. to: solution to, answer to, reaction to, invitation to. with: problem with, relationship with, contact with. between: difference between, link between. in: increase / decrease / rise / fall / change in.
+e: There has been a sharp rise in the number of tourists. || Количество туристов резко выросло. || Sayyohlar soni keskin oshdi.
+e: What's the main cause of air pollution in cities? || Какая основная причина загрязнения воздуха в городах? || Shaharlarda havo ifloslanishining asosiy sababi nima?
+e: There's a strong link between diet and health. || Есть сильная связь между питанием и здоровьем. || Ovqatlanish va sog‘liq o‘rtasida kuchli bog‘liqlik bor.
+^ru «an increase in sales» — это то, что выросло; «an increase of 10%» — на сколько. Это очень важно для Task 1.
+^uz «an increase in sales» — nima oshgani; «an increase of 10%» — qanchaga. Bu Task 1 uchun juda muhim.
+x: There was a rise of unemployment. => There was a rise in unemployment.
+
+@ 130
+§ru Отношение к людям
+§uz Odamlarga munosabat
+*ru kind / nice / polite / rude to somebody — как человек себя ведёт с другими. It was kind of you (to…) — оценка поступка.
+*uz kind / nice / polite / rude to somebody — odam boshqalarga qanday munosabatda. It was kind of you (to…) — ishiga baho.
+e: The staff were very polite to us. / It was nice of you to come. || Персонал был очень вежлив с нами. / Мило, что ты пришёл. || Xodimlar bizga juda xushmuomala edi. / Kelganing juda yaxshi bo‘ldi.
+§ru Чувства
+§uz Hissiyotlar
+*ru angry / annoyed with somebody, about something; excited / worried / nervous about; surprised / shocked at / by; afraid / scared of; proud / ashamed of; tired of; fond of; jealous of.
+*uz angry / annoyed with somebody, about something; excited / worried / nervous about; surprised / shocked at / by; afraid / scared of; proud / ashamed of; tired of; fond of; jealous of.
+e: My parents are very proud of me. || Мои родители очень гордятся мной. || Ota-onam men bilan juda faxrlanadi.
+e: Are you nervous about the interview? || Ты волнуешься перед собеседованием? || Suhbatdan xavotirdamisan?
+x: He's angry on me. => He's angry with me.
+
+@ 131
+§ru good / bad at; interested in
+§uz good / bad at; interested in
+e: She's brilliant at maths. / I'm interested in psychology. || Она отлично знает математику. / Мне интересна психология. || U matematikada a’lo. / Psixologiyaga qiziqaman.
+§ru Другие сочетания
+§uz Boshqa birikmalar
+*ru similar to; different from; married to; famous for; responsible for; full of; aware of; capable of; short of; keen on; dependent on (но independent of).
+*uz similar to; different from; married to; famous for; responsible for; full of; aware of; capable of; short of; keen on; dependent on (lekin independent of).
+e: Margilan is famous for its silk. || Маргилан славится своим шёлком. || Marg‘ilon ipagi bilan mashhur.
+e: Who is responsible for this project? || Кто отвечает за этот проект? || Bu loyiha uchun kim mas’ul?
+x: I'm interested about science. => I'm interested in science.
+x: It's similar with mine. => It's similar to mine.
+
+@ 132
+§ru Глагол + to
+§uz Fe’l + to
+*ru talk / speak to, listen to, write to, explain sth to sb, describe sth to sb, apologise to, belong to, happen to, reply to.
+*uz talk / speak to, listen to, write to, explain sth to sb, describe sth to sb, apologise to, belong to, happen to, reply to.
+e: Could you explain this rule to me? || Объясни мне, пожалуйста, это правило. || Bu qoidani menga tushuntirib bera olasanmi?
+§ru Глагол + at
+§uz Fe’l + at
+*ru look at, stare at, laugh at, smile at, point at, aim at. shout at (сердито) / shout to (чтобы услышали).
+*uz look at, stare at, laugh at, smile at, point at, aim at. shout at (jahl bilan) / shout to (eshitishi uchun).
+e: Why are you laughing at me? || Почему ты надо мной смеёшься? || Nega mendan kulyapsan?
+§ru Без предлога
+§uz Predlogsiz
+*ru phone / call somebody, answer somebody, ask somebody, thank somebody, discuss something.
+*uz phone / call somebody, answer somebody, ask somebody, thank somebody, discuss something.
+x: Can you explain me this? => Can you explain this to me?
+x: I'll phone to you later. => I'll phone you later.
+
+@ 133
+§ru about / for
+§uz about / for
+*ru about: talk, think, ask, complain, worry, care (= важно для меня). for: ask (попросить), wait, apply, pay, look / search, care (= ухаживать).
+*uz about: talk, think, ask, complain, worry, care (= men uchun muhim). for: ask (so‘ramoq), wait, apply, pay, look / search, care (= g‘amxo‘rlik qilmoq).
+e: She asked for a glass of water. / He asked about the timetable. || Она попросила стакан воды. / Он спросил о расписании. || U bir stakan suv so‘radi. / U jadval haqida so‘radi.
+e: I'm applying for a job at a bank. || Я подаю заявку на работу в банке. || Bankdagi ishga hujjat topshiryapman.
+§ru look after / look for
+§uz look after / look for
+e: Who will look after the kids? / I'm looking for my glasses. || Кто присмотрит за детьми? / Я ищу очки. || Bolalarga kim qaraydi? / Ko‘zoynagimni qidiryapman.
+§ru discuss — без about
+§uz discuss — about siz
+x: We discussed about the plan. => We discussed the plan.
+
+@ 134
+§ru hear about / of / from
+§uz hear about / of / from
+*ru hear about — узнать новость; hear of — знать о существовании; hear from — получить весточку.
+*uz hear about — yangilikni eshitmoq; hear of — mavjudligini bilmoq; hear from — xabar olmoq.
+e: Have you heard from Nilufar since she moved? || Ты получал вести от Нилуфар после переезда? || Nilufar ko‘chib ketganidan beri undan xabar oldingmi?
+§ru think about / of
+§uz think about / of
+e: I'm thinking about changing my major. / What do you think of my idea? || Я думаю о смене специальности. / Что ты думаешь о моей идее? || Mutaxassisligimni almashtirish haqida o‘ylayapman. / Fikrim haqida nima deysan?
+§ru remind sb of / about
+§uz remind sb of / about
+e: This song reminds me of my childhood. / Remind me about the meeting. || Эта песня напоминает мне детство. / Напомни мне о встрече. || Bu qo‘shiq menga bolaligimni eslatadi. / Uchrashuvni eslatib qo‘y.
+x: I can't think his name. => I can't think of his name.
+
+@ 135
+§ru of / for
+§uz of / for
+*ru of: accuse sb of, suspect sb of, consist of, approve of, die of. for: blame sb for, thank sb for, forgive sb for, apologise for.
+*uz of: accuse sb of, suspect sb of, consist of, approve of, die of. for: blame sb for, thank sb for, forgive sb for, apologise for.
+e: The test consists of four sections. || Тест состоит из четырёх частей. || Test to‘rt bo‘limdan iborat.
+§ru from / on
+§uz from / on
+*ru from: suffer from, protect from, prevent from, borrow from, differ from. on: depend on, rely on, live on, concentrate on, insist on, spend money on.
+*uz from: suffer from, protect from, prevent from, borrow from, differ from. on: depend on, rely on, live on, concentrate on, insist on, spend money on.
+e: It depends on the weather. / You can always rely on me. || Это зависит от погоды. / На меня всегда можно положиться. || Bu ob-havoga bog‘liq. / Menga doim ishonishing mumkin.
+!ru По-русски «зависит от» → depends on (не «from»). Это очень частая ошибка.
+!uz O‘zbekcha «…ga bog‘liq» → depends on («from» emas). Bu juda ko‘p uchraydigan xato.
+x: It depends from the price. => It depends on the price.
+
+@ 136
+§ru in / into
+§uz in / into
+*ru in: believe in, specialise in, succeed in, invest in, take part in. into: crash into, translate into, divide / cut into, break into.
+*uz in: believe in, specialise in, succeed in, invest in, take part in. into: crash into, translate into, divide / cut into, break into.
+e: Could you translate this letter into Uzbek? || Переведёшь это письмо на узбекский? || Bu xatni o‘zbekchaga tarjima qila olasanmi?
+§ru with / to / on
+§uz with / to / on
+*ru with: provide sb with, fill with, cover with, share with, agree with (someone). to: happen to, invite to, react to, prefer A to B. on: comment on, focus on.
+*uz with: provide sb with, fill with, cover with, share with, agree with (someone). to: happen to, invite to, react to, prefer A to B. on: comment on, focus on.
+e: The hotel provided us with free breakfast. || Отель предоставил нам бесплатный завтрак. || Mehmonxona bizni bepul nonushta bilan ta’minladi.
+e: I completely agree with you. || Я полностью с тобой согласен. || Senga to‘liq qo‘shilaman.
+x: I agree to you. => I agree with you.

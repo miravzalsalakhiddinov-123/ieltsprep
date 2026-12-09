@@ -1,0 +1,301 @@
+# Full explanations: units 53–68 (-ing and to). Own wording and examples.
+
+@ 53
+§ru После этих глаголов — только -ing
+§uz Bu fe’llardan keyin faqat -ing
+*ru Некоторые глаголы требуют после себя форму -ing: enjoy, mind, finish, avoid, consider, suggest, admit, deny, imagine, keep, practise, miss, risk, delay, postpone, give up, put off, carry on, can't stand.
+*uz Ba’zi fe’llardan keyin -ing shakli keladi: enjoy, mind, finish, avoid, consider, suggest, admit, deny, imagine, keep, practise, miss, risk, delay, postpone, give up, put off, carry on, can't stand.
+e: I really enjoy cooking for my family. || Мне очень нравится готовить для семьи. || Oilam uchun ovqat pishirish menga juda yoqadi.
+e: Have you finished packing? || Ты закончил собирать вещи? || Narsalaringni yig‘ib bo‘ldingmi?
+e: She keeps forgetting my name. || Она всё время забывает моё имя. || U ismimni doim unutadi.
+e: Would you mind waiting a few minutes? || Вы не против подождать несколько минут? || Bir necha daqiqa kutib tursangiz maylimi?
+§ru Отрицание и прошедшее
+§uz Inkor va o‘tgan zamon
+*ru Отрицание — not + -ing: «I considered not going». Если важно, что действие было раньше, можно having done: «He denied having taken the money».
+*uz Inkor — not + -ing: «I considered not going». Harakat oldin bo‘lgani muhim bo‘lsa, having done: «He denied having taken the money».
+e: I regret not learning English earlier. || Жалею, что не начал учить английский раньше. || Ingliz tilini ertaroq o‘rganmaganimdan afsuslanaman.
+!ru По-русски после «предлагать», «избегать» идёт инфинитив, поэтому хочется сказать «suggest to go» или «avoid to eat». В английском — только -ing.
+!uz O‘zbekcha «borishni taklif qildi» — «borish» ot shakli; ingliz tilida ham -ing (gerund) kerak: suggested going.
+x: I enjoy to read. => I enjoy reading.
+x: He suggested to go out. => He suggested going out.
+
+@ 54
+§ru После этих глаголов — to + глагол
+§uz Bu fe’llardan keyin to + fe’l
+*ru Чаще всего это глаголы решений, планов и намерений: want, decide, plan, hope, expect, agree, refuse, promise, offer, manage, fail, afford, learn, arrange, threaten, seem, appear, pretend, tend, deserve.
+*uz Ko‘pincha qaror, reja va niyat fe’llari: want, decide, plan, hope, expect, agree, refuse, promise, offer, manage, fail, afford, learn, arrange, threaten, seem, appear, pretend, tend, deserve.
+e: We decided to take the night train. || Мы решили поехать ночным поездом. || Tungi poyezdda borishga qaror qildik.
+e: He refused to answer the question. || Он отказался отвечать на вопрос. || U savolga javob berishdan bosh tortdi.
+e: I can't afford to buy a new car. || Я не могу позволить себе новую машину. || Yangi mashina olishga qurbim yetmaydi.
+§ru seem / appear / pretend + to be doing / to have done
+§uz seem / appear / pretend + to be doing / to have done
+e: She seems to be enjoying the course. || Кажется, ей нравится курс. || Kurs unga yoqayotganga o‘xshaydi.
+e: He appears to have forgotten about our meeting. || Похоже, он забыл о нашей встрече. || U uchrashuvimizni unutganga o‘xshaydi.
+§ru Вопросительное слово + to
+§uz So‘roq so‘zi + to
+*ru После know, decide, explain, learn, remember, wonder можно: what / where / how / when / whether + to: «I don't know what to say».
+*uz know, decide, explain, learn, remember, wonder dan keyin: what / where / how / when / whether + to: «I don't know what to say».
+e: Can you show me how to use this machine? || Покажешь, как пользоваться этим аппаратом? || Bu apparatdan qanday foydalanishni ko‘rsatib bera olasanmi?
+x: I decided going home. => I decided to go home.
+x: She agreed helping me. => She agreed to help me.
+
+@ 55
+§ru want / ask / tell somebody to do
+§uz want / ask / tell somebody to do
+*ru После want, would like, ask, tell, advise, allow, encourage, expect, invite, persuade, remind, teach, warn идёт человек + to + глагол.
+*uz want, would like, ask, tell, advise, allow, encourage, expect, invite, persuade, remind, teach, warn dan keyin shaxs + to + fe’l keladi.
+e: My parents want me to become a doctor. || Родители хотят, чтобы я стал врачом. || Ota-onam shifokor bo‘lishimni xohlaydi.
+e: Remind me to buy bread on the way home. || Напомни мне купить хлеб по дороге домой. || Uyga ketayotib non olishni eslatib qo‘y.
+e: The teacher encouraged us to read in English every day. || Учитель советовал нам читать по-английски каждый день. || O‘qituvchi bizni har kuni inglizcha o‘qishga undadi.
+!ru Нельзя «I want that you help me» — по-английски только «I want you to help me».
+!uz «I want that you help me» deyilmaydi — faqat «I want you to help me».
+§ru make и let — без to
+§uz make va let — to siz
+e: The film made me cry. || Фильм заставил меня плакать. || Film meni yig‘latdi.
+e: Let me help you with that. || Давай я помогу. || Keling, yordamlashay.
+§ru В пассиве — с to
+§uz Majhulda — to bilan
+e: We were made to wait outside. / I was told to come back later. || Нас заставили ждать снаружи. / Мне сказали прийти позже. || Bizni tashqarida kutishga majbur qilishdi. / Menga keyinroq kelishni aytishdi.
+x: My boss made me to stay late. => My boss made me stay late.
+x: I want that you call me. => I want you to call me.
+
+@ 56
+tbl: | + -ing | + to
+row: remember / forget | the past action itself | something you need to do
+row: regret | something you did | saying bad news (regret to tell)
+row: stop | finish an activity | stop in order to do sth
+row: go on | continue the same thing | move on to something new
+§ru remember / forget
+§uz remember / forget
+e: I remember visiting this park as a child. || Помню, как бывал в этом парке в детстве. || Bolaligimda bu bog‘ga kelganimni eslayman.
+e: Remember to lock the door when you leave. || Не забудь запереть дверь, когда уйдёшь. || Chiqayotganingda eshikni qulflashni unutma.
+§ru regret
+§uz regret
+e: I regret not taking that job. || Жалею, что не взялся за ту работу. || O‘sha ishni olmaganimdan afsuslanaman.
+e: We regret to inform you that the course is full. || С сожалением сообщаем, что мест на курсе нет. || Afsus bilan ma’lum qilamizki, kursda joy qolmadi.
+§ru stop
+§uz stop
+e: He stopped eating sugar. || Он перестал есть сахар. || U shakar yeyishni to‘xtatdi.
+e: We stopped to buy some water. || Мы остановились, чтобы купить воды. || Suv olish uchun to‘xtadik.
+§ru go on
+§uz go on
+e: She went on talking for an hour. / After the introduction, he went on to explain the rules. || Она продолжала говорить целый час. / После вступления он перешёл к объяснению правил. || U bir soat gapirishda davom etdi. / Kirish so‘zidan keyin u qoidalarni tushuntirishga o‘tdi.
+x: Did you remember turning off the oven? (task) => Did you remember to turn off the oven?
+
+@ 57
+§ru try to do / try doing
+§uz try to do / try doing
+*ru try to do — стараться, прилагать усилие (может не получиться). try doing — попробовать как способ, эксперимент.
+*uz try to do — harakat qilmoq, kuch sarflamoq (uddalamasligi mumkin). try doing — usul sifatida sinab ko‘rmoq.
+e: I tried to lift the box, but it was too heavy. || Я попытался поднять коробку, но она была слишком тяжёлой. || Qutini ko‘tarishga harakat qildim, lekin juda og‘ir edi.
+e: If your phone freezes, try restarting it. || Если телефон зависает, попробуй его перезагрузить. || Telefoning qotib qolsa, qayta yoqib ko‘r.
+§ru need to do / need doing
+§uz need to do / need doing
+*ru need to do — мне нужно что-то сделать. something needs doing = needs to be done (пассивное значение).
+*uz need to do — men biror narsa qilishim kerak. something needs doing = needs to be done (majhul ma’no).
+e: I need to finish this essay tonight. || Мне нужно закончить это эссе сегодня. || Bu inshoni bugun kechqurun tugatishim kerak.
+e: The windows need cleaning. || Окна нужно помыть. || Derazalarni yuvish kerak.
+§ru help и can't help
+§uz help va can't help
+*ru help (to) do — to можно опустить. can't help doing — не могу удержаться.
+*uz help (to) do — to tushib qolishi mumkin. can't help doing — o‘zimni tiya olmayman.
+e: Could you help me (to) carry these bags? || Поможешь донести сумки? || Bu sumkalarni ko‘tarishga yordam berasanmi?
+e: I couldn't help laughing when I saw his face. || Я не мог не рассмеяться, увидев его лицо. || Uning yuzini ko‘rib, kulmasdan turolmadim.
+x: The grass needs to cut. => The grass needs cutting / needs to be cut.
+
+@ 58
+§ru like / love / hate / prefer + -ing или to
+§uz like / love / hate / prefer + -ing yoki to
+*ru С этими глаголами (а также start, begin, continue) возможны обе формы, разница небольшая. like doing — получаю удовольствие; like to do — считаю правильным, полезным.
+*uz Bu fe’llar bilan (shuningdek start, begin, continue) ikkala shakl ham mumkin, farq kichik. like doing — zavq olaman; like to do — to‘g‘ri, foydali deb bilaman.
+e: I love swimming in the sea. || Обожаю плавать в море. || Dengizda suzishni juda yaxshi ko‘raman.
+e: I like to check my answers twice. || Я предпочитаю проверять ответы дважды. || Javoblarimni ikki marta tekshirishni ma’qul ko‘raman.
+§ru would like / would love / would prefer — только to
+§uz would like / would love / would prefer — faqat to
+*ru would like = «хотел бы» (сейчас, конкретно). Это не то же, что like doing (нравится вообще).
+*uz would like = «xohlardim» (hozir, aniq). Bu like doing (umuman yoqadi) bilan bir xil emas.
+e: I'd like to book a table for four. || Я бы хотел забронировать столик на четверых. || To‘rt kishilik stol band qilmoqchi edim.
+§ru would like to have done — хотел бы, но не вышло
+§uz would like to have done — xohlardim, lekin bo‘lmadi
+e: I'd love to have seen your face when you heard the news. || Хотел бы я видеть твоё лицо, когда ты узнал новость. || Yangilikni eshitgandagi yuzingni ko‘rishni juda xohlardim.
+x: I would like going home now. => I would like to go home now.
+
+@ 59
+tbl: | in general | in a particular situation
+row: prefer | I prefer tea to coffee. | I'd prefer to stay in tonight.
+row: would rather | — | I'd rather stay in tonight (than go out).
+§ru prefer — вообще
+§uz prefer — umuman
+*ru prefer A to B; prefer doing to doing.
+*uz prefer A to B; prefer doing to doing.
+e: I prefer walking to taking the bus. || Я предпочитаю ходить пешком, а не ездить на автобусе. || Avtobusdan ko‘ra piyoda yurishni afzal ko‘raman.
+§ru would rather — в конкретной ситуации
+§uz would rather — aniq vaziyatda
+*ru would rather + глагол без to (than + глагол без to).
+*uz would rather + to siz fe’l (than + to siz fe’l).
+e: I'd rather watch a film at home than go out tonight. || Сегодня я лучше посмотрю фильм дома, чем пойду куда-то. || Bugun tashqariga chiqqandan ko‘ra uyda film ko‘rganim afzal.
+§ru would rather + другой человек + Past
+§uz would rather + boshqa shaxs + Past
+e: I'd rather you didn't tell anyone yet. || Я бы предпочёл, чтобы ты пока никому не говорил. || Hozircha hech kimga aytmaganing ma’qul.
+x: I'd rather to stay here. => I'd rather stay here.
+x: I prefer tea than coffee. => I prefer tea to coffee.
+
+@ 60
+§ru После предлога — всегда -ing
+§uz Predlogdan keyin — doim -ing
+*ru Если после предлога (in, on, at, of, about, for, without, before, after, by, instead of…) идёт глагол, он в форме -ing.
+*uz Predlogdan (in, on, at, of, about, for, without, before, after, by, instead of…) keyin fe’l kelsa, u -ing shaklida bo‘ladi.
+e: Are you interested in studying abroad? || Тебе интересно учиться за границей? || Chet elda o‘qishga qiziqasanmi?
+e: She left without saying goodbye. || Она ушла, не попрощавшись. || U xayrlashmasdan ketdi.
+e: Before going to bed, I always read for half an hour. || Перед сном я всегда полчаса читаю. || Uxlashdan oldin doim yarim soat kitob o‘qiyman.
+§ru by + -ing — каким способом
+§uz by + -ing — qanday usulda
+e: You can improve your listening by watching films with subtitles. || Можно улучшить аудирование, смотря фильмы с субтитрами. || Subtitrli filmlar ko‘rib, tinglab tushunishni yaxshilash mumkin.
+§ru to как предлог: look forward to, be used to, object to
+§uz to predlog sifatida: look forward to, be used to, object to
+*ru В этих выражениях to — предлог, поэтому после него -ing.
+*uz Bu iboralarda to — predlog, shuning uchun undan keyin -ing keladi.
+e: I look forward to hearing from you. || Жду вашего ответа. || Javobingizni kutib qolaman.
+^ru «I look forward to hearing from you» — стандартная концовка официального письма (General Training).
+^uz «I look forward to hearing from you» — rasmiy xatning standart yakuni (General Training).
+x: I'm looking forward to see you. => I'm looking forward to seeing you.
+x: Thank you for help me. => Thank you for helping me.
+
+@ 61
+§ru be used to doing — привык
+§uz be used to doing — ko‘nikkanman
+*ru be used to + -ing или существительное: это для меня привычно, не странно и не трудно.
+*uz be used to + -ing yoki ot: bu men uchun odatiy, g‘alati yoki qiyin emas.
+e: I'm used to getting up early. || Я привык рано вставать. || Erta turishga ko‘nikkanman.
+e: She isn't used to the cold yet. || Она ещё не привыкла к холоду. || U hali sovuqqa ko‘nikmagan.
+§ru get used to doing — привыкать
+§uz get used to doing — ko‘nikib bormoq
+e: It took me a month to get used to living in a dormitory. || Мне понадобился месяц, чтобы привыкнуть жить в общежитии. || Yotoqxonada yashashga ko‘nikishim uchun bir oy kerak bo‘ldi.
+e: You'll soon get used to it. || Скоро привыкнешь. || Tez orada ko‘nikib qolasan.
+§ru Не путайте с used to do
+§uz used to do bilan adashtirmang
+>ru «I used to work at night» — раньше работал ночью (теперь нет). «I'm used to working at night» — привык работать ночью.
+>uz «I used to work at night» — avval tunda ishlardim (hozir yo‘q). «I'm used to working at night» — tunda ishlashga ko‘nikkanman.
+x: I'm used to work late. => I'm used to working late.
+
+@ 62
+§ru Глагол + предлог + -ing
+§uz Fe’l + predlog + -ing
+*ru succeed in, insist on, think of / about, dream of, approve of, apologise for, object to, look forward to, depend on, talk about.
+*uz succeed in, insist on, think of / about, dream of, approve of, apologise for, object to, look forward to, depend on, talk about.
+e: She succeeded in winning a scholarship. || Ей удалось получить стипендию. || U grant yutib olishga muvaffaq bo‘ldi.
+e: He insisted on paying for everyone. || Он настоял на том, чтобы заплатить за всех. || U hamma uchun to‘lashni talab qildi.
+§ru Глагол + человек + предлог + -ing
+§uz Fe’l + shaxs + predlog + -ing
+*ru accuse sb of, suspect sb of, congratulate sb on, thank sb for, forgive sb for, prevent / stop sb from, discourage sb from, warn sb against.
+*uz accuse sb of, suspect sb of, congratulate sb on, thank sb for, forgive sb for, prevent / stop sb from, discourage sb from, warn sb against.
+e: They accused him of cheating in the exam. || Его обвинили в списывании на экзамене. || Uni imtihonda ko‘chirishda ayblashdi.
+e: The fog prevented the plane from landing. || Туман помешал самолёту приземлиться. || Tuman samolyotning qo‘nishiga to‘sqinlik qildi.
+x: He apologised to be late. => He apologised for being late.
+
+@ 63
+§ru Полезные выражения с -ing
+§uz -ing bilan foydali iboralar
+*ru there's no point (in) doing — нет смысла; it's (not) worth doing — стоит / не стоит; it's no use doing — бесполезно.
+*uz there's no point (in) doing — ma’nosi yo‘q; it's (not) worth doing — arziydi / arzimaydi; it's no use doing — foydasi yo‘q.
+e: There's no point in arguing — he won't change his mind. || Нет смысла спорить — он не передумает. || Tortishishning ma’nosi yo‘q — u fikrini o‘zgartirmaydi.
+e: The Aral Sea museum is worth visiting. || Музей Арала стоит посетить. || Orol muzeyiga borishga arziydi.
+§ru have difficulty / spend time / waste time + -ing
+§uz have difficulty / spend time / waste time + -ing
+e: I had difficulty understanding his accent. || Мне было трудно понять его акцент. || Uning talaffuzini tushunishga qiynaldim.
+e: I spent the whole weekend revising. || Все выходные я повторял материал. || Butun dam olish kunlarini takrorlashga sarfladim.
+§ru go + -ing для занятий
+§uz Mashg‘ulotlar uchun go + -ing
+e: Let's go hiking in Chimgan this weekend. || Давай сходим в поход в Чимган на выходных. || Bu dam olish kunlari Chimyonga sayrga boraylik.
+x: It's not worth to wait. => It's not worth waiting.
+
+@ 64
+§ru Цель: to + глагол
+§uz Maqsad: to + fe’l
+*ru to + глагол объясняет, зачем мы что-то делаем: «I went to the library to study».
+*uz to + fe’l nima uchun biror narsa qilganimizni tushuntiradi: «I went to the library to study».
+e: I'm saving money to buy a laptop. || Я коплю деньги, чтобы купить ноутбук. || Noutbuk olish uchun pul yig‘yapman.
+§ru for + существительное
+§uz for + ot
+e: We went to the café for a coffee. || Мы зашли в кафе выпить кофе. || Qahva ichish uchun kafega kirdik.
+§ru so that — с другим подлежащим или с can / will
+§uz so that — boshqa ega yoki can / will bilan
+e: Speak louder so that everyone can hear you. || Говори громче, чтобы все тебя слышали. || Hamma eshitishi uchun balandroq gapir.
+e: I wrote the date in my diary so that I wouldn't forget. || Я записал дату, чтобы не забыть. || Unutmaslik uchun sanani kundaligimga yozib qo‘ydim.
+§ru «чтобы не…»
+§uz «…maslik uchun»
+*ru so as not to / in order not to / so that … won't. Нельзя просто «not to» в начале цели в нейтральном стиле.
+*uz so as not to / in order not to / so that … won't.
+e: We left early so as not to miss the bus. || Мы вышли пораньше, чтобы не опоздать на автобус. || Avtobusdan qolmaslik uchun ertaroq chiqdik.
+!ru «Для того чтобы купить» → to buy, а не «for buy» и не «for to buy».
+!uz «Olish uchun» → to buy, «for buy» yoki «for to buy» emas.
+x: I came here for learn English. => I came here to learn English.
+
+@ 65
+§ru easy / difficult / nice + to do
+§uz easy / difficult / nice + to do
+*ru It's easy to use this app = This app is easy to use. Во втором варианте не повторяем it в конце.
+*uz It's easy to use this app = This app is easy to use. Ikkinchi variantda oxirida it takrorlanmaydi.
+e: This book is difficult to put down. || От этой книги трудно оторваться. || Bu kitobni qo‘ldan qo‘yish qiyin.
+e: Some English words are hard to pronounce. || Некоторые английские слова трудно произнести. || Ba’zi inglizcha so‘zlarni talaffuz qilish qiyin.
+§ru it's kind of you to…
+§uz it's kind of you to…
+*ru Оценка поступка человека: kind / nice / silly / clever / careless of somebody to do.
+*uz Shaxsning ishiga baho: kind / nice / silly / clever / careless of somebody to do.
+e: It was very kind of you to help me. || Очень мило с твоей стороны, что помог. || Yordam berganing juda yaxshi bo‘ldi.
+§ru the first / the last / the only + to do
+§uz the first / the last / the only + to do
+e: She was the first in our class to get a band 8. || Она первой в нашем классе получила 8 баллов. || U sinfimizda birinchi bo‘lib 8 ball oldi.
+§ru Чувства: glad / sorry / surprised to…
+§uz Hissiyotlar: glad / sorry / surprised to…
+e: I was surprised to see him there. || Я удивился, увидев его там. || Uni u yerda ko‘rib hayron qoldim.
+x: This question is difficult to answer it. => This question is difficult to answer.
+
+@ 66
+§ru afraid to do / afraid of doing
+§uz afraid to do / afraid of doing
+*ru afraid to do — боюсь (и поэтому не делаю — сознательный выбор). afraid of doing — боюсь, что это может случиться (само по себе).
+*uz afraid to do — qo‘rqaman (shuning uchun qilmayman — ongli tanlov). afraid of doing — bu o‘z-o‘zidan bo‘lishidan qo‘rqaman.
+e: He was afraid to tell his parents about the exam. || Он боялся рассказать родителям об экзамене. || U ota-onasiga imtihon haqida aytishdan qo‘rqdi.
+e: Walk carefully — I'm afraid of slipping on the ice. || Иди аккуратно — боюсь поскользнуться на льду. || Ehtiyot bo‘lib yur — muzda sirpanib ketishdan qo‘rqaman.
+§ru sorry to / sorry for
+§uz sorry to / sorry for
+e: I'm sorry to hear about your grandfather. || Мне жаль слышать о твоём дедушке. || Bobong haqida eshitib, juda afsuslandim.
+e: I'm sorry for shouting at you. || Прости, что накричал на тебя. || Senga baqirganim uchun kechir.
+§ru interested in doing / interested to know
+§uz interested in doing / interested to know
+e: I'm interested in becoming a translator. / I'd be interested to know your opinion. || Мне интересно стать переводчиком. / Было бы интересно узнать твоё мнение. || Tarjimon bo‘lishga qiziqaman. / Fikringni bilish qiziq bo‘lardi.
+x: I'm interested to learn languages. (in general) => I'm interested in learning languages.
+
+@ 67
+§ru see / hear somebody do — всё действие
+§uz see / hear somebody do — butun harakat
+*ru После see, hear, watch, feel, notice + человек + глагол без to — мы видели действие целиком, от начала до конца.
+*uz see, hear, watch, feel, notice + shaxs + to siz fe’l — harakatni boshidan oxirigacha ko‘rdik.
+e: I saw the boy fall off his bike. || Я видел, как мальчик упал с велосипеда. || Bolaning velosipeddan yiqilganini ko‘rdim.
+e: We watched the sun go down over the desert. || Мы смотрели, как солнце садится над пустыней. || Quyoshning cho‘l ustida botishini tomosha qildik.
+§ru see / hear somebody doing — часть действия, в процессе
+§uz see / hear somebody doing — harakatning bir qismi, jarayonda
+e: I saw him waiting at the bus stop. || Я видел, как он ждал на остановке. || Uning bekatda kutib turganini ko‘rdim.
+e: Can you smell something burning? || Чувствуешь, что-то горит? || Nimadir kuyayotganini sezyapsanmi?
+x: I heard her to sing. => I heard her sing / singing.
+
+@ 68
+§ru Одновременные действия
+§uz Bir vaqtdagi harakatlar
+*ru -ing-оборот показывает, что тот же человек делает ещё что-то в то же время.
+*uz -ing oboroti o‘sha shaxs bir vaqtda yana nimadir qilayotganini bildiradi.
+e: She sat by the window, reading a novel. || Она сидела у окна и читала роман. || U deraza yonida roman o‘qib o‘tirardi.
+e: I hurt my back lifting a heavy suitcase. || Я потянул спину, поднимая тяжёлый чемодан. || Og‘ir chamadonni ko‘tarayotib belimni shikastladim.
+§ru Сначала одно, потом другое: Having done
+§uz Avval biri, keyin boshqasi: Having done
+e: Having finished the exam, she went home. || Закончив экзамен, она пошла домой. || Imtihonni tugatib, u uyga ketdi.
+§ru Причина
+§uz Sabab
+e: Feeling tired, I went to bed early. || Чувствуя усталость, я рано лёг спать. || Charchaganim uchun erta yotdim.
+e: Not knowing the way, we asked a police officer. || Не зная дороги, мы спросили полицейского. || Yo‘lni bilmaganimiz uchun politsiyachidan so‘radik.
+!ru Подлежащее должно быть тем же. «Walking home, it started to rain» — ошибка (дождь не шёл домой).
+!uz Ega bir xil bo‘lishi kerak. «Walking home, it started to rain» — xato (yomg‘ir uyga ketmagan).
+^ru Такие обороты делают текст в Writing Task 2 более академичным, но не перегружайте ими эссе.
+^uz Bunday oborotlar Writing Task 2 matnini akademikroq qiladi, lekin inshoni ular bilan to‘ldirib yubormang.
+x: Walking home, the rain started. => While I was walking home, it started to rain.

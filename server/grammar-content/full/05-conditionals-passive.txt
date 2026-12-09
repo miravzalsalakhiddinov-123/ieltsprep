@@ -1,0 +1,308 @@
+# Full explanations: units 38–52. Own wording and examples.
+
+@ 38
+tbl: | if-part | main part | meaning
+row: Real (1st) | if + present | will / can / may + verb | possible future
+row: Unreal (2nd) | if + past | would / could / might + verb | imagined now / unlikely future
+§ru Реальное условие: if + Present, will
+§uz Real shart: if + Present, will
+*ru Говорим о том, что вполне может произойти в будущем. В части с if — Present Simple, в главной — will (или can, may, might, imperative).
+*uz Kelajakda haqiqatan bo‘lishi mumkin bo‘lgan narsa haqida. if qismida Present Simple, asosiy qismda will (yoki can, may, might, buyruq).
+e: If it rains tomorrow, we'll stay at home. || Если завтра будет дождь, мы останемся дома. || Ertaga yomg‘ir yog‘sa, uyda qolamiz.
+e: If you see Malika, tell her to call me. || Если увидишь Малику, скажи, чтобы позвонила. || Malikani ko‘rsang, menga qo‘ng‘iroq qilsin de.
+§ru Нереальное условие: if + Past, would
+§uz Noreal shart: if + Past, would
+*ru Говорим о воображаемой ситуации сейчас или о маловероятном будущем. Past Simple здесь не означает прошлое.
+*uz Hozirgi xayoliy vaziyat yoki kam ehtimolli kelajak haqida. Bu yerda Past Simple o‘tmishni bildirmaydi.
+e: If I had more free time, I'd learn to play the piano. || Если бы у меня было больше свободного времени, я бы научился играть на пианино. || Ko‘proq bo‘sh vaqtim bo‘lsa, pianino chalishni o‘rganardim.
+e: What would you do if you found a wallet in the street? || Что бы ты сделал, если бы нашёл кошелёк на улице? || Ko‘chada hamyon topib olsang, nima qilarding?
+§ru Сравните
+§uz Solishtiring
+*ru «If I get the job, I'll move to Tashkent» — это реально возможно. «If I got the job, I'd move to Tashkent» — вряд ли получу, просто представляю.
+*uz «If I get the job, I'll move to Tashkent» — haqiqatan mumkin. «If I got the job, I'd move to Tashkent» — olishim qiyin, shunchaki tasavvur qilyapman.
+!ru В обеих частях по-русски «бы», а в английском would только в главной части: «If I knew, I would tell you».
+!uz O‘zbekchada «-sa, … -ardim» — ingliz tilida would faqat asosiy qismda: «If I knew, I would tell you».
+^ru Условные предложения отлично показывают «range of structures» в Writing Task 2: «If governments invested more in education, unemployment would fall».
+^uz Shart gaplar Writing Task 2 da «grammatik xilma-xillik»ni yaxshi ko‘rsatadi: «If governments invested more in education, unemployment would fall».
+x: If I would have money, I would travel. => If I had money, I would travel.
+x: If it will rain, we stay home. => If it rains, we'll stay home.
+
+@ 39
+§ru Past после if и wish = нереальное настоящее
+§uz if va wish dan keyingi Past = hozirgi noreal holat
+*ru «If I knew…», «I wish I knew…» говорят о настоящем, которое не такое, как хотелось бы.
+*uz «If I knew…», «I wish I knew…» istaganimizdek bo‘lmagan hozirgi holat haqida.
+e: I wish I knew the answer. (I don't know it.) || Жаль, что я не знаю ответа. || Javobni bilsam edi. (Bilmayman.)
+e: If I lived near the university, I wouldn't need a car. || Если бы я жил рядом с университетом, мне не нужна была бы машина. || Universitet yaqinida yashasam, mashina kerak bo‘lmasdi.
+§ru were со всеми лицами
+§uz were barcha shaxslar bilan
+*ru После if и wish часто используют were для всех лиц: «If I were you…», «I wish it were Friday».
+*uz if va wish dan keyin ko‘pincha barcha shaxslar uchun were ishlatiladi: «If I were you…», «I wish it were Friday».
+e: If I were you, I'd talk to the teacher. || На твоём месте я бы поговорил с учителем. || Sening o‘rningda bo‘lganimda, o‘qituvchi bilan gaplashardim.
+§ru wish + could
+§uz wish + could
+e: I wish I could come with you. || Жаль, что я не могу пойти с тобой. || Sen bilan bora olsam edi.
+x: I wish I know her number. => I wish I knew her number.
+x: If I am you, I would go. => If I were you, I would go.
+
+@ 40
+tbl: | if-part | main part
+row: Unreal past (3rd) | if + had done | would / could / might have done
+row: Mixed | if + had done | would + verb (now)
+§ru Нереальное прошлое
+§uz O‘tmishdagi noreal holat
+*ru Говорим о прошлом, которое уже не изменить: представляем, что было бы, если бы всё было иначе.
+*uz O‘zgartirib bo‘lmaydigan o‘tmish haqida: hammasi boshqacha bo‘lsa, nima bo‘lardi deb tasavvur qilamiz.
+e: If I had studied harder, I would have passed. (I didn't study, I failed.) || Если бы я больше занимался, я бы сдал. || Ko‘proq o‘qiganimda, o‘tgan bo‘lardim. (O‘qimadim, o‘tolmadim.)
+e: If we had left earlier, we wouldn't have missed the train. || Если бы мы вышли раньше, мы бы не опоздали на поезд. || Ertaroq chiqqanimizda, poyezddan qolmagan bo‘lardik.
+§ru Сожаления о прошлом
+§uz O‘tmish haqidagi afsuslar
+e: I wish I hadn't said that. || Жаль, что я это сказал. || Buni aytmaganimda edi.
+e: I wish you had told me earlier. || Жаль, что ты не сказал мне раньше. || Menga oldinroq aytganingda edi.
+§ru Смешанный тип: прошлое → результат сейчас
+§uz Aralash tur: o‘tmish → hozirgi natija
+e: If I had taken that job, I would be living in Dubai now. || Если бы я тогда согласился на ту работу, я бы сейчас жил в Дубае. || O‘sha ishni olganimda, hozir Dubayda yashayotgan bo‘lardim.
+x: If I would have known, I would have come. => If I had known, I would have come.
+x: I wish I didn't eat so much yesterday. => I wish I hadn't eaten so much yesterday.
+
+@ 41
+tbl: | structure | meaning | example
+row: now | wish + past | I'd like things to be different now | I wish I had a car.
+row: past | wish + had done | regret about the past | I wish I had studied.
+row: change | wish + would | I want someone/something to change | I wish you would listen.
+§ru wish + would — хочу, чтобы что-то изменилось
+§uz wish + would — nimadir o‘zgarishini xohlayman
+*ru wish + would часто выражает раздражение или желание, чтобы кто-то изменил поведение, или чтобы что-то случилось.
+*uz wish + would ko‘pincha kimdir xatti-harakatini o‘zgartirishini yoki nimadir sodir bo‘lishini istash, norozilikni bildiradi.
+e: I wish my neighbours would turn their music down. || Хоть бы соседи сделали музыку потише. || Qo‘shnilarim musiqani pasaytirsa edi.
+e: I wish it would stop raining. || Хоть бы дождь прекратился. || Yomg‘ir to‘xtasa edi.
+*ru О себе «I wish I would…» не говорят — нужно I wish I could / I had.
+*uz O‘zi haqida «I wish I would…» deyilmaydi — I wish I could / I had kerak.
+§ru wish и hope
+§uz wish va hope
+*ru Пожелание о реальном будущем — hope: «I hope you pass». wish + существительное — в устойчивых пожеланиях: «I wish you good luck».
+*uz Real kelajak haqidagi tilak — hope: «I hope you pass». wish + ot — turg‘un tilaklarda: «I wish you good luck».
+e: I hope you have a wonderful holiday. || Надеюсь, ты отлично отдохнёшь. || Ta’tilingiz ajoyib o‘tishini umid qilaman.
+x: I wish you pass your exam. => I hope you pass your exam.
+x: I wish I would be taller. => I wish I were taller.
+
+@ 42
+tbl: | Active | Passive
+row: Present simple | They clean the room every day. | The room is cleaned every day.
+row: Past simple | Someone stole my bike. | My bike was stolen.
+§ru Когда используем пассив
+§uz Majhul nisbat qachon ishlatiladi
+*ru Пассив выбираем, когда важно действие и его объект, а кто это сделал — неизвестно, неважно или и так понятно.
+*uz Harakat va uning obyekti muhim bo‘lib, uni kim qilgani noma’lum, muhim emas yoki o‘zi tushunarli bo‘lsa, majhul nisbat tanlanadi.
+e: Cotton is grown in many regions of Uzbekistan. || Хлопок выращивают во многих регионах Узбекистана. || Paxta O‘zbekistonning ko‘plab viloyatlarida yetishtiriladi.
+e: The Registan was built over several centuries. || Регистан строился на протяжении нескольких веков. || Registon bir necha asr davomida qurilgan.
+§ru Форма: be + 3-я форма
+§uz Shakl: be + 3-shakl
+*ru Present: am/is/are + V3. Past: was/were + V3. Вопрос: Is it made…? Was it built…? Отрицание: isn't made, wasn't built.
+*uz Present: am/is/are + V3. Past: was/were + V3. So‘roq: Is it made…? Was it built…? Inkor: isn't made, wasn't built.
+e: When was this photo taken? || Когда была сделана эта фотография? || Bu surat qachon olingan?
+§ru by — кто сделал
+§uz by — kim qilgan
+e: "Boburnoma" was written by Babur. || «Бабурнаме» написал Бабур. || «Boburnoma» Bobur tomonidan yozilgan.
+^ru В Writing Task 1 (описание процессов) пассив обязателен: «First, the cotton is picked. Then it is cleaned and sent to the factory».
+^uz Writing Task 1 da (jarayonni tasvirlash) majhul nisbat majburiy: «First, the cotton is picked. Then it is cleaned and sent to the factory».
+x: The museum was build in 1900. => The museum was built in 1900.
+x: English is speak in many countries. => English is spoken in many countries.
+
+@ 43
+tbl: | Tense / form | Passive
+row: will / can / must | will be done, can be done, must be done
+row: present perfect | has / have been done
+row: past perfect | had been done
+row: continuous | is being done / was being done
+row: infinitive / -ing | to be done / being done
+§ru Пассив после модальных глаголов
+§uz Modal fe’llardan keyin majhul nisbat
+e: The results will be published next Monday. || Результаты опубликуют в следующий понедельник. || Natijalar kelasi dushanba e’lon qilinadi.
+e: This problem can't be solved quickly. || Эту проблему быстро не решить. || Bu muammoni tez hal qilib bo‘lmaydi.
+§ru Perfect и Continuous в пассиве
+§uz Perfect va Continuous majhulda
+e: My laptop has been repaired. || Мой ноутбук починили. || Noutbukim tuzatildi.
+e: A new metro station is being built near our house. || Рядом с нашим домом строят новую станцию метро. || Uyimiz yaqinida yangi metro bekati qurilyapti.
+§ru to be done / being done
+§uz to be done / being done
+e: Everyone wants to be listened to. || Каждый хочет, чтобы его слушали. || Har kim tinglanishni xohlaydi.
+e: I hate being interrupted. || Терпеть не могу, когда меня перебивают. || Gapimni bo‘lishlarini yomon ko‘raman.
+x: The road is repairing now. => The road is being repaired now.
+x: Three people have arrested. => Three people have been arrested.
+
+@ 44
+§ru Два дополнения: подлежащим чаще становится человек
+§uz Ikki to‘ldiruvchi: ega ko‘pincha shaxs bo‘ladi
+*ru С глаголами give, offer, send, show, tell, teach, pay в пассиве чаще начинаем с человека: «I was given…».
+*uz give, offer, send, show, tell, teach, pay fe’llari majhulda ko‘pincha shaxsdan boshlanadi: «I was given…».
+e: She was offered a place at Westminster University. || Ей предложили место в Вестминстерском университете. || Unga Vestminster universitetidan o‘rin taklif qilindi.
+e: We were shown around the factory. || Нам провели экскурсию по заводу. || Bizga zavodni ko‘rsatishdi.
+§ru be born
+§uz be born
+*ru «Родиться» по-английски всегда пассив: I was born, where were you born?
+*uz «Tug‘ilmoq» ingliz tilida doim majhul: I was born, where were you born?
+e: My grandmother was born in Andijan in 1955. || Моя бабушка родилась в Андижане в 1955 году. || Buvim 1955-yilda Andijonda tug‘ilgan.
+§ru get + 3-я форма
+§uz get + 3-shakl
+*ru В разговоре пассив часто строят с get — особенно о событиях, которые «случаются»: get married, get hurt, get lost, get paid, get stolen.
+*uz So‘zlashuvda majhul nisbat ko‘pincha get bilan yasaladi — ayniqsa «sodir bo‘ladigan» voqealar uchun: get married, get hurt, get lost, get paid, get stolen.
+e: They got married last summer. || Они поженились прошлым летом. || Ular o‘tgan yozda turmush qurishdi.
+e: Our flight got cancelled because of the fog. || Наш рейс отменили из-за тумана. || Tuman sababli reysimiz bekor qilindi.
+x: I born in Fergana. => I was born in Fergana.
+
+@ 45
+§ru It is said that… — «говорят, что…»
+§uz It is said that… — «aytilishicha…»
+*ru Когда передаём общее мнение, слухи или данные без указания источника: it is said / believed / thought / reported / expected that…
+*uz Umumiy fikr, mish-mish yoki manbasi ko‘rsatilmagan ma’lumotni yetkazishda: it is said / believed / thought / reported / expected that…
+e: It is believed that the city is over 2,500 years old. || Считается, что городу более 2500 лет. || Shahar 2500 yildan ortiq tarixga ega deb hisoblanadi.
+§ru He is said to… — то же через подлежащее
+§uz He is said to… — ega orqali xuddi shu
+e: The city is believed to be over 2,500 years old. || Считается, что городу более 2500 лет. || Shahar 2500 yildan ortiq tarixga ega deb hisoblanadi.
+e: The thief is thought to have left the country. || Считается, что вор покинул страну. || O‘g‘ri mamlakatni tark etgan deb taxmin qilinmoqda.
+§ru be supposed to
+§uz be supposed to
+*ru 1) «говорят, что»: «This café is supposed to be excellent». 2) «должен по плану / правилам»: «You're supposed to arrive by nine».
+*uz 1) «aytishlaricha»: «This café is supposed to be excellent». 2) «reja / qoidaga ko‘ra kerak»: «You're supposed to arrive by nine».
+^ru Безличный пассив — признак академического стиля в Writing Task 2: «It is widely believed that…».
+^uz Shaxssiz majhul — Writing Task 2 da akademik uslub belgisi: «It is widely believed that…».
+x: It is say that… => It is said that…
+
+@ 46
+§ru Кто-то делает для нас работу
+§uz Kimdir biz uchun ishni bajaradi
+*ru have + предмет + 3-я форма: мы организуем, чтобы работу сделал кто-то другой (обычно за деньги).
+*uz have + narsa + 3-shakl: ishni boshqa birov bajarishini tashkil qilamiz (odatda pulga).
+e: I had my hair cut yesterday. (A barber did it.) || Вчера я подстригся. (Подстриг парикмахер.) || Kecha sochimni oldirdim. (Sartarosh oldi.)
+e: We're having solar panels installed next month. || В следующем месяце нам ставят солнечные панели. || Kelasi oy bizga quyosh panellari o‘rnatilmoqda.
+>ru Сравните: «I cut my hair» (сам) / «I had my hair cut» (кто-то другой).
+>uz Solishtiring: «I cut my hair» (o‘zim) / «I had my hair cut» (boshqa birov).
+§ru get something done
+§uz get something done
+e: Where did you get your phone screen fixed? || Где тебе поменяли экран телефона? || Telefon ekraningni qayerda tuzattirding?
+§ru Неприятности: had something stolen
+§uz Ko‘ngilsiz holat: had something stolen
+e: He had his wallet stolen on the bus. || У него украли кошелёк в автобусе. || Avtobusda uning hamyonini o‘g‘irlab ketishdi.
+x: I repaired my car at the garage. (a mechanic did it) => I had my car repaired at the garage.
+
+@ 47
+tbl: | Direct speech | Reported speech
+row: present simple | "I am tired." | He said (that) he was tired.
+row: present continuous | "I'm working." | She said she was working.
+row: past / present perfect | "I saw it." / "I've seen it." | He said he had seen it.
+row: will / can | "I'll help." / "I can swim." | She said she would help / could swim.
+§ru Сдвиг времён
+§uz Zamonlarning surilishi
+*ru Если вводный глагол в прошедшем (said, told), время в пересказе обычно «сдвигается на шаг назад».
+*uz Kirish fe’li o‘tgan zamonda bo‘lsa (said, told), o‘zlashtirma gapda zamon odatda «bir qadam orqaga» suriladi.
+e: "I'm busy." → She said she was busy. || «Я занята.» → Она сказала, что занята. || «Men bandman.» → U band ekanini aytdi.
+e: "We've finished." → They said they had finished. || «Мы закончили.» → Они сказали, что закончили. || «Tugatdik.» → Ular tugatganlarini aytishdi.
+§ru Меняются местоимения, место и время
+§uz Olmoshlar, joy va vaqt o‘zgaradi
+*ru now → then, today → that day, tomorrow → the next day, yesterday → the day before, here → there, this → that.
+*uz now → then, today → that day, tomorrow → the next day, yesterday → the day before, here → there, this → that.
+e: "I'll see you tomorrow." → He said he would see me the next day. || «Увидимся завтра.» → Он сказал, что увидится со мной на следующий день. || «Ertaga ko‘rishamiz.» → U ertasi kuni ko‘rishishimizni aytdi.
+!ru В русском времена в косвенной речи не сдвигаются («Он сказал, что устал»), поэтому легко забыть сдвиг в английском.
+!uz O‘zbek tilida o‘zlashtirma gapda zamon surilmaydi, shuning uchun ingliz tilidagi surilishni unutish oson.
+x: He said he is tired. (said yesterday, not true now) => He said he was tired.
+
+@ 48
+§ru Когда время можно не менять
+§uz Zamon o‘zgarmaydigan holat
+*ru Если сказанное всё ещё верно сейчас, можно оставить исходное время.
+*uz Aytilgan gap hozir ham to‘g‘ri bo‘lsa, asl zamon saqlanishi mumkin.
+e: She said she lives in Namangan. (She still does.) || Она сказала, что живёт в Намангане. (И сейчас живёт.) || U Namanganda yashashini aytdi. (Hozir ham yashaydi.)
+§ru say и tell
+§uz say va tell
+*ru tell + человек: told me / told her. say — без человека, или say to somebody.
+*uz tell + shaxs: told me / told her. say — shaxssiz yoki say to somebody.
+e: He told me that the shop was closed. / He said (to me) that the shop was closed. || Он сказал мне, что магазин закрыт. || U menga do‘kon yopiqligini aytdi.
+§ru Просьбы и приказы: tell / ask + to
+§uz Iltimos va buyruqlar: tell / ask + to
+e: The teacher told us to switch off our phones. || Учитель сказал нам выключить телефоны. || O‘qituvchi bizga telefonlarni o‘chirishni aytdi.
+e: My mum asked me not to come home late. || Мама попросила меня не приходить поздно. || Onam kech qaytmasligimni so‘radi.
+x: He said me that he was tired. => He told me that he was tired.
+x: She told to me to sit down. => She told me to sit down.
+
+@ 49
+tbl: | question word | auxiliary | subject | verb
+row: (Yes/No) | Do | you | like tea?
+row: Where | did | you | go?
+row: What | have | they | done?
+§ru Вспомогательный глагол перед подлежащим
+§uz Yordamchi fe’l egadan oldin
+*ru В вопросе вспомогательный глагол (be, do/does/did, have, will, can…) стоит перед подлежащим.
+*uz So‘roq gapda yordamchi fe’l (be, do/does/did, have, will, can…) egadan oldin turadi.
+e: Where do your parents live? || Где живут твои родители? || Ota-onang qayerda yashaydi?
+e: Have you ever been to Nukus? || Ты когда-нибудь был в Нукусе? || Hech Nukusda bo‘lganmisan?
+§ru who / what — подлежащее или дополнение?
+§uz who / what — egami yoki to‘ldiruvchimi?
+*ru Если who / what — подлежащее (кто сделал?), do/does/did не нужен. Если дополнение (кого? что?) — нужен.
+*uz Agar who / what ega bo‘lsa (kim qildi?), do/does/did kerak emas. To‘ldiruvchi bo‘lsa (kimni? nimani?) — kerak.
+e: Who called you? (Somebody called you.) || Кто тебе звонил? || Senga kim qo‘ng‘iroq qildi?
+e: Who did you call? (You called somebody.) || Кому ты звонил? || Sen kimga qo‘ng‘iroq qilding?
+§ru Предлог в конце
+§uz Predlog oxirida
+e: What are you talking about? || О чём ты говоришь? || Nima haqida gapiryapsan?
+e: Who did you go with? || С кем ты ходил? || Kim bilan bording?
+x: Where you live? => Where do you live?
+x: Who did break the window? => Who broke the window?
+
+@ 50
+§ru Косвенный вопрос — обычный порядок слов
+§uz Bilvosita so‘roq — oddiy so‘z tartibi
+*ru После Do you know…?, Can you tell me…?, I wonder…, I don't know… вопрос превращается в обычное утверждение: подлежащее + глагол, без do/does/did.
+*uz Do you know…?, Can you tell me…?, I wonder…, I don't know… dan keyin so‘roq oddiy darak gapga aylanadi: ega + fe’l, do/does/did siz.
+e: Do you know where the post office is? || Вы не знаете, где почта? || Pochta qayerdaligini bilasizmi?
+e: Can you tell me what time the museum opens? || Подскажите, во сколько открывается музей? || Muzey soat nechada ochilishini ayta olasizmi?
+§ru if / whether для вопросов «да/нет»
+§uz Ha/yo‘q savollar uchun if / whether
+e: I wonder if it'll be sunny tomorrow. || Интересно, будет ли завтра солнечно. || Ertaga quyoshli bo‘larmikan.
+§ru Косвенный вопрос в прошлом
+§uz O‘tmishdagi bilvosita so‘roq
+e: The officer asked me where I was going. || Офицер спросил, куда я иду. || Ofitser qayerga ketayotganimni so‘radi.
+^ru Косвенные вопросы звучат вежливо — полезно в Speaking: «Could you tell me what you mean by…?».
+^uz Bilvosita so‘roqlar xushmuomala eshitiladi — Speaking da foydali: «Could you tell me what you mean by…?».
+x: Do you know what time does the film start? => Do you know what time the film starts?
+x: She asked me where did I work. => She asked me where I worked.
+
+@ 51
+§ru Краткие ответы и реакции
+§uz Qisqa javoblar va munosabatlar
+*ru Чтобы не повторять весь глагол, используем только вспомогательный: Yes, I do. / No, she hasn't. / Really? Did you?
+*uz Butun fe’lni takrorlamaslik uchun faqat yordamchini ishlatamiz: Yes, I do. / No, she hasn't. / Really? Did you?
+e: "Are you coming tonight?" "Yes, I am." || «Ты придёшь вечером?» — «Да.» || «Bugun kechqurun kelasanmi?» — «Ha.»
+e: "I've never seen snow." "Haven't you? Really?" || «Я никогда не видел снег.» — «Правда?» || «Men hech qachon qor ko‘rmaganman.» — «Rostdanmi?»
+§ru So do I / Neither do I
+§uz So do I / Neither do I
+*ru «Я тоже»: для утверждения — So + вспомогательный + I; для отрицания — Neither / Nor + вспомогательный + I.
+*uz «Men ham»: darak uchun — So + yordamchi + I; inkor uchun — Neither / Nor + yordamchi + I.
+e: "I love Uzbek food." "So do I." || «Обожаю узбекскую кухню.» — «Я тоже.» || «O‘zbek taomlarini yaxshi ko‘raman.» — «Men ham.»
+e: "I can't drive." "Neither can I." || «Я не умею водить.» — «Я тоже.» || «Men mashina hayday olmayman.» — «Men ham.»
+§ru I think so / I hope not
+§uz I think so / I hope not
+e: "Will the shop be open?" "I think so." || «Магазин будет открыт?» — «Думаю, да.» || «Do‘kon ochiq bo‘ladimi?» — «Menimcha, ha.»
+e: "Is it going to rain?" "I hope not." || «Будет дождь?» — «Надеюсь, нет.» || «Yomg‘ir yog‘adimi?» — «Umid qilamanki, yo‘q.»
+x: "I'm tired." "So do I." => "I'm tired." "So am I."
+x: "Is it true?" "I think yes." => "Is it true?" "I think so."
+
+@ 52
+§ru Разделительный вопрос — «…, правда?»
+§uz Ajratilgan so‘roq — «…, shunday emasmi?»
+*ru После утверждения добавляем короткий «хвостик» с вспомогательным глаголом. Утверждение → отрицательный хвостик; отрицание → положительный.
+*uz Darak gapdan keyin yordamchi fe’l bilan qisqa «dumcha» qo‘shiladi. Darak → inkor dumcha; inkor → darak dumcha.
+e: You're from Termez, aren't you? || Ты из Термеза, да? || Sen Termizdansan, to‘g‘rimi?
+e: She hasn't arrived yet, has she? || Она ещё не пришла, да? || U hali kelmadi, shunday emasmi?
+e: They went to the wedding, didn't they? || Они ходили на свадьбу, верно? || Ular to‘yga borishdi, shundaymi?
+§ru Особые случаи
+§uz Maxsus holatlar
+*ru I'm…, aren't I? / Let's…, shall we? / Повелительное: Close the door, will you? / Nobody, nothing → положительный хвостик: Nobody called, did they?
+*uz I'm…, aren't I? / Let's…, shall we? / Buyruq: Close the door, will you? / Nobody, nothing → darak dumcha: Nobody called, did they?
+e: Let's start, shall we? || Начнём? || Boshlaymizmi?
+§ru Интонация
+§uz Ohang
+*ru Голос вниз — просим согласия (уверены). Голос вверх — действительно спрашиваем (не уверены).
+*uz Ovoz pastga — rozilik so‘raymiz (ishonamiz). Ovoz yuqoriga — haqiqatan so‘raymiz (ishonchimiz yo‘q).
+x: You live here, isn't it? => You live here, don't you?
+x: I'm right, amn't I? => I'm right, aren't I?

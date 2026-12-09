@@ -1,0 +1,140 @@
+# Full explanations: units 137–145 (phrasal verbs). Own wording and examples.
+
+@ 137
+tbl: | with a noun | with a pronoun (it / them / him…)
+row: separable | turn off the TV / turn the TV off | turn it off (never: turn off it)
+row: + preposition | look after the kids | look after them
+§ru Что такое фразовый глагол
+§uz Frazali fe’l nima
+*ru Глагол + частица (up, down, in, out, on, off, away, back, over, around) — часто это новое значение, которое не угадать по отдельным словам: give up (бросить), look after (присматривать), turn down (отказать).
+*uz Fe’l + yuklama (up, down, in, out, on, off, away, back, over, around) — ko‘pincha alohida so‘zlardan taxmin qilib bo‘lmaydigan yangi ma’no: give up (tashlamoq), look after (qaramoq), turn down (rad etmoq).
+e: Please sit down. / The plane took off on time. || Пожалуйста, садитесь. / Самолёт взлетел вовремя. || Iltimos, o‘tiring. / Samolyot o‘z vaqtida uchdi.
+§ru Где ставить дополнение
+§uz To‘ldiruvchi qayerda turadi
+*ru Существительное — до или после частицы. Местоимение — только между глаголом и частицей.
+*uz Ot — yuklamadan oldin yoki keyin. Olmosh — faqat fe’l va yuklama orasida.
+e: Put on your coat. / Put your coat on. / Put it on. || Надень пальто. / Надень его. || Paltongni kiy. / Uni kiy.
+§ru Глагол + частица + предлог
+§uz Fe’l + yuklama + predlog
+e: We've run out of sugar. / I'm looking forward to the holidays. / Do you get on with your neighbours? || У нас закончился сахар. / Жду не дождусь каникул. / Ты ладишь с соседями? || Shakarimiz tugab qoldi. / Ta’tilni intiqlik bilan kutyapman. / Qo‘shnilaring bilan chiqishasanmi?
+^ru В Speaking фразовые глаголы звучат естественно и повышают оценку за лексику. В Writing Task 2 лучше выбирать более официальные синонимы (continue вместо carry on).
+^uz Speaking da frazali fe’llar tabiiy eshitiladi va leksika bahosini oshiradi. Writing Task 2 da rasmiyroq sinonimlarni tanlang (carry on o‘rniga continue).
+x: Can you turn on it? => Can you turn it on?
+
+@ 138
+§ru in / out — внутрь и наружу
+§uz in / out — ichkariga va tashqariga
+e: Come in and sit down. / Let the cat out. || Входи и садись. / Выпусти кошку. || Kir, o‘tir. / Mushukni tashqariga chiqar.
+§ru Устойчивые значения
+§uz Turg‘un ma’nolar
+*ru check in / check out — зарегистрироваться / выписаться (гостиница, аэропорт); move in / move out — въехать / съехать; drop in — заглянуть ненадолго; join in — присоединиться; fill in a form — заполнить; eat out — поесть вне дома; get in / out — сесть / выйти (машина).
+*uz check in / check out — ro‘yxatdan o‘tmoq / chiqib ketmoq (mehmonxona, aeroport); move in / move out — ko‘chib kelmoq / ketmoq; drop in — qisqa kirib o‘tmoq; join in — qo‘shilmoq; fill in a form — to‘ldirmoq; eat out — tashqarida ovqatlanmoq; get in / out — o‘tirmoq / tushmoq (mashina).
+e: We checked out of the hotel at noon. || Мы выехали из гостиницы в полдень. || Mehmonxonadan tushda chiqdik.
+e: Drop in any time you're in the area. || Заходи, когда будешь рядом. || Bu atrofda bo‘lsang, istalgan vaqt kirib o‘t.
+e: Please fill in the application form. || Пожалуйста, заполните анкету. || Iltimos, arizani to‘ldiring.
+x: Please fill this form. => Please fill in this form.
+
+@ 139
+§ru out — найти, понять, закончиться
+§uz out — topmoq, tushunmoq, tugamoq
+*ru find out — узнать; work out — понять, решить (и тренироваться); figure out — разобраться; point out — указать; sort out — уладить; turn out — оказаться; run out (of) — закончиться; go out — погаснуть.
+*uz find out — bilib olmoq; work out — tushunmoq, yechmoq (va mashq qilmoq); figure out — tushunib yetmoq; point out — ko‘rsatib bermoq; sort out — hal qilmoq; turn out — ma’lum bo‘lmoq; run out (of) — tugab qolmoq; go out — o‘chmoq.
+e: I need to find out when the exam results come out. || Мне нужно узнать, когда выйдут результаты экзамена. || Imtihon natijalari qachon chiqishini bilishim kerak.
+e: The trip turned out to be much cheaper than we thought. || Поездка оказалась намного дешевле, чем мы думали. || Safar biz o‘ylagandan ancha arzon bo‘lib chiqdi.
+e: We've run out of time — let's stop here. || Время вышло — давайте закончим. || Vaqtimiz tugadi — shu yerda to‘xtaylik.
+e: Don't worry, we'll sort it out. || Не волнуйся, мы это уладим. || Xavotir olma, buni hal qilamiz.
+x: We finished petrol. => We ran out of petrol.
+
+@ 140
+§ru Включить / выключить, надеть / снять
+§uz Yoqmoq / o‘chirmoq, kiymoq / yechmoq
+*ru turn / switch on / off — техника и свет; put on — надеть; take off — снять (одежду); try on — примерить.
+*uz turn / switch on / off — texnika va chiroq; put on — kiymoq; take off — yechmoq (kiyim); try on — kiyib ko‘rmoq.
+e: Can I try on this jacket? || Можно примерить эту куртку? || Bu kurtkani kiyib ko‘rsam bo‘ladimi?
+§ru Начало, отмена, перенос
+§uz Boshlanish, bekor qilish, ko‘chirish
+*ru take off — взлететь (и стать успешным); set off — отправиться в путь; call off — отменить; put off — отложить; go on — происходить; продолжать.
+*uz take off — uchmoq (va muvaffaqiyat qozonmoq); set off — yo‘lga chiqmoq; call off — bekor qilmoq; put off — kechiktirmoq; go on — sodir bo‘lmoq; davom etmoq.
+e: The match was called off because of the storm. || Матч отменили из-за бури. || O‘yin bo‘ron tufayli bekor qilindi.
+e: We set off for Samarkand at dawn. || Мы выехали в Самарканд на рассвете. || Samarqandga tong otganda yo‘lga chiqdik.
+e: What's going on here? || Что здесь происходит? || Bu yerda nima bo‘lyapti?
+x: Open the light, please. => Turn on the light, please.
+
+@ 141
+§ru Продолжать и ладить
+§uz Davom ettirmoq va chiqishmoq
+*ru carry on / keep on (doing) — продолжать; get on (with) — ладить; hold on — подождать; take on — взять на работу / взять на себя.
+*uz carry on / keep on (doing) — davom ettirmoq; get on (with) — chiqishmoq; hold on — kutib turmoq; take on — ishga olmoq / zimmasiga olmoq.
+e: Carry on with your work — I'll be back in a minute. || Продолжайте работать — я скоро вернусь. || Ishingizni davom ettiring — hozir qaytaman.
+e: I get on really well with my roommates. || Я отлично лажу с соседями по комнате. || Xonadoshlarim bilan juda yaxshi chiqishaman.
+§ru off — разные значения
+§uz off — turli ma’nolar
+*ru go off — сработать (будильник), испортиться (еда); drop off — высадить, задремать; show off — хвастаться; tell off — отругать.
+*uz go off — jiringlamoq (budilnik), buzilmoq (ovqat); drop off — tushirib qo‘ymoq, mudrab qolmoq; show off — maqtanmoq; tell off — koyimoq.
+e: My alarm went off at six. / Could you drop me off at the station? || Будильник зазвонил в шесть. / Высадишь меня у вокзала? || Budilnigim oltida jiringladi. / Meni vokzalda tushirib qo‘ya olasanmi?
+x: Wait on a minute. => Hold on a minute.
+
+@ 142
+§ru up / down — вверх / вниз
+§uz up / down — yuqoriga / pastga
+e: Pick up your things. / Please put the box down. || Подними свои вещи. / Поставь, пожалуйста, коробку. || Narsalaringni yig‘ishtir. / Iltimos, qutini qo‘y.
+§ru Увеличить / уменьшить
+§uz Oshirmoq / kamaytirmoq
+*ru turn up / down — громче / тише; slow down — замедлиться; cut down (on) — сократить.
+*uz turn up / down — balandlatmoq / pasaytirmoq; slow down — sekinlashmoq; cut down (on) — kamaytirmoq.
+e: Could you turn the volume down? / I'm trying to cut down on sugar. || Сделай потише. / Я стараюсь есть меньше сахара. || Ovozni pasaytira olasanmi? / Shakarni kamaytirishga harakat qilyapman.
+§ru Другие с down
+§uz down bilan boshqalar
+*ru break down — сломаться; let sb down — подвести; write down — записать; turn down — отклонить (предложение).
+*uz break down — buzilmoq; let sb down — umidini puchga chiqarmoq; write down — yozib olmoq; turn down — rad etmoq (taklifni).
+e: Our car broke down on the way to Fergana. || Наша машина сломалась по дороге в Фергану. || Farg‘onaga ketayotganimizda mashinamiz buzildi.
+e: She turned down the job offer. || Она отказалась от предложения о работе. || U ish taklifini rad etdi.
+x: He refused the job offer down. => He turned down the job offer.
+
+@ 143
+§ru Начать, бросить, создать
+§uz Boshlamoq, tashlamoq, tashkil etmoq
+*ru take up — начать заниматься (хобби, спортом); give up — бросить; set up — основать, организовать.
+*uz take up — shug‘ullana boshlamoq (hobbi, sport); give up — tashlamoq; set up — tashkil etmoq.
+e: My father gave up smoking ten years ago. || Отец бросил курить десять лет назад. || Otam o‘n yil oldin chekishni tashlagan.
+e: They set up an online English school. || Они открыли онлайн-школу английского. || Ular onlayn ingliz tili maktabini ochishdi.
+§ru Другие с up
+§uz up bilan boshqalar
+*ru come up — возникнуть; end up — в итоге оказаться; make up — выдумать, помириться; catch up (with) — догнать; keep up (with) — не отставать.
+*uz come up — paydo bo‘lmoq; end up — oxir-oqibat bo‘lib qolmoq; make up — o‘ylab topmoq, yarashmoq; catch up (with) — yetib olmoq; keep up (with) — orqada qolmaslik.
+e: We got lost and ended up in a tiny village. || Мы заблудились и в итоге оказались в крошечной деревне. || Adashib qoldik va oxir-oqibat kichkina qishloqqa borib qoldik.
+e: I missed two weeks of classes, so I need to catch up. || Я пропустил две недели занятий, нужно догнать. || Ikki hafta darsni o‘tkazib yubordim, yetib olishim kerak.
+x: He made up it. => He made it up.
+
+@ 144
+§ru Вырасти и воспитать
+§uz Ulg‘aymoq va tarbiyalamoq
+e: I grew up in Andijan. / My grandparents brought me up. || Я вырос в Андижане. / Меня воспитали бабушка с дедушкой. || Andijonda ulg‘ayganman. / Meni buvim va bobom tarbiyalagan.
+§ru Появиться, найти
+§uz Paydo bo‘lmoq, topmoq
+*ru turn up / show up — появиться, прийти; look up — найти (в словаре, интернете).
+*uz turn up / show up — kelmoq, paydo bo‘lmoq; look up — (lug‘at, internetdan) topmoq.
+e: Only half the students turned up. / If you don't know a word, look it up. || Пришла только половина студентов. / Если не знаешь слово, посмотри в словаре. || Talabalarning faqat yarmi keldi. / So‘zni bilmasang, lug‘atdan qara.
+§ru Другие с up
+§uz up bilan boshqalar
+*ru cheer up — подбодрить(ся); clear up — прояснеться, убрать; use up — израсходовать полностью; back up — поддержать, сделать резервную копию; bring up — поднять тему.
+*uz cheer up — ko‘nglini ko‘tarmoq; clear up — ochilmoq, yig‘ishtirmoq; use up — butunlay sarflamoq; back up — qo‘llab-quvvatlamoq, zaxira nusxa olmoq; bring up — mavzuni ko‘tarmoq.
+e: Cheer up! It's not the end of the world. || Не грусти! Это не конец света. || Ko‘nglingni ko‘tar! Dunyoning oxiri emas.
+e: Always back up your files. || Всегда делай резервные копии файлов. || Fayllaringdan doim zaxira nusxa ol.
+x: Where did you grow? (as a child) => Where did you grow up?
+
+@ 145
+§ru away — прочь
+§uz away — uzoqqa, chetga
+*ru go away — уйти; run away — убежать; throw away — выбросить; give away — отдать бесплатно; put away — убрать на место.
+*uz go away — ketmoq; run away — qochib ketmoq; throw away — tashlab yubormoq; give away — tekinga bermoq; put away — joyiga qo‘ymoq.
+e: Don't throw away those boxes — I need them. || Не выбрасывай эти коробки — они мне нужны. || Bu qutilarni tashlama — ular menga kerak.
+e: Please put your phones away during the test. || Пожалуйста, уберите телефоны во время теста. || Iltimos, test vaqtida telefonlaringizni olib qo‘ying.
+§ru back — назад, обратно
+§uz back — orqaga, qaytib
+*ru come back — вернуться; call back — перезвонить; pay back — вернуть долг; take back — вернуть в магазин / забрать свои слова; get back — вернуться / получить обратно; look back (on) — вспоминать.
+*uz come back — qaytmoq; call back — qayta qo‘ng‘iroq qilmoq; pay back — qarzni qaytarmoq; take back — do‘konga qaytarmoq / so‘zini qaytib olmoq; get back — qaytmoq / qaytarib olmoq; look back (on) — eslamoq.
+e: I'll call you back in five minutes. || Перезвоню через пять минут. || Besh daqiqadan keyin qayta qo‘ng‘iroq qilaman.
+e: When will you pay me back? || Когда вернёшь мне деньги? || Pulni qachon qaytarasan?
+e: Looking back, I'm glad I chose this university. || Оглядываясь назад, я рад, что выбрал этот университет. || Orqaga nazar tashlasam, bu universitetni tanlaganimdan xursandman.
+x: I'll return you the money tomorrow. => I'll pay you back tomorrow.

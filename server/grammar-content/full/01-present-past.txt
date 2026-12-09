@@ -1,0 +1,200 @@
+# Full explanations: units 1–6 (present and past). Own wording and examples.
+
+@ 1
+tbl: | Positive | Negative | Question
+row: I | I am ('m) working | I'm not working | Am I working?
+row: he / she / it | she is ('s) working | she isn't working | Is she working?
+row: we / you / they | they are ('re) working | they aren't working | Are they working?
+§ru Действие происходит в момент речи
+§uz Harakat aynan gapirayotgan paytda bo‘lyapti
+*ru Present Continuous показывает действие, которое уже началось и ещё не закончилось — оно идёт прямо сейчас, пока мы говорим. Часто рядом стоят now, right now, at the moment, Look!, Listen!
+*uz Present Continuous allaqachon boshlangan va hali tugamagan harakatni bildiradi — biz gapirayotgan paytda davom etyapti. Ko‘pincha now, right now, at the moment, Look!, Listen! so‘zlari bilan keladi.
+e: Please be quiet — the baby is sleeping. || Пожалуйста, тише — ребёнок спит. || Iltimos, jim bo‘ling — chaqaloq uxlayapti.
+e: Look! It's snowing. || Смотри! Идёт снег. || Qara! Qor yog‘yapti.
+e: "Where's Dilshod?" "He's having a shower." || «Где Дильшод?» — «Он принимает душ.» || «Dilshod qani?» — «U dush qabul qilyapti.»
+§ru Действие «в эти дни», не обязательно в эту секунду
+§uz Harakat «shu kunlarda», aynan shu soniyada bo‘lishi shart emas
+*ru Continuous используется и для того, что происходит в период вокруг настоящего: сегодня, на этой неделе, в этом семестре. В саму секунду речи человек может этим не заниматься.
+*uz Continuous hozirgi payt atrofidagi davrda bo‘layotgan ish uchun ham ishlatiladi: bugun, shu hafta, shu semestr. Gapirayotgan soniyada odam bu ish bilan band bo‘lmasligi ham mumkin.
+e: I'm reading a book about Amir Temur. (It's in my bag now.) || Я читаю книгу об Амире Темуре. (Она сейчас в сумке.) || Men Amir Temur haqida kitob o‘qiyapman. (Hozir u sumkamda.)
+e: Aziza is studying medicine this year. || Азиза в этом году учится на врача. || Aziza bu yil tibbiyotni o‘qiyapti.
+e: We're not eating meat this month. || В этом месяце мы не едим мясо. || Bu oy biz go‘sht yemayapmiz.
+>ru Такие ситуации временные. Для постоянного положения дел используйте Present Simple: «I'm staying with my aunt» (пока) / «I live in Fergana» (постоянно).
+>uz Bunday holatlar vaqtinchalik. Doimiy holat uchun Present Simple ishlatiladi: «I'm staying with my aunt» (hozircha) / «I live in Fergana» (doimiy).
+§ru Изменения и развитие
+§uz O‘zgarish va rivojlanish
+*ru С глаголами get, become, change, increase, rise, fall, improve, grow Present Continuous описывает процесс изменения, который идёт сейчас.
+*uz get, become, change, increase, rise, fall, improve, grow fe’llari bilan Present Continuous hozir davom etayotgan o‘zgarish jarayonini bildiradi.
+e: Your English is getting better and better. || Твой английский становится всё лучше. || Ingliz tilingiz tobora yaxshilanyapti.
+e: The population of Tashkent is growing fast. || Население Ташкента быстро растёт. || Toshkent aholisi tez o‘syapti.
+e: Is the weather changing? || Погода меняется? || Ob-havo o‘zgaryaptimi?
+^ru В IELTS Writing Task 1 и Speaking эта форма удобна для описания текущих тенденций: «More and more people are working from home.»
+^uz IELTS Writing Task 1 va Speaking da hozirgi tendensiyalarni tasvirlash uchun qulay: «More and more people are working from home.»
+§ru Правописание -ing
+§uz -ing qo‘shilganda imlo
+*ru Обычно просто добавляем -ing: work → working. Немая -e исчезает: make → making, write → writing. Краткий ударный гласный + одна согласная — согласная удваивается: run → running, sit → sitting, stop → stopping. -ie → -y: lie → lying, die → dying.
+*uz Odatda shunchaki -ing qo‘shiladi: work → working. Oxiridagi o‘qilmaydigan -e tushib qoladi: make → making, write → writing. Qisqa urg‘uli unli + bitta undosh bo‘lsa, undosh ikkilanadi: run → running, sit → sitting, stop → stopping. -ie → -y: lie → lying, die → dying.
+!ru В русском языке нет отдельной формы для «сейчас» — «я работаю» значит и «сейчас», и «вообще». В английском это две разные формы: I'm working (сейчас) и I work (вообще).
+!uz O‘zbek tilida “-yapti” shakli bor, va u ko‘pincha Present Continuous ga to‘g‘ri keladi. Lekin “ishlayman” (umuman) va “ishlayapman” (hozir) farqini ingliz tilida ham saqlang: I work / I'm working.
+x: Look, it rains. => Look, it's raining.
+x: I'm study for my exam. => I'm studying for my exam.
+x: She writeing a letter. => She's writing a letter.
+
+@ 2
+tbl: | Positive | Negative | Question
+row: I / you / we / they | I work | I don't (do not) work | Do you work?
+row: he / she / it | she works | she doesn't (does not) work | Does she work?
+§ru Факты и то, что верно всегда
+§uz Faktlar va doim to‘g‘ri bo‘lgan narsalar
+*ru Present Simple говорит о вещах в целом: о фактах, законах природы, о том, что верно не только сейчас, но и вообще.
+*uz Present Simple umumiy narsalar haqida: faktlar, tabiat qonunlari, faqat hozir emas, umuman to‘g‘ri bo‘lgan narsalar.
+e: Water boils at 100 degrees Celsius. || Вода кипит при 100 градусах. || Suv 100 darajada qaynaydi.
+e: Most cats don't like water. || Большинство кошек не любят воду. || Ko‘pchilik mushuklar suvni yoqtirmaydi.
+e: The Amu Darya flows into the Aral Sea. || Амударья впадает в Аральское море. || Amudaryo Orol dengiziga quyiladi.
+§ru Привычки и регулярные действия
+§uz Odatlar va muntazam harakatlar
+*ru То, что человек делает регулярно: каждый день, по понедельникам, обычно. Слова частоты: always, usually, often, sometimes, rarely, never, every day, twice a week, once a month.
+*uz Odam muntazam qiladigan ishlar: har kuni, dushanba kunlari, odatda. Takroriylik so‘zlari: always, usually, often, sometimes, rarely, never, every day, twice a week, once a month.
+e: I usually get up at half past six. || Обычно я встаю в половине седьмого. || Odatda soat oltiyarimda turaman.
+e: She visits her grandparents every Sunday. || Она навещает бабушку с дедушкой каждое воскресенье. || U har yakshanba buvisi va bobosini ko‘rgani boradi.
+e: How often do you go to the gym? || Как часто ты ходишь в спортзал? || Sportzalga qanchalik tez-tez borasan?
+§ru He / she / it: окончание -s и do/does
+§uz He / she / it: -s qo‘shimchasi va do/does
+*ru В третьем лице единственного числа к глаголу добавляем -s: works, lives. После -s, -sh, -ch, -x, -o — -es: watches, washes, goes, does. Согласная + y → -ies: study → studies, но play → plays.
+*uz Birlikdagi uchinchi shaxsda fe’lga -s qo‘shiladi: works, lives. -s, -sh, -ch, -x, -o dan keyin -es: watches, washes, goes, does. Undosh + y → -ies: study → studies, lekin play → plays.
+*ru В вопросах и отрицаниях -s «переходит» в does, а основной глагол остаётся без окончания: She works → Does she work? → She doesn't work.
+*uz So‘roq va inkorda -s does ga «o‘tadi», asosiy fe’l esa qo‘shimchasiz qoladi: She works → Does she work? → She doesn't work.
+e: What does this word mean? || Что значит это слово? || Bu so‘z nimani anglatadi?
+e: My brother doesn't eat breakfast. || Мой брат не завтракает. || Akam nonushta qilmaydi.
+§ru «Говорю — и тем самым делаю»
+§uz «Aytish orqali bajaraman»
+*ru Некоторые глаголы в Present Simple сами являются действием: I promise, I apologise, I agree, I suggest, I insist, I refuse. Сказав их, мы уже обещаем, извиняемся и т. д.
+*uz Ba’zi fe’llar Present Simple da aytilishining o‘zi harakat bo‘ladi: I promise, I apologise, I agree, I suggest, I insist, I refuse. Ularni aytib, biz allaqachon va’da beramiz, uzr so‘raymiz va hokazo.
+e: I promise I'll call you tonight. || Обещаю, я позвоню тебе вечером. || Va’da beraman, kechqurun qo‘ng‘iroq qilaman.
+e: I suggest we take a taxi. || Предлагаю взять такси. || Taksi olishni taklif qilaman.
+!ru Не забывайте -s у he/she/it — это самая частая ошибка на экзамене, и экзаменаторы её сразу замечают.
+!uz he/she/it bilan -s ni unutmang — bu imtihondagi eng ko‘p uchraydigan xato, imtihon oluvchilar uni darhol sezadi.
+x: She work in a hospital. => She works in a hospital.
+x: Does he likes tea? => Does he like tea?
+x: I am usually go to bed late. => I usually go to bed late.
+
+@ 3
+§ru Сейчас / временно — или всегда / вообще?
+§uz Hozir / vaqtincha — yoki doim / umuman?
+*ru Главный вопрос при выборе: идёт ли действие сейчас (или в этот временный период) — тогда Continuous; или мы говорим о том, что бывает вообще, регулярно, постоянно — тогда Simple.
+*uz Tanlashda asosiy savol: harakat hozir (yoki shu vaqtinchalik davrda) davom etyaptimi — unda Continuous; yoki umuman, muntazam, doimiy bo‘ladigan narsa haqida gapiryapmizmi — unda Simple.
+e: The kettle is boiling. Can you turn it off? || Чайник кипит. Выключишь? || Choynak qaynayapti. O‘chirib qo‘yasanmi?
+e: Water boils at 100 degrees. || Вода кипит при 100 градусах. || Suv 100 darajada qaynaydi.
+e: Why are you sitting in the dark? || Почему ты сидишь в темноте? || Nega qorong‘ida o‘tiribsan?
+e: I usually sit near the window in class. || На уроках я обычно сижу у окна. || Darsda odatda deraza yonida o‘tiraman.
+§ru Временная и постоянная ситуация
+§uz Vaqtinchalik va doimiy holat
+*ru Одно и то же действие может быть временным или постоянным — и время глагола это показывает.
+*uz Bir xil harakat vaqtinchalik yoki doimiy bo‘lishi mumkin — fe’l zamoni buni ko‘rsatadi.
+e: I'm working in a café this summer. || Этим летом я работаю в кафе. || Bu yoz kafeda ishlayapman.
+e: My father works in a bank. || Мой отец работает в банке. || Otam bankda ishlaydi.
+e: They're living in a rented flat until their house is ready. || Они живут на съёмной квартире, пока не готов их дом. || Uylari tayyor bo‘lguncha ijaradagi kvartirada yashashyapti.
+§ru always с Continuous: «вечно ты…»
+§uz always Continuous bilan: «doim sen…»
+*ru always + Present Continuous значит, что действие повторяется слишком часто — обычно это жалоба или удивление. С Present Simple always — просто нейтральная привычка.
+*uz always + Present Continuous harakat haddan tashqari tez-tez takrorlanishini bildiradi — odatda bu shikoyat yoki hayrat. Present Simple bilan always — shunchaki betaraf odat.
+e: You're always losing your keys! || Ты вечно теряешь ключи! || Sen doim kalitlaringni yo‘qotasan!
+e: He always takes the bus to work. || Он всегда ездит на работу на автобусе. || U ishga doim avtobusda boradi.
+>ru Сравните: «She's always complaining» (раздражает) и «She always complains about the food» (просто факт, без эмоций).
+>uz Solishtiring: «She's always complaining» (asabga tegadi) va «She always complains about the food» (shunchaki fakt, his-tuyg‘usiz).
+x: I'm usually walking to work. => I usually walk to work.
+x: Why do you wear a coat today? It's hot! => Why are you wearing a coat today? It's hot!
+
+@ 4
+§ru Глаголы состояния обычно не бывают в Continuous
+§uz Holat fe’llari odatda Continuous da ishlatilmaydi
+*ru Некоторые глаголы обозначают не действие, а состояние: чувства, мнения, знания, владение. Они почти всегда стоят в Simple, даже когда речь о «сейчас».
+*uz Ba’zi fe’llar harakatni emas, holatni bildiradi: his-tuyg‘u, fikr, bilim, egalik. Ular «hozir» haqida gap ketganda ham deyarli doim Simple da turadi.
+*ru Чувства: like, love, hate, want, need, prefer. Мысли: know, understand, believe, remember, forget, mean, realise, suppose. Другие: belong, own, contain, consist, seem, depend, cost.
+*uz His-tuyg‘u: like, love, hate, want, need, prefer. Fikr: know, understand, believe, remember, forget, mean, realise, suppose. Boshqalar: belong, own, contain, consist, seem, depend, cost.
+e: I don't understand what you mean. || Я не понимаю, что ты имеешь в виду. || Nima demoqchi ekaningni tushunmayapman.
+e: Who does this phone belong to? || Чей это телефон? || Bu telefon kimniki?
+e: This drink contains a lot of sugar. || В этом напитке много сахара. || Bu ichimlikda shakar ko‘p.
+§ru think, have, see: два значения
+§uz think, have, see: ikki ma’no
+*ru think = «считать, полагать» (мнение) → Simple; think = «обдумывать» (процесс) → может быть Continuous.
+*uz think = «deb hisoblamoq» (fikr) → Simple; think = «o‘ylab ko‘rmoq» (jarayon) → Continuous bo‘lishi mumkin.
+e: I think you're right. || Думаю, ты прав. || Menimcha, sen haqsan.
+e: I'm thinking about changing my job. || Я подумываю сменить работу. || Ishimni almashtirish haqida o‘ylayapman.
+*ru have = «иметь» → Simple; have как действие (have lunch, have a shower, have a good time) → Continuous возможен.
+*uz have = «ega bo‘lmoq» → Simple; harakat sifatida have (have lunch, have a shower, have a good time) → Continuous mumkin.
+e: We have two cars. / We're having lunch now. || У нас две машины. / Мы сейчас обедаем. || Bizda ikkita mashina bor. / Hozir tushlik qilyapmiz.
+*ru see, hear, smell, taste, feel как восприятие — обычно Simple или с can: «I can hear music». see = «встречаться» — Continuous: «I'm seeing the doctor tomorrow».
+*uz see, hear, smell, taste, feel idrok sifatida — odatda Simple yoki can bilan: «I can hear music». see = «uchrashmoq» — Continuous: «I'm seeing the doctor tomorrow».
+§ru be и be being
+§uz be va be being
+*ru He is rude — он грубый человек (вообще). He is being rude — сейчас ведёт себя грубо (хотя обычно не такой).
+*uz He is rude — u qo‘pol odam (umuman). He is being rude — hozir qo‘pol tutyapti (odatda unday emas).
+e: You're being very quiet today. Is everything OK? || Ты сегодня очень тихий. Всё в порядке? || Bugun juda jimsan. Hammasi joyidami?
+!ru В русском “я знаю” и “я сейчас знаю” звучат одинаково, поэтому студенты иногда пишут I'm knowing. В английском так нельзя.
+!uz O‘zbek tilida “bilyapman” deyish mumkin, shuning uchun talabalar ba’zan I'm knowing deb yozadi. Ingliz tilida bunday bo‘lmaydi — faqat I know.
+x: I'm knowing the answer. => I know the answer.
+x: She is wanting a new phone. => She wants a new phone.
+x: This bag is belonging to me. => This bag belongs to me.
+
+@ 5
+tbl: | Positive | Negative | Question
+row: all persons | I worked / I went | I didn't work / go | Did you work / go?
+row: be | I/he was; we/they were | wasn't / weren't | Was he…? / Were they…?
+§ru Законченное действие в прошлом
+§uz O‘tmishda tugagan harakat
+*ru Past Simple — для действий и ситуаций, которые полностью закончились в прошлом. Часто указано, когда: yesterday, last week, in 2015, two days ago, when I was a child.
+*uz Past Simple o‘tmishda to‘liq tugagan harakat va holatlar uchun. Ko‘pincha qachon bo‘lgani aytiladi: yesterday, last week, in 2015, two days ago, when I was a child.
+e: We visited Khiva last spring. || Прошлой весной мы побывали в Хиве. || O‘tgan bahorda Xivaga bordik.
+e: I lost my phone two days ago. || Я потерял телефон два дня назад. || Ikki kun oldin telefonimni yo‘qotdim.
+e: When did you start school? || Когда ты пошёл в школу? || Maktabga qachon borgansan?
+§ru Правильные и неправильные глаголы
+§uz To‘g‘ri va noto‘g‘ri fe’llar
+*ru Правильные глаголы получают -ed: work → worked, live → lived, study → studied, stop → stopped. Неправильные имеют свою форму, её нужно запоминать: go → went, see → saw, buy → bought, take → took, write → wrote.
+*uz To‘g‘ri fe’llarga -ed qo‘shiladi: work → worked, live → lived, study → studied, stop → stopped. Noto‘g‘ri fe’llarning o‘z shakli bor, uni yodlash kerak: go → went, see → saw, buy → bought, take → took, write → wrote.
+§ru Вопросы и отрицания с did
+§uz did bilan so‘roq va inkor
+*ru В вопросе и отрицании прошедшее время показывает did, а основной глагол стоит в начальной форме (без -ed и без формы went, saw…).
+*uz So‘roq va inkorda o‘tgan zamonni did ko‘rsatadi, asosiy fe’l esa bosh shaklda bo‘ladi (-ed siz, went, saw kabi shakllarsiz).
+e: I didn't see the match. || Я не видел матч. || Men o‘yinni ko‘rmadim.
+e: Did she pass the exam? — Yes, she did. || Она сдала экзамен? — Да. || U imtihondan o‘tdimi? — Ha.
+§ru Цепочка событий — история
+§uz Voqealar zanjiri — hikoya
+*ru Когда рассказываем историю, события по порядку идут в Past Simple: сначала одно, потом другое.
+*uz Hikoya qilganda voqealar ketma-ket Past Simple da keladi: avval biri, keyin boshqasi.
+e: She opened the door, looked around and went inside. || Она открыла дверь, огляделась и вошла. || U eshikni ochdi, atrofga qaradi va ichkariga kirdi.
+^ru В Speaking Part 2 (рассказ о событии из прошлого) Past Simple — основное время. Следите за формами неправильных глаголов.
+^uz Speaking Part 2 da (o‘tmishdagi voqea haqida) Past Simple asosiy zamon. Noto‘g‘ri fe’llar shakliga e’tibor bering.
+x: I didn't went there. => I didn't go there.
+x: Did she called you? => Did she call you?
+x: I buyed a new laptop. => I bought a new laptop.
+
+@ 6
+tbl: | Positive | Negative | Question
+row: I / he / she / it | was working | wasn't working | Was she working?
+row: we / you / they | were working | weren't working | Were they working?
+§ru Действие в процессе в определённый момент прошлого
+§uz O‘tmishdagi aniq paytda davom etayotgan harakat
+*ru Past Continuous показывает, что в какой-то момент прошлого действие было «в середине» — уже началось и ещё не закончилось.
+*uz Past Continuous o‘tmishdagi biror paytda harakat «o‘rtasida» bo‘lganini bildiradi — boshlangan, lekin hali tugamagan.
+e: At nine o'clock last night I was watching a film. || Вчера в девять вечера я смотрел фильм. || Kecha soat to‘qqizda film ko‘rayotgan edim.
+e: What were you doing at this time yesterday? || Что ты делал вчера в это время? || Kecha shu vaqtda nima qilayotgan eding?
+§ru Длинное действие и короткое, которое его прерывает
+§uz Uzoq harakat va uni bo‘lgan qisqa harakat
+*ru Длительный «фон» — Past Continuous, короткое событие посреди него — Past Simple. Часто с when и while.
+*uz Uzoq davom etgan «fon» — Past Continuous, uning o‘rtasidagi qisqa voqea — Past Simple. Ko‘pincha when va while bilan.
+e: I was walking home when it started to rain. || Я шёл домой, когда начался дождь. || Uyga ketayotganimda yomg‘ir yog‘a boshladi.
+e: The phone rang while I was having a shower. || Телефон зазвонил, когда я был в душе. || Dush qabul qilayotganimda telefon jiringladi.
+§ru Два длительных действия одновременно
+§uz Bir vaqtda ikkita uzoq harakat
+e: While I was cooking, my sister was setting the table. || Пока я готовил, сестра накрывала на стол. || Men ovqat pishirayotganimda, singlim dasturxon tuzayotgan edi.
+§ru Действия по очереди — Past Simple
+§uz Ketma-ket harakatlar — Past Simple
+*ru Сравните: «When the guests arrived, we were having dinner» (уже ужинали) и «When the guests arrived, we had dinner» (сначала пришли, потом поужинали).
+*uz Solishtiring: «When the guests arrived, we were having dinner» (allaqachon ovqatlanayotgan edik) va «When the guests arrived, we had dinner» (avval kelishdi, keyin ovqatlandik).
+>ru Глаголы состояния (know, want, believe…) не используются в Past Continuous: «I knew the answer», а не «I was knowing».
+>uz Holat fe’llari (know, want, believe…) Past Continuous da ishlatilmaydi: «I knew the answer», «I was knowing» emas.
+^ru В Speaking Part 2 Past Continuous помогает «нарисовать сцену»: «The sun was shining and everybody was laughing…».
+^uz Speaking Part 2 da Past Continuous «manzarani chizish»ga yordam beradi: «The sun was shining and everybody was laughing…».
+x: When I came, she cooked dinner (it was in progress). => When I came, she was cooking dinner.
+x: I was knowing the answer. => I knew the answer.

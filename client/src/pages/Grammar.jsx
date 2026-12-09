@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import {
   SpellCheck2, Search, Check, ArrowLeft, ArrowRight, Volume2, X, Lock, Sparkles, Lightbulb, ListChecks, AlertTriangle,
-  Gauge, Target, TrendingDown, BookOpenCheck, Clock
+  Gauge, Target, TrendingDown, BookOpenCheck, Clock, Scale, Languages, GraduationCap, Eye, EyeOff
 } from 'lucide-react';
 import { api } from '../api/client';
 
@@ -208,9 +208,50 @@ export default function Grammar() {
 }
 
 const T = {
-  ru: { form: 'Форма', rules: 'Правило', ex: 'Примеры', mist: 'Частые ошибки', diagWeak: 'В диагностическом тесте здесь были ошибки — прочитайте правило внимательно.', diagStrong: 'В диагностическом тесте вы ответили здесь правильно.' },
-  uz: { form: 'Shakl', rules: 'Qoida', ex: 'Misollar', mist: 'Ko‘p uchraydigan xatolar', diagWeak: 'Diagnostik testda bu mavzuda xato qilgansiz — qoidani diqqat bilan o‘qing.', diagStrong: 'Diagnostik testda bu mavzuga to‘g‘ri javob bergansiz.' }
+  ru: { form: 'Форма', rules: 'Правило', ex: 'Примеры', mist: 'Частые ошибки', cmp: 'Сравните', note: 'Для русскоговорящих', tip: 'Для IELTS', tr: 'Перевод', showTr: 'Показать перевод', hideTr: 'Скрыть перевод', diagWeak: 'В диагностическом тесте здесь были ошибки — прочитайте правило внимательно.', diagStrong: 'В диагностическом тесте вы ответили здесь правильно.' },
+  uz: { form: 'Shakl', rules: 'Qoida', ex: 'Misollar', mist: 'Ko‘p uchraydigan xatolar', cmp: 'Solishtiring', note: 'O‘zbek tilida so‘zlashuvchilar uchun', tip: 'IELTS uchun', tr: 'Tarjima', showTr: 'Tarjimani ko‘rsatish', hideTr: 'Tarjimani yashirish', diagWeak: 'Diagnostik testda bu mavzuda xato qilgansiz — qoidani diqqat bilan o‘qing.', diagStrong: 'Diagnostik testda bu mavzuga to‘g‘ri javob bergansiz.' }
 };
+
+const BOX_IC = { cmp: Scale, note: Languages, tip: GraduationCap };
+
+function FullUnit({ u, lang, t, showTr }) {
+  return (
+    <>
+      {u.tables?.map((tb, k) => (
+        <div key={k} className="gr-table-wrap">
+          <table className="gr-table">
+            <thead><tr>{tb.head.map((h, i) => <th key={i}>{h}</th>)}</tr></thead>
+            <tbody>{tb.rows.map((r, i) => <tr key={i}>{r.map((c, j) => j === 0 && tb.head[0] === '' ? <th key={j} scope="row">{c}</th> : <td key={j}>{c}</td>)}</tr>)}</tbody>
+          </table>
+        </div>
+      ))}
+      {u.sections.map((sec, i) => (
+        <section key={i} className="card gr-sec-card">
+          <h3><span className="gr-sec-n">{i + 1}</span>{sec.h[lang]}</h3>
+          {sec.items.map((it, k) => {
+            if (it.type === 'p') return <p key={k} className="gr-p"><RichRule text={it[lang]} /></p>;
+            if (it.type === 'ex') return (
+              <div key={k} className="gr-ex">
+                <div className="gr-ex-en">
+                  <span>{it.en}</span>
+                  {canSpeak && <button className="vb-say" onClick={() => speak(it.en)} title="Listen"><Volume2 size={14} /></button>}
+                </div>
+                {showTr && <div className="gr-ex-tr">{it[lang]}</div>}
+              </div>
+            );
+            const I = BOX_IC[it.type] || Lightbulb;
+            return (
+              <div key={k} className={`gr-box ${it.type}`}>
+                <span className="gr-box-h"><I size={14} /> {t[it.type]}</span>
+                <span><RichRule text={it[lang]} /></span>
+              </div>
+            );
+          })}
+        </section>
+      ))}
+    </>
+  );
+}
 
 export function GrammarUnit() {
   const { id } = useParams();
@@ -219,6 +260,8 @@ export function GrammarUnit() {
   const [error, setError] = useState(null);
   const [hint, setHint] = useState(null);
   const [lang, setLang] = useLang(hint);
+  const [showTr, setShowTr] = useState(() => { try { return localStorage.getItem('ielts_grammar_tr') !== '0'; } catch { return true; } });
+  const toggleTr = () => setShowTr(v => { try { localStorage.setItem('ielts_grammar_tr', v ? '0' : '1'); } catch { /* ignore */ } return !v; });
 
   useEffect(() => {
     setU(null); setError(null);
@@ -270,39 +313,63 @@ export function GrammarUnit() {
         </div>
       )}
 
-      <div className="card gr-block">
-        <h3><Lightbulb size={17} /> {t.rules}</h3>
-        <ol className="gr-rules">
-          {u.rules.map((r, i) => <li key={i}><RichRule text={r[lang]} /></li>)}
-        </ol>
-      </div>
-
-      <div className="gr-two">
+      {u.sections?.length ? (
+        <>
+          <div className="gr-tr-toggle">
+            <button className="btn secondary sm" onClick={toggleTr}>{showTr ? <EyeOff size={14} /> : <Eye size={14} />} {showTr ? t.hideTr : t.showTr}</button>
+          </div>
+          <FullUnit u={u} lang={lang} t={t} showTr={showTr} />
+          {u.mistakes.length > 0 && (
+            <div className="card gr-block">
+              <h3><AlertTriangle size={17} /> {t.mist}</h3>
+              <ul className="gr-mistakes">
+                {u.mistakes.map((m, i) => (
+                  <li key={i}>
+                    <span className="bad"><X size={13} strokeWidth={3} /> {m.wrong}</span>
+                    <span className="good"><Check size={13} strokeWidth={3} /> {m.right}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </>
+      ) : (
+        <>
         <div className="card gr-block">
-          <h3><ListChecks size={17} /> {t.ex}</h3>
-          <ul className="gr-examples">
-            {u.examples.map((e, i) => (
-              <li key={i}>
-                <span>{e}</span>
-                {canSpeak && <button className="vb-say" onClick={() => speak(e)} title="Listen"><Volume2 size={14} /></button>}
-              </li>
-            ))}
-          </ul>
+          <h3><Lightbulb size={17} /> {t.rules}</h3>
+          <ol className="gr-rules">
+            {u.rules.map((r, i) => <li key={i}><RichRule text={r[lang]} /></li>)}
+          </ol>
         </div>
-        {u.mistakes.length > 0 && (
+
+        <div className="gr-two">
           <div className="card gr-block">
-            <h3><AlertTriangle size={17} /> {t.mist}</h3>
-            <ul className="gr-mistakes">
-              {u.mistakes.map((m, i) => (
+            <h3><ListChecks size={17} /> {t.ex}</h3>
+            <ul className="gr-examples">
+              {u.examples.map((e, i) => (
                 <li key={i}>
-                  <span className="bad"><X size={13} strokeWidth={3} /> {m.wrong}</span>
-                  <span className="good"><Check size={13} strokeWidth={3} /> {m.right}</span>
+                  <span>{e}</span>
+                  {canSpeak && <button className="vb-say" onClick={() => speak(e)} title="Listen"><Volume2 size={14} /></button>}
                 </li>
               ))}
             </ul>
           </div>
-        )}
-      </div>
+          {u.mistakes.length > 0 && (
+            <div className="card gr-block">
+              <h3><AlertTriangle size={17} /> {t.mist}</h3>
+              <ul className="gr-mistakes">
+                {u.mistakes.map((m, i) => (
+                  <li key={i}>
+                    <span className="bad"><X size={13} strokeWidth={3} /> {m.wrong}</span>
+                    <span className="good"><Check size={13} strokeWidth={3} /> {m.right}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+        </>
+      )}
 
       <div className="gr-pager">
         {u.prev ? <Link to={`/grammar/${u.prev.id}`} className="gr-pg"><small><ArrowLeft size={12} /> Unit {u.prev.id}</small><b>{u.prev.en}</b></Link> : <span />}

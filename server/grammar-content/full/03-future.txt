@@ -1,0 +1,155 @@
+# Full explanations: units 19–25 (future). Own wording and examples.
+
+@ 19
+§ru Present Continuous — договорённости на будущее
+§uz Present Continuous — kelajak uchun kelishuvlar
+*ru Если что-то уже решено и организовано (есть время, место, другие люди знают), используем Present Continuous. Обычно рядом есть указание на будущее: tomorrow, on Friday, next week.
+*uz Agar biror ish allaqachon hal qilingan va tashkil etilgan bo‘lsa (vaqt, joy bor, boshqalar biladi), Present Continuous ishlatiladi. Odatda kelajakni bildiruvchi so‘z bo‘ladi: tomorrow, on Friday, next week.
+e: I'm meeting my tutor at four tomorrow. || Завтра в четыре я встречаюсь с репетитором. || Ertaga soat to‘rtda repetitorim bilan uchrashaman.
+e: We're flying to Istanbul on Saturday. || В субботу мы летим в Стамбул. || Shanba kuni Istanbulga uchamiz.
+e: What are you doing this evening? || Что ты делаешь сегодня вечером? || Bugun kechqurun nima qilyapsan?
+§ru Present Simple — расписания и программы
+§uz Present Simple — jadval va dasturlar
+*ru О событиях по расписанию (транспорт, уроки, фильмы, мероприятия) используем Present Simple.
+*uz Jadval bo‘yicha bo‘ladigan voqealar (transport, darslar, filmlar, tadbirlar) uchun Present Simple ishlatiladi.
+e: The train to Bukhara leaves at 7.40. || Поезд в Бухару отправляется в 7:40. || Buxoroga poyezd 7:40 da jo‘naydi.
+e: The exam starts at nine and finishes at twelve. || Экзамен начинается в девять и заканчивается в двенадцать. || Imtihon soat to‘qqizda boshlanib, o‘n ikkida tugaydi.
+>ru Для личных планов Present Simple не подходит: «I'm seeing friends tonight», а не «I see friends tonight».
+>uz Shaxsiy rejalar uchun Present Simple to‘g‘ri kelmaydi: «I'm seeing friends tonight», «I see friends tonight» emas.
+!ru По-русски «Завтра я встречаюсь…» — тоже настоящее время, это удобно: в английском Present Continuous работает так же.
+!uz O‘zbekcha «Ertaga uchrashyapman» ham hozirgi zamon shaklida — ingliz tilidagi Present Continuous ham xuddi shunday ishlaydi.
+x: I see the dentist tomorrow at 4. => I'm seeing the dentist tomorrow at 4.
+x: What do you do this weekend? => What are you doing this weekend?
+
+@ 20
+tbl: | Positive | Negative | Question
+row: I | I'm going to study | I'm not going to study | Am I going to study?
+row: he / she / it | she's going to study | she isn't going to study | Is she going to study?
+row: we / you / they | they're going to study | they aren't going to study | Are they going to study?
+§ru Намерение: уже решил(а)
+§uz Niyat: allaqachon qaror qilganman
+*ru be going to говорит о том, что человек решил сделать ещё до момента разговора.
+*uz be going to odam suhbatdan oldin qaror qilgan ishini bildiradi.
+e: I'm going to apply to a university in Germany. || Я собираюсь поступать в университет в Германии. || Germaniyadagi universitetga hujjat topshirmoqchiman.
+e: What are you going to wear to the wedding? || Что ты наденешь на свадьбу? || To‘yga nima kiymoqchisan?
+§ru Прогноз по признакам «сейчас»
+§uz Hozirgi belgilarga ko‘ra bashorat
+*ru Если мы видим признаки того, что что-то вот-вот случится, используем going to.
+*uz Biror narsa bo‘lishiga hozir belgilar ko‘rinib tursa, going to ishlatiladi.
+e: Look at those black clouds. It's going to rain. || Посмотри на эти тучи. Сейчас пойдёт дождь. || Anavi qora bulutlarga qara. Yomg‘ir yog‘adi.
+e: Careful! You're going to drop the plates! || Осторожно! Ты сейчас уронишь тарелки! || Ehtiyot bo‘l! Likopchalarni tushirib yuborasan!
+§ru was / were going to — собирался, но…
+§uz was / were going to — qilmoqchi edim, lekin…
+e: I was going to call you, but my phone died. || Я собирался тебе позвонить, но сел телефон. || Senga qo‘ng‘iroq qilmoqchi edim, lekin telefonim o‘chib qoldi.
+^ru В Speaking Part 1 на вопросы о планах («What are you going to do after university?») отвечайте с going to.
+^uz Speaking Part 1 da rejalar haqidagi savollarga («What are you going to do after university?») going to bilan javob bering.
+x: Look at the sky! It will rain. => Look at the sky! It's going to rain.
+x: I going to buy a laptop. => I'm going to buy a laptop.
+
+@ 21
+§ru Решение в момент речи
+§uz Gapirish paytida qilingan qaror
+*ru will ('ll) используем, когда решаем что-то прямо сейчас, без предварительного плана.
+*uz will ('ll) hech qanday oldindan rejasiz, aynan hozir qaror qilganda ishlatiladi.
+e: "There's no milk." "Oh, I'll buy some on the way home." || «Молока нет.» — «Куплю по дороге домой.» || «Sut yo‘q.» — «Uyga ketayotib olib kelaman.»
+e: I'm cold. I think I'll put a jumper on. || Мне холодно. Пожалуй, надену свитер. || Sovqotyapman. Sviter kiyib olaman.
+§ru Предложения, обещания, просьбы, согласие
+§uz Taklif, va’da, iltimos, rozilik
+e: I'll carry that bag for you. || Я понесу эту сумку. || Bu sumkani men ko‘tarib boraman.
+e: I won't tell anyone, I promise. || Никому не скажу, обещаю. || Hech kimga aytmayman, va’da beraman.
+e: Will you help me with this form? || Поможешь мне с этой анкетой? || Bu anketani to‘ldirishga yordam berasanmi?
+§ru won't — отказ (людей и вещей)
+§uz won't — rad etish (odam va narsalar)
+e: The car won't start. || Машина не заводится. || Mashina o‘t olmayapti.
+§ru Shall I / Shall we…?
+§uz Shall I / Shall we…?
+*ru Shall I…? — предлагаю что-то сделать; Shall we…? — предлагаю сделать вместе; What shall we…? — спрашиваю совета.
+*uz Shall I…? — biror narsa qilishni taklif qilaman; Shall we…? — birga qilishni taklif qilaman; What shall we…? — maslahat so‘rayman.
+e: Shall I open the window? || Открыть окно? || Derazani ochaymi?
+e: Where shall we go for lunch? || Куда пойдём обедать? || Tushlikka qayerga boramiz?
+x: "The phone's ringing." "I answer it." => "The phone's ringing." "I'll answer it."
+x: I will to help you. => I'll help you.
+
+@ 22
+§ru Прогнозы и мнения о будущем
+§uz Kelajak haqida bashorat va fikrlar
+*ru will — когда мы предполагаем, ожидаем, верим, что что-то случится. Часто с I think, I expect, I'm sure, probably, I don't think.
+*uz will — biror narsa bo‘lishini taxmin qilganda, kutganda, ishonganda. Ko‘pincha I think, I expect, I'm sure, probably, I don't think bilan.
+e: I think you'll love this film. || Думаю, тебе понравится этот фильм. || Menimcha, bu film senga yoqadi.
+e: Prices will probably go up next year. || Цены, вероятно, вырастут в следующем году. || Narxlar keyingi yil ehtimol oshadi.
+e: Don't worry — you'll pass. || Не волнуйся — ты сдашь. || Xavotir olma — o‘tasan.
+§ru I don't think … will
+§uz I don't think … will
+*ru Естественнее сказать «I don't think it will be easy», чем «I think it won't be easy».
+*uz «I think it won't be easy» dan ko‘ra «I don't think it will be easy» tabiiyroq.
+§ru Позиция probably / definitely
+§uz probably / definitely ning o‘rni
+*ru В утверждении — после will: «He'll probably come». В отрицании — перед won't: «He probably won't come».
+*uz Darak gapda — will dan keyin: «He'll probably come». Inkorda — won't dan oldin: «He probably won't come».
+>ru Для того, что уже запланировано, will не подходит: «I'm playing tennis tomorrow», а не «I will play tennis tomorrow» (если это договорённость).
+>uz Rejalashtirilgan narsa uchun will to‘g‘ri kelmaydi: «I'm playing tennis tomorrow» (kelishilgan bo‘lsa), «I will play» emas.
+^ru В Writing Task 2 will удобно для прогнозов: «If nothing is done, pollution will continue to rise».
+^uz Writing Task 2 da bashorat uchun will qulay: «If nothing is done, pollution will continue to rise».
+x: I think it won't rain. => I don't think it will rain.
+x: He won't probably come. => He probably won't come.
+
+@ 23
+§ru Решили сейчас или раньше?
+§uz Hozir qaror qildikmi yoki avval?
+*ru will — решение принимается в момент речи. going to — решение уже было принято раньше.
+*uz will — qaror gapirish paytida qabul qilinadi. going to — qaror avval qabul qilingan.
+e: "We've run out of bread." "I'll get some." || «Хлеб закончился.» — «Я куплю.» || «Non tugabdi.» — «Men olib kelaman.»
+e: "Why are you putting on your shoes?" "I'm going to get some bread." || «Зачем ты обуваешься?» — «Пойду куплю хлеба.» || «Nega oyoq kiyim kiyyapsan?» — «Non olgani boraman.»
+§ru Прогноз: по признакам или по мнению?
+§uz Bashorat: belgilarga ko‘ra yoki fikrga ko‘ra?
+*ru going to — видим признаки прямо сейчас. will — это наше мнение или ожидание.
+*uz going to — belgilar hozir ko‘rinib turibdi. will — bu bizning fikrimiz yoki kutishimiz.
+e: She's going to have a baby in May. || В мае у неё будет ребёнок. || May oyida farzandli bo‘ladi.
+e: I'm sure Uzbekistan will play well tomorrow. || Уверен, Узбекистан завтра хорошо сыграет. || Ishonamanki, O‘zbekiston ertaga yaxshi o‘ynaydi.
+x: "Did you buy milk?" "Oh no, I forgot! I'm going to buy it now." => …I'll buy it now.
+
+@ 24
+tbl: | Form | Example
+row: Future continuous | will be + -ing | This time tomorrow I'll be flying.
+row: Future perfect | will have + past participle | By June I'll have finished.
+row: Future perfect continuous | will have been + -ing | Next year I'll have been working here for 10 years.
+§ru will be doing — будет в процессе
+§uz will be doing — jarayonda bo‘ladi
+*ru Действие будет идти в определённый момент будущего — уже начнётся и ещё не закончится.
+*uz Harakat kelajakdagi aniq paytda davom etayotgan bo‘ladi — boshlangan, lekin hali tugamagan.
+e: Don't call me at eight — I'll be having dinner. || Не звони мне в восемь — я буду ужинать. || Soat sakkizda qo‘ng‘iroq qilma — kechki ovqatda bo‘laman.
+e: This time next week we'll be lying on the beach. || В это время на следующей неделе мы будем лежать на пляже. || Kelasi hafta shu paytda plyajda yotgan bo‘lamiz.
+*ru will be doing также для того, что произойдёт «по ходу дела», само собой: «I'll be passing the shop anyway — shall I get you anything?»
+*uz will be doing o‘z-o‘zidan bo‘ladigan ishlar uchun ham: «I'll be passing the shop anyway — shall I get you anything?»
+§ru will have done — закончится к моменту в будущем
+§uz will have done — kelajakdagi paytgacha tugaydi
+*ru Действие будет завершено до определённого момента в будущем. Часто с by (к): by Friday, by 2030, by the time you arrive.
+*uz Harakat kelajakdagi biror paytgacha tugagan bo‘ladi. Ko‘pincha by (…gacha) bilan: by Friday, by 2030, by the time you arrive.
+e: By the end of the course you'll have learned 3,000 words. || К концу курса ты выучишь 3000 слов. || Kurs oxirigacha 3000 ta so‘z o‘rgangan bo‘lasan.
+e: The film will have started by the time we get there. || Фильм начнётся до того, как мы приедем. || Biz yetib borgunimizcha film boshlangan bo‘ladi.
+^ru Future Perfect редкий, но в Writing Task 1 с прогнозами он выглядит сильно: «By 2040, the number will have doubled».
+^uz Future Perfect kam uchraydi, lekin Writing Task 1 da bashoratlar bilan kuchli ko‘rinadi: «By 2040, the number will have doubled».
+x: By June I will finish the course. => By June I will have finished the course.
+
+@ 25
+§ru После when, if, as soon as… — Present, а не will
+§uz when, if, as soon as… dan keyin — will emas, Present
+*ru В придаточных времени и условия о будущем используем Present Simple, хотя смысл — будущий. Слова: when, if, as soon as, before, after, until, unless, once, by the time.
+*uz Kelajak haqidagi payt va shart ergash gaplarida ma’no kelajak bo‘lsa ham Present Simple ishlatiladi. So‘zlar: when, if, as soon as, before, after, until, unless, once, by the time.
+e: I'll call you when I get home. || Позвоню, когда приеду домой. || Uyga yetib borganimda qo‘ng‘iroq qilaman.
+e: As soon as the results come out, I'll let you know. || Как только будут результаты, я сообщу. || Natijalar chiqishi bilan xabar beraman.
+e: Wait here until I come back. || Подожди здесь, пока я не вернусь. || Men qaytguncha shu yerda kut.
+§ru Present Perfect — если сначала нужно закончить
+§uz Present Perfect — avval tugatish kerak bo‘lsa
+*ru Если важно, что одно действие закончится раньше другого, используем Present Perfect после when / after / as soon as.
+*uz Agar bir harakat boshqasidan oldin tugashi muhim bo‘lsa, when / after / as soon as dan keyin Present Perfect ishlatiladi.
+e: You can go out when you've finished your homework. || Пойдёшь гулять, когда сделаешь уроки. || Uy vazifangni tugatganingdan keyin tashqariga chiqishing mumkin.
+§ru when или if?
+§uz when yoki if?
+*ru when — уверены, что это произойдёт. if — это только возможно.
+*uz when — albatta bo‘lishiga ishonamiz. if — bo‘lishi faqat mumkin.
+e: When I finish university, I'll travel. / If I get a scholarship, I'll study abroad. || Когда закончу университет, буду путешествовать. / Если получу стипендию, буду учиться за границей. || Universitetni tugatganimda sayohat qilaman. / Agar grant olsam, chet elda o‘qiyman.
+!ru По-русски «когда я приеду» — будущее время, поэтому хочется сказать «when I will arrive». В английском так нельзя.
+!uz O‘zbekcha «kelganimda» shakli zamon ko‘rsatmaydi — ingliz tilida ham shunday: when I arrive (will siz).
+x: I'll tell him when he will come. => I'll tell him when he comes.
+x: If it will rain, we'll stay at home. => If it rains, we'll stay at home.

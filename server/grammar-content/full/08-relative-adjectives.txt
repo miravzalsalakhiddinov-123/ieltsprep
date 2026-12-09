@@ -1,0 +1,349 @@
+# Full explanations: units 92–112 (relative clauses, adjectives, adverbs). Own wording and examples.
+
+@ 92
+tbl: | people | things
+row: subject | who / that | which / that
+row: object | who / that / — | which / that / —
+row: possessive | whose | whose
+§ru Придаточное уточняет, о ком или о чём речь
+§uz Ergash gap kim yoki nima haqida gap ketayotganini aniqlaydi
+*ru Определительное придаточное идёт сразу после существительного и объясняет, какого именно человека или предмет мы имеем в виду.
+*uz Aniqlovchi ergash gap otdan keyin keladi va aynan qaysi shaxs yoki narsani nazarda tutayotganimizni tushuntiradi.
+e: The woman who lives next door is a surgeon. || Женщина, которая живёт по соседству, — хирург. || Qo‘shnimiz bo‘lgan ayol jarroh.
+e: The laptop that I bought last year has stopped working. || Ноутбук, который я купил в прошлом году, перестал работать. || O‘tgan yili olgan noutbukim ishlamay qoldi.
+§ru who / which / that
+§uz who / which / that
+*ru Для людей — who (или that), для предметов и животных — which (или that).
+*uz Odamlar uchun — who (yoki that), narsa va hayvonlar uchun — which (yoki that).
+§ru Не повторяйте местоимение
+§uz Olmoshni takrorlamang
+*ru who/which уже заменяет he, she, it, them — не добавляйте их ещё раз.
+*uz who/which allaqachon he, she, it, them o‘rnini bosadi — ularni qayta qo‘shmang.
+§ru what = то, что
+§uz what = … narsa
+e: What you said really helped me. || То, что ты сказал, мне очень помогло. || Aytgan gaping menga juda yordam berdi.
+!ru «Что» после существительного — это that/which, не what: «the book that I read», а не «the book what I read».
+!uz Otdan keyingi «…gan» — that/which, what emas: «the book that I read», «the book what I read» emas.
+x: The man which helped me was kind. => The man who helped me was kind.
+x: The girl who she sits next to me is from Khiva. => The girl who sits next to me is from Khiva.
+
+@ 93
+§ru Когда who / that / which можно опустить
+§uz who / that / which qachon tushib qoladi
+*ru Если после who/that/which сразу идёт другое подлежащее (I, you, he, the teacher…), это слово можно опустить.
+*uz Agar who/that/which dan keyin darhol boshqa ega (I, you, he, the teacher…) kelsa, bu so‘z tushib qolishi mumkin.
+e: The film (that) we watched yesterday was brilliant. || Фильм, который мы вчера смотрели, был великолепен. || Kecha ko‘rgan filmimiz ajoyib edi.
+e: Is this the phone (that) you were looking for? || Это тот телефон, который ты искал? || Bu sen qidirgan telefonmi?
+§ru Когда опустить нельзя
+§uz Qachon tushirib bo‘lmaydi
+*ru Если who/that/which — подлежащее придаточного (после него сразу глагол), его оставляем.
+*uz Agar who/that/which ergash gapning egasi bo‘lsa (undan keyin darhol fe’l kelsa), u qoladi.
+e: The bus that goes to the airport leaves every hour. || Автобус, который идёт в аэропорт, ходит каждый час. || Aeroportga boradigan avtobus har soatda jo‘naydi.
+§ru Предлог в конце придаточного
+§uz Ergash gap oxiridagi predlog
+e: That's the flat (that) I grew up in. / The people I work with are great. || Это квартира, в которой я вырос. / Люди, с которыми я работаю, замечательные. || Bu men o‘sgan kvartira. / Birga ishlaydigan odamlarim ajoyib.
+x: The book I bought it is very good. => The book I bought is very good.
+
+@ 94
+§ru whose — чей
+§uz whose — kimning
+e: I have a classmate whose mother is a famous singer. || У меня есть одноклассник, мама которого — известная певица. || Onasi mashhur qo‘shiqchi bo‘lgan sinfdoshim bor.
+§ru whom — официальный вариант who как дополнения
+§uz whom — to‘ldiruvchi who ning rasmiy shakli
+*ru Особенно после предлога: «the person to whom I spoke». В разговоре проще: «the person I spoke to».
+*uz Ayniqsa predlogdan keyin: «the person to whom I spoke». So‘zlashuvda soddaroq: «the person I spoke to».
+§ru where / when / why
+§uz where / when / why
+*ru where — место, when — время, the reason why — причина.
+*uz where — joy, when — vaqt, the reason why — sabab.
+e: This is the café where we first met. || Это кафе, где мы впервые встретились. || Bu biz birinchi marta uchrashgan kafe.
+e: I'll never forget the day when I got my results. || Никогда не забуду день, когда получил результаты. || Natijalarimni olgan kunimni hech qachon unutmayman.
+e: The reason why I'm calling is to invite you. || Я звоню, чтобы пригласить тебя. || Qo‘ng‘iroq qilishimning sababi — seni taklif qilish.
+x: That's the hotel which we stayed. => That's the hotel where we stayed / which we stayed at.
+
+@ 95
+§ru Дополнительная информация — в запятых
+§uz Qo‘shimcha ma’lumot — vergul ichida
+*ru Иногда мы и так знаем, о ком речь, а придаточное просто добавляет информацию. Тогда оно выделяется запятыми.
+*uz Ba’zan kim haqida gap ketayotgani allaqachon ma’lum, ergash gap shunchaki ma’lumot qo‘shadi. Unda u vergul bilan ajratiladi.
+e: Samarkand, which is over 2,500 years old, is a UNESCO site. || Самарканд, которому более 2500 лет, — объект ЮНЕСКО. || 2500 yildan oshiq tarixga ega Samarqand YUNESKO ro‘yxatida.
+e: My father, who is a doctor, works night shifts. || Мой отец, который работает врачом, дежурит по ночам. || Shifokor bo‘lgan otam tungi smenada ishlaydi.
+§ru Без that и без пропуска
+§uz that siz va tushirib qoldirmasdan
+*ru В таких придаточных нельзя использовать that и нельзя опускать who/which.
+*uz Bunday ergash gaplarda that ishlatilmaydi va who/which tushirib qoldirilmaydi.
+§ru Сравните смысл
+§uz Ma’nosini solishtiring
+>ru «My sister who lives in London is a nurse» — у меня несколько сестёр, говорю о той, что в Лондоне. «My sister, who lives in London, is a nurse» — у меня одна сестра.
+>uz «My sister who lives in London is a nurse» — bir nechta opam bor, Londondagisi haqida. «My sister, who lives in London, is a nurse» — bitta opam bor.
+x: Tashkent, that is the capital, is large. => Tashkent, which is the capital, is large.
+
+@ 96
+§ru which о всём предложении
+§uz Butun gapga ishora qiluvchi which
+*ru which после запятой может относиться не к одному слову, а ко всей ситуации.
+*uz Verguldan keyingi which bitta so‘zga emas, butun vaziyatga ishora qilishi mumkin.
+e: He passed with a band 8, which surprised everyone. || Он сдал на 8 баллов, что всех удивило. || U 8 ball bilan o‘tdi, bu hammani hayratga soldi.
+§ru most of whom / some of which
+§uz most of whom / some of which
+e: I have many cousins, most of whom live in Russia. || У меня много двоюродных братьев и сестёр, большинство из них живут в России. || Ko‘p amakivachchalarim bor, ularning ko‘pchiligi Rossiyada yashaydi.
+e: She gave me three books, none of which I've read yet. || Она дала мне три книги, ни одну из которых я ещё не прочитал. || U menga uchta kitob berdi, ulardan birortasini hali o‘qimadim.
+§ru Предлог перед which / whom — официальный стиль
+§uz which / whom dan oldin predlog — rasmiy uslub
+e: the conference at which the results were presented || конференция, на которой были представлены результаты || natijalar taqdim etilgan konferensiya
+x: The trains were late, what was annoying. => The trains were late, which was annoying.
+
+@ 97
+§ru -ing = который делает (активное)
+§uz -ing = … qilayotgan (aniq nisbat)
+*ru Оборот с -ing после существительного = who/which + Continuous или Simple.
+*uz Otdan keyingi -ing oboroti = who/which + Continuous yoki Simple.
+e: The man sitting next to me on the plane was very talkative. || Мужчина, сидевший рядом со мной в самолёте, был очень разговорчив. || Samolyotda yonimda o‘tirgan odam juda gapdon edi.
+e: Students wanting to join the club should sign up today. || Студенты, желающие вступить в клуб, должны записаться сегодня. || Klubga qo‘shilmoqchi bo‘lgan talabalar bugun ro‘yxatdan o‘tsin.
+§ru -ed / 3-я форма = которого сделали (пассивное)
+§uz -ed / 3-shakl = … qilingan (majhul)
+e: The bridge built in 1930 is still in use. || Мост, построенный в 1930 году, используется до сих пор. || 1930-yilda qurilgan ko‘prik hali ham ishlatiladi.
+e: Most of the cotton grown here is exported. || Большая часть выращиваемого здесь хлопка идёт на экспорт. || Bu yerda yetishtirilgan paxtaning katta qismi eksport qilinadi.
+^ru Очень частые обороты в Writing Task 1: «the number of people living in cities», «the amount of money spent on education».
+^uz Writing Task 1 da juda ko‘p: «the number of people living in cities», «the amount of money spent on education».
+x: The money spending on health has risen. => The money spent on health has risen.
+
+@ 98
+§ru -ing — то, что вызывает чувство
+§uz -ing — his-tuyg‘u uyg‘otadigan narsa
+e: The lecture was really boring. || Лекция была очень скучной. || Ma’ruza juda zerikarli edi.
+e: It's an amazing city. || Это потрясающий город. || Bu ajoyib shahar.
+§ru -ed — то, что человек чувствует
+§uz -ed — inson nimani his qiladi
+e: I was bored during the lecture. || Мне было скучно на лекции. || Ma’ruzada zerikdim.
+e: We were amazed by the architecture. || Мы были поражены архитектурой. || Me’morchilik bizni hayratga soldi.
+§ru Частые пары
+§uz Ko‘p uchraydigan juftliklar
+*ru interesting / interested, exciting / excited, tiring / tired, surprising / surprised, confusing / confused, embarrassing / embarrassed, disappointing / disappointed, worrying / worried.
+*uz interesting / interested, exciting / excited, tiring / tired, surprising / surprised, confusing / confused, embarrassing / embarrassed, disappointing / disappointed, worrying / worried.
+!ru «I'm boring» значит «я скучный человек», а не «мне скучно». Будьте внимательны!
+!uz «I'm boring» — «men zerikarli odamman» degani, «zerikdim» emas. Ehtiyot bo‘ling!
+x: I'm very interesting in history. => I'm very interested in history.
+x: The film was very excited. => The film was very exciting.
+
+@ 99
+§ru Порядок прилагательных
+§uz Sifatlar tartibi
+*ru Сначала мнение (nice, beautiful, terrible), потом факты: размер → возраст → форма → цвет → происхождение → материал → назначение.
+*uz Avval fikr (nice, beautiful, terrible), keyin faktlar: o‘lcham → yosh → shakl → rang → kelib chiqish → material → vazifa.
+e: a lovely old wooden house || чудесный старый деревянный дом || ajoyib eski yog‘och uy
+e: a big round blue Uzbek plate || большое круглое синее узбекское блюдо || katta dumaloq ko‘k o‘zbek laganı
+§ru После be, look, feel, seem, sound, taste, smell — прилагательное
+§uz be, look, feel, seem, sound, taste, smell dan keyin — sifat
+*ru Эти глаголы описывают состояние, поэтому после них прилагательное, а не наречие.
+*uz Bu fe’llar holatni tasvirlaydi, shuning uchun ulardan keyin ravish emas, sifat keladi.
+e: You look tired. / This soup tastes delicious. / That sounds great! || Ты выглядишь уставшим. / Суп очень вкусный. / Звучит отлично! || Charchagan ko‘rinasan. / Bu sho‘rva juda mazali. / Zo‘r eshitilyapti!
+x: This food smells well. => This food smells good.
+
+@ 100
+§ru Прилагательное или наречие?
+§uz Sifat yoki ravish?
+*ru Прилагательное описывает существительное (a careful driver). Наречие описывает глагол (drive carefully), прилагательное (extremely hot) или всё предложение (Fortunately, …).
+*uz Sifat otni tasvirlaydi (a careful driver). Ravish fe’lni (drive carefully), sifatni (extremely hot) yoki butun gapni (Fortunately, …) tasvirlaydi.
+e: She's a fluent speaker. / She speaks fluently. || Она свободно говорит. || U ravon gapiradi.
+e: The test was surprisingly easy. || Тест был на удивление лёгким. || Test kutilmaganda oson bo‘ldi.
+§ru Правописание -ly
+§uz -ly imlosi
+*ru easy → easily, happy → happily, terrible → terribly, gentle → gently, basic → basically.
+*uz easy → easily, happy → happily, terrible → terribly, gentle → gently, basic → basically.
+§ru Прилагательные на -ly
+§uz -ly bilan tugaydigan sifatlar
+*ru friendly, lovely, lonely, silly, lively — это прилагательные; наречия от них нет: «in a friendly way».
+*uz friendly, lovely, lonely, silly, lively — sifatlar; ulardan ravish yasalmaydi: «in a friendly way».
+x: He drives very careful. => He drives very carefully.
+
+@ 101
+§ru good → well
+§uz good → well
+*ru good — прилагательное, well — наречие: «She's a good cook. She cooks well.» well также значит «здоров»: «I don't feel well».
+*uz good — sifat, well — ravish: «She's a good cook. She cooks well.» well «sog‘» ma’nosida ham: «I don't feel well».
+§ru fast, hard, late, early — одна форма
+§uz fast, hard, late, early — bir shakl
+e: He works hard. / The bus arrived late. / She drives fast. || Он много работает. / Автобус пришёл поздно. / Она быстро водит. || U qattiq ishlaydi. / Avtobus kech keldi. / U tez haydaydi.
+§ru hardly и lately — другое значение
+§uz hardly va lately — boshqa ma’no
+*ru hardly = «почти не»: «I hardly slept last night». lately = «в последнее время».
+*uz hardly = «deyarli … emas»: «I hardly slept last night». lately = «so‘nggi paytda».
+e: I could hardly hear him. || Я едва его слышал. || Uni zo‘rg‘a eshitdim.
+x: She worked very hardly. => She worked very hard.
+x: You speak English very good. => You speak English very well.
+
+@ 102
+§ru so + прилагательное / наречие
+§uz so + sifat / ravish
+e: The weather was so hot! / She speaks so quickly. || Было так жарко! / Она так быстро говорит. || Havo shunchalik issiq edi! / U shunday tez gapiradi.
+§ru such + (a) + прилагательное + существительное
+§uz such + (a) + sifat + ot
+e: It was such a hot day. / They're such kind people. || Был такой жаркий день. / Они такие добрые люди. || Shunday issiq kun edi. / Ular shunday mehribon odamlar.
+§ru so / such … that — результат
+§uz so / such … that — natija
+e: The exam was so difficult that half the class failed. || Экзамен был таким трудным, что половина класса не сдала. || Imtihon shunchalik qiyin ediki, sinfning yarmi o‘ta olmadi.
+§ru so much / so many
+§uz so much / so many
+e: There were so many people that we couldn't get in. || Было столько людей, что мы не смогли войти. || Odam shunchalik ko‘p ediki, kira olmadik.
+x: It was so cold weather. => It was such cold weather.
+x: She's such kind. => She's so kind.
+
+@ 103
+§ru enough
+§uz enough
+*ru enough стоит после прилагательного или наречия, но перед существительным.
+*uz enough sifat yoki ravishdan keyin, lekin otdan oldin turadi.
+e: Is your room big enough? / We don't have enough chairs. || Твоя комната достаточно большая? / У нас не хватает стульев. || Xonang yetarlicha kattami? / Stullarimiz yetarli emas.
+§ru too — «слишком» (больше, чем нужно)
+§uz too — «haddan tashqari»
+e: This coffee is too hot to drink. || Кофе слишком горячий, чтобы пить. || Bu qahva ichish uchun juda issiq.
+e: There are too many cars in the city centre. || В центре слишком много машин. || Shahar markazida mashinalar juda ko‘p.
+§ru too / enough + for somebody + to do
+§uz too / enough + for somebody + to do
+e: The text was too difficult for me to understand. / He's old enough to vote. || Текст был слишком трудным для меня. / Он достаточно взрослый, чтобы голосовать. || Matn men uchun tushunishga juda qiyin edi. / U ovoz berishga yetarlicha katta.
+x: He's enough old to drive. => He's old enough to drive.
+
+@ 104
+§ru «Довольно»: quite, pretty, rather, fairly
+§uz «Ancha, ozmuncha»: quite, pretty, rather, fairly
+*ru Все означают «больше, чем немного, но не очень». pretty — разговорное; rather — часто о неприятном или неожиданном; fairly — самое слабое.
+*uz Hammasi «biroz emas, lekin juda ham emas» ma’nosida. pretty — so‘zlashuvda; rather — ko‘pincha yoqimsiz yoki kutilmagan narsa haqida; fairly — eng kuchsizi.
+e: The exam was quite easy. / It's rather cold today. || Экзамен был довольно лёгким. / Сегодня довольно холодно. || Imtihon ancha oson edi. / Bugun ancha sovuq.
+§ru Порядок слов
+§uz So‘z tartibi
+e: It's quite a big city. / It's a fairly big city. || Это довольно большой город. || Bu ancha katta shahar.
+§ru quite + сильное прилагательное = «совершенно»
+§uz quite + kuchli sifat = «butunlay»
+e: Are you quite sure? / That's quite impossible. || Ты совершенно уверен? / Это совершенно невозможно. || Butunlay ishonchingiz komilmi? / Bu mutlaqo imkonsiz.
+x: It's a quite big city. => It's quite a big city.
+
+@ 105
+tbl: | adjective | comparative
+row: one syllable | cheap, big | cheaper, bigger
+row: ending in -y | easy, busy | easier, busier
+row: two+ syllables | expensive, modern | more expensive, more modern
+row: irregular | good, bad, far | better, worse, further
+§ru Сравнительная степень
+§uz Qiyosiy daraja
+*ru Короткие прилагательные + -er, длинные — more. После сравнения — than.
+*uz Qisqa sifatlarga -er qo‘shiladi, uzunlariga — more. Qiyosdan keyin — than.
+e: The new building is taller than the old one. || Новое здание выше старого. || Yangi bino eskisidan balandroq.
+e: Life in Tashkent is more expensive than in the regions. || Жизнь в Ташкенте дороже, чем в регионах. || Toshkentda hayot viloyatlardagidan qimmatroq.
+§ru less — «менее»
+§uz less — «kamroq»
+e: This route is less crowded. || Этот маршрут менее загружен. || Bu yo‘nalish kamroq gavjum.
+x: She's more taller than me. => She's taller than me.
+x: This phone is more cheap. => This phone is cheaper.
+
+@ 106
+§ru Насколько больше: much / a bit
+§uz Qanchalik ko‘p: much / a bit
+*ru much, a lot, far — «намного»; a bit, a little, slightly — «немного». Перед сравнительной степенью нельзя very.
+*uz much, a lot, far — «ancha»; a bit, a little, slightly — «biroz». Qiyosiy darajadan oldin very ishlatilmaydi.
+e: The second test was much harder. / Prices are slightly higher this year. || Второй тест был намного сложнее. / В этом году цены немного выше. || Ikkinchi test ancha qiyin bo‘ldi. / Bu yil narxlar biroz yuqoriroq.
+§ru «Всё больше и больше»
+§uz «Tobora»
+e: It's getting colder and colder. / Flats are becoming more and more expensive. || Становится всё холоднее. / Квартиры становятся всё дороже. || Havo tobora soviyapti. / Kvartiralar tobora qimmatlashmoqda.
+§ru «Чем…, тем…»
+§uz «Qancha…, shuncha…»
+e: The more you practise, the more confident you become. || Чем больше практикуешься, тем увереннее становишься. || Qancha ko‘p mashq qilsang, shuncha ishonching ortadi.
+^ru В Writing Task 1 «significantly higher», «slightly lower» — отличный способ точно описать разницу.
+^uz Writing Task 1 da «significantly higher», «slightly lower» farqni aniq tasvirlashning ajoyib usuli.
+x: This flat is very bigger. => This flat is much bigger.
+
+@ 107
+§ru as … as — такой же
+§uz as … as — … dek, … kabi
+e: My brother is as tall as my father. || Мой брат такого же роста, как отец. || Akam otam bilan bo‘ydosh.
+e: The exam wasn't as difficult as I expected. || Экзамен был не таким трудным, как я ожидал. || Imtihon men kutgandek qiyin bo‘lmadi.
+§ru the same as
+§uz the same as
+e: My phone is the same as yours. || У меня такой же телефон, как у тебя. || Telefonim senikiga o‘xshaydi.
+§ru twice / three times as … as
+§uz twice / three times as … as
+e: Rent is twice as expensive as it was five years ago. || Аренда вдвое дороже, чем пять лет назад. || Ijara besh yil oldingidan ikki baravar qimmat.
+§ru После than / as: me или I am
+§uz than / as dan keyin: me yoki I am
+e: She's older than me. / She's older than I am. || Она старше меня. || U mendan katta.
+x: She's as tall than me. => She's as tall as me.
+
+@ 108
+tbl: | adjective | superlative
+row: short | cheap, big | the cheapest, the biggest
+row: -y | easy | the easiest
+row: long | interesting | the most interesting
+row: irregular | good, bad, far | the best, the worst, the furthest
+§ru Самый…
+§uz Eng…
+e: Everest is the highest mountain in the world. || Эверест — самая высокая гора в мире. || Everest dunyodagi eng baland tog‘.
+e: It was the most useful lesson of the course. || Это был самый полезный урок курса. || Bu kursning eng foydali darsi edi.
+§ru in или of
+§uz in yoki of
+*ru in + место или группа (in the world, in my class); of + период или количество (of the year, of all).
+*uz in + joy yoki guruh (in the world, in my class); of + davr yoki miqdor (of the year, of all).
+§ru С Present Perfect
+§uz Present Perfect bilan
+e: That's the best film I've ever seen. || Это лучший фильм, что я видел. || Bu men ko‘rgan eng yaxshi film.
+x: He is the most tallest student. => He is the tallest student.
+
+@ 109
+§ru Глагол + дополнение — рядом
+§uz Fe’l + to‘ldiruvchi — yonma-yon
+*ru Между глаголом и прямым дополнением обычно ничего не ставим: наречие уходит в конец.
+*uz Fe’l va vositasiz to‘ldiruvchi orasiga odatda hech narsa qo‘yilmaydi: ravish oxirga o‘tadi.
+e: I like Uzbek music very much. (not: I like very much Uzbek music) || Я очень люблю узбекскую музыку. || O‘zbek musiqasini juda yaxshi ko‘raman.
+e: She speaks English well. || Она хорошо говорит по-английски. || U inglizcha yaxshi gapiradi.
+§ru Место → время
+§uz Joy → vaqt
+e: We arrived in Samarkand late at night. || Мы прибыли в Самарканд поздно ночью. || Samarqandga kechasi kech yetib keldik.
+e: I'm going to the gym after work. || После работы я пойду в спортзал. || Ishdan keyin sportzalga boraman.
+!ru В русском и узбекском порядок слов свободнее. В английском «подлежащее — глагол — дополнение — место — время» почти неизменен.
+!uz O‘zbek tilida so‘z tartibi erkinroq (fe’l oxirida). Ingliz tilida «ega — fe’l — to‘ldiruvchi — joy — vaqt» deyarli o‘zgarmaydi.
+x: I cleaned carefully the room. => I cleaned the room carefully.
+
+@ 110
+§ru Наречия частоты и другие — перед смысловым глаголом
+§uz Takroriylik ravishlari va boshqalar — asosiy fe’ldan oldin
+*ru always, usually, often, sometimes, rarely, never, also, just, already, probably, even — перед глаголом: «I often go…».
+*uz always, usually, often, sometimes, rarely, never, also, just, already, probably, even — fe’ldan oldin: «I often go…».
+e: We usually have dinner at seven. || Обычно мы ужинаем в семь. || Odatda soat yettida kechki ovqat qilamiz.
+§ru После be и после первого вспомогательного глагола
+§uz be dan keyin va birinchi yordamchi fe’ldan keyin
+e: He is always late. / I have never been to Japan. / You can always ask me. || Он всегда опаздывает. / Я никогда не был в Японии. / Ты всегда можешь спросить меня. || U doim kechikadi. / Men Yaponiyada hech qachon bo‘lmaganman. / Mendan har doim so‘rashing mumkin.
+§ru probably и отрицание
+§uz probably va inkor
+e: I probably won't come. || Я, наверное, не приду. || Ehtimol, kelmayman.
+x: I go always to school by bus. => I always go to school by bus.
+
+@ 111
+§ru still — всё ещё
+§uz still — hali ham
+e: It's eleven and he's still asleep. || Уже одиннадцать, а он всё ещё спит. || Soat o‘n bir, u hali ham uxlayapti.
+§ru not … any more / any longer / no longer — больше не
+§uz not … any more / any longer / no longer — endi … emas
+e: She doesn't work here any more. = She no longer works here. || Она здесь больше не работает. || U endi bu yerda ishlamaydi.
+§ru yet — ещё (в вопросах и отрицаниях)
+§uz yet — hali (so‘roq va inkorda)
+e: Have you decided yet? — Not yet. || Ты уже решил? — Ещё нет. || Qaror qildingmi? — Hali yo‘q.
+§ru already — уже (раньше, чем ожидали)
+§uz already — allaqachon (kutilganidan oldin)
+e: I've already finished my homework. || Я уже сделал домашнее задание. || Uy vazifamni allaqachon bajarib bo‘ldim.
+x: I still haven't finished yet. => I still haven't finished. / I haven't finished yet.
+
+@ 112
+§ru even — даже
+§uz even — hatto
+*ru even подчёркивает что-то неожиданное или крайнее.
+*uz even kutilmagan yoki haddan tashqari narsani ta’kidlaydi.
+e: Everyone came to the wedding — even my uncle from Moscow. || На свадьбу пришли все — даже дядя из Москвы. || To‘yga hamma keldi — hatto Moskvadagi amakim ham.
+e: He didn't even say thank you. || Он даже спасибо не сказал. || U hatto rahmat ham demadi.
+§ru even + сравнительная степень
+§uz even + qiyosiy daraja
+e: Yesterday was hot, but today is even hotter. || Вчера было жарко, а сегодня ещё жарче. || Kecha issiq edi, bugun undan ham issiq.
+§ru even if / even though
+§uz even if / even though
+*ru even though — «хотя» (это правда); even if — «даже если» (может быть, а может не быть).
+*uz even though — «garchi» (bu haqiqat); even if — «hatto … bo‘lsa ham» (bo‘lishi ham, bo‘lmasligi ham mumkin).
+e: Even though it was raining, we went for a walk. / I'll go even if it rains. || Хотя шёл дождь, мы пошли гулять. / Я пойду, даже если будет дождь. || Yomg‘ir yog‘ayotgan bo‘lsa ham sayrga chiqdik. / Yomg‘ir yog‘sa ham boraman.
+x: Even she was tired, she continued. => Even though she was tired, she continued.
