@@ -301,6 +301,7 @@ export function analysisKit() {
   // page changes, so nothing is silently lost.
   var pending = {};
   var retryUntil = 0;
+  window.__anPendingGet = function () { return pending; };
   function normA(v) { return String(v == null ? '' : v).replace(/\s+/g, ' ').trim().toLowerCase(); }
   function numsOf(str) { var m = String(str || '').match(/\d+/g); return m ? m.map(Number) : []; }
   function labelText(inp) {
@@ -332,6 +333,12 @@ export function analysisKit() {
     var group = doc.querySelectorAll('input[name="q' + q + '"]');
     if (!group.length && doc.getElementById('slot' + q)) { fillSlot(q, val); return; }
     if (!group.length) {
+      var namedSel = doc.querySelector('select[name="q' + q + '"], select[data-q="' + q + '"]');
+      if (namedSel) { var o2 = choose(namedSel.options, val); namedSel.value = o2 ? o2.value : val; fire(namedSel); return; }
+      var zone = dropZone(q, el);
+      if (zone) { dropInto(zone, q, val); return; }
+    }
+    if (!group.length) {
       // multi-answer groups: named like "q21_22" / "q21-22", marked with
       // data-qwrap-multi="23,24", or named after their first question ("m23" holds 23 and 24)
       var all = doc.querySelectorAll('input[type="checkbox"], input[type="radio"]');
@@ -357,6 +364,59 @@ export function analysisKit() {
     }
     fillSlot(q, val);
   }
+  // ---- matching by drag-and-drop (gap is a div, not a form field) ----
+  function dropZone(q, el) {
+    if (el && !/^(INPUT|SELECT|TEXTAREA|OPTION)$/.test(el.tagName)) return el;
+    return doc.querySelector('[data-q="' + q + '"]:not(input):not(select):not(textarea), [data-question="' + q + '"]:not(input):not(select), #drop' + q + ', #drop-' + q + ', #zone' + q + ', #gap' + q + ', #ans' + q);
+  }
+  function chipValue(c) {
+    var v = c.getAttribute('data-val') || c.getAttribute('data-value') || c.getAttribute('data-letter') || c.getAttribute('data-option') || c.getAttribute('data-answer') || c.getAttribute('data-id');
+    return v != null ? v : '';
+  }
+  function findChip(zone, val) {
+    var v = normA(val);
+    var list = doc.querySelectorAll('[draggable="true"], .drag-item, .chip, .option, .draggable, [data-val], [data-value], [data-letter], [data-option]');
+    var best = null;
+    for (var i = 0; i < list.length && !best; i++) {
+      var c = list[i];
+      if (c === zone || zone.contains(c) || c.contains(zone)) continue;
+      if (/^(INPUT|SELECT|OPTION|TEXTAREA)$/.test(c.tagName)) continue;
+      if (normA(chipValue(c)) === v) best = c;
+    }
+    for (var k = 0; k < list.length && !best; k++) {
+      var d = list[k];
+      if (d === zone || zone.contains(d) || d.contains(zone) || /^(INPUT|SELECT|OPTION|TEXTAREA)$/.test(d.tagName)) continue;
+      var t = normA(d.textContent);
+      // "C", "C. some text", "C some text", or the full option text
+      if (t === v || (v.length <= 3 && (t.indexOf(v + ' ') === 0 || t.indexOf(v + '.') === 0 || t.indexOf(v + ')') === 0)) || (v.length > 3 && t.replace(/^[a-z]{1,3}\s*[.)]?\s+/, '') === v.replace(/^[a-z]{1,3}\s*[.)]?\s+/, ''))) best = d;
+    }
+    return best;
+  }
+  function dropInto(zone, q, val) {
+    var chip = findChip(zone, val);
+    if (chip) {
+      try {
+        var dt = new DataTransfer();
+        var opt = { bubbles: true, cancelable: true, dataTransfer: dt };
+        chip.dispatchEvent(new DragEvent('dragstart', opt));
+        if (!dt.types.length) { var cv = chipValue(chip) || chip.id || chip.textContent.trim(); dt.setData('text/plain', cv); dt.setData('text', cv); }
+        zone.dispatchEvent(new DragEvent('dragenter', opt));
+        zone.dispatchEvent(new DragEvent('dragover', opt));
+        zone.dispatchEvent(new DragEvent('drop', opt));
+        chip.dispatchEvent(new DragEvent('dragend', opt));
+      } catch (x) {}
+      if (landed(q, val)) return;
+      // tap-to-place layouts: pick the option, then tap the gap
+      try { chip.click(); zone.click(); } catch (x) {}
+      if (landed(q, val)) return;
+    }
+    // last resort: show it in the gap (the check still counts it, see __anPendingGet)
+    if (!zone.textContent.trim()) {
+      zone.dataset.val = chip ? (chipValue(chip) || val) : val;
+      zone.textContent = chip ? chip.textContent.trim() : val;
+      zone.classList.add('filled');
+    }
+  }
   function fillSlot(q, val) {
     var slot = doc.getElementById('slot' + q);
     if (slot) {
@@ -380,7 +440,10 @@ export function analysisKit() {
     var cur;
     try { cur = window.getUserAnswer(Number(q)); } catch (x) { return false; }
     if (cur === undefined) return true;
-    return normA(cur) === normA(val);
+    var c = normA(cur), v = normA(val);
+    if (!c) return false;
+    // matching options are often saved as "C. Cafe" but read back as "C" (or the other way round)
+    return c === v || (c.length <= 3 && /^[a-z]{1,3}[.) ]/.test(v) && v.indexOf(c) === 0) || (v.length <= 3 && /^[a-z]{1,3}[.) ]/.test(c) && c.indexOf(v) === 0);
   }
   var reportTimer = null;
   function tryPending() {

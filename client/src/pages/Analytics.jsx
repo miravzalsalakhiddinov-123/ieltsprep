@@ -239,7 +239,7 @@ export default function Analytics() {
           {section[0].toUpperCase() + section.slice(1)} {isScored ? 'score' : 'band'} history
         </h3>
         <div className="card-sub">
-          Full-test attempts only — single passage/part practice isn't plotted here.
+          Full tests only — single passage/part practice isn't counted in Analytics.
         </div>
         {chartData.length === 0 ? (
           <div className="empty-state">
@@ -271,20 +271,20 @@ export default function Analytics() {
 
       <div className="card">
         <button type="button" className="dropdown-toggle" style={{ marginBottom: historyOpen ? 14 : 0 }} onClick={() => setHistoryOpen(o => !o)}>
-          <h3 style={{ margin: 0 }}>Attempt history <span style={{ color: 'var(--text-muted)', fontWeight: 600 }}>({attempts.length})</span></h3>
+          <h3 style={{ margin: 0 }}>Attempt history <span style={{ color: 'var(--text-muted)', fontWeight: 600 }}>({fullAttempts.length})</span></h3>
           <ChevronDown size={18} strokeWidth={2.2} className={historyOpen ? 'dropdown-chevron open' : 'dropdown-chevron'} />
         </button>
-        {historyOpen && (attempts.length === 0 ? (
+        {historyOpen && (fullAttempts.length === 0 ? (
           <div className="empty-state">
             <div className="empty-state-icon"><Inbox size={22} strokeWidth={2} /></div>
             <div className="empty-state-title">No attempts yet</div>
-            <div className="empty-state-sub">Every {section} attempt you complete will show up in this table.</div>
+            <div className="empty-state-sub">Every full {section} test you complete will show up in this table.</div>
           </div>
         ) : (
           <table className="simple-table">
             <thead><tr><th>#</th><th>Date</th><th>Scope</th><th>Score</th><th>Band</th><th>Status</th><th></th></tr></thead>
             <tbody>
-              {attempts.map((a, i) => (
+              {fullAttempts.map((a, i) => (
                 <tr key={a.id}>
                   <td>{i + 1}</td>
                   <td>{new Date(a.finished_at).toLocaleString()}</td>

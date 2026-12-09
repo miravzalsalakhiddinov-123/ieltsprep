@@ -38,7 +38,9 @@ import AdminSpeaking from './pages/admin/AdminSpeaking';
 import AdminStudy from './pages/admin/AdminStudy';
 import AnalysisStudio from './pages/AnalysisStudio';
 import AdminMockAccess from './pages/admin/AdminMockAccess';
-import VocabBook, { VocabBookTest } from './pages/VocabBook';
+import VocabBook, { VocabBookTest, VocabBookCards } from './pages/VocabBook';
+import Grammar, { GrammarUnit } from './pages/Grammar';
+import GrammarDiagnostic, { GrammarDiagnosticResult } from './pages/GrammarDiagnostic';
 import AdminVocabBook from './pages/admin/AdminVocabBook';
 import SpeakingSimulation from './pages/SpeakingSimulation';
 import AdminSpeakingSim from './pages/admin/AdminSpeakingSim';
@@ -135,6 +137,11 @@ export default function App() {
           <Route path="vocabulary" element={<VocabularyHub />} />
           <Route path="vocabulary/book" element={<VocabBook />} />
           <Route path="vocabulary/book/:n" element={<VocabBookTest />} />
+          <Route path="vocabulary/book/:n/cards" element={<VocabBookCards />} />
+          <Route path="grammar" element={<Grammar />} />
+          <Route path="grammar/diagnostic" element={<GrammarDiagnostic />} />
+          <Route path="grammar/diagnostic/:did" element={<GrammarDiagnosticResult />} />
+          <Route path="grammar/:id" element={<GrammarUnit />} />
           <Route path="vocabulary/set/:setId" element={<VocabularyStudy />} />
           <Route path="vocabulary/:categoryId" element={<VocabularySets />} />
           <Route path="mock" element={<MockCenter />} />

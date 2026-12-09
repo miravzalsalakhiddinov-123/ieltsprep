@@ -328,6 +328,34 @@ BEGIN
   END IF;
 END $$;
 
+-- Grammar bank: each student's best quiz score per unit.
+CREATE TABLE IF NOT EXISTS grammar_progress (
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  unit_id INTEGER NOT NULL,
+  best INTEGER NOT NULL DEFAULT 0,
+  total INTEGER NOT NULL DEFAULT 0,
+  last INTEGER NOT NULL DEFAULT 0,
+  attempts INTEGER NOT NULL DEFAULT 0,
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  PRIMARY KEY (user_id, unit_id)
+);
+ALTER TABLE grammar_progress ENABLE ROW LEVEL SECURITY;
+
+-- Grammar diagnostic test: one row per attempt (answers saved as they go).
+CREATE TABLE IF NOT EXISTS grammar_diagnostic (
+  id SERIAL PRIMARY KEY,
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  answers JSONB NOT NULL DEFAULT '{}'::jsonb,
+  result JSONB,
+  score INTEGER,
+  total INTEGER,
+  started_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  finished_at TIMESTAMPTZ
+);
+CREATE INDEX IF NOT EXISTS idx_grammar_diag_user ON grammar_diagnostic(user_id, started_at DESC);
+ALTER TABLE grammar_diagnostic ENABLE ROW LEVEL SECURITY;
+
 `;
 
 let ready = null;

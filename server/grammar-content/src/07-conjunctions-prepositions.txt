@@ -1,0 +1,481 @@
+## conjunctions | Conjunctions and prepositions | Союзы и предлоги | Bog‘lovchilar va predloglar
+
+@ 113 | although / though / even though; in spite of / despite
+ru: Уступка: although, in spite of, despite
+uz: To‘siqsizlik: although, in spite of, despite
+form: although / even though + clause; in spite of / despite + noun / -ing / the fact that
+*ru although / even though + подлежащее + глагол: «Although it rained, we went out.»
+*uz although / even though + ega + fe’l: «Although it rained, we went out.»
+*ru in spite of / despite + существительное или -ing: «Despite the rain, we went out.» «In spite of feeling ill, she worked.»
+*uz in spite of / despite + ot yoki -ing: «Despite the rain, we went out.» «In spite of feeling ill, she worked.»
+*ru despite the fact that + предложение. despite — без of!
+*uz despite the fact that + gap. despite — of siz!
+*ru though в конце предложения = «однако»: «The house is small. I like it, though.»
+*uz Gap oxiridagi though = «biroq»: «The house is small. I like it, though.»
+e: Even though he was tired, he finished the race.
+e: Despite having little money, they were happy.
+e: In spite of the traffic, we arrived on time.
+x: Despite of the rain, we played. => Despite the rain, we played.
+x: Although the bad weather, we went. => Although the weather was bad, we went.
+?: ___ it was cold, she wasn't wearing a coat. || Although | Despite | In spite of
+?: ___ the noise, I managed to sleep. || Despite | Although | Even though
+?: In spite ___ tired, he kept working. || of being | being | of be
+?: He failed the exam despite ___ hard. || studying | he studied | of studying
+
+@ 114 | in case
+ru: in case — «на случай, если»
+uz: in case — «… bo‘lib qolsa deb»
+form: do something in case + present (future meaning) / past
+*ru in case — делаем что-то заранее, потому что что-то может случиться: «Take an umbrella in case it rains.»
+*uz in case — nimadir bo‘lib qolishi mumkinligi uchun oldindan qilamiz: «Take an umbrella in case it rains.»
+*ru Это не то же, что if: «I'll buy food in case they come» (куплю сейчас) / «I'll buy food if they come» (только если придут).
+*uz Bu if emas: «I'll buy food in case they come» (hozir olaman) / «I'll buy food if they come» (faqat kelishsa).
+*ru После in case о будущем — Present, а не will.
+*uz Kelajak haqida in case dan keyin will emas, Present.
+*ru in case of + существительное (официально): «In case of fire, use the stairs.»
+*uz in case of + ot (rasmiy): «In case of fire, use the stairs.»
+e: I'll give you my number in case you need help.
+e: I wrote down the address in case I forgot it.
+e: In case of emergency, call 112.
+x: Take a map in case you will get lost. => …in case you get lost.
+?: Take some money ___ you need a taxi. || in case | if not | unless
+?: I'll write it down in case I ___ . || forget | will forget | forgot
+?: ___ fire, do not use the lift. || In case of | In case | If case
+?: We left early ___ the traffic was bad. || in case | unless | in case of
+
+@ 115 | unless, as long as, provided
+ru: unless, as long as, provided (that)
+uz: unless, as long as, provided (that)
+form: unless = if … not; as long as / provided (that) / providing = only if
+*ru unless = if … not: «You won't pass unless you study» = if you don't study.
+*uz unless = if … not: «You won't pass unless you study» = if you don't study.
+*ru as long as / so long as / provided (that) / providing = только при условии: «You can borrow my car as long as you're careful.»
+*uz as long as / so long as / provided (that) / providing = faqat … sharti bilan: «You can borrow my car as long as you're careful.»
+*ru После них о будущем — Present.
+*uz Ulardan keyin kelajak haqida — Present.
+e: I'll be there at 6 unless my train is late.
+e: Provided that you finish your work, you can leave early.
+e: You can use my laptop as long as you bring it back tomorrow.
+x: I'll come unless it won't rain. => I'll come unless it rains.
+?: Don't call me ___ it's urgent. || unless | if | as long as
+?: You can stay ___ you're quiet. || as long as | unless | in case
+?: We'll play tennis tomorrow ___ it rains. || unless | provided | as long as
+?: I'll lend you the money provided you ___ it back. || pay | will pay | paid
+
+@ 116 | as (as I walked … / as I was …)
+ru: as — «когда/пока» и «так как»
+uz: as — «…ayotganda» va «chunki»
+form: as = while / at the same time; as = because
+*ru as — два действия одновременно: «As I was leaving, the phone rang.» «She sang as she worked.»
+*uz as — ikki harakat bir vaqtda: «As I was leaving, the phone rang.» «She sang as she worked.»
+*ru as = по мере того как: «As the day went on, it got hotter.»
+*uz as = … sari: «As the day went on, it got hotter.»
+*ru as = потому что: «As it was late, we took a taxi.»
+*uz as = chunki: «As it was late, we took a taxi.»
+e: As I opened the door, I saw a strange man.
+e: As you get older, you become wiser.
+e: As I didn't have any money, I stayed at home.
+?: ___ we were walking, it started to snow. || As | Like | Despite
+?: ___ it was raining, we stayed inside. || As | Like | Although
+?: The music got louder ___ the night went on. || as | like | while of
+?: She smiled ___ she read the letter. || as | like | during
+
+@ 117 | like and as
+ru: like и as
+uz: like va as
+form: like + noun = similar to; as + noun = in the role of; as + clause
+*ru like — «как, похоже на»: «She sings like a professional» (но она не профессионал).
+*uz like — «…dek, … kabi»: «She sings like a professional» (lekin u professional emas).
+*ru as — «в качестве» (реальная роль): «She works as a teacher.» «I used the box as a table.»
+*uz as — «… sifatida» (haqiqiy vazifa): «She works as a teacher.» «I used the box as a table.»
+*ru as + предложение: «Do as I say.» «As you know, the exam is next week.»
+*uz as + gap: «Do as I say.» «As you know, the exam is next week.»
+*ru such as / like — для примеров: «sports such as / like football».
+*uz such as / like — misollar uchun: «sports such as / like football».
+e: He looks like his father.
+e: As a student, I get a discount.
+e: As I expected, the test was hard.
+x: She works like a nurse. (she is a nurse) => She works as a nurse.
+?: I worked ___ a waiter last summer. || as | like | such
+?: It's so hot — it feels ___ summer. || like | as | as if
+?: ___ you know, the office is closed tomorrow. || As | Like | Such
+?: He used his jacket ___ a pillow. || as | like | such as
+
+@ 118 | like / as if
+ru: as if / as though — «как будто»
+uz: as if / as though — «go‘yo»
+form: look / sound / feel / act + as if / as though / like + clause
+*ru «Он выглядит так, как будто…»: «You look as if you haven't slept.» «It sounds as if they're arguing.»
+*uz «U go‘yo … dek ko‘rinadi»: «You look as if you haven't slept.» «It sounds as if they're arguing.»
+*ru О нереальном — Past: «He talks as if he knew everything» (но не знает).
+*uz Noreal holat haqida — Past: «He talks as if he knew everything» (lekin bilmaydi).
+*ru В разговоре вместо as if часто like: «It looks like it's going to rain.»
+*uz So‘zlashuvda as if o‘rniga ko‘pincha like: «It looks like it's going to rain.»
+e: She looked as if she had seen a ghost.
+e: I feel as though I'm getting a cold.
+e: He acts as if he were the boss.
+?: You look ___ you're tired. || as if | as | like as
+?: It sounds ___ someone is in the house. || as though | as | such as
+?: He spends money as if he ___ a millionaire. || were | is | will be
+?: It looks ___ it's going to snow. || like | as | such
+
+@ 119 | during, for, while
+ru: during, for, while
+uz: during, for, while
+form: during + noun (when?); for + period (how long?); while + clause
+*ru during + существительное — когда, в течение события: «during the film», «during the summer».
+*uz during + ot — qachon, voqea davomida: «during the film», «during the summer».
+*ru for + период — сколько длилось: «for two hours», «for a week».
+*uz for + davr — qancha davom etdi: «for two hours», «for a week».
+*ru while + подлежащее + глагол: «while I was sleeping».
+*uz while + ega + fe’l: «while I was sleeping».
+e: I fell asleep during the lecture.
+e: We stayed in Bukhara for three days.
+e: Somebody called while you were out.
+x: I met him while the holiday. => I met him during the holiday.
+?: It rained ___ the night. || during | for | while
+?: I waited ___ 40 minutes. || for | during | while
+?: She read a book ___ she was waiting. || while | during | for
+?: Please don't talk ___ the exam. || during | while | for
+
+@ 120 | by and until; by the time …
+ru: by и until; by the time
+uz: by va until; by the time
+form: by = not later than; until = up to that time (continues); by the time + clause
+*ru by — не позже: «Send it by Friday.» until — до (действие продолжается до этого момента): «I'll wait until 5.»
+*uz by — kechiktirmasdan: «Send it by Friday.» until — gacha (harakat shu paytgacha davom etadi): «I'll wait until 5.»
+*ru by the time — «к тому времени как»: «By the time we arrived, the film had started.»
+*uz by the time — «… paytga kelib»: «By the time we arrived, the film had started.»
+*ru not … until — «только когда»: «I didn't go to bed until midnight.»
+*uz not … until — «faqat … da»: «I didn't go to bed until midnight.»
+e: The report must be finished by Monday.
+e: The shop is open until 9 p.m.
+e: By the time I finish university, I'll be 22.
+x: I'll stay here by 6 o'clock. => I'll stay here until 6 o'clock.
+?: Please return the book ___ next Tuesday. || by | until | till
+?: We waited ___ the rain stopped. || until | by | by the time
+?: ___ we got to the station, the train had left. || By the time | Until | By
+?: I won't know the results ___ next week. || until | by | by the time
+
+## prepositions | Prepositions | Предлоги | Predloglar
+
+@ 121 | at / on / in (time)
+ru: Предлоги времени: at, on, in
+uz: Vaqt predloglari: at, on, in
+form: at + clock time / night / the weekend; on + day / date; in + month / year / season / part of day
+*ru at — точное время и праздники: at 5 o'clock, at night, at the weekend, at Christmas.
+*uz at — aniq vaqt va bayramlar: at 5 o'clock, at night, at the weekend, at Christmas.
+*ru on — дни и даты: on Monday, on 3 May, on my birthday, on Friday morning.
+*uz on — kunlar va sanalar: on Monday, on 3 May, on my birthday, on Friday morning.
+*ru in — месяцы, годы, сезоны, части дня, века: in June, in 2024, in winter, in the morning.
+*uz in — oylar, yillar, fasllar, kun qismlari, asrlar: in June, in 2024, in winter, in the morning.
+*ru Без предлога: next, last, this, every: «I'll see you next week.»
+*uz Predlogsiz: next, last, this, every: «I'll see you next week.»
+*ru in five minutes = через пять минут.
+*uz in five minutes = besh daqiqadan keyin.
+e: The meeting is at 10.30 on Tuesday.
+e: I was born in 2006.
+e: See you in an hour!
+x: I'll call you on next Monday. => I'll call you next Monday.
+?: The concert starts ___ 8 p.m. || at | on | in
+?: We have a lesson ___ Saturday morning. || on | in | at
+?: It's often hot ___ July. || in | on | at
+?: I'll be back ___ ten minutes. || in | after | on
+
+@ 122 | on time / in time; at the end / in the end
+ru: on time / in time; at the end / in the end
+uz: on time / in time; at the end / in the end
+form: on time = punctual; in time = early enough; at the end of …; in the end = finally
+*ru on time — вовремя, по расписанию: «The train left on time.»
+*uz on time — o‘z vaqtida, jadval bo‘yicha: «The train left on time.»
+*ru in time (for / to do) — успеть, не опоздать: «We got there just in time for the start.»
+*uz in time (for / to do) — ulgurmoq, kechikmaslik: «We got there just in time for the start.»
+*ru at the end of something — в конце чего-то: «at the end of the month».
+*uz at the end of something — biror narsaning oxirida: «at the end of the month».
+*ru in the end — в конце концов, наконец: «We argued a lot, but in the end we agreed.»
+*uz in the end — oxir-oqibat: «We argued a lot, but in the end we agreed.»
+e: Please be on time for the exam.
+e: Did you get home in time to see the match?
+e: I'm paid at the end of every week.
+?: The bus is never ___ . It's always late. || on time | in time | at time
+?: We arrived ___ to say goodbye. || in time | on time | at time
+?: I'll pay you ___ the month. || at the end of | in the end of | in the end
+?: We looked everywhere and ___ we found it. || in the end | at the end | on the end
+
+@ 123 | in / at / on (position) (1)
+ru: Предлоги места (1): in, at, on
+uz: Joy predloglari (1): in, at, on
+form: in = inside / in an area; on = surface; at = a point
+*ru in — внутри, в пространстве: in a room, in a box, in the garden, in the water.
+*uz in — ichida, makonda: in a room, in a box, in the garden, in the water.
+*ru on — на поверхности: on the table, on the wall, on the floor, on page 5.
+*uz on — yuzasida: on the table, on the wall, on the floor, on page 5.
+*ru at — в точке: at the door, at the bus stop, at the traffic lights, at the top/bottom.
+*uz at — nuqtada: at the door, at the bus stop, at the traffic lights, at the top/bottom.
+e: There's a picture on the wall.
+e: The keys are in my bag.
+e: Someone is at the door.
+?: There's a fly ___ your soup. || in | on | at
+?: Put the plates ___ the table. || on | in | at
+?: Wait for me ___ the corner. || at | in | on
+?: Write your name ___ the top of the page. || at | in | on
+
+@ 124 | in / at / on (position) (2)
+ru: Предлоги места (2): устойчивые сочетания
+uz: Joy predloglari (2): turg‘un birikmalar
+form: in a line / in the sky / in a picture; on the left / on a map / on the first floor; at home / at work / at school
+*ru in: in a row, in the sky, in the world, in a photo, in a book, in the newspaper, in the back of a car.
+*uz in: in a row, in the sky, in the world, in a photo, in a book, in the newspaper, in the back of a car.
+*ru on: on the left/right, on the ground floor, on a map, on the menu, on a list, on a farm, on the way.
+*uz on: on the left/right, on the ground floor, on a map, on the menu, on a list, on a farm, on the way.
+*ru at: at home, at work, at school, at university, at the station, at a party, at a concert.
+*uz at: at home, at work, at school, at university, at the station, at a party, at a concert.
+e: My office is on the third floor.
+e: I saw your photo in the newspaper.
+e: We met at a party.
+?: Turn ___ the left at the end of the road. || on | in | at
+?: Who's the man ___ this photo? || in | on | at
+?: She's not ___ home at the moment. || at | in | on
+?: Is fish ___ the menu today? || on | in | at
+
+@ 125 | in / at / on (position) (3)
+ru: Предлоги места (3): здания, транспорт, адреса
+uz: Joy predloglari (3): binolar, transport, manzillar
+form: at / in a building; in a car / taxi; on a bus / train / plane; in + city, at + address
+*ru Здание: at — для события/цели (at the cinema, at the airport), in — внутри здания (in the shop).
+*uz Bino: at — voqea/maqsad uchun (at the cinema, at the airport), in — bino ichida (in the shop).
+*ru Транспорт: in a car / a taxi; on a bus / a train / a plane / a bike.
+*uz Transport: in a car / a taxi; on a bus / a train / a plane / a bike.
+*ru Города и страны — in: «in Tashkent». Адрес с номером — at: «at 25 Amir Temur Street»; улица без номера — in/on.
+*uz Shahar va davlatlar — in: «in Tashkent». Raqamli manzil — at: «at 25 Amir Temur Street»; raqamsiz ko‘cha — in/on.
+e: I'll meet you at the airport.
+e: It was warm in the restaurant.
+e: She was on the bus when I called her.
+x: I'm in the bus. => I'm on the bus.
+?: We sat ___ the taxi for an hour. || in | on | at
+?: I read the book ___ the plane. || on | in | at
+?: My grandparents live ___ Samarkand. || in | at | on
+?: There was a long queue ___ the bank. || at | on | to
+
+@ 126 | to, at, in and into
+ru: to, at, in, into — движение и место
+uz: to, at, in, into — harakat va joy
+form: go / come / travel + to; arrive at (building) / in (city); get into (car); go into (room)
+*ru to — движение к месту: go to school, travel to Turkey. home — без to: «go home».
+*uz to — joyga harakat: go to school, travel to Turkey. home — to siz: «go home».
+*ru arrive in (город, страна) / arrive at (здание, место): «We arrived in Paris.» «We arrived at the hotel.» Никогда не «arrive to».
+*uz arrive in (shahar, davlat) / arrive at (bino, joy): «We arrived in Paris.» «We arrived at the hotel.» Hech qachon «arrive to» emas.
+*ru into — движение внутрь: «She went into the room.» get into / out of a car; get on / off a bus.
+*uz into — ichkariga harakat: «She went into the room.» get into / out of a car; get on / off a bus.
+e: When did you get back to Tashkent?
+e: What time did you arrive at the station?
+e: He jumped into the pool.
+x: We arrived to London at 8. => We arrived in London at 8.
+?: I'm going ___ the bank. || to | at | in
+?: We arrived ___ Istanbul late at night. || in | to | at
+?: She walked ___ the kitchen and made tea. || into | to in | at
+?: Let's go ___ . It's late. || home | to home | at home
+
+@ 127 | in / on / at (other uses)
+ru: in / on / at — другие значения
+uz: in / on / at — boshqa ma’nolari
+form: in + state (in love, in a hurry); on + activity (on holiday, on TV); at + age / speed (at 18, at 100 km/h)
+*ru in: in the rain, in the sun, in pen/pencil, in cash, in love, in a hurry, in my opinion.
+*uz in: in the rain, in the sun, in pen/pencil, in cash, in love, in a hurry, in my opinion.
+*ru on: on holiday, on business, on a trip, on TV, on the radio, on the phone, on the internet, on purpose, on strike, on a diet.
+*uz on: on holiday, on business, on a trip, on TV, on the radio, on the phone, on the internet, on purpose, on strike, on a diet.
+*ru at: at the age of 18, at 60 km an hour, at 100 degrees.
+*uz at: at the age of 18, at 60 km an hour, at 100 degrees.
+e: I'm going away on holiday next week.
+e: In my opinion, it's a good idea.
+e: She started school at the age of six.
+?: Please write ___ pen, not pencil. || in | with | on
+?: Is there anything good ___ TV tonight? || on | in | at
+?: He broke it ___ purpose! || on | in | by
+?: Water boils ___ 100 degrees. || at | on | in
+
+@ 128 | by
+ru: Предлог by
+uz: by predlogi
+form: by car / by email / by mistake; by + -ing; passive + by; by = next to
+*ru Способ: by car, by train, by email, by phone, by credit card (но on foot, in my car).
+*uz Usul: by car, by train, by email, by phone, by credit card (lekin on foot, in my car).
+*ru by chance, by mistake, by accident; by + -ing — как: «You can save money by cooking at home.»
+*uz by chance, by mistake, by accident; by + -ing — qanday qilib: «You can save money by cooking at home.»
+*ru В пассиве — кто сделал: «a book by Tolstoy», «painted by Picasso».
+*uz Majhulda — kim qilgan: «a book by Tolstoy», «painted by Picasso».
+*ru by = рядом; изменения: «Prices increased by 10%.»
+*uz by = yonida; o‘zgarishlar: «Prices increased by 10%.»
+e: I'll send it to you by email.
+e: Sorry, I took your pen by mistake.
+e: Sales rose by 15% last year.
+?: We went to Samarkand ___ train. || by | on | with
+?: I went to school ___ foot. || on | by | with
+?: The number of visitors fell ___ 20 per cent. || by | with | on
+?: She learned English ___ watching films. || by | with | from
+
+@ 129 | Noun + preposition (reason for, cause of)
+ru: Существительное + предлог
+uz: Ot + predlog
+form: reason for / cause of / increase in / demand for / solution to / relationship with …
+*ru for: a reason for, a demand for, a need for. of: a cause of, an advantage/disadvantage of, a photo of.
+*uz for: a reason for, a demand for, a need for. of: a cause of, an advantage/disadvantage of, a photo of.
+*ru in: an increase / decrease / rise / fall in (что выросло): «a rise in prices». by — на сколько.
+*uz in: an increase / decrease / rise / fall in (nima o‘sgan): «a rise in prices». by — qanchaga.
+*ru to: a solution to, an answer to, a reaction to, an invitation to. with: a relationship with, a problem with.
+*uz to: a solution to, an answer to, a reaction to, an invitation to. with: a relationship with, a problem with.
+*ru between: a difference between, a connection between.
+*uz between: a difference between, a connection between.
+e: There has been a sharp increase in the number of tourists.
+e: What's the solution to this problem?
+e: There is a big difference between the two systems.
+x: There was a rise of unemployment. => There was a rise in unemployment.
+?: What was the cause ___ the accident? || of | for | to
+?: There is a growing demand ___ online courses. || for | of | to
+?: Is there a solution ___ this problem? || to | for of | at
+?: There was a decrease ___ crime last year. || in | of | at
+
+@ 130 | Adjective + preposition (1)
+ru: Прилагательное + предлог (1)
+uz: Sifat + predlog (1)
+form: nice / kind of sb to …; angry with sb / about sth; excited / worried about; surprised at / by
+*ru nice/kind/good/silly of somebody (to do): «It was kind of you.» nice/kind/polite to somebody (отношение к человеку).
+*uz nice/kind/good/silly of somebody (to do): «It was kind of you.» nice/kind/polite to somebody (shaxsga munosabat).
+*ru angry / annoyed / upset with somebody, about something.
+*uz angry / annoyed / upset with somebody, about something.
+*ru excited / worried / nervous / upset about; surprised / shocked / amazed at or by.
+*uz excited / worried / nervous / upset about; surprised / shocked / amazed at yoki by.
+*ru afraid / scared / frightened of; proud / ashamed of; tired of; fond of; jealous of.
+*uz afraid / scared / frightened of; proud / ashamed of; tired of; fond of; jealous of.
+e: Are you nervous about the exam?
+e: She was very kind to me.
+e: I'm tired of waiting.
+x: He's angry on me. => He's angry with me.
+?: Why are you angry ___ me? || with | on | for
+?: I'm really excited ___ the trip. || about | for | on
+?: We were surprised ___ the result. || by | of | on
+?: She's afraid ___ dogs. || of | from | about
+
+@ 131 | Adjective + preposition (2)
+ru: Прилагательное + предлог (2)
+uz: Sifat + predlog (2)
+form: good / bad at; interested in; responsible for; similar to; different from; full of; aware of …
+*ru good / bad / brilliant at: «She's good at maths.»
+*uz good / bad / brilliant at: «She's good at maths.»
+*ru interested in; involved in; similar to; married to; famous for; responsible for; different from (to).
+*uz interested in; involved in; similar to; married to; famous for; responsible for; different from (to).
+*ru aware of; capable of; full of; short of; typical of; keen on; dependent on (но independent of).
+*uz aware of; capable of; full of; short of; typical of; keen on; dependent on (lekin independent of).
+e: Samarkand is famous for its architecture.
+e: Who is responsible for this department?
+e: My opinion is different from yours.
+x: I'm interested about science. => I'm interested in science.
+?: He's very good ___ languages. || at | in | on
+?: This phone is similar ___ mine. || to | with | as
+?: The room was full ___ people. || of | with | by
+?: Children are dependent ___ their parents. || on | of | from
+
+@ 132 | Verb + preposition (1): to and at
+ru: Глагол + предлог (1): to и at
+uz: Fe’l + predlog (1): to va at
+form: talk / listen / explain / belong / happen + to; look / stare / laugh / aim / point + at
+*ru to: talk/speak to, listen to, write to, explain something to somebody, apologise to, belong to, happen to, reply to.
+*uz to: talk/speak to, listen to, write to, explain something to somebody, apologise to, belong to, happen to, reply to.
+*ru explain/describe something to somebody — не «explain me»: «Can you explain it to me?»
+*uz explain/describe something to somebody — «explain me» emas: «Can you explain it to me?»
+*ru at: look at, stare at, laugh at, smile at, point at, aim at, shout at (сердито) / shout to (чтобы услышали).
+*uz at: look at, stare at, laugh at, smile at, point at, aim at, shout at (jahl bilan) / shout to (eshitishi uchun).
+*ru Без предлога: phone/call somebody, answer somebody, ask somebody, thank somebody.
+*uz Predlogsiz: phone/call somebody, answer somebody, ask somebody, thank somebody.
+e: Who does this bag belong to?
+e: Could you explain the rules to us?
+e: Why are you laughing at me?
+x: Can you explain me this? => Can you explain this to me?
+x: I'll phone to you later. => I'll phone you later.
+?: I like listening ___ podcasts. || to | at | —
+?: What happened ___ your car? || to | with | at
+?: Don't stare ___ people! It's rude. || at | to | on
+?: Can you describe the man ___ me? || to | for | —
+
+@ 133 | Verb + preposition (2): about / for / of / after
+ru: Глагол + предлог (2): about, for, of, after
+uz: Fe’l + predlog (2): about, for, of, after
+form: talk / ask / complain about; ask / wait / apply / pay / search for; take care of; look after
+*ru about: talk about, think about, ask about, complain about, worry about, care about (важно для меня).
+*uz about: talk about, think about, ask about, complain about, worry about, care about (men uchun muhim).
+*ru for: ask for (попросить что-то), wait for, apply for, pay for, search/look for, care for (ухаживать / любить).
+*uz for: ask for (biror narsa so‘ramoq), wait for, apply for, pay for, search/look for, care for (g‘amxo‘rlik / yoqtirmoq).
+*ru look after = take care of (присматривать); look for = искать.
+*uz look after = take care of (qaramoq); look for = qidirmoq.
+*ru discuss — без предлога: «We discussed the problem» (не «discussed about»).
+*uz discuss — predlogsiz: «We discussed the problem» («discussed about» emas).
+e: I'm applying for a scholarship.
+e: Can you look after my cat this weekend?
+e: She asked for a glass of water.
+x: We discussed about the plan. => We discussed the plan.
+?: I'm waiting ___ the bus. || for | to | on
+?: Who will look ___ the children? || after | for | at
+?: He complained ___ the noise. || about | for | on
+?: Did you pay ___ the tickets? || for | — | about
+
+@ 134 | Verb + preposition (3): about and of
+ru: Глагол + предлог (3): about и of
+uz: Fe’l + predlog (3): about va of
+form: hear about / of / from; think about / of; dream about / of; remind sb of / about
+*ru hear about — узнать новость; hear of — слышать о существовании; hear from — получить весточку.
+*uz hear about — yangilikni bilmoq; hear of — mavjudligini eshitmoq; hear from — xabar olmoq.
+*ru think about — обдумывать; think of — прийти в голову, иметь мнение: «What do you think of it?»
+*uz think about — o‘ylab ko‘rmoq; think of — xayolga kelmoq, fikrda bo‘lmoq: «What do you think of it?»
+*ru remind somebody of — напоминать (похож на): «You remind me of my brother.» remind somebody about — напомнить сделать.
+*uz remind somebody of — eslatmoq (o‘xshash): «You remind me of my brother.» remind somebody about — qilishni eslatmoq.
+*ru complain to somebody about something; warn somebody about/of.
+*uz complain to somebody about something; warn somebody about/of.
+e: Have you heard about the new rules?
+e: I've never heard of this writer.
+e: What do you think of my new haircut?
+?: Have you heard ___ Aziz recently? || from | of | about from
+?: This song reminds me ___ my childhood. || of | about | to
+?: I can't think ___ his name. || of | about on | at
+?: I'm thinking ___ changing my job. || about | of about | to
+
+@ 135 | Verb + preposition (4): of / for / from / on
+ru: Глагол + предлог (4): of, for, from, on
+uz: Fe’l + predlog (4): of, for, from, on
+form: accuse / suspect sb of; consist of; blame sb for / blame sth on; suffer from; protect from; depend / rely / concentrate on
+*ru of: accuse/suspect somebody of, consist of, approve of, die of.
+*uz of: accuse/suspect somebody of, consist of, approve of, die of.
+*ru for: blame somebody for, thank somebody for, forgive somebody for, apologise for.
+*uz for: blame somebody for, thank somebody for, forgive somebody for, apologise for.
+*ru from: suffer from, protect from, prevent from, borrow from, differ from.
+*uz from: suffer from, protect from, prevent from, borrow from, differ from.
+*ru on: depend on, rely on, live on, concentrate on, insist on, spend money on, congratulate on.
+*uz on: depend on, rely on, live on, concentrate on, insist on, spend money on, congratulate on.
+e: The test consists of four parts.
+e: Many people suffer from stress.
+e: You can always rely on me.
+x: It depends of the weather. => It depends on the weather.
+?: Our team consists ___ five people. || of | from | in
+?: He was accused ___ stealing. || of | for | from
+?: Don't blame me ___ your mistakes! || for | of | on
+?: How much do you spend ___ food every month? || on | for | to
+
+@ 136 | Verb + preposition (5): in / into / with / to / on
+ru: Глагол + предлог (5): in, into, with, to, on
+uz: Fe’l + predlog (5): in, into, with, to, on
+form: believe / specialise / succeed in; crash / translate / divide into; provide / fill / share with; happen / prefer to; spend on
+*ru in: believe in, specialise in, succeed in, invest in, participate in.
+*uz in: believe in, specialise in, succeed in, invest in, participate in.
+*ru into: break into, crash/drive into, divide/cut into, translate into.
+*uz into: break into, crash/drive into, divide/cut into, translate into.
+*ru with: provide somebody with, fill with, cover with, share with, agree with (somebody).
+*uz with: provide somebody with, fill with, cover with, share with, agree with (somebody).
+*ru to: happen to, invite to, prefer A to B, react to, respond to. on: comment on, focus on.
+*uz to: happen to, invite to, prefer A to B, react to, respond to. on: comment on, focus on.
+e: Can you translate this into Uzbek?
+e: The hotel provided us with towels.
+e: I don't believe in luck.
+x: I agree to you. => I agree with you.
+?: The car crashed ___ a tree. || into | in | to
+?: Do you believe ___ ghosts? || in | to | at
+?: The school provides students ___ laptops. || with | for | by
+?: The book was translated ___ 30 languages. || into | to in | at

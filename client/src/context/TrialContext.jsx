@@ -21,7 +21,8 @@ const AREA_COPY = {
   vocab_book_words: ['word of the vocabulary book', 'words of the vocabulary book'],
   speaking_sim: ['Speaking simulation', 'Speaking simulations'],
   samples: ['sample answer', 'sample answers'],
-  course_lessons: ['lesson per course', 'lessons of every course']
+  course_lessons: ['lesson per course', 'lessons of every course'],
+  grammar: ['grammar unit', 'grammar units']
 };
 export const areaLabel = (area, n) => (AREA_COPY[area] || ['item', 'items'])[n === 1 ? 0 : 1];
 const WELCOME_KEY = 'ielts_trial_welcome_v1';
@@ -60,7 +61,10 @@ export function TrialProvider({ children }) {
       left: (area) => Math.max(0, limit(area) - used(area).length),
       hasUsed: (area, ref) => used(area).includes(String(ref)),
       // a guest can open this item: already opened, or a free one is left
-      canOpen: (area, ref) => !isGuest || !status || used(area).includes(String(ref)) || used(area).length < limit(area),
+      // Reading/Listening: only the first test(s) of the list are free
+      isFirstOnly: (area) => !!status?.free?.[area],
+      canOpen: (area, ref) => !isGuest || !status || used(area).includes(String(ref))
+        || (status.free?.[area] ? status.free[area].includes(String(ref)) : used(area).length < limit(area)),
       ask: (p) => setPrompt(p || { code: 'signup_required' })
     };
   }, [isGuest, status, refresh]);
@@ -133,11 +137,12 @@ function WelcomeModal({ status, onClose }) {
   const navigate = useNavigate();
   const L = status.limits || {};
   const items = [
-    [Headphones, `${L.listening} Listening test${L.listening === 1 ? '' : 's'}`],
-    [BookOpen, `${L.reading} Reading test${L.reading === 1 ? '' : 's'}`],
+    [Headphones, L.listening === 1 ? 'A full Listening test' : `${L.listening} Listening tests`],
+    [BookOpen, L.reading === 1 ? 'A full Reading test' : `${L.reading} Reading tests`],
     [PenLine, `${L.writing} Writing task${L.writing === 1 ? '' : 's'}`],
     [GraduationCap, `The first ${L.course_lessons} lessons of every course`],
-    [BookMarked, `${L.vocab_book_words} words of the vocabulary book`],
+    [BookMarked, `${L.vocab_book_words} words of the vocabulary book + flashcards`],
+    [PenLine, `${L.grammar} Grammar Bank units with quizzes`],
     [Target, `${L.trainer} Trainer task${L.trainer === 1 ? '' : 's'}`],
     [AudioLines, `${L.speaking_sim} Speaking test simulation`]
   ].filter(([, t]) => !/^0 |first 0 /.test(t));
@@ -201,6 +206,7 @@ export function TrialChecklist() {
     { done: u('vocab_book_words'), icon: BookMarked, title: 'Start the vocabulary book', to: '/vocabulary/book' },
     { done: u('trainer'), icon: Target, title: 'Learn a question type in the Trainer', to: '/trainer' },
     { done: u('course_lessons'), icon: GraduationCap, title: 'Open a free course lesson', to: '/courses' },
+    { done: u('grammar'), icon: PenLine, title: 'Learn a rule in the Grammar Bank', to: '/grammar' },
     { done: u('speaking_sim'), icon: AudioLines, title: 'Try the Speaking test simulation', to: '/speaking-writing?tab=speaking&view=simulation' }
   ];
   const n = steps.filter(s => s.done).length;

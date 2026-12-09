@@ -11,13 +11,13 @@ const { ensureFeatureSchema } = require('./featureSchema');
 const DEFAULT = {
   enabled: true,
   limits: {
-    reading: 2, listening: 2, writing: 1, trainer: 2, dictation: 1, memory: 1,
-    vocab_set: 1, vocab_book_words: 10, speaking_sim: 1, samples: 3, course_lessons: 2
+    reading: 1, listening: 1, writing: 1, trainer: 2, dictation: 1, memory: 1,
+    vocab_set: 1, vocab_book_words: 10, speaking_sim: 1, samples: 3, course_lessons: 2, grammar: 3
   }
 };
 const AREA = {
-  reading: { label: 'Reading tests', unit: 'Reading test' },
-  listening: { label: 'Listening tests', unit: 'Listening test' },
+  reading: { label: 'Reading tests', unit: 'Reading test', first: true },
+  listening: { label: 'Listening tests', unit: 'Listening test', first: true },
   writing: { label: 'Writing tasks', unit: 'Writing task' },
   trainer: { label: 'Trainer tasks', unit: 'Trainer task' },
   dictation: { label: 'Dictations', unit: 'dictation' },
@@ -26,7 +26,8 @@ const AREA = {
   vocab_book_words: { label: 'words of the vocabulary book', unit: 'word' },
   speaking_sim: { label: 'Speaking simulations', unit: 'Speaking simulation' },
   samples: { label: 'sample answers', unit: 'sample answer' },
-  course_lessons: { label: 'free lessons per course', unit: 'lesson' }
+  course_lessons: { label: 'free lessons per course', unit: 'lesson' },
+  grammar: { label: 'grammar units', unit: 'grammar unit' }
 };
 
 let cache = null, cacheAt = 0;
@@ -35,7 +36,10 @@ async function settings() {
   await ensureFeatureSchema();
   const { rows } = await query("SELECT value FROM app_settings WHERE key = 'trial'");
   const v = rows[0]?.value || {};
-  cache = { enabled: v.enabled !== false, limits: { ...DEFAULT.limits, ...(v.limits || {}) } };
+  const saved = { ...(v.limits || {}) };
+  // settings saved before Reading/Listening became "the first N tests" keep the new default
+  if (!v.first_tests) { delete saved.reading; delete saved.listening; }
+  cache = { enabled: v.enabled !== false, limits: { ...DEFAULT.limits, ...saved } };
   cacheAt = Date.now();
   return cache;
 }
@@ -45,6 +49,10 @@ const isGuest = user => user && user.role === 'guest';
 
 function limitError(area, limit) {
   const a = AREA[area] || { label: 'this', unit: 'item' };
+  if (a.first && limit > 0) return {
+    code: 'trial_limit', area, limit,
+    error: `As a guest you can try the first ${limit === 1 ? a.unit : `${limit} ${a.label}`} in the list. Create a free account to open all of them — your result is kept.`
+  };
   return {
     code: 'trial_limit', area, limit,
     error: limit > 0
@@ -53,6 +61,20 @@ function limitError(area, limit) {
   };
 }
 const SIGNUP = message => ({ code: 'signup_required', error: message || 'Create a free account to do this — it takes a minute and your progress is kept.' });
+
+// Reading/Listening: a guest may open only the first N full tests of the
+// Practice list (newest first, the order students see), nothing else.
+let firstCache = {}, firstAt = 0;
+async function firstTests(area, n) {
+  if (Date.now() - firstAt > 60000) { firstCache = {}; firstAt = Date.now(); }
+  const key = area + ':' + n;
+  if (firstCache[key]) return firstCache[key];
+  const { rows } = await query(
+    `SELECT id FROM tests WHERE type = $1 AND mock_id IS NULL AND COALESCE(part_scope, 'full') <> 'part'
+     ORDER BY created_at DESC LIMIT $2`, [area, Math.max(0, n)]);
+  firstCache[key] = rows.map(r => String(r.id));
+  return firstCache[key];
+}
 
 // May this guest open item `ref` of `area`? Non-guests: always.
 // Records the item on first use; returns { ok, used, limit }.
@@ -63,6 +85,12 @@ async function use(user, area, ref) {
   ref = String(ref);
   const { rows: had } = await query('SELECT 1 FROM trial_usage WHERE user_id = $1 AND area = $2 AND ref = $3', [user.userId, area, ref]);
   if (had[0]) return { ok: true };
+  if (AREA[area]?.first) {
+    const free = await firstTests(area, limit);
+    if (!free.includes(ref)) return { ok: false, used: 0, limit, first: true };
+    await query('INSERT INTO trial_usage (user_id, area, ref) VALUES ($1, $2, $3) ON CONFLICT DO NOTHING', [user.userId, area, ref]);
+    return { ok: true, limit };
+  }
   const { rows: cnt } = await query('SELECT COUNT(*)::int AS n FROM trial_usage WHERE user_id = $1 AND area = $2', [user.userId, area]);
   if (cnt[0].n >= limit) return { ok: false, used: cnt[0].n, limit };
   await query('INSERT INTO trial_usage (user_id, area, ref) VALUES ($1, $2, $3) ON CONFLICT DO NOTHING', [user.userId, area, ref]);
@@ -90,7 +118,9 @@ async function status(userId) {
   const { rows } = await query('SELECT area, ref FROM trial_usage WHERE user_id = $1 ORDER BY created_at', [userId]);
   const used = {};
   rows.forEach(r => { (used[r.area] = used[r.area] || []).push(r.ref); });
-  return { enabled: s.enabled, limits: s.limits, used };
+  const free = {};
+  for (const a of Object.keys(AREA)) if (AREA[a].first) free[a] = await firstTests(a, s.limits[a] ?? 0);
+  return { enabled: s.enabled, limits: s.limits, used, free };
 }
 
 module.exports = { DEFAULT, AREA, settings, resetCache, isGuest, use, gate, noGuest, limitError, SIGNUP, status };

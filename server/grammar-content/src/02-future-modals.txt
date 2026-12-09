@@ -1,0 +1,380 @@
+## future | Future | Будущее время | Kelasi zamon
+
+@ 19 | Present tenses for the future
+ru: Настоящие времена в значении будущего
+uz: Kelasi zamon ma’nosidagi hozirgi zamonlar
+form: arrangement → am/is/are + -ing; timetable → verb(s)
+*ru Present Continuous — то, что уже договорено и запланировано (есть время, место, люди): «I'm meeting Anna tomorrow.»
+*uz Present Continuous — oldindan kelishilgan va rejalashtirilgan ish (vaqt, joy, odamlar bor): «I'm meeting Anna tomorrow.»
+*ru Present Simple — расписания и программы: поезда, уроки, фильмы. «The train leaves at 7.15.»
+*uz Present Simple — jadval va dasturlar: poyezdlar, darslar, filmlar. «The train leaves at 7.15.»
+*ru Для личных договорённостей Present Simple не используется: «What are you doing tonight?» (не «What do you do tonight?»).
+*uz Shaxsiy kelishuvlar uchun Present Simple ishlatilmaydi: «What are you doing tonight?» («What do you do tonight?» emas).
+e: We're flying to Istanbul next Friday.
+e: The exam starts at 9 a.m. on Saturday.
+e: Are you doing anything this weekend?
+x: I see the dentist tomorrow at 4. => I'm seeing the dentist tomorrow at 4.
+?: What time ___ the concert ___ tonight? || does / start | is / starting to | do / start
+?: I ___ my cousin at the airport this evening — it's all arranged. || 'm meeting | meet | will meeting
+?: The lesson ___ at 10 and ends at 11.30. || begins | is beginning | will be begin
+?: ___ you ___ anything tomorrow evening? || Are / doing | Do / do | Will / doing
+
+@ 20 | I'm going to (do)
+ru: be going to — намерение и прогноз по признакам
+uz: be going to — niyat va belgilarga ko‘ra bashorat
+form: am/is/are going to + verb
+*ru Намерение, решение уже принято до момента речи: «I'm going to learn to drive this year.»
+*uz Niyat, qaror gapirishdan oldin qabul qilingan: «I'm going to learn to drive this year.»
+*ru Прогноз по видимым признакам сейчас: «Look at those clouds. It's going to rain.»
+*uz Hozir ko‘rinib turgan belgilarga ko‘ra bashorat: «Look at those clouds. It's going to rain.»
+*ru was/were going to — собирался, но не сделал: «I was going to call you, but I forgot.»
+*uz was/were going to — qilmoqchi edim, lekin qilmadim: «I was going to call you, but I forgot.»
+e: We're going to buy a new flat next year.
+e: Be careful! You're going to fall!
+e: I was going to study last night, but I was too tired.
+x: Look at the sky! It will rain. => …It's going to rain.
+?: I've decided. I ___ apply to a university in Korea. || 'm going to | will to | going to
+?: Watch out! That glass ___ fall! || is going to | will going to | goes to
+?: We ___ go to the beach, but it rained. || were going to | are going to | will going
+?: ___ you going to tell him the truth? || Are | Will | Do
+
+@ 21 | will and shall (1)
+ru: will — решение в момент речи, обещания, предложения
+uz: will — gapirish paytidagi qaror, va’da, taklif
+form: will ('ll) + verb; will not = won't
+*ru Решение, принятое прямо сейчас: «It's cold. — I'll close the window.»
+*uz Aynan hozir qabul qilingan qaror: «It's cold. — I'll close the window.»
+*ru Предложение помощи, согласие, обещание, просьба: «I'll help you.» «I won't tell anyone.» «Will you open the door?»
+*uz Yordam taklifi, rozilik, va’da, iltimos: «I'll help you.» «I won't tell anyone.» «Will you open the door?»
+*ru won't = отказ: «The car won't start.»
+*uz won't = rad etish / ishlamaslik: «The car won't start.»
+*ru Shall I…? / Shall we…? — предложение и вопрос совета: «Shall I carry your bag?» «What shall we do?»
+*uz Shall I…? / Shall we…? — taklif va maslahat so‘rash: «Shall I carry your bag?» «What shall we do?»
+e: I'm thirsty. — I'll get you some water.
+e: I promise I'll call you tonight.
+e: Shall we go out for dinner?
+x: I'm hungry. — I'm going to make you a sandwich (decided now). => …I'll make you a sandwich.
+?: "The phone's ringing." "OK, I ___ it." || 'll answer | answer | 'm answering
+?: My laptop ___ turn on. What's wrong with it? || won't | doesn't will | not will
+?: ___ I open the window? It's hot. || Shall | Will | Do
+?: I ___ forget your birthday again, I promise. || won't | will not to | don't
+
+@ 22 | will and shall (2)
+ru: will — предсказания и мнения о будущем
+uz: will — kelajak haqida bashorat va fikr
+form: I think / probably / I'm sure + will
+*ru Предсказание или мнение о будущем, часто с I think, I expect, probably, I'm sure, I don't think: «I think she'll pass the exam.»
+*uz Kelajak haqida bashorat yoki fikr, ko‘pincha I think, I expect, probably, I'm sure, I don't think bilan: «I think she'll pass the exam.»
+*ru Для запланированного — не will, а Present Continuous или going to: «I'm playing tennis tomorrow.»
+*uz Rejalashtirilgan ish uchun will emas, Present Continuous yoki going to: «I'm playing tennis tomorrow.»
+*ru «I don't think … will» естественнее, чем «I think … won't».
+*uz «I don't think … will» «I think … won't» dan tabiiyroq.
+e: In 2050 most cars will be electric.
+e: I don't think it will be difficult.
+e: You'll probably feel better tomorrow.
+x: I think it won't rain. => I don't think it will rain.
+?: Don't worry about the exam. I'm sure you ___ well. || 'll do | are doing | do
+?: I ___ the job. I'm not qualified. || don't think I'll get | think I won't to get | don't think I get
+?: People ___ longer in the future. || will probably live | probably will to live | are living probably
+?: "Where's Kamila?" "She ___ be in the library." || 'll probably | probably | will to
+
+@ 23 | will or going to?
+ru: will или going to?
+uz: will yoki going to?
+form: decided now → will; decided before → going to
+*ru will — решаем сейчас; going to — решили раньше: «I'll buy some bread» (вспомнил сейчас) / «I'm going to buy bread» (план).
+*uz will — hozir qaror qilamiz; going to — avval qaror qilganmiz: «I'll buy some bread» (hozir esladim) / «I'm going to buy bread» (reja).
+*ru Предсказание: going to — есть признаки сейчас; will — мнение, ожидание.
+*uz Bashorat: going to — hozir belgilar bor; will — fikr, kutish.
+e: "We need milk." "I'll get some." / "I'm going to the shop — I'm going to get milk."
+e: She's going to have a baby in May.
+e: I think Real Madrid will win tonight.
+?: "I've decided to change jobs." "Really? What ___ do?" || are you going to | will you | do you
+?: "This bag is heavy." "Give it to me. I ___ carry it." || 'll | 'm going to | carry
+?: The bus is full of water! It ___ sink! || 's going to | will to | sinks
+?: "Did you call Ali?" "Oh, I forgot! I ___ him now." || 'll call | 'm going to calling | call
+
+@ 24 | will be doing and will have done
+ru: Future Continuous и Future Perfect
+uz: Future Continuous va Future Perfect
+form: will be + verb-ing; will have + past participle
+*ru will be doing — действие будет в процессе в определённый момент будущего: «At 10 tomorrow I'll be sitting my exam.»
+*uz will be doing — harakat kelajakdagi aniq paytda davom etayotgan bo‘ladi: «At 10 tomorrow I'll be sitting my exam.»
+*ru will be doing — также о событиях, которые произойдут «по ходу дела»: «I'll be seeing Tom later, so I can give him your message.»
+*uz will be doing — o‘z-o‘zidan bo‘ladigan ishlar haqida ham: «I'll be seeing Tom later, so I can give him your message.»
+*ru will have done — действие закончится к определённому моменту в будущем, часто с by: «By June I'll have finished the course.»
+*uz will have done — harakat kelajakdagi paytgacha tugagan bo‘ladi, ko‘pincha by bilan: «By June I'll have finished the course.»
+e: Don't call at 8 — we'll be having dinner.
+e: By 2030 the city will have built a new metro line.
+e: Next year they'll have been married for 25 years.
+?: This time tomorrow I ___ on the beach. || 'll be lying | 'll lie | 'll have lain
+?: By the time you arrive, I ___ dinner. || 'll have cooked | 'll be cooking | cook
+?: Will you ___ the car this evening? I'd like to borrow it. || be using | have used | using
+?: By next month she ___ here for ten years. || 'll have worked | 'll work | works
+
+@ 25 | when I do / when I've done; if and when
+ru: Придаточные времени и условия о будущем
+uz: Kelajak haqidagi payt va shart ergash gaplari
+form: when / if / as soon as / before / after / until + present (not will)
+*ru После when, if, as soon as, before, after, until, unless о будущем используем Present, а не will: «I'll call you when I arrive.»
+*uz Kelajak haqida when, if, as soon as, before, after, until, unless dan keyin will emas, Present: «I'll call you when I arrive.»
+*ru Present Perfect — если важно, что действие сначала закончится: «I'll go out when I've finished my homework.»
+*uz Harakat avval tugashi muhim bo‘lsa — Present Perfect: «I'll go out when I've finished my homework.»
+*ru when — уверены, что случится; if — возможно случится: «When I get home…» / «If I see her…»
+*uz when — albatta bo‘lishiga ishonamiz; if — bo‘lishi mumkin: «When I get home…» / «If I see her…»
+e: As soon as the results come out, I'll let you know.
+e: Wait here until I come back.
+e: If it's sunny tomorrow, we'll have a picnic.
+x: I'll tell him when he will come. => I'll tell him when he comes.
+?: I'll send you a message as soon as I ___ . || land | will land | landed
+?: Don't leave until you ___ all the questions. || 've answered | will answer | answer will
+?: ___ I get the job, I'll buy a car. || If | When will | Will
+?: We'll start the meeting when everybody ___ . || arrives | will arrive | arrive
+
+## modals | Modals | Модальные глаголы | Modal fe’llar
+
+@ 26 | can, could and be able to
+ru: can, could, be able to — умение и возможность
+uz: can, could, be able to — qobiliyat va imkoniyat
+form: can / could + verb; be able to + verb (any tense)
+*ru can — умею/могу сейчас; could — умел в прошлом вообще: «She can speak three languages.» «I could swim when I was five.»
+*uz can — hozir qila olaman; could — o‘tmishda umuman qila olardim: «She can speak three languages.» «I could swim when I was five.»
+*ru be able to — когда нужна форма, которой у can нет: «I'll be able to», «I've been able to», «to be able to».
+*uz be able to — can ning shakli yo‘q joyda: «I'll be able to», «I've been able to», «to be able to».
+*ru Удалось в конкретной ситуации в прошлом → was able to / managed to (не could): «The fire spread, but everyone was able to escape.»
+*uz O‘tmishdagi aniq vaziyatda uddalash → was able to / managed to (could emas): «The fire spread, but everyone was able to escape.»
+*ru В отрицании couldn't подходит всегда: «I couldn't find my keys.»
+*uz Inkorda couldn't har doim to‘g‘ri: «I couldn't find my keys.»
+e: I can't come tomorrow — I'm working.
+e: After a lot of practice, he was able to pass the test.
+e: I'd like to be able to play the guitar.
+x: I will can help you tomorrow. => I'll be able to help you tomorrow.
+?: The exam was hard but I ___ answer all the questions. || was able to | could | can
+?: I haven't ___ sleep well recently. || been able to | could | can
+?: When I was a child, I ___ run very fast. || could | can | was able
+?: You need to ___ drive for this job. || be able to | can | could
+
+@ 27 | could (do) and could have (done)
+ru: could — возможность; could have done — могло быть, но не случилось
+uz: could — imkoniyat; could have done — bo‘lishi mumkin edi, lekin bo‘lmadi
+form: could + verb; could have + past participle
+*ru could — предложения и возможности: «We could go to the cinema tonight.» «It could rain later.»
+*uz could — taklif va imkoniyatlar: «We could go to the cinema tonight.» «It could rain later.»
+*ru could have done — была возможность в прошлом, но её не использовали: «You could have called me!»
+*uz could have done — o‘tmishda imkoniyat bor edi, lekin foydalanilmadi: «You could have called me!»
+*ru couldn't have done — было невозможно: «I couldn't have done it without your help.»
+*uz couldn't have done — imkonsiz edi: «I couldn't have done it without your help.»
+*ru «I'm so happy I could cry» — так сильно, что мог бы…
+*uz «I'm so happy I could cry» — shu qadar kuchliki, … qilishim mumkin edi.
+e: You could ask your teacher for help.
+e: Why did you walk? You could have taken a taxi.
+e: The accident could have been much worse.
+?: "What should we do tonight?" "We ___ go for a walk." || could | could have | can't to
+?: You ___ told me you were vegetarian! || could have | could | can have
+?: I ___ passed without your notes. Thank you! || couldn't have | could have not | can't
+?: Be careful — that ladder ___ fall. || could | could have | can to
+
+@ 28 | must and can't (certainty)
+ru: must и can't — уверенность и вывод
+uz: must va can't — ishonch va xulosa
+form: must / can't + verb; must have / can't have + past participle
+*ru must — уверены, что это так (логический вывод): «You've worked all day. You must be tired.»
+*uz must — shunday ekaniga ishonamiz (mantiqiy xulosa): «You've worked all day. You must be tired.»
+*ru can't — уверены, что это невозможно: «She can't be at home — her car isn't there.»
+*uz can't — imkonsiz ekaniga ishonamiz: «She can't be at home — her car isn't there.»
+*ru О прошлом: must have done / can't (couldn't) have done: «The ground is wet. It must have rained.»
+*uz O‘tmish haqida: must have done / can't (couldn't) have done: «The ground is wet. It must have rained.»
+*ru В значении «наверняка нет» говорят can't, а не mustn't.
+*uz «aniq emas» ma’nosida mustn't emas, can't deyiladi.
+e: He must be rich — he has three houses.
+e: That can't be true!
+e: I can't find my phone. I must have left it in the taxi.
+x: She mustn't be at work — it's Sunday. => She can't be at work…
+?: Somebody is knocking. It ___ be the postman. || must | can't | mustn't
+?: You ___ be hungry — you've just eaten. || can't | mustn't | must
+?: The lights are off. They ___ gone to bed. || must have | must | can't have
+?: He ___ have seen me — he didn't say hello. || can't | mustn't | must
+
+@ 29 | may and might (1)
+ru: may / might — возможно
+uz: may / might — ehtimol
+form: may / might + verb; may / might have + past participle
+*ru may/might = возможно, но не уверены: «It might rain later.» «She may be at the library.»
+*uz may/might = ehtimol, lekin aniq emas: «It might rain later.» «She may be at the library.»
+*ru may not / might not = возможно, нет: «He might not come.»
+*uz may not / might not = ehtimol, yo‘q: «He might not come.»
+*ru О прошлом: may/might have done: «I can't find my bag. I might have left it at work.»
+*uz O‘tmish haqida: may/might have done: «I can't find my bag. I might have left it at work.»
+*ru could тоже значит «возможно», но couldn't = «невозможно».
+*uz could ham «ehtimol» ma’nosida, lekin couldn't = «imkonsiz».
+e: Take an umbrella. It might rain.
+e: He may be in a meeting — try again later.
+e: She didn't answer. She might have been asleep.
+?: I'm not sure, but I ___ go to the party. || might | must | can't
+?: Ali ___ be at home. His lights are on. || may | mustn't | can't to
+?: I can't find my keys. I ___ dropped them in the park. || might have | might | may to
+?: The shop ___ be open on Sunday — I'm not sure. || might not | mustn't | can't not
+
+@ 30 | may and might (2)
+ru: might — планы под вопросом; may as well
+uz: might — noaniq rejalar; may as well
+form: might + verb; may/might as well + verb
+*ru О возможных планах: «I might go to Bukhara next weekend (I haven't decided).»
+*uz Ehtimoliy rejalar haqida: «I might go to Bukhara next weekend (hali qaror qilmadim).»
+*ru might be doing — возможно, будет происходить: «Don't call at 7 — we might be having dinner.»
+*uz might be doing — ehtimol davom etayotgan bo‘ladi: «Don't call at 7 — we might be having dinner.»
+*ru may/might as well = нет причины не делать, лучшего варианта нет: «The bus isn't coming. We might as well walk.»
+*uz may/might as well = qilmaslikka sabab yo‘q, boshqa yaxshiroq yo‘l yo‘q: «The bus isn't coming. We might as well walk.»
+e: I might not be able to come tomorrow.
+e: Take your phone — I might need to call you.
+e: Nobody's here. We may as well go home.
+?: I haven't decided yet. I ___ study medicine. || might | must | will
+?: There's nothing on TV. We ___ go to bed. || might as well | might well as | may well to
+?: Take a jacket — it ___ get cold later. || might | must | mightn't to
+?: Don't phone at 10. I ___ sleeping. || might be | might | may to be
+
+@ 31 | have to and must (obligation)
+ru: have to и must — обязанность
+uz: have to va must — majburiyat
+form: have to / has to / had to + verb; must + verb
+*ru must — часто личная необходимость, мнение говорящего: «I must call my mum.» have to — правило, обстоятельства: «I have to wear a uniform at work.»
+*uz must — ko‘pincha so‘zlovchining shaxsiy fikri: «I must call my mum.» have to — qoida, sharoit: «I have to wear a uniform at work.»
+*ru Прошедшее и будущее — только have to: had to, will have to.
+*uz O‘tgan va kelasi zamonda — faqat have to: had to, will have to.
+*ru Вопрос и отрицание с do: «Do you have to work tomorrow?» «I didn't have to pay.»
+*uz So‘roq va inkor do bilan: «Do you have to work tomorrow?» «I didn't have to pay.»
+*ru have got to = have to (разговорное).
+*uz have got to = have to (so‘zlashuvda).
+e: Students must show their ID at the exam.
+e: I had to wait two hours at the airport.
+e: Will we have to pay for parking?
+x: I must to go now. => I must go now.
+x: Yesterday I must work late. => Yesterday I had to work late.
+?: I ___ get up early yesterday. || had to | must | have to
+?: ___ you have to wear a tie at work? || Do | Have | Must
+?: She ___ wear glasses to read. || has to | have to | must to
+?: You ___ take the exam again next year. || 'll have to | will must | must to
+
+@ 32 | must, mustn't, needn't
+ru: mustn't (нельзя) и needn't / don't have to (не нужно)
+uz: mustn't (mumkin emas) va needn't / don't have to (shart emas)
+form: mustn't + verb; don't have to / needn't + verb; needn't have + past participle
+*ru mustn't = запрещено, нельзя: «You mustn't use your phone in the exam.»
+*uz mustn't = taqiqlangan, mumkin emas: «You mustn't use your phone in the exam.»
+*ru don't have to / needn't = нет необходимости, можно не делать: «You don't have to come if you're busy.»
+*uz don't have to / needn't = zarurat yo‘q, qilmasa ham bo‘ladi: «You don't have to come if you're busy.»
+*ru needn't have done — сделал, но это было не нужно: «I needn't have cooked — they'd already eaten.»
+*uz needn't have done — qildim, lekin keragi yo‘q ekan: «I needn't have cooked — they'd already eaten.»
+*ru didn't need to do — не было нужно (и, обычно, не делал).
+*uz didn't need to do — kerak emas edi (va odatda qilmadim).
+e: You mustn't tell anyone. It's a secret.
+e: We don't have to hurry. We've got plenty of time.
+e: I needn't have taken an umbrella — it didn't rain.
+?: You ___ smoke here. It's not allowed. || mustn't | don't have to | needn't
+?: It's Saturday, so I ___ go to work. || don't have to | mustn't | must not
+?: I ___ bought so much food. Nobody came. || needn't have | mustn't have | don't need
+?: You ___ shout. I can hear you. || needn't | mustn't | must
+
+@ 33 | should (1)
+ru: should — совет и мнение
+uz: should — maslahat va fikr
+form: should / shouldn't + verb; should have + past participle
+*ru should = так правильно/лучше, совет: «You should see a doctor.» «You shouldn't eat so much sugar.»
+*uz should = shunday qilish to‘g‘ri/yaxshi, maslahat: «You should see a doctor.» «You shouldn't eat so much sugar.»
+*ru «I think / I don't think … should»: «I don't think you should go.»
+*uz «I think / I don't think … should»: «I don't think you should go.»
+*ru should — ожидание: «She left an hour ago, so she should be home by now.»
+*uz should — kutish: «She left an hour ago, so she should be home by now.»
+*ru should have done — надо было, но не сделал (сожаление/критика): «I should have studied harder.»
+*uz should have done — qilish kerak edi, lekin qilinmadi (afsus/tanqid): «I should have studied harder.»
+e: You should read more English books.
+e: The parcel should arrive tomorrow.
+e: We shouldn't have left so late.
+x: You should to rest. => You should rest.
+?: You look tired. You ___ go to bed early. || should | should to | ought
+?: I failed. I ___ more. || should have revised | should revise | should revised
+?: The film starts at 8, so it ___ finish by 10. || should | should have | must to
+?: You ___ drive so fast — it's dangerous. || shouldn't | don't should | mustn't to
+
+@ 34 | should (2)
+ru: should после insist, suggest; «если вдруг»
+uz: insist, suggest dan keyin should; «agar mabodo»
+form: suggest / insist / recommend that + (should) verb
+*ru После insist, suggest, recommend, demand, propose: «I suggest that you (should) take a break.»
+*uz insist, suggest, recommend, demand, propose dan keyin: «I suggest that you (should) take a break.»
+*ru После suggest нельзя to-инфинитив: «She suggested going» или «She suggested that we go», но не «suggested to go».
+*uz suggest dan keyin to-infinitiv bo‘lmaydi: «She suggested going» yoki «She suggested that we go», «suggested to go» emas.
+*ru It's important / strange / a pity that … should: «It's strange that he should say that.»
+*uz It's important / strange / a pity that … should: «It's strange that he should say that.»
+*ru If … should = «если вдруг»: «If you should see him, tell him to call me.»
+*uz If … should = «agar mabodo»: «If you should see him, tell him to call me.»
+e: The doctor recommended that I (should) rest for a week.
+e: It's essential that everyone should arrive on time.
+e: If anyone should ask, I'm in a meeting.
+x: He suggested me to apply. => He suggested that I (should) apply.
+?: My teacher suggested that I ___ more. || read | to read | reading to
+?: They insisted that we ___ for dinner. || stay | to stay | stayed to
+?: ___ you need anything, just call me. || Should | Would | Must
+?: She suggested ___ a taxi. || taking | to take | take to
+
+@ 35 | I'd better …; it's time …
+ru: had better и it's time
+uz: had better va it's time
+form: I'd better (not) + verb; It's time + to do / It's time + subject + past
+*ru had better — совет на конкретную ситуацию, иначе будет проблема: «It's late. We'd better go.»
+*uz had better — aniq vaziyat uchun maslahat, aks holda muammo bo‘ladi: «It's late. We'd better go.»
+*ru Форма: 'd better + verb (без to), отрицание 'd better not: «You'd better not be late.»
+*uz Shakli: 'd better + fe’l (to siz), inkori 'd better not: «You'd better not be late.»
+*ru It's time to do — пора: «It's time to leave.» It's time + you did (past) — уже давно пора: «It's time you found a job.»
+*uz It's time to do — vaqti keldi: «It's time to leave.» It's time + you did (past) — allaqachon vaqti bo‘ldi: «It's time you found a job.»
+e: You'd better take an umbrella. It's going to rain.
+e: We'd better not make any noise.
+e: It's (high) time the government did something about it.
+x: You'd better to hurry. => You'd better hurry.
+?: The roads are icy. You ___ drive carefully. || 'd better | 'd better to | had better to
+?: It's late. It's time we ___ home. || went | go | going
+?: You ___ tell anyone about this. || 'd better not | 'd not better | hadn't better to
+?: It's time ___ dinner. || to have | have | having
+
+@ 36 | would
+ru: would — воображаемые ситуации и прошлые привычки
+uz: would — xayoliy vaziyatlar va o‘tmish odatlari
+form: would ('d) + verb; would have + past participle
+*ru Воображаемая ситуация: «It would be nice to live by the sea.»
+*uz Xayoliy vaziyat: «It would be nice to live by the sea.»
+*ru would have done — воображаемое в прошлом: «I would have helped you, but I didn't know.»
+*uz would have done — o‘tmishdagi xayoliy holat: «I would have helped you, but I didn't know.»
+*ru Будущее в прошедшем: «He said he would call» (he said: "I will call").
+*uz O‘tmishdagi kelasi zamon: «He said he would call» (u «I will call» degan).
+*ru wouldn't = отказывался: «She wouldn't tell me her name.»
+*uz wouldn't = rozi bo‘lmadi: «She wouldn't tell me her name.»
+*ru Повторяющиеся действия в прошлом (как used to, но не о состояниях): «Every summer we would go to the mountains.»
+*uz O‘tmishda takrorlangan harakatlar (used to kabi, lekin holat uchun emas): «Every summer we would go to the mountains.»
+e: I'd love to visit Japan one day.
+e: I knew she would understand.
+e: When I was a child, my grandfather would tell me stories.
+?: I ___ buy that phone. It's too expensive. || wouldn't | won't to | wouldn't to
+?: He promised he ___ come, but he didn't. || would | will | would to
+?: I tried to start the car but it ___ start. || wouldn't | didn't would | won't
+?: I ___ have come if you had invited me. || would | will | 'd to
+
+@ 37 | can / could / would you …? (requests, offers, permission)
+ru: Просьбы, предложения, разрешения
+uz: Iltimos, taklif, ruxsat
+form: Can / Could you …? Can / Could / May I …? Would you like …? Would you mind -ing?
+*ru Просьба: «Can you…?» / вежливее «Could you…?» / «Would you mind opening the window?»
+*uz Iltimos: «Can you…?» / xushmuomalaroq «Could you…?» / «Would you mind opening the window?»
+*ru Попросить что-то: «Can I have…?» «Could I have…?»
+*uz Biror narsa so‘rash: «Can I have…?» «Could I have…?»
+*ru Разрешение: «Can I…?» «Could I…?» «May I…?» (официально); ответ: «Yes, of course», «Sure».
+*uz Ruxsat: «Can I…?» «Could I…?» «May I…?» (rasmiy); javob: «Yes, of course», «Sure».
+*ru Предложение/приглашение: «Can I help you?» «Would you like some tea?» «Would you like to come?»
+*uz Taklif/taklifnoma: «Can I help you?» «Would you like some tea?» «Would you like to come?»
+e: Could you tell me the way to the station?
+e: May I ask a question?
+e: Would you like to join us for lunch?
+x: Do you mind to wait? => Do you mind waiting?
+?: ___ you pass me the salt, please? || Could | May | Shall
+?: Would you mind ___ the door? || closing | to close | close
+?: "___ I use your phone?" "Sure, go ahead." || Can | Would | Will
+?: ___ some more cake? || Would you like | Do you like | Will you like

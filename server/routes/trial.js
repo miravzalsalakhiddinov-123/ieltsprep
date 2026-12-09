@@ -72,7 +72,7 @@ admin.put('/', async (req, res) => {
   Object.keys(trial.DEFAULT.limits).forEach(k => {
     if (b.limits && b.limits[k] !== undefined) limits[k] = Math.max(0, Math.min(k === 'vocab_book_words' ? 117 : 50, parseInt(b.limits[k], 10) || 0));
   });
-  const value = { enabled: b.enabled === undefined ? cur.enabled : !!b.enabled, limits };
+  const value = { enabled: b.enabled === undefined ? cur.enabled : !!b.enabled, limits, first_tests: true };
   await query(
     `INSERT INTO app_settings (key, value, updated_at) VALUES ('trial', $1, now())
      ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value, updated_at = now()`, [JSON.stringify(value)]);

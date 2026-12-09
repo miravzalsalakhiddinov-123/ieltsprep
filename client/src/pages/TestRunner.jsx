@@ -89,7 +89,14 @@ export function readingListeningBridgeScript(kind, isMock) {
     parts.forEach(function(p){
       partQs[p].forEach(function(n){
         var ans = window.getUserAnswer(n);
-        var hasAns = ans !== null && ans !== '';
+        // Analysis Studio: an answer from the finished test that couldn't be
+        // put back on the page (e.g. a drag-and-drop matching gap) is still
+        // the student's answer — check it as given instead of marking it wrong.
+        if ((ans === null || ans === undefined || ans === '') && typeof window.__anPendingGet === 'function') {
+          var pend = window.__anPendingGet() || {};
+          if (pend[n] !== undefined && pend[n] !== null && pend[n] !== '') ans = pend[n];
+        }
+        var hasAns = ans !== null && ans !== undefined && ans !== '';
         // Test files differ: some expose isCorrect(n, ans), others (like the
         // mock listening file) only have evaluate(n) returning {ok}.
         var ok = false;

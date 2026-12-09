@@ -1,0 +1,415 @@
+## relative | Relative clauses | Относительные придаточные | Nisbiy ergash gaplar
+
+@ 92 | Relative clauses (1): who / that / which
+ru: Определительные придаточные: who, that, which
+uz: Aniqlovchi ergash gaplar: who, that, which
+form: person + who/that; thing + which/that
+*ru Придаточное объясняет, какого именно человека/предмет мы имеем в виду: «The woman who lives next door is a doctor.»
+*uz Ergash gap qaysi shaxs/narsani nazarda tutayotganimizni tushuntiradi: «The woman who lives next door is a doctor.»
+*ru Для людей — who или that; для предметов — which или that.
+*uz Odamlar uchun who yoki that; narsalar uchun which yoki that.
+*ru Не повторяйте подлежащее: «The man who called me» (не «who he called me»).
+*uz Egani takrorlamang: «The man who called me» («who he called me» emas).
+*ru what = the thing(s) that: «What she said was true.» Не «the thing what».
+*uz what = the thing(s) that: «What she said was true.» «the thing what» emas.
+e: The book that I'm reading is fascinating.
+e: An architect is someone who designs buildings.
+e: Did you get the message which I sent you?
+x: The man which helped me was very kind. => The man who helped me was very kind.
+?: The girl ___ won the competition is my cousin. || who | which | what
+?: This is the phone ___ I bought last week. || that | who | what
+?: ___ you need is a good rest. || What | That | Which
+?: I met a man ___ speaks six languages. || who | which | he
+
+@ 93 | Relative clauses (2): with and without who/that/which
+ru: Когда можно опустить who/that/which
+uz: who/that/which qachon tushib qolishi mumkin
+form: noun + (that) + subject + verb → that can be left out
+*ru Если who/that/which — дополнение (после него идёт другое подлежащее), его можно опустить: «The film (that) we saw was great.»
+*uz who/that/which to‘ldiruvchi bo‘lsa (undan keyin boshqa ega kelsa), tushib qolishi mumkin: «The film (that) we saw was great.»
+*ru Если это подлежащее придаточного — опустить нельзя: «The man who called you» (who обязателен).
+*uz Agar u ergash gapning egasi bo‘lsa — tushirib bo‘lmaydi: «The man who called you» (who majburiy).
+*ru Предлог обычно в конце: «the house (that) I grew up in».
+*uz Predlog odatda oxirida: «the house (that) I grew up in».
+e: The people I work with are very friendly.
+e: Is this the key you were looking for?
+e: The bus that goes to the airport leaves from here.
+?: The cake ___ made was delicious. || you | who you | which it
+?: The woman ___ lives upstairs is very noisy. || who | — | she
+?: That's the shop ___ . || I told you about | I told you about it | about I told you
+?: Everything ___ said was true. || he | what he | which he it
+
+@ 94 | Relative clauses (3): whose / whom / where
+ru: whose, whom, where, when, why
+uz: whose, whom, where, when, why
+form: whose + noun; where = in/at which; when = time; the reason why
+*ru whose — чей: «A widow is a woman whose husband has died.»
+*uz whose — kimning: «A widow is a woman whose husband has died.»
+*ru whom — официально, вместо who как дополнение, особенно после предлога: «the person to whom I spoke».
+*uz whom — rasmiy uslubda, to‘ldiruvchi who o‘rnida, ayniqsa predlogdan keyin: «the person to whom I spoke».
+*ru where — место: «the city where I was born»; when — время: «the day when we met»; why — причина: «the reason why I'm late».
+*uz where — joy: «the city where I was born»; when — vaqt: «the day when we met»; why — sabab: «the reason why I'm late».
+e: I have a friend whose father is a pilot.
+e: That's the hotel where we stayed.
+e: Do you remember the year when we finished school?
+?: I met a girl ___ brother plays for the national team. || whose | who | who's
+?: This is the restaurant ___ we had our first date. || where | which | when
+?: The reason ___ I called is to invite you. || why | what | where
+?: The manager, to ___ I complained, was very polite. || whom | who | which
+
+@ 95 | Relative clauses (4): extra information clauses
+ru: Неопределительные придаточные (дополнительная информация)
+uz: Qo‘shimcha ma’lumot beruvchi ergash gaplar
+form: noun, who / which … , (commas); no "that"
+*ru Придаточное просто добавляет информацию о том, кто и так понятен; выделяется запятыми: «My brother, who lives in Seoul, is a chef.»
+*uz Ergash gap allaqachon ma’lum shaxs haqida qo‘shimcha ma’lumot beradi; vergul bilan ajratiladi: «My brother, who lives in Seoul, is a chef.»
+*ru В таких придаточных нельзя that и нельзя опускать who/which.
+*uz Bunday gaplarda that ishlatilmaydi va who/which tushib qolmaydi.
+*ru Сравните: «My sister who lives in London…» (у меня несколько сестёр) / «My sister, who lives in London, …» (одна сестра).
+*uz Solishtiring: «My sister who lives in London…» (bir nechta opam bor) / «My sister, who lives in London, …» (bitta opam).
+e: Tashkent, which is the capital, has a population of about 3 million.
+e: Our teacher, who is from Canada, speaks slowly.
+x: Samarkand, that is very old, is beautiful. => Samarkand, which is very old, is beautiful.
+?: My father, ___ is 60, still works every day. || who | that | —
+?: The Amu Darya, ___ flows into the Aral Sea, is very long. || which | that | what
+?: Mr Karimov, ___ I met yesterday, is a famous writer. || whom | that | which
+?: The film, ___ won three awards, was boring. || which | that | what
+
+@ 96 | Relative clauses (5): extra information (2)
+ru: Дополнительная информация (2): which о целом предложении, of whom
+uz: Qo‘shimcha ma’lumot (2): butun gap haqida which, of whom
+form: …, which (= the whole situation); most / some / all of whom / which
+*ru which может относиться ко всему предложению: «He passed the exam, which surprised everyone.»
+*uz which butun gapga ishora qilishi mumkin: «He passed the exam, which surprised everyone.»
+*ru some of whom / most of which / none of which: «I have many friends, most of whom live abroad.»
+*uz some of whom / most of which / none of which: «I have many friends, most of whom live abroad.»
+*ru Предлог перед which/whom — официальный стиль: «the chair on which she was sitting».
+*uz which/whom dan oldin predlog — rasmiy uslub: «the chair on which she was sitting».
+e: She didn't call me, which was strange.
+e: He gave me three books, all of which were interesting.
+e: The students, many of whom were tired, left early.
+x: The trains were late, what was annoying. => The trains were late, which was annoying.
+?: It rained all day, ___ ruined our picnic. || which | what | that
+?: I have two brothers, both of ___ are doctors. || whom | them | who
+?: She bought ten books, none of ___ she has read. || which | them | what
+?: He lost his job, ___ was a shock. || which | what | that
+
+@ 97 | -ing and -ed clauses (the woman talking … / the boy injured …)
+ru: Причастные обороты -ing и -ed
+uz: -ing va -ed sifatdosh oborotlari
+form: noun + verb-ing (active) = who is doing; noun + past participle (passive) = who was done
+*ru -ing = кто делает (активный): «The man sitting next to me was asleep» = who was sitting.
+*uz -ing = kim qilayotgan (aniq nisbat): «The man sitting next to me was asleep» = who was sitting.
+*ru -ed (3-я форма) = с кем что-то сделали (пассивный): «The car stolen last night was found» = which was stolen.
+*uz -ed (3-shakl) = kimgadir nimadir qilingan (majhul): «The car stolen last night was found» = which was stolen.
+*ru Часто в IELTS-текстах: «the number of people living in cities», «the amount of money spent on…».
+*uz IELTS matnlarida ko‘p: «the number of people living in cities», «the amount of money spent on…».
+e: Anyone wanting to join should contact me.
+e: Most of the goods made in this factory are exported.
+e: The road connecting the two towns is closed.
+?: The girl ___ to Ali is my cousin. || talking | talked | talks
+?: Most of the people ___ to the party were students. || invited | inviting | invite
+?: The money ___ on education has increased. || spent | spending | spends
+?: There's a man ___ at the door. || waiting | waited | waits
+
+## adjectives | Adjectives and adverbs | Прилагательные и наречия | Sifat va ravishlar
+
+@ 98 | Adjectives ending in -ing and -ed
+ru: Прилагательные на -ing и -ed (boring / bored)
+uz: -ing va -ed bilan tugaydigan sifatlar (boring / bored)
+form: -ing = it makes you feel …; -ed = how you feel
+*ru -ing описывает то, что вызывает чувство: «The film was boring.»
+*uz -ing his-tuyg‘u uyg‘otadigan narsani tasvirlaydi: «The film was boring.»
+*ru -ed — что человек чувствует: «I was bored.»
+*uz -ed — inson nimani his qiladi: «I was bored.»
+*ru Пары: interesting/interested, exciting/excited, tiring/tired, surprising/surprised, confusing/confused, embarrassing/embarrassed.
+*uz Juftliklar: interesting/interested, exciting/excited, tiring/tired, surprising/surprised, confusing/confused, embarrassing/embarrassed.
+e: The results were surprising.
+e: I was surprised by the results.
+e: It was an exhausting journey.
+x: I'm very interesting in history. => I'm very interested in history.
+?: The lecture was so ___ that I fell asleep. || boring | bored | bore
+?: Are you ___ about your trip? || excited | exciting | excite
+?: These instructions are really ___ . || confusing | confused | confuse
+?: I felt ___ when I fell over in public. || embarrassed | embarrassing | embarrass
+
+@ 99 | Adjectives: a nice new house; you look tired
+ru: Порядок прилагательных; прилагательные после look, feel…
+uz: Sifatlar tartibi; look, feel… dan keyingi sifatlar
+form: opinion + size + age + shape + colour + origin + material + noun
+*ru Мнение идёт перед фактами: «a beautiful old house», «a nice long walk».
+*uz Fikr faktlardan oldin keladi: «a beautiful old house», «a nice long walk».
+*ru Порядок фактов: размер — возраст — форма — цвет — происхождение — материал: «a small old round black Italian leather bag».
+*uz Faktlar tartibi: o‘lcham — yosh — shakl — rang — kelib chiqish — material: «a small old round black Italian leather bag».
+*ru После be, look, feel, seem, sound, taste, smell, get, become — прилагательное (не наречие): «You look tired.» «It smells good.»
+*uz be, look, feel, seem, sound, taste, smell, get, become dan keyin — sifat (ravish emas): «You look tired.» «It smells good.»
+e: She was wearing a lovely long red dress.
+e: The soup tastes delicious.
+e: He seemed nervous before the interview.
+x: This food smells well. => This food smells good.
+?: I bought a ___ table. || beautiful round wooden | wooden round beautiful | round beautiful wooden
+?: You look ___ . Are you OK? || worried | worriedly | worry
+?: The music sounds ___ . || great | greatly | greatness
+?: They live in a ___ house. || big old | old big | big oldly
+
+@ 100 | Adjectives and adverbs (1): quick / quickly
+ru: Прилагательное или наречие (quick / quickly)
+uz: Sifat yoki ravish (quick / quickly)
+form: adjective + noun; verb + adverb (-ly)
+*ru Прилагательное описывает существительное; наречие — глагол, другое прилагательное или всё предложение: «a careful driver» / «drive carefully».
+*uz Sifat otni tasvirlaydi; ravish — fe’lni, boshqa sifatni yoki butun gapni: «a careful driver» / «drive carefully».
+*ru Наречие + прилагательное: «extremely difficult», «surprisingly cheap».
+*uz Ravish + sifat: «extremely difficult», «surprisingly cheap».
+*ru Правописание: easy → easily, terrible → terribly, careful → carefully.
+*uz Imlo: easy → easily, terrible → terribly, careful → carefully.
+*ru friendly, lovely, lively, silly — прилагательные (наречия нет): «in a friendly way».
+*uz friendly, lovely, lively, silly — sifatlar (ravishi yo‘q): «in a friendly way».
+e: She speaks English fluently.
+e: The exam was surprisingly easy.
+e: He answered the question correctly.
+x: He drives very careful. => He drives very carefully.
+?: Please speak ___ — the baby is sleeping. || quietly | quiet | quietness
+?: The test was ___ difficult. || extremely | extreme | extremity
+?: She is a ___ singer. || beautiful | beautifully | beauty
+?: He smiled at me in a ___ way. || friendly | friendlily | friend
+
+@ 101 | Adjectives and adverbs (2): well, fast, late, hard/hardly
+ru: well, fast, hard, late; hardly
+uz: well, fast, hard, late; hardly
+form: good → well; fast, hard, late, early = adjective and adverb
+*ru good (прилагательное) → well (наречие): «She's a good player. She plays well.» well = «здоров»: «I don't feel well.»
+*uz good (sifat) → well (ravish): «She's a good player. She plays well.» well = «sog‘»: «I don't feel well.»
+*ru fast, hard, late, early — одинаковы в обеих функциях: «He works hard.» «The train arrived late.»
+*uz fast, hard, late, early — ikkala vazifada bir xil: «He works hard.» «The train arrived late.»
+*ru hardly = «почти не»: «I hardly slept.» lately = «в последнее время».
+*uz hardly = «deyarli … emas»: «I hardly slept.» lately = «so‘nggi paytda».
+e: You did the task very well.
+e: He hardly ever eats meat.
+e: Have you seen any good films lately?
+x: She worked very hardly. => She worked very hard.
+?: You speak English very ___ . || well | good | goodly
+?: I've been very busy ___ . || lately | late | latest
+?: It was so dark I could ___ see anything. || hardly | hard | hardest
+?: Don't drive so ___ ! || fast | fastly | fastest
+
+@ 102 | so and such
+ru: so и such
+uz: so va such
+form: so + adjective / adverb; such + (a/an) + (adjective) + noun
+*ru so + прилагательное/наречие: «It was so cold.» «She speaks so fast.»
+*uz so + sifat/ravish: «It was so cold.» «She speaks so fast.»
+*ru such + (a) + прилагательное + существительное: «It was such a cold day.» «They are such nice people.»
+*uz such + (a) + sifat + ot: «It was such a cold day.» «They are such nice people.»
+*ru Результат: so/such … that: «It was so late that we took a taxi.»
+*uz Natija: so/such … that: «It was so late that we took a taxi.»
+*ru so much / so many / so little / so few: «I've got so much work.»
+*uz so much / so many / so little / so few: «I've got so much work.»
+e: The film was so good that I watched it twice.
+e: It was such a good film that I watched it twice.
+e: There were so many people at the concert.
+x: It was so cold weather. => It was such cold weather.
+?: She's ___ a kind person. || such | so | so much
+?: I'm ___ tired that I can't think. || so | such | such a
+?: There was ___ traffic that we were late. || so much | such | so many
+?: It was ___ difficult exam. || such a | so | such
+
+@ 103 | enough and too
+ru: enough и too
+uz: enough va too
+form: adjective + enough; enough + noun; too + adjective; too much / too many + noun
+*ru enough — после прилагательного/наречия, но перед существительным: «big enough», «enough money».
+*uz enough — sifat/ravishdan keyin, lekin otdan oldin: «big enough», «enough money».
+*ru too — «слишком» (больше, чем нужно), перед прилагательным: «It's too expensive.»
+*uz too — «haddan tashqari», sifatdan oldin: «It's too expensive.»
+*ru too/enough + for somebody + to do: «It's too hot for me to sleep.» «He's old enough to drive.»
+*uz too/enough + for somebody + to do: «It's too hot for me to sleep.» «He's old enough to drive.»
+e: Is the room big enough for four people?
+e: There are too many cars in the city.
+e: The box was too heavy to lift.
+x: He's enough old to vote. => He's old enough to vote.
+?: She isn't ___ to go to school. || old enough | enough old | too old enough
+?: We don't have ___ for a taxi. || enough money | money enough | too money
+?: This coffee is ___ hot to drink. || too | enough | so
+?: There were ___ people in the room. || too many | too much | enough of
+
+@ 104 | quite, pretty, rather and fairly
+ru: quite, pretty, rather, fairly — «довольно»
+uz: quite, pretty, rather, fairly — «ancha, ozmuncha»
+form: quite / pretty / rather / fairly + adjective; quite a + adjective + noun
+*ru Все значат «довольно», «не очень, но больше, чем немного»: «The test was quite easy.»
+*uz Hammasi «ancha», «juda emas, lekin ozmuncha» ma’nosida: «The test was quite easy.»
+*ru rather — часто о плохом/неожиданном: «It's rather cold today.» fairly — слабее.
+*uz rather — ko‘pincha yomon yoki kutilmagan narsa haqida: «It's rather cold today.» fairly — kuchsizroq.
+*ru quite + сильное прилагательное = «совершенно»: quite sure, quite different, quite impossible.
+*uz quite + kuchli sifat = «butunlay»: quite sure, quite different, quite impossible.
+*ru Порядок: quite a nice day / a fairly nice day.
+*uz Tartib: quite a nice day / a fairly nice day.
+e: My English is pretty good.
+e: It was quite a long journey.
+e: Are you quite sure?
+?: It's ___ warm today, so we don't need coats. || quite | quite a | very a
+?: It was ___ interesting film. || quite an | an quite | quite
+?: I'm ___ certain that he's right. || quite | rather a | fairly a
+?: The exam was ___ hard, but I passed. || rather | rather a | enough
+
+@ 105 | Comparative (1): cheaper, more expensive
+ru: Сравнительная степень
+uz: Qiyosiy daraja
+form: short adjective + -er (than); more + long adjective (than)
+*ru Короткие (1 слог) + -er: cheap → cheaper, big → bigger. На -y: easy → easier.
+*uz Qisqa (1 bo‘g‘in) + -er: cheap → cheaper, big → bigger. -y bilan: easy → easier.
+*ru Длинные — more: more expensive, more interesting.
+*uz Uzunlari — more: more expensive, more interesting.
+*ru Неправильные: good → better, bad → worse, far → further/farther.
+*uz Noto‘g‘rilar: good → better, bad → worse, far → further/farther.
+*ru less + прилагательное — «менее»: «less expensive».
+*uz less + sifat — «kamroq»: «less expensive».
+e: The train is faster than the bus.
+e: Life in the city is more expensive than in the village.
+e: My results are worse than last time.
+x: She's more taller than me. => She's taller than me.
+?: This book is ___ than that one. || more interesting | interestinger | more interestinger
+?: Today is ___ than yesterday. || hotter | more hot | hoter
+?: My cold is ___ today. || worse | badder | more bad
+?: The second exam was ___ than the first. || easier | more easy | easyer
+
+@ 106 | Comparative (2): much better, the sooner the better
+ru: Усиление сравнения; «чем …, тем …»
+uz: Qiyosni kuchaytirish; «qancha …, shuncha …»
+form: much / a lot / far / a bit / slightly + comparative; the + comparative, the + comparative
+*ru Усиление: much, a lot, far — «намного»; a bit, a little, slightly — «немного»: «much better», «slightly cheaper».
+*uz Kuchaytirish: much, a lot, far — «ancha»; a bit, a little, slightly — «biroz»: «much better», «slightly cheaper».
+*ru any/no + сравнительная: «I can't walk any further.» «It's no better.»
+*uz any/no + qiyosiy: «I can't walk any further.» «It's no better.»
+*ru «всё больше и больше»: «It's getting colder and colder.» «more and more expensive».
+*uz «tobora»: «It's getting colder and colder.» «more and more expensive».
+*ru «чем …, тем …»: «The more you practise, the better you get.»
+*uz «qancha …, shuncha …»: «The more you practise, the better you get.»
+e: The new phone is far more powerful.
+e: Prices are getting higher and higher.
+e: The sooner we leave, the earlier we'll arrive.
+x: The more you read, the more better you write. => …the better you write.
+?: This flat is ___ bigger than the old one. || much | very | more
+?: Cities are becoming ___ crowded. || more and more | more and most | most and most
+?: ___ you study, the more you learn. || The more | More | The most
+?: He's feeling a ___ better today. || bit | lot of | much of
+
+@ 107 | Comparative (3): as … as / than
+ru: as … as и than
+uz: as … as va than
+form: as + adjective + as; not as / not so … as; than me / than I am
+*ru as … as — «такой же, как»: «She's as tall as her brother.» not as … as — «не такой … как».
+*uz as … as — «…dek, … kabi»: «She's as tall as her brother.» not as … as — «… kabi emas».
+*ru the same as: «Your phone is the same as mine.»
+*uz the same as: «Your phone is the same as mine.»
+*ru После than/as — объектное местоимение или подлежащее + глагол: «He's older than me» / «than I am».
+*uz than/as dan keyin — obyekt olmoshi yoki ega + fe’l: «He's older than me» / «than I am».
+*ru twice / three times as … as: «It's twice as expensive as before.»
+*uz twice / three times as … as: «It's twice as expensive as before.»
+e: The test wasn't as difficult as I expected.
+e: I work as hard as you do.
+e: Petrol is three times as expensive as it was.
+x: She's as tall than me. => She's as tall as me.
+?: My bag is ___ heavy as yours. || as | so | than
+?: I'm not ___ fast as my sister. || as | than | more
+?: He earns twice ___ much as I do. || as | so | than
+?: Your answer is the same ___ mine. || as | than | like
+
+@ 108 | Superlative (the longest, the most enjoyable)
+ru: Превосходная степень
+uz: Orttirma daraja
+form: the + adjective-est; the most + long adjective; the best / the worst
+*ru the + -est для коротких, the most — для длинных: «the cheapest», «the most beautiful».
+*uz Qisqalar uchun the + -est, uzunlar uchun the most: «the cheapest», «the most beautiful».
+*ru Неправильные: the best, the worst, the furthest.
+*uz Noto‘g‘rilar: the best, the worst, the furthest.
+*ru «самый … в» — in + место/группа: «the tallest in the class»; «из» — of: «the best of all».
+*uz «… ichida eng» — in + joy/guruh: «the tallest in the class»; «dan» — of: «the best of all».
+*ru С Present Perfect + ever: «the best film I've ever seen».
+*uz Present Perfect + ever bilan: «the best film I've ever seen».
+e: Everest is the highest mountain in the world.
+e: It was the most interesting lecture of the course.
+e: That was the worst meal I've ever had.
+x: He is the most tallest student. => He is the tallest student.
+?: This is ___ hotel in the city. || the most expensive | the expensivest | most expensive
+?: She's the best student ___ her class. || in | of | at
+?: It was ___ day of my life. || the happiest | the most happy | happiest of
+?: It's the ___ book I've ever read. || worst | most bad | baddest
+
+@ 109 | Word order (1): verb + object; place and time
+ru: Порядок слов (1): глагол + дополнение; место и время
+uz: So‘z tartibi (1): fe’l + to‘ldiruvchi; joy va vaqt
+form: subject + verb + object (nothing between) + place + time
+*ru Между глаголом и дополнением обычно ничего не ставят: «I like football very much» (не «I like very much football»).
+*uz Fe’l va to‘ldiruvchi orasiga odatda hech narsa qo‘yilmaydi: «I like football very much» («I like very much football» emas).
+*ru Сначала место, потом время: «I went to the bank yesterday.» «She has lived in Tashkent since 2010.»
+*uz Avval joy, keyin vaqt: «I went to the bank yesterday.» «She has lived in Tashkent since 2010.»
+*ru Время можно поставить в начало: «Yesterday I went to the bank.»
+*uz Vaqtni boshiga qo‘yish mumkin: «Yesterday I went to the bank.»
+e: She speaks English very well.
+e: We arrived at the hotel late at night.
+e: I'm going to Paris next week.
+x: I cleaned carefully the room. => I cleaned the room carefully.
+?: Choose the correct order: || He plays the piano well. | He plays well the piano. | He well plays the piano.
+?: Choose the correct order: || We went to the cinema last night. | We went last night to the cinema. | Last night to the cinema we went.
+?: Choose the correct order: || I read a book every evening. | I read every evening a book. | I every evening read a book.
+?: Choose the correct order: || She has lived in London for years. | She has in London lived for years. | For years she has in London lived.
+
+@ 110 | Word order (2): adverbs with the verb
+ru: Порядок слов (2): наречия частоты и т. п. рядом с глаголом
+uz: So‘z tartibi (2): fe’l yonidagi ravishlar
+form: always/usually/often/never/also/just/already + main verb; be/aux + adverb
+*ru Наречия always, usually, often, sometimes, never, also, just, already, probably — перед смысловым глаголом: «I always drink tea.»
+*uz always, usually, often, sometimes, never, also, just, already, probably — asosiy fe’ldan oldin: «I always drink tea.»
+*ru Но после am/is/are/was/were: «She is always late.»
+*uz Lekin am/is/are/was/were dan keyin: «She is always late.»
+*ru После первого вспомогательного глагола: «I have never seen it.» «You can always call me.»
+*uz Birinchi yordamchi fe’ldan keyin: «I have never seen it.» «You can always call me.»
+*ru probably перед отрицанием: «I probably won't come.»
+*uz probably inkordan oldin: «I probably won't come.»
+e: We usually have dinner at seven.
+e: He has already finished his work.
+e: They are often busy on Mondays.
+x: I go always to school by bus. => I always go to school by bus.
+?: Choose the correct order: || She never eats meat. | She eats never meat. | Never she eats meat.
+?: Choose the correct order: || He is always tired. | He always is tired. | Always he is tired.
+?: Choose the correct order: || I have just finished. | I just have finished. | I have finished just.
+?: Choose the correct order: || He probably won't come. | He won't probably come. | He won't come probably not.
+
+@ 111 | still, any more, yet, already
+ru: still, any more, yet, already
+uz: still, any more, yet, already
+form: still = continues; not … any more / any longer / no longer = stopped; yet = expected; already = sooner than expected
+*ru still — всё ещё, продолжается: «He's still sleeping.»
+*uz still — hali ham, davom etmoqda: «He's still sleeping.»
+*ru not … any more / no longer — больше не: «She doesn't live here any more.» «She no longer lives here.»
+*uz not … any more / no longer — endi … emas: «She doesn't live here any more.» «She no longer lives here.»
+*ru yet — в вопросах и отрицаниях, в конце: «Has he arrived yet?» «Not yet.»
+*uz yet — so‘roq va inkorda, oxirida: «Has he arrived yet?» «Not yet.»
+*ru already — уже (раньше, чем ожидали): «I've already done it.»
+*uz already — allaqachon (kutilganidan oldin): «I've already done it.»
+e: It's 11 o'clock and he's still in bed.
+e: I don't play tennis any more.
+e: Have you finished your essay yet?
+?: Look outside — it ___ raining. Take an umbrella. || 's still | 's yet | 's any more
+?: He ___ works here. He left last year. || no longer | still | yet
+?: I haven't decided ___ . || yet | still | already
+?: "Do you want lunch?" "No, I've ___ eaten." || already | yet | still
+
+@ 112 | even
+ru: even — «даже»
+uz: even — «hatto»
+form: even + word; even if / even though / even when; even + comparative
+*ru even — подчёркивает неожиданное: «Everyone came, even Ali.» «He didn't even say hello.»
+*uz even — kutilmagan narsani ta’kidlaydi: «Everyone came, even Ali.» «He didn't even say hello.»
+*ru even + сравнительная = «ещё более»: «It's even colder today.»
+*uz even + qiyosiy = «yanada»: «It's even colder today.»
+*ru even if / even though / even when: «Even if it rains, we'll go.»
+*uz even if / even though / even when: «Even if it rains, we'll go.»
+e: She works every day, even on Sundays.
+e: The second test was even harder.
+e: I can't even remember his name.
+?: He speaks many languages, ___ Japanese. || even | ever | also even
+?: This exam is ___ more difficult than the last one. || even | ever | yet
+?: ___ though it was late, she kept working. || Even | Ever | Yet
+?: I was so tired I couldn't ___ eat. || even | ever | yet

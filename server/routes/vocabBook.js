@@ -1,6 +1,6 @@
 // routes/vocabBook.js — "Vocabulary = Success" as a word-by-word workbook.
 // The student picks Russian or Uzbek once (only an admin can change it),
-// then works through the 225 tests in order. Inside a test only the words
+// then picks any of the 225 tests. Inside a test only the words
 // they've written an example for + the next word are ever sent to the
 // browser, so later words can't be peeked at. Examples aren't marked.
 const express = require('express');
@@ -29,14 +29,13 @@ async function doneSet(userId) {
   const { rows } = await query('SELECT test_n, completed_at FROM vocab_book_done WHERE user_id = $1', [userId]);
   return new Map(rows.map(r => [r.test_n, r.completed_at]));
 }
-// Tests open in order: everything finished + the first unfinished one.
-function currentTest(done) {
+// Every test is open — the student picks any. "Current" is the test they're
+// in the middle of (else the first one not finished yet).
+function currentTest(done, written) {
+  const started = Object.keys(written || {}).map(Number).filter(n => !done.has(n)).sort((a, c) => a - c);
+  if (started.length) return started[0];
   for (let n = 1; n <= TOTAL_TESTS(); n++) if (!done.has(n)) return n;
   return null;   // whole book finished
-}
-function unlocked(n, done) {
-  const cur = currentTest(done);
-  return done.has(n) || n === cur;
 }
 
 // What the student may see of one test right now.
@@ -76,7 +75,7 @@ router.get('/', async (req, res) => {
     enrollment: { lang: en.lang, started_at: en.started_at },
     done: [...done.keys()].sort((a, c) => a - c),
     written,
-    current: currentTest(done),
+    current: currentTest(done, written),
     examples: rows.reduce((a, r) => a + r.n, 0)
   });
 });
@@ -96,8 +95,6 @@ async function guard(req, res) {
   const en = await enrollment(req.user.userId);
   if (!en) { res.status(403).json({ error: 'Start the book first.' }); return null; }
   const done = await doneSet(req.user.userId);
-  if (!unlocked(n, done)) { res.status(403).json({ error: `Finish Test ${currentTest(done)} first — the tests open one after another.` }); return null; }
-  if (trial.isGuest(req.user) && n > 1) { res.status(403).json(trial.limitError('vocab_book_words', (await trial.settings()).limits.vocab_book_words)); return null; }
   return { n, en, done };
 }
 
@@ -114,9 +111,11 @@ router.put('/tests/:n(\\d+)/words/:w(\\d+)', async (req, res) => {
   if (!(w >= 1 && w <= all.length)) return res.status(404).json({ error: 'Word not found' });
   const before = await testState(req.user.userId, g.n, g.en.lang);
   if (w > before.words.length) return res.status(403).json({ error: 'Write an example for the current word first.' });
-  if (trial.isGuest(req.user)) {
+  if (trial.isGuest(req.user) && !before.words.find(x => x.n === w && x.example)) {
+    // guests: a few words in total, from any test(s) they like
     const lim = (await trial.settings()).limits.vocab_book_words;
-    if (w > lim) return res.status(403).json(trial.limitError('vocab_book_words', lim));
+    const { rows: c } = await query('SELECT COUNT(*)::int AS n FROM vocab_book_examples WHERE user_id = $1', [req.user.userId]);
+    if (c[0].n >= lim) return res.status(403).json(trial.limitError('vocab_book_words', lim));
   }
   const text = cleanExample(req.body?.example);
   const problem = exampleProblem(text);
@@ -134,6 +133,15 @@ router.put('/tests/:n(\\d+)/words/:w(\\d+)', async (req, res) => {
     completed_at = rows[0]?.completed_at || new Date();
   }
   res.json({ ...after, completed_at, next_test: g.n < TOTAL_TESTS() ? g.n + 1 : null });
+});
+
+// Flashcards for one test: only the words the student has already written an
+// example for (their own sentence is on the back of the card).
+router.get('/tests/:n(\\d+)/flashcards', async (req, res) => {
+  const g = await guard(req, res); if (!g) return;
+  const st = await testState(req.user.userId, g.n, g.en.lang);
+  const cards = st.words.filter(w => w.example);
+  res.json({ n: g.n, total: st.total, written: st.written, finished: st.finished, lang: g.en.lang, cards });
 });
 
 async function sendPdf(res, userId, n, lang, studentName, completedAt) {

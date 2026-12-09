@@ -250,10 +250,11 @@ export function TestList({ skill }) {
   // lock and open the sign-up prompt instead of a dead-end error page.
   const guard = (area, ref, go) => () => {
     if (trial.canOpen(area, ref)) return go();
-    trial.ask({ code: 'trial_limit', area, message: 'Create a free account to open all of them — it takes 30 seconds, and the tests you’ve done stay in your account.' });
+    trial.ask({ code: 'trial_limit', area, message: trial.isFirstOnly(area) ? 'Guests can try the first test (marked Free). Create a free account to open every test — it takes 30 seconds, and what you’ve done stays in your account.' : 'Create a free account to open all of them — it takes 30 seconds, and the tests you’ve done stay in your account.' });
   };
   const tagFor = (area, ref) => !trial.isGuest || !trial.status ? null
-    : trial.hasUsed(area, ref) ? 'free' : trial.canOpen(area, ref) ? null : 'locked';
+    : trial.hasUsed(area, ref) || (trial.isFirstOnly(area) && trial.canOpen(area, ref)) ? 'free'
+    : trial.canOpen(area, ref) ? null : 'locked';
 
   const [dictations, setDictations] = useState([]);
   useEffect(() => {
@@ -340,7 +341,9 @@ export function TestList({ skill }) {
       {trial.isGuest && trial.status && ['reading', 'listening', 'writing', 'dictation'].includes(skill) && (
         <div className="trial-hint">
           <Sparkles size={15} />
-          <span>{trial.left(skill) > 0
+          <span>{trial.isFirstOnly(skill)
+            ? <>As a guest you can try <b>the first {trial.limit(skill) === 1 ? areaLabel(skill, 1) : `${trial.limit(skill)} ${areaLabel(skill, 2)}`}</b> (marked <b>Free</b>). Sign up free to open all {items?.length || ''} of them.</>
+            : trial.left(skill) > 0
             ? <><b>{trial.left(skill)} of {trial.limit(skill)}</b> free {areaLabel(skill, trial.limit(skill))} left to try{skill === 'writing' ? ' — sign up to have your teacher mark it' : ''}.</>
             : <>You’ve used your free {areaLabel(skill, trial.limit(skill))}. Sign up free to open all {items?.length || ''} of them.</>}</span>
           <button className="btn sm" onClick={() => navigate('/signup')}>Unlock all</button>

@@ -1,0 +1,315 @@
+## ingto | -ing and to … | -ing и инфинитив | -ing va to-infinitiv
+
+@ 53 | Verb + -ing (enjoy doing / stop doing)
+ru: Глаголы, после которых идёт -ing
+uz: Keyin -ing keladigan fe’llar
+form: enjoy / mind / finish / avoid / suggest / consider / keep … + verb-ing
+*ru После этих глаголов — только -ing: enjoy, mind, finish, stop, avoid, consider, suggest, admit, deny, imagine, keep, practise, miss, risk, give up, put off, carry on.
+*uz Bu fe’llardan keyin faqat -ing: enjoy, mind, finish, stop, avoid, consider, suggest, admit, deny, imagine, keep, practise, miss, risk, give up, put off, carry on.
+*ru Отрицание: not + -ing: «I enjoy not having to get up early.»
+*uz Inkor: not + -ing: «I enjoy not having to get up early.»
+*ru Прошедшее можно выразить having done: «He denied having taken the money.»
+*uz O‘tganni having done bilan ifodalash mumkin: «He denied having taken the money.»
+e: I've finished writing my essay.
+e: Have you considered studying abroad?
+e: She kept talking during the film.
+x: I enjoy to read. => I enjoy reading.
+x: He suggested to go out. => He suggested going out.
+?: Would you mind ___ the window? || opening | to open | open
+?: I'm trying to avoid ___ sugar. || eating | to eat | eat
+?: Have you finished ___ the report? || writing | to write | write
+?: He gave up ___ last year. || smoking | to smoke | smoke
+
+@ 54 | Verb + to … (decide to / forget to)
+ru: Глаголы, после которых идёт to + инфинитив
+uz: Keyin to + infinitiv keladigan fe’llar
+form: decide / plan / hope / want / promise / refuse / agree / manage … + to + verb
+*ru Глаголы: want, decide, agree, refuse, promise, threaten, offer, plan, hope, manage, fail, arrange, learn, afford, forget, seem, appear, tend, pretend, deserve.
+*uz Fe’llar: want, decide, agree, refuse, promise, threaten, offer, plan, hope, manage, fail, arrange, learn, afford, forget, seem, appear, tend, pretend, deserve.
+*ru Отрицание: not to: «I decided not to go.»
+*uz Inkor: not to: «I decided not to go.»
+*ru seem/appear/pretend + to have done / to be doing: «He seems to have forgotten.» «She pretended to be reading.»
+*uz seem/appear/pretend + to have done / to be doing: «He seems to have forgotten.» «She pretended to be reading.»
+*ru После вопросительных слов: know/decide/explain + how/what/where + to: «I don't know what to do.»
+*uz So‘roq so‘zlardan keyin: know/decide/explain + how/what/where + to: «I don't know what to do.»
+e: We can't afford to buy a new car.
+e: She refused to answer my question.
+e: Can you show me how to use this app?
+x: I decided going home. => I decided to go home.
+?: They agreed ___ us. || to help | helping | help
+?: I hope ___ you again soon. || to see | seeing | see
+?: She managed ___ the exam. || to pass | passing | pass
+?: I don't know where ___ . || to go | going | go
+
+@ 55 | Verb (+ object) + to … (I want you to …)
+ru: Глагол + дополнение + to (I want you to…)
+uz: Fe’l + to‘ldiruvchi + to (I want you to…)
+form: want / ask / tell / advise / allow / expect / persuade + somebody + to + verb
+*ru После want, ask, tell, advise, allow, encourage, expect, invite, persuade, remind, warn, would like: объект + to: «I want you to help me» (не «want that you help»).
+*uz want, ask, tell, advise, allow, encourage, expect, invite, persuade, remind, warn, would like dan keyin: to‘ldiruvchi + to: «I want you to help me» («want that you help» emas).
+*ru make и let — без to: «She made me wait.» «Let me help.»
+*uz make va let — to siz: «She made me wait.» «Let me help.»
+*ru Пассив: «I was told to wait.» «We were allowed to leave.»
+*uz Majhul: «I was told to wait.» «We were allowed to leave.»
+e: My parents encouraged me to study abroad.
+e: Remind me to call the bank.
+e: The teacher let us go early.
+x: My boss made me to stay late. => My boss made me stay late.
+?: I'd like you ___ this form. || to fill in | fill in | filling in
+?: They don't allow students ___ phones in class. || to use | use | using
+?: My mum made me ___ my room. || tidy | to tidy | tidying
+?: The doctor advised him ___ smoking. || to stop | stop | stopping
+
+@ 56 | Verb + -ing or to … (1): remember, regret, stop
+ru: -ing или to: remember, forget, regret, stop, go on
+uz: -ing yoki to: remember, forget, regret, stop, go on
+form: remember doing (past) / remember to do (task); stop doing / stop to do
+*ru remember/forget doing — помнить/забыть то, что уже сделал; remember/forget to do — не забыть сделать (обязанность).
+*uz remember/forget doing — qilgan ishni eslash/unutish; remember/forget to do — qilishni unutmaslik (vazifa).
+*ru regret doing — жалеть о сделанном; regret to say/inform — с сожалением сообщать.
+*uz regret doing — qilgan ishidan afsuslanish; regret to say/inform — afsus bilan xabar qilish.
+*ru stop doing — прекратить; stop to do — остановиться, чтобы сделать: «We stopped to buy water.»
+*uz stop doing — to‘xtatish; stop to do — biror narsa qilish uchun to‘xtash: «We stopped to buy water.»
+*ru go on doing — продолжать то же; go on to do — перейти к следующему.
+*uz go on doing — o‘sha ishni davom ettirish; go on to do — keyingi ishga o‘tish.
+e: I remember meeting her at a conference.
+e: Remember to lock the door.
+e: I regret not studying harder at school.
+?: Did you remember ___ the lights off? || to turn | turning | turn
+?: I'll never forget ___ the mountains for the first time. || seeing | to see | see
+?: He stopped ___ when he got ill. || smoking | to smoke | smoke
+?: We regret ___ you that the flight is cancelled. || to inform | informing | inform
+
+@ 57 | Verb + -ing or to … (2): try, need, help
+ru: try, need, help
+uz: try, need, help
+form: try to do / try doing; need to do / need doing; help (to) do
+*ru try to do — стараться (трудно сделать); try doing — попробовать как эксперимент: «Try restarting your computer.»
+*uz try to do — urinish (qilish qiyin); try doing — tajriba sifatida sinab ko‘rish: «Try restarting your computer.»
+*ru need to do — нужно мне сделать; something needs doing = needs to be done: «The car needs washing.»
+*uz need to do — qilishim kerak; something needs doing = needs to be done: «The car needs washing.»
+*ru help (to) do — to можно опустить: «Can you help me (to) move this?» can't help doing — не могу удержаться.
+*uz help (to) do — to tushib qolishi mumkin: «Can you help me (to) move this?» can't help doing — o‘zimni tiya olmayman.
+e: I tried to open the jar, but it was too tight.
+e: If you can't sleep, try drinking warm milk.
+e: The windows need cleaning.
+?: I tried ___ the door, but it was locked. || to open | opening | open
+?: The grass needs ___ . || cutting | to cut | cut
+?: She couldn't help ___ when she saw his face. || laughing | to laugh | laugh
+?: If the light doesn't work, try ___ the bulb. || changing | to change | change
+
+@ 58 | Verb + -ing or to … (3): like, would like
+ru: like / love / hate; would like
+uz: like / love / hate; would like
+form: like doing / like to do; would like to do; would like to have done
+*ru like, love, hate, prefer, start, begin, continue — и -ing, и to: «I like swimming / I like to swim.»
+*uz like, love, hate, prefer, start, begin, continue — ham -ing, ham to: «I like swimming / I like to swim.»
+*ru «I like to do» — считаю это правильным/полезным: «I like to check my work twice.»
+*uz «I like to do» — buni to‘g‘ri/foydali deb bilaman: «I like to check my work twice.»
+*ru would like / would love / would prefer — только to: «I'd like to go» (хочу сейчас) ≠ «I like going» (вообще нравится).
+*uz would like / would love / would prefer — faqat to: «I'd like to go» (hozir xohlayman) ≠ «I like going» (umuman yoqadi).
+*ru would like to have done — хотел бы, но не получилось: «I'd like to have seen the show.»
+*uz would like to have done — istardim, lekin bo‘lmadi: «I'd like to have seen the show.»
+e: I love cooking for my friends.
+e: Would you like to come with us?
+e: I'd love to have met your grandfather.
+x: I would like going home now. => I would like to go home now.
+?: I'd like ___ a table for two, please. || to book | booking | book
+?: Do you enjoy ___ ? || dancing | to dance | dance
+?: She hates ___ early. || getting up | get up | got up
+?: I would prefer ___ at home tonight. || to stay | staying | stay
+
+@ 59 | prefer and would rather
+ru: prefer и would rather
+uz: prefer va would rather
+form: prefer A to B; prefer doing to doing; would rather do (than do); would rather somebody did
+*ru prefer (вообще): «I prefer tea to coffee.» «I prefer walking to driving.»
+*uz prefer (umuman): «I prefer tea to coffee.» «I prefer walking to driving.»
+*ru would prefer / would rather (в конкретной ситуации): «I'd rather stay at home than go out.» would rather + глагол без to.
+*uz would prefer / would rather (aniq vaziyatda): «I'd rather stay at home than go out.» would rather + to siz fe’l.
+*ru would rather + другой человек + Past: «I'd rather you didn't tell anyone.»
+*uz would rather + boshqa shaxs + Past: «I'd rather you didn't tell anyone.»
+e: I prefer reading books to watching TV.
+e: I'd rather walk — it's a nice day.
+e: Would you rather have pizza or pasta?
+x: I'd rather to stay here. => I'd rather stay here.
+?: I prefer summer ___ winter. || to | than | from
+?: I'd rather ___ by train. || go | to go | going
+?: I'd rather you ___ smoke in the house. || didn't | don't | won't
+?: She'd rather study ___ watch TV. || than | to | from
+
+@ 60 | Preposition + -ing
+ru: Предлог + -ing
+uz: Predlog + -ing
+form: preposition (in, of, about, without, before, after, by …) + verb-ing
+*ru После предлога глагол всегда в форме -ing: «I'm interested in learning Spanish.» «He left without saying goodbye.»
+*uz Predlogdan keyin fe’l doim -ing shaklida: «I'm interested in learning Spanish.» «He left without saying goodbye.»
+*ru by + -ing — способ: «You can improve by reading every day.»
+*uz by + -ing — usul: «You can improve by reading every day.»
+*ru instead of / before / after / apart from + -ing: «Before going to bed, I read.»
+*uz instead of / before / after / apart from + -ing: «Before going to bed, I read.»
+*ru look forward to + -ing (to здесь предлог!): «I look forward to hearing from you.»
+*uz look forward to + -ing (bu yerda to predlog!): «I look forward to hearing from you.»
+e: Thank you for helping me.
+e: She's good at solving problems.
+e: Instead of taking the bus, we walked.
+x: I'm looking forward to see you. => I'm looking forward to seeing you.
+?: He's afraid of ___ alone. || being | be | to be
+?: I'm tired of ___ the same food every day. || eating | to eat | eat
+?: She left without ___ a word. || saying | to say | say
+?: You can learn a lot by ___ English films. || watching | to watch | watch
+
+@ 61 | be / get used to … (I'm used to …)
+ru: be/get used to — привыкнуть
+uz: be/get used to — ko‘nikmoq
+form: be used to + noun / verb-ing; get used to + noun / verb-ing
+*ru be used to doing = привык, это нормально для меня: «I'm used to waking up early.»
+*uz be used to doing = ko‘nikkanman, men uchun odatiy: «I'm used to waking up early.»
+*ru get used to doing = привыкать (процесс): «You'll soon get used to living alone.»
+*uz get used to doing = ko‘nikib borish (jarayon): «You'll soon get used to living alone.»
+*ru to здесь предлог, поэтому после него -ing или существительное.
+*uz Bu yerda to predlog, shuning uchun undan keyin -ing yoki ot keladi.
+*ru Сравните: used to do (раньше делал) — урок 18.
+*uz Solishtiring: used to do (avval qilardim) — 18-dars.
+e: She isn't used to the cold weather yet.
+e: It took me months to get used to driving on the left.
+e: I used to live alone, so I'm used to cooking for myself.
+x: I'm used to work at night. => I'm used to working at night.
+?: I'm not used to ___ so much traffic. || seeing | see | saw
+?: Don't worry, you'll get used to ___ glasses. || wearing | wear | wore
+?: He ___ live in a village, but now he lives in a city. || used to | is used to | gets used to
+?: Are you used to ___ in English? || writing | write | wrote
+
+@ 62 | Verb + preposition + -ing
+ru: Глагол + предлог + -ing
+uz: Fe’l + predlog + -ing
+form: succeed in / insist on / think of / apologise for / accuse sb of / prevent sb from + -ing
+*ru Многие глаголы требуют предлога, после которого -ing: succeed in, insist on, think of/about, dream of, approve of, apologise for, look forward to, object to.
+*uz Ko‘p fe’llar predlog talab qiladi, undan keyin -ing: succeed in, insist on, think of/about, dream of, approve of, apologise for, look forward to, object to.
+*ru Глагол + объект + предлог + -ing: accuse of, suspect of, congratulate on, thank for, prevent/stop from, warn against.
+*uz Fe’l + to‘ldiruvchi + predlog + -ing: accuse of, suspect of, congratulate on, thank for, prevent/stop from, warn against.
+e: She succeeded in getting a scholarship.
+e: They accused him of cheating.
+e: The rain prevented us from playing.
+?: He apologised ___ late. || for being | to be | of being
+?: I'm thinking ___ a new laptop. || of buying | to buy | buy
+?: They congratulated me ___ the exam. || on passing | for pass | to pass
+?: She insisted ___ for the meal. || on paying | to pay | paying for
+
+@ 63 | there's no point in -ing; it's worth -ing
+ru: Устойчивые выражения с -ing
+uz: -ing bilan turg‘un iboralar
+form: no point in / worth / no use / have difficulty / spend time / a waste of time + -ing
+*ru there's no point in doing — нет смысла; it's (not) worth doing — стоит / не стоит; it's no use doing — бесполезно.
+*uz there's no point in doing — ma’nosi yo‘q; it's (not) worth doing — arziydi / arzimaydi; it's no use doing — foydasi yo‘q.
+*ru have difficulty / problems / trouble (in) doing: «I had trouble finding the address.»
+*uz have difficulty / problems / trouble (in) doing: «I had trouble finding the address.»
+*ru spend/waste time/money doing: «I spent the evening studying.» a waste of time doing.
+*uz spend/waste time/money doing: «I spent the evening studying.» a waste of time doing.
+*ru go + -ing для занятий: go swimming, go shopping, go skiing.
+*uz Mashg‘ulotlar uchun go + -ing: go swimming, go shopping, go skiing.
+e: There's no point in waiting — he won't come.
+e: This museum is worth visiting.
+e: We had difficulty understanding his accent.
+?: It's not worth ___ that film. || watching | to watch | watch
+?: I spent two hours ___ my homework. || doing | to do | do
+?: There's no point ___ about it now. || in worrying | to worry | worry
+?: Let's go ___ this weekend. || fishing | to fish | fish
+
+@ 64 | to …, for … and so that …
+ru: Цель: to, in order to, for, so that
+uz: Maqsad: to, in order to, for, so that
+form: to + verb; for + noun; so that + subject + can/will/could/would
+*ru to + глагол — цель действия: «I went to the shop to buy milk.»
+*uz to + fe’l — harakat maqsadi: «I went to the shop to buy milk.»
+*ru for + существительное: «I went to the shop for some milk.» (не «for buy»)
+*uz for + ot: «I went to the shop for some milk.» («for buy» emas)
+*ru so that — особенно с can/could/will/would или когда подлежащие разные: «Speak louder so that everyone can hear.»
+*uz so that — ayniqsa can/could/will/would bilan yoki egalar har xil bo‘lsa: «Speak louder so that everyone can hear.»
+*ru Чтобы НЕ: so that … won't / in order not to / so as not to: «Leave early so that you won't miss the bus.»
+*uz …mas uchun: so that … won't / in order not to / so as not to: «Leave early so that you won't miss the bus.»
+e: I'm saving money to buy a car.
+e: We went out for a walk.
+e: I wrote it down so that I wouldn't forget.
+x: I came here for learn English. => I came here to learn English.
+?: She went to the bank ___ some money. || to get | for get | for getting
+?: I'm going to the market ___ fruit. || for | to | so that
+?: I'll write the address ___ you don't get lost. || so that | for | to
+?: We whispered ___ wake the baby. || so as not to | for not | to don't
+
+@ 65 | Adjective + to …
+ru: Прилагательное + to
+uz: Sifat + to
+form: easy / difficult / nice / interesting + to do; the first / last / next + to do
+*ru It is easy/difficult/impossible + to do = Something is easy to do: «It's easy to use this app» = «This app is easy to use.»
+*uz It is easy/difficult/impossible + to do = Something is easy to do: «It's easy to use this app» = «This app is easy to use.»
+*ru Оценка человека: «It was kind of you to help.» (kind of, nice of, silly of)
+*uz Shaxsga baho: «It was kind of you to help.» (kind of, nice of, silly of)
+*ru the first / last / next / only + to do: «She was the first to arrive.»
+*uz the first / last / next / only + to do: «She was the first to arrive.»
+*ru Чувства: glad / sorry / surprised / pleased + to: «I'm sorry to hear that.»
+*uz Hissiyotlar: glad / sorry / surprised / pleased + to: «I'm sorry to hear that.»
+e: This book is difficult to understand.
+e: It was silly of me to forget your birthday.
+e: He was the last person to leave the office.
+x: This question is difficult to answer it. => This question is difficult to answer.
+?: Your handwriting is hard ___ . || to read | reading | read
+?: It was nice ___ you to call. || of | for | to
+?: She was the only one ___ the right answer. || to know | knowing | knows
+?: I was surprised ___ him there. || to see | seeing | see
+
+@ 66 | afraid to do / afraid of doing
+ru: to или предлог + -ing: afraid, sorry, interested
+uz: to yoki predlog + -ing: afraid, sorry, interested
+form: afraid to do / afraid of doing; sorry to do / sorry for doing; interested in doing / to do
+*ru afraid to do — боюсь и поэтому не делаю (сознательно); afraid of doing — боюсь, что это случится: «I'm afraid of falling.»
+*uz afraid to do — qo‘rqaman, shuning uchun qilmayman; afraid of doing — bu sodir bo‘lishidan qo‘rqaman: «I'm afraid of falling.»
+*ru sorry to — сожалею о текущем; sorry for/about doing — извиняюсь за сделанное.
+*uz sorry to — hozirgi holatdan afsus; sorry for/about doing — qilgan ishim uchun uzr.
+*ru interested in doing — интересуюсь; interested to hear/know — интересно узнать.
+*uz interested in doing — qiziqaman; interested to hear/know — bilish qiziq.
+e: She was afraid to tell her parents.
+e: I'm sorry for shouting at you.
+e: I'm interested to know what you think.
+?: The path was icy, so we were afraid ___ . || of falling | to fall | fall
+?: I'm sorry ___ you, but your train is delayed. || to tell | for telling | tell
+?: Are you interested ___ in a bank? || in working | to work | work
+?: He was afraid ___ the dog, so he stayed inside. || of | to | for
+
+@ 67 | see somebody do / see somebody doing
+ru: Глаголы восприятия: see somebody do / doing
+uz: Idrok fe’llari: see somebody do / doing
+form: see / hear / watch / feel / notice + object + verb / verb-ing
+*ru do — видел всё действие от начала до конца: «I saw him cross the road.»
+*uz do — harakatni boshidan oxirigacha ko‘rdim: «I saw him cross the road.»
+*ru doing — видел часть действия, в процессе: «I saw him crossing the road» (он переходил).
+*uz doing — harakatning bir qismini, jarayonini ko‘rdim: «I saw him crossing the road» (o‘tayotgan edi).
+e: I heard someone shout my name.
+e: I could smell something burning.
+e: We watched the sun go down.
+?: I saw the man ___ into the car and drive away. || get | to get | got
+?: Can you hear the birds ___ ? || singing | to sing | sang
+?: I felt something ___ my leg. || touch | to touch | touched
+?: We watched the children ___ in the garden. || playing | to play | played
+
+@ 68 | -ing clauses
+ru: Обороты с -ing
+uz: -ing oborotlari
+form: verb-ing … , main clause; having done … , main clause
+*ru Два действия одновременно одним подлежащим: «She sat at the table, reading a newspaper.»
+*uz Bitta ega bilan ikki harakat bir vaqtda: «She sat at the table, reading a newspaper.»
+*ru Одно действие во время другого: «I cut my hand opening a can.»
+*uz Bir harakat boshqasi davomida: «I cut my hand opening a can.»
+*ru Сначала одно, потом другое: Having done …: «Having finished the test, she left.»
+*uz Avval biri, keyin boshqasi: Having done …: «Having finished the test, she left.»
+*ru Причина: «Feeling tired, I went to bed early.» «Not knowing the answer, he guessed.»
+*uz Sabab: «Feeling tired, I went to bed early.» «Not knowing the answer, he guessed.»
+*ru Подлежащее должно совпадать: нельзя «Walking home, the rain started».
+*uz Ega bir xil bo‘lishi kerak: «Walking home, the rain started» bo‘lmaydi.
+e: Taking a deep breath, he opened the door.
+e: Having lived in London, she speaks perfect English.
+e: Being a student, I get a discount.
+?: ___ the email, she turned off the computer. || Having sent | Sent | Having send
+?: ___ hungry, we stopped at a café. || Feeling | Felt | To feel
+?: He hurt his back ___ a heavy box. || lifting | lifted | to lift
+?: ___ what to say, I kept quiet. || Not knowing | Don't know | Not know

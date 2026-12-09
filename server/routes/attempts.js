@@ -141,9 +141,11 @@ router.get('/weak-areas', requireAuth, async (req, res) => {
   }
   await ensureFeatureSchema();
   const { rows } = await query(
-    `SELECT id, test_id, finished_at, detail_json FROM attempts
-     WHERE user_id = $1 AND test_type = $2 AND status <> 'pending_review' AND detail_json IS NOT NULL
-     ORDER BY finished_at ASC`,
+    `SELECT a.id, a.test_id, a.finished_at, a.detail_json FROM attempts a
+     LEFT JOIN tests t ON t.id = a.test_id
+     WHERE a.user_id = $1 AND a.test_type = $2 AND a.status <> 'pending_review' AND a.detail_json IS NOT NULL
+       AND COALESCE(t.part_scope, 'full') <> 'part'
+     ORDER BY a.finished_at ASC`,
     [req.user.userId, type]
   );
 
@@ -300,8 +302,9 @@ router.get('/leaderboard', requireAuth, async (req, res) => {
     `SELECT * FROM (
        SELECT DISTINCT ON (a.user_id)
          a.user_id, u.name, a.score_raw, a.score_total, a.finished_at
-       FROM attempts a JOIN users u ON u.id = a.user_id
+       FROM attempts a JOIN users u ON u.id = a.user_id LEFT JOIN tests t ON t.id = a.test_id
        WHERE a.test_type = $1 AND a.status <> 'pending_review' AND a.score_raw IS NOT NULL AND u.role <> 'guest'
+         AND COALESCE(t.part_scope, 'full') <> 'part'
        ORDER BY a.user_id, a.score_raw DESC, a.finished_at DESC
      ) best
      ORDER BY score_raw DESC, finished_at ASC

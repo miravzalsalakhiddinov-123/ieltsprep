@@ -5,11 +5,11 @@ import { api } from '../../api/client';
 
 // Free trial for first-time visitors: how many explore as guests, how many
 // sign up, and how much of each section a guest may try before signing up.
-const ORDER = ['listening', 'reading', 'writing', 'dictation', 'trainer', 'memory', 'vocab_set', 'vocab_book_words', 'speaking_sim', 'samples', 'course_lessons'];
+const ORDER = ['listening', 'reading', 'writing', 'dictation', 'trainer', 'memory', 'vocab_set', 'vocab_book_words', 'grammar', 'speaking_sim', 'samples', 'course_lessons'];
 const LABEL = {
-  listening: 'Listening tests', reading: 'Reading tests', writing: 'Writing tasks (submitting needs an account)',
+  listening: 'Listening — first N tests of the list', reading: 'Reading — first N tests of the list', writing: 'Writing tasks (submitting needs an account)',
   dictation: 'Listening dictations', trainer: 'L&R Trainer tasks', memory: 'Memory Reading texts',
-  vocab_set: 'Vocabulary sets', vocab_book_words: 'Vocabulary book — words of Test 1', speaking_sim: 'Speaking simulations',
+  vocab_set: 'Vocabulary sets', vocab_book_words: 'Vocabulary book — words (any test)', speaking_sim: 'Speaking simulations', grammar: 'Grammar units',
   samples: 'Sample answers', course_lessons: 'Free lessons per course (also for students without access)'
 };
 

@@ -42,9 +42,11 @@ export default function Dashboard() {
   }, []);
 
   async function loadTrend() {
-    const [reading, listening, writing] = await Promise.all([
+    // full tests only — single passage/part practice isn't comparable
+    const full = rows => (rows || []).filter(a => a.part_scope !== 'part');
+    const [reading, listening, writing] = (await Promise.all([
       api.myAttempts('reading'), api.myAttempts('listening'), api.myAttempts('writing')
-    ]);
+    ])).map(full);
     const maxLen = Math.max(reading.length, listening.length, writing.length);
     const rows = [];
     for (let i = 0; i < maxLen; i++) {

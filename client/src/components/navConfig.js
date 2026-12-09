@@ -1,6 +1,6 @@
 import {
   LayoutDashboard, BarChart3, Headphones, FileCheck2, BookMarked, Info, MessagesSquare, Timer, Library,
-  Sparkles, BookOpen, Mic, PenLine, Trophy, Users, CalendarDays, Video, MessageCircle, Target, Layers, ListChecks
+  Sparkles, BookOpen, Mic, PenLine, Trophy, Users, CalendarDays, Video, MessageCircle, Target, Layers, ListChecks, SpellCheck2
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { api } from '../api/client';
@@ -24,6 +24,7 @@ export const NAV_GROUPS = [
       { key: 'trainer', to: '/trainer', label: 'Listening & Reading Trainer', icon: Target },
       { key: 'courses', to: '/courses', label: 'Courses', icon: Library },
       { key: 'vocabulary', to: '/vocabulary', label: 'Vocabulary', icon: BookMarked },
+      { key: 'grammar', to: '/grammar', label: 'Grammar', icon: SpellCheck2 },
       { key: 'analytics', to: '/analytics', label: 'Analytics', icon: BarChart3 }
     ]
   },

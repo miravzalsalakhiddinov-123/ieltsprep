@@ -1,0 +1,380 @@
+## present | Present and past | Настоящее и прошедшее время | Hozirgi va o‘tgan zamon
+
+@ 1 | Present continuous (I am doing)
+ru: Present Continuous — действие, которое идёт сейчас
+uz: Present Continuous — hozir davom etayotgan harakat
+form: I am / he, she, it is / we, you, they are + verb-ing
+*ru Действие происходит в момент речи или «в эти дни», ещё не закончилось: «She's cooking dinner now.»
+*uz Harakat aynan gapirilayotgan paytda yoki «shu kunlarda» bo‘lib turibdi, hali tugamagan: «She's cooking dinner now.»
+*ru Временная ситуация вокруг настоящего момента: «I'm reading a great book this week.» (не обязательно в эту секунду)
+*uz Hozirgi payt atrofidagi vaqtinchalik holat: «I'm reading a great book this week.» (aynan shu soniyada bo‘lishi shart emas)
+*ru Изменения и развитие: get, become, increase, change. «Prices are rising.» «Your English is getting better.»
+*uz O‘zgarish va rivojlanish: get, become, increase, change. «Prices are rising.» «Your English is getting better.»
+*ru Вопрос: Am/Is/Are + подлежащее + -ing? Отрицание: am not / isn't / aren't + -ing.
+*uz So‘roq: Am/Is/Are + ega + -ing? Inkor: am not / isn't / aren't + -ing.
+e: Listen! Someone is knocking at the door.
+e: Why are you wearing a coat? It's warm today.
+e: The number of online students is increasing every year.
+e: I'm not working this week — I'm on holiday.
+x: Look, it rains. => Look, it's raining.
+x: I'm study for my exam. => I'm studying for my exam.
+?: Be quiet, please. The baby ___. || is sleeping | sleeps | sleep
+?: ___ you watching this film or can I turn it off? || Are | Do | Is
+?: The climate ___ warmer every decade. || is getting | gets getting | get
+?: Tom ___ at the moment — he's in the garden. || isn't working | doesn't working | not works
+
+@ 2 | Present simple (I do)
+ru: Present Simple — регулярные действия и факты
+uz: Present Simple — muntazam harakatlar va faktlar
+form: I/you/we/they + verb; he/she/it + verb-s/-es; do/does + not + verb
+*ru Общие факты и то, что верно всегда: «Water boils at 100 degrees.»
+*uz Umumiy faktlar va doim to‘g‘ri bo‘lgan narsalar: «Water boils at 100 degrees.»
+*ru Привычки и повторяющиеся действия, часто со словами always, usually, often, never, every day: «I usually get up at seven.»
+*uz Odatlar va takrorlanadigan harakatlar, ko‘pincha always, usually, often, never, every day bilan: «I usually get up at seven.»
+*ru В 3-м лице ед. числа (he/she/it) добавляем -s/-es: works, watches, goes, studies.
+*uz Birlikdagi 3-shaxsda (he/she/it) -s/-es qo‘shiladi: works, watches, goes, studies.
+*ru Вопросы и отрицания — с do/does, а основной глагол без -s: «Does she work here?» «He doesn't like coffee.»
+*uz So‘roq va inkor do/does bilan, asosiy fe’l -s siz: «Does she work here?» «He doesn't like coffee.»
+*ru Устойчивые выражения действия «сейчас»: I promise, I suggest, I apologise, I agree.
+*uz «Hozir» bajariladigan harakatni bildiruvchi iboralar: I promise, I suggest, I apologise, I agree.
+e: The sun rises in the east.
+e: My brother works in a bank.
+e: How often do you go to the gym?
+e: I promise I won't be late again.
+x: She work in a hospital. => She works in a hospital.
+x: Does he likes tea? => Does he like tea?
+?: My father ___ the newspaper every morning. || reads | is reading | read
+?: ___ your sister speak French? || Does | Do | Is
+?: I ___ eat meat — I'm a vegetarian. || don't | doesn't | am not
+?: The shop ___ at 9 and closes at 6. || opens | open | is opening
+
+@ 3 | Present continuous or present simple? (1)
+ru: Present Continuous или Present Simple: сейчас или всегда
+uz: Present Continuous yoki Present Simple: hozir yoki doim
+form: now / temporary → am/is/are + -ing; always / in general → verb(s)
+*ru Continuous — действие сейчас или временная ситуация; Simple — постоянные факты и привычки.
+*uz Continuous — hozirgi yoki vaqtinchalik harakat; Simple — doimiy faktlar va odatlar.
+*ru Сравните: «I'm living with friends until I find a flat» (временно) / «My parents live in Tashkent» (постоянно).
+*uz Solishtiring: «I'm living with friends until I find a flat» (vaqtincha) / «My parents live in Tashkent» (doimiy).
+*ru always + Continuous = действие повторяется слишком часто и раздражает: «He's always losing his keys!»
+*uz always + Continuous = harakat juda tez-tez takrorlanib, asabga tegadi: «He's always losing his keys!»
+e: The water is boiling. Can you turn it off? / Water boils at 100°C.
+e: I'm working in a café this summer. / I work in a school.
+e: She's always complaining about something.
+x: I'm usually walking to work. => I usually walk to work.
+?: Hurry up! Everybody ___ for you. || is waiting | waits | wait
+?: Rivers ___ into the sea. || flow | are flowing | flows
+?: I ___ in a hotel this week because my house is being painted. || 'm staying | stay | stays
+?: You ___ your phone in class! Stop it! || 're always checking | always check | always checks
+
+@ 4 | Present continuous or present simple? (2): state verbs
+ru: Глаголы состояния (know, like, want…)
+uz: Holat fe’llari (know, like, want…)
+form: state verbs → normally simple: I know, I want, it belongs
+*ru Глаголы состояния обычно не употребляются в Continuous: like, love, hate, want, need, prefer, know, understand, believe, remember, mean, belong, contain, seem.
+*uz Holat fe’llari odatda Continuous da ishlatilmaydi: like, love, hate, want, need, prefer, know, understand, believe, remember, mean, belong, contain, seem.
+*ru think: «I think you're right» (мнение — Simple), «I'm thinking about my plans» (процесс размышления — Continuous).
+*uz think: «I think you're right» (fikr — Simple), «I'm thinking about my plans» (o‘ylash jarayoni — Continuous).
+*ru see/hear/smell/taste обычно с can или в Simple: «I can hear music.» «This soup tastes good.»
+*uz see/hear/smell/taste odatda can bilan yoki Simple da: «I can hear music.» «This soup tastes good.»
+*ru be: «He's being rude» = ведёт себя грубо сейчас; «He is rude» = он грубый по характеру.
+*uz be: «He's being rude» = hozir qo‘pol tutyapti; «He is rude» = u tabiatan qo‘pol.
+*ru have: «I have a car» (владение — Simple), «I'm having lunch» (действие — Continuous).
+*uz have: «I have a car» (egalik — Simple), «I'm having lunch» (harakat — Continuous).
+e: I don't understand this question.
+e: Who does this bag belong to?
+e: We're having a great time here.
+x: I'm knowing the answer. => I know the answer.
+x: She is wanting a new phone. => She wants a new phone.
+?: I ___ what you mean. || understand | am understanding | understands
+?: What ___ about? You look worried. || are you thinking | do you think | you think
+?: This box ___ old photos. || contains | is containing | contain
+?: Shh! I ___ a shower — don't come in! || 'm having | have | has
+
+@ 5 | Past simple (I did)
+ru: Past Simple — законченное действие в прошлом
+uz: Past Simple — o‘tmishda tugagan harakat
+form: verb-ed / irregular (went, saw); did not + verb; Did … + verb?
+*ru Действие полностью закончилось в прошлом, часто с указанием времени: yesterday, last week, in 2019, ago.
+*uz Harakat o‘tmishda to‘liq tugagan, ko‘pincha vaqt ko‘rsatkichi bilan: yesterday, last week, in 2019, ago.
+*ru Правильные глаголы + -ed (worked, studied, stopped), неправильные нужно учить (go → went, buy → bought).
+*uz To‘g‘ri fe’llarga -ed qo‘shiladi (worked, studied, stopped), noto‘g‘ri fe’llarni yodlash kerak (go → went, buy → bought).
+*ru Вопрос и отрицание — с did, основной глагол в начальной форме: «Did you see him?» «I didn't go.»
+*uz So‘roq va inkor did bilan, asosiy fe’l bosh shaklda: «Did you see him?» «I didn't go.»
+*ru be: was/were. «Was it expensive?» «They weren't at home.»
+*uz be: was/were. «Was it expensive?» «They weren't at home.»
+e: I visited Samarkand last summer.
+e: We didn't have time to finish the project.
+e: When did you start learning English?
+e: The weather was terrible yesterday.
+x: I didn't went there. => I didn't go there.
+x: Did she called you? => Did she call you?
+?: Mozart ___ more than 600 pieces of music. || wrote | has written | writes
+?: Where ___ your holiday last year? || did you spend | you spent | did you spent
+?: I ___ the film — it was boring. || didn't enjoy | didn't enjoyed | not enjoyed
+?: The tickets ___ very expensive. || were | was | did
+
+@ 6 | Past continuous (I was doing)
+ru: Past Continuous — действие в процессе в прошлом
+uz: Past Continuous — o‘tmishda davom etayotgan harakat
+form: was / were + verb-ing
+*ru Действие было в процессе в определённый момент прошлого: «At 8 o'clock I was having dinner.»
+*uz Harakat o‘tmishdagi aniq paytda davom etayotgan edi: «At 8 o'clock I was having dinner.»
+*ru Длительное действие + короткое действие (Past Simple), которое его прервало: «I was walking home when it started to rain.»
+*uz Uzoq harakat + uni bo‘lgan qisqa harakat (Past Simple): «I was walking home when it started to rain.»
+*ru Два действия одновременно с while: «While I was cooking, she was cleaning.»
+*uz while bilan bir vaqtda ikki harakat: «While I was cooking, she was cleaning.»
+*ru Действия по очереди — только Past Simple: «When he arrived, we started the meeting.»
+*uz Ketma-ket harakatlar — faqat Past Simple: «When he arrived, we started the meeting.»
+e: What were you doing at midnight?
+e: The phone rang while I was taking a shower.
+e: It was a beautiful morning. The birds were singing.
+x: When I came, she cooked dinner (in progress). => When I came, she was cooking dinner.
+?: I ___ TV when the lights went out. || was watching | watched | am watching
+?: While we ___ along the beach, we found a wallet. || were walking | walked | was walking
+?: When the teacher came in, everyone ___ quiet. || became | was becoming | becomes
+?: What ___ at 10 pm last night? || were you doing | did you doing | you were doing
+
+## perfect | Present perfect and past | Present Perfect и прошедшее | Present Perfect va o‘tgan zamon
+
+@ 7 | Present perfect (1): I have done
+ru: Present Perfect — прошлое действие с результатом сейчас
+uz: Present Perfect — natijasi hozir ko‘rinadigan o‘tgan harakat
+form: have / has + past participle (done, worked, seen)
+*ru Действие в прошлом, но важен результат сейчас: «I've lost my keys» (= сейчас у меня их нет).
+*uz Harakat o‘tmishda bo‘lgan, lekin hozirgi natija muhim: «I've lost my keys» (= hozir ular menda yo‘q).
+*ru Новости и недавние события: «The president has arrived in London.»
+*uz Yangiliklar va yaqinda bo‘lgan voqealar: «The president has arrived in London.»
+*ru just (только что), already (уже), yet (ещё / уже — в вопросах и отрицаниях): «Have you finished yet?» «I haven't eaten yet.»
+*uz just (hozirgina), already (allaqachon), yet (hali / allaqachon — so‘roq va inkorda): «Have you finished yet?» «I haven't eaten yet.»
+*ru been vs gone: «He has gone to Paris» (он там сейчас), «He has been to Paris» (был и вернулся).
+*uz been va gone: «He has gone to Paris» (u hozir o‘sha yerda), «He has been to Paris» (borib qaytgan).
+e: I've just finished my essay.
+e: Look! Somebody has broken the window.
+e: She's already seen this film.
+x: I have finished it yesterday. => I finished it yesterday.
+?: "Where's Ali?" "He ___ to the shop. He'll be back soon." || has gone | has been | went
+?: I can't open the door. I ___ my key. || 've lost | lost | lose
+?: ___ you done your homework yet? || Have | Did | Has
+?: The film ___ yet. Let's buy popcorn. || hasn't started | didn't start | hasn't start
+
+@ 8 | Present perfect (2): experience and unfinished time
+ru: Present Perfect — опыт «когда-либо» и незаконченный период
+uz: Present Perfect — «hech qachon/biror marta» tajribasi va tugamagan davr
+form: have/has + past participle (+ ever / never / before / this week …)
+*ru Опыт за всю жизнь до сейчас: «Have you ever been to India?» «I've never tried sushi.»
+*uz Hozirgacha bo‘lgan hayotiy tajriba: «Have you ever been to India?» «I've never tried sushi.»
+*ru «It's the first time…» + Present Perfect: «It's the first time I've driven a car.»
+*uz «It's the first time…» + Present Perfect: «It's the first time I've driven a car.»
+*ru Незаконченный период: today, this week, this year, recently, lately — «I've drunk three cups of tea today.»
+*uz Tugamagan davr: today, this week, this year, recently, lately — «I've drunk three cups of tea today.»
+*ru Превосходная степень + Present Perfect: «This is the best book I've ever read.»
+*uz Orttirma daraja + Present Perfect: «This is the best book I've ever read.»
+e: I've visited five countries so far.
+e: We haven't seen him recently.
+e: Is this the first time you've taken IELTS?
+x: It's the first time I see snow. => It's the first time I've seen snow.
+?: She's the kindest person I ___. || 've ever met | ever met | ever meet
+?: ___ you ever ___ a horse? || Have / ridden | Did / ride | Have / rode
+?: I ___ much work this week. || haven't done | didn't do | don't did
+?: This is the first time I ___ abroad. || 've travelled | travel | am travelling
+
+@ 9 | Present perfect continuous (I have been doing)
+ru: Present Perfect Continuous — длилось до сейчас
+uz: Present Perfect Continuous — hozirgacha davom etgan harakat
+form: have / has been + verb-ing
+*ru Действие длилось какое-то время и только что закончилось или ещё продолжается: «You're out of breath. Have you been running?»
+*uz Harakat bir muddat davom etgan va hozirgina tugagan yoki hali davom etmoqda: «You're out of breath. Have you been running?»
+*ru С how long, for, since — длительность до настоящего: «I've been learning English for three years.»
+*uz how long, for, since bilan — hozirgacha davomiylik: «I've been learning English for three years.»
+*ru Повторяющиеся действия за период: «She's been calling you all day.»
+*uz Bir davr ichida takrorlangan harakatlar: «She's been calling you all day.»
+e: It has been raining since morning.
+e: Why are your hands dirty? — I've been fixing my bike.
+e: How long have you been waiting?
+x: I am waiting for an hour. => I have been waiting for an hour.
+?: Your eyes are red. ___ you ___ ? || Have / been crying | Are / crying | Did / cry
+?: We ___ here since 2018. || 've been living | are living | live
+?: How long ___ for this company? || have you been working | are you working | do you work
+?: The ground is wet. It ___ . || 's been raining | rains | has rain
+
+@ 10 | Present perfect continuous or simple?
+ru: Present Perfect Continuous или Simple: процесс или результат
+uz: Present Perfect Continuous yoki Simple: jarayon yoki natija
+form: process / how long → have been doing; result / how much, how many → have done
+*ru Continuous — внимание на процесс и длительность; Simple — на результат, законченность.
+*uz Continuous — jarayon va davomiylikka e’tibor; Simple — natija va tugallanganlikka.
+*ru «I've been painting the room» (возможно, не закончил) / «I've painted the room» (готово).
+*uz «I've been painting the room» (tugatmagan bo‘lishi mumkin) / «I've painted the room» (tayyor).
+*ru Сколько всего (how much / how many / количество) → Simple: «I've written three emails.»
+*uz Qancha/nechta (how much / how many / miqdor) → Simple: «I've written three emails.»
+*ru Глаголы состояния — только Simple: «I've known her for years.»
+*uz Holat fe’llari — faqat Simple: «I've known her for years.»
+e: She has been reading all afternoon. / She has read 100 pages.
+e: How long have you known each other?
+e: I've been studying hard, but I haven't finished the course yet.
+x: I've been knowing him since school. => I've known him since school.
+?: I ___ four cups of coffee today. || 've drunk | 've been drinking | drink
+?: Sorry I'm late. ___ long? || Have you been waiting | Have you waited | Did you wait
+?: We ___ each other since childhood. || 've known | 've been knowing | know
+?: She ___ the report all morning and she's nearly finished. || 's been writing | has written | writes
+
+@ 11 | How long have you (been) …?
+ru: How long + Present Perfect: «сколько уже…»
+uz: How long + Present Perfect: «qancha vaqtdan beri…»
+form: How long have you been / have you had / have you known …?
+*ru Ситуация началась в прошлом и продолжается сейчас → Present Perfect, а не Present: «I've been here since Monday» (не «I am here since…»).
+*uz Holat o‘tmishda boshlanib hozir ham davom etmoqda → Present emas, Present Perfect: «I've been here since Monday» («I am here since…» emas).
+*ru Сравните: «I'm married» (сейчас) / «I've been married for ten years» (сколько уже).
+*uz Solishtiring: «I'm married» (hozir) / «I've been married for ten years» (qanchadan beri).
+*ru «I haven't … for/since» — как долго чего-то не было: «I haven't seen him for months.»
+*uz «I haven't … for/since» — qancha vaqtdan beri biror narsa bo‘lmagani: «I haven't seen him for months.»
+e: How long have you lived in this city?
+e: She has had her car for two years.
+e: I haven't eaten anything since breakfast.
+x: I know him for five years. => I've known him for five years.
+?: How long ___ married? || have they been | are they | do they be
+?: I ___ this phone since 2021. || 've had | have | had
+?: We ___ from Ali for weeks. || haven't heard | don't hear | didn't hear
+?: She ___ ill since Friday. || 's been | is | was
+
+@ 12 | for and since, ago
+ru: for, since и ago
+uz: for, since va ago
+form: for + period (two hours); since + start point (Monday, 2019); period + ago
+*ru for + длительность: for ten minutes, for a week, for years.
+*uz for + davomiylik: for ten minutes, for a week, for years.
+*ru since + начальная точка: since 8 o'clock, since Monday, since I was a child.
+*uz since + boshlanish nuqtasi: since 8 o'clock, since Monday, since I was a child.
+*ru ago = «тому назад», с Past Simple: «I met her two years ago.»
+*uz ago = «…oldin», Past Simple bilan: «I met her two years ago.»
+*ru «It's (been) two years since I last saw him» = «I haven't seen him for two years.»
+*uz «It's (been) two years since I last saw him» = «I haven't seen him for two years.»
+e: I've been waiting for twenty minutes.
+e: They've lived here since 2015.
+e: When did you arrive? — An hour ago.
+x: I've lived here since three years. => I've lived here for three years.
+?: She's worked here ___ June. || since | for | ago
+?: We moved here six years ___. || ago | for | since
+?: I haven't had a holiday ___ ages. || for | since | ago
+?: It's two months ___ I last called my grandmother. || since | for | ago
+
+@ 13 | Present perfect or past simple? (1)
+ru: Present Perfect или Past Simple (1)
+uz: Present Perfect yoki Past Simple (1)
+form: result now / time not said → have done; finished time → did
+*ru Present Perfect — связь с настоящим, время не указано; Past Simple — время закончилось или названо.
+*uz Present Perfect — hozir bilan bog‘liq, vaqt aytilmagan; Past Simple — vaqt tugagan yoki aytilgan.
+*ru «I've lost my wallet» (до сих пор нет) / «I lost my wallet, but I found it later» (история).
+*uz «I've lost my wallet» (hali ham yo‘q) / «I lost my wallet, but I found it later» (hikoya).
+*ru С yesterday, last…, ago, in 2010, when…? — только Past Simple.
+*uz yesterday, last…, ago, in 2010, when…? bilan — faqat Past Simple.
+*ru Начали с Present Perfect (новость), продолжаем подробности в Past Simple: «I've hurt my leg. I fell off my bike.»
+*uz Present Perfect bilan boshlaymiz (yangilik), tafsilotlarni Past Simple da davom ettiramiz: «I've hurt my leg. I fell off my bike.»
+e: Have you seen my glasses? / Did you see the match last night?
+e: The company has grown a lot. It grew by 20% in 2022.
+x: When have you arrived? => When did you arrive?
+?: I ___ my homework. Can I go out now? || 've done | did | do
+?: He ___ to work by bus yesterday. || went | has gone | goes
+?: "Is Sara here?" "No, she ___ ." || 's left | left | leaves
+?: When ___ to Bukhara? || did you go | have you gone | have you been
+
+@ 14 | Present perfect or past simple? (2)
+ru: Present Perfect или Past Simple (2): периоды времени
+uz: Present Perfect yoki Past Simple (2): vaqt davrlari
+form: today / this year (unfinished) → have done; yesterday / last year (finished) → did
+*ru Период не закончился (today, this week, this year) → Present Perfect; закончился (yesterday, last week) → Past Simple.
+*uz Davr tugamagan (today, this week, this year) → Present Perfect; tugagan (yesterday, last week) → Past Simple.
+*ru «this morning»: если утро ещё идёт — Present Perfect, если уже день — Past Simple.
+*uz «this morning»: tong hali davom etsa — Present Perfect, kunduz bo‘lgan bo‘lsa — Past Simple.
+*ru Об умерших людях и закрытых периодах жизни — Past Simple: «Pushkin wrote many poems.»
+*uz Vafot etgan odamlar va yopilgan hayot davrlari haqida — Past Simple: «Pushkin wrote many poems.»
+e: I've had three lessons this week.
+e: I had three lessons last week.
+e: Shakespeare wrote 37 plays. / Rowling has written many books.
+x: I've seen him last month. => I saw him last month.
+?: It ___ a lot this year. || has rained | rained | rains
+?: I ___ a lot of mistakes in my last test. || made | have made | make
+?: Einstein ___ the theory of relativity. || developed | has developed | develops
+?: I ___ any coffee today, so I'm sleepy. || haven't had | hasn't had | don't had
+
+@ 15 | Past perfect (I had done)
+ru: Past Perfect — «предпрошедшее» время
+uz: Past Perfect — «o‘tgandan oldingi» zamon
+form: had + past participle
+*ru Действие произошло раньше другого прошлого действия: «When I arrived, the train had left» (поезд ушёл до моего прихода).
+*uz Harakat boshqa o‘tgan harakatdan oldin bo‘lgan: «When I arrived, the train had left» (men kelgunimcha poyezd ketib bo‘lgan).
+*ru Сравните: «When I arrived, the train left» (ушёл в тот момент).
+*uz Solishtiring: «When I arrived, the train left» (aynan o‘sha paytda ketdi).
+*ru Часто с already, just, never, before, by the time: «I'd never seen the sea before that trip.»
+*uz Ko‘pincha already, just, never, before, by the time bilan: «I'd never seen the sea before that trip.»
+e: She was tired because she had worked all night.
+e: By the time we got there, the shop had closed.
+e: He didn't come with us because he had already seen the film.
+x: When I got home, my mum already cooked dinner. => …my mum had already cooked dinner.
+?: When we reached the cinema, the film ___ . || had started | started | has started
+?: I didn't know who he was. I ___ him before. || had never seen | never saw | have never seen
+?: She ___ the book after she had finished her homework. || read | had read | has read
+?: They were hungry because they ___ all day. || hadn't eaten | didn't eat | haven't eaten
+
+@ 16 | Past perfect continuous (I had been doing)
+ru: Past Perfect Continuous — длилось до момента в прошлом
+uz: Past Perfect Continuous — o‘tmishdagi paytgacha davom etgan
+form: had been + verb-ing
+*ru Действие длилось какое-то время до момента в прошлом: «Her eyes were red. She had been crying.»
+*uz Harakat o‘tmishdagi biror paytgacha bir muddat davom etgan: «Her eyes were red. She had been crying.»
+*ru С for/since/how long относительно прошлого: «We had been waiting for an hour when the bus came.»
+*uz for/since/how long bilan, o‘tmishga nisbatan: «We had been waiting for an hour when the bus came.»
+*ru Глаголы состояния — Past Perfect Simple: «I had known him for years.»
+*uz Holat fe’llari — Past Perfect Simple: «I had known him for years.»
+e: The ground was wet because it had been raining.
+e: He was out of breath. He had been running.
+e: I had been studying English for five years before I moved to London.
+x: I was waiting for two hours when she arrived. => I had been waiting for two hours when she arrived.
+?: When I met her, she ___ in Tashkent for ten years. || had been living | was living | has been living
+?: He was tired because he ___ all night. || had been working | has been working | is working
+?: We ___ each other for years before we got married. || had known | had been knowing | knew been
+?: How long ___ before the doctor saw you? || had you been waiting | have you been waiting | are you waiting
+
+@ 17 | have and have got
+ru: have и have got
+uz: have va have got
+form: I have / I've got; he has / he's got; Do you have…? = Have you got…?
+*ru Для владения, родственников, болезней, внешности можно сказать have или have got (у got чаще в британском разговорном).
+*uz Egalik, qarindoshlar, kasallik, tashqi ko‘rinish uchun have yoki have got ishlatiladi (got britancha so‘zlashuvda ko‘proq).
+*ru Вопрос: «Do you have…?» или «Have you got…?»; отрицание: «I don't have» или «I haven't got».
+*uz So‘roq: «Do you have…?» yoki «Have you got…?»; inkor: «I don't have» yoki «I haven't got».
+*ru В прошедшем — только had / did you have: «I had a bike when I was a child.»
+*uz O‘tgan zamonda — faqat had / did you have: «I had a bike when I was a child.»
+*ru have как действие (have breakfast, have a shower, have a good time) — без got, может быть в Continuous.
+*uz Harakat sifatida have (have breakfast, have a shower, have a good time) — got siz, Continuous da ham bo‘ladi.
+e: She's got two brothers. / She has two brothers.
+e: Do you have any questions?
+e: We're having a party on Saturday.
+x: I'm having a car. => I have a car.
+x: I've got breakfast at 7. => I have breakfast at 7.
+?: ___ any brothers or sisters? || Have you got | Have you | Are you having
+?: We ___ a great time at the moment! || 're having | have got | 've got
+?: When I was young, I ___ long hair. || had | had got | have got
+?: He ___ a car, so he takes the bus. || doesn't have | hasn't | don't have
+
+@ 18 | used to (do)
+ru: used to — «раньше (обычно)…»
+uz: used to — «avval … edi (endi emas)»
+form: used to + verb; didn't use to + verb; Did you use to …?
+*ru Привычка или состояние в прошлом, которых теперь нет: «I used to play football every day» (а теперь нет).
+*uz O‘tmishdagi odat yoki holat, endi yo‘q: «I used to play football every day» (endi o‘ynamayman).
+*ru Только о прошлом. Для настоящего — Present Simple + usually: «I usually walk to work.»
+*uz Faqat o‘tmish uchun. Hozirgi zamon uchun — Present Simple + usually: «I usually walk to work.»
+*ru Вопрос и отрицание: «Did you use to…?», «I didn't use to…» (без -d).
+*uz So‘roq va inkor: «Did you use to…?», «I didn't use to…» (-d siz).
+*ru Не путайте с be/get used to doing (привыкнуть) — см. урок 61.
+*uz be/get used to doing (ko‘nikmoq) bilan adashtirmang — 61-darsga qarang.
+e: This building used to be a cinema.
+e: She didn't use to like vegetables, but now she loves them.
+e: Did you use to live in the countryside?
+x: I use to get up early when I was at school. => I used to get up early…
+?: There ___ a park here, but now it's a car park. || used to be | use to be | was used to be
+?: I ___ coffee, but now I drink it every day. || didn't use to drink | didn't used to drink | not used to drink
+?: ___ have long hair? || Did you use to | Did you used to | Used you to
+?: My grandfather ___ us stories every evening. || used to tell | use to tell | was used to tell

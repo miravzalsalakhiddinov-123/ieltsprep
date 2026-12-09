@@ -1,0 +1,168 @@
+## phrasal | Phrasal verbs | Фразовые глаголы | Frazali fe’llar
+
+@ 137 | Phrasal verbs (1): introduction
+ru: Фразовые глаголы: что это и где ставить дополнение
+uz: Frazali fe’llar: nima va to‘ldiruvchi qayerda turadi
+form: verb + in/out/on/off/up/down/away/back …; turn on the light / turn the light on / turn it on
+*ru Глагол + частица (in, out, on, off, up, down, away, back, over, around) часто даёт новое значение: give up = бросить, look after = присматривать.
+*uz Fe’l + yuklama (in, out, on, off, up, down, away, back, over, around) ko‘pincha yangi ma’no beradi: give up = tashlamoq, look after = qaramoq.
+*ru Существительное можно поставить до или после частицы: «turn off the TV» / «turn the TV off».
+*uz Otni yuklamadan oldin ham, keyin ham qo‘yish mumkin: «turn off the TV» / «turn the TV off».
+*ru Местоимение (it, them, him) — только между: «turn it off» (не «turn off it»).
+*uz Olmosh (it, them, him) — faqat o‘rtada: «turn it off» («turn off it» emas).
+*ru Иногда добавляется предлог: run out of, look forward to, get on with.
+*uz Ba’zan predlog qo‘shiladi: run out of, look forward to, get on with.
+e: Please sit down.
+e: Could you pick me up at 6?
+e: We've run out of milk.
+x: Can you turn on it? => Can you turn it on?
+?: These are your shoes. Please put ___ . || them on | on them | them up
+?: The plane took ___ at 9. || off | up | out
+?: I'm looking forward ___ the holidays. || to | for | at
+?: I'll give the book ___ tomorrow. || back | away up | off
+
+@ 138 | Phrasal verbs (2): in / out
+ru: Фразовые глаголы с in и out (вход/выход)
+uz: in va out bilan frazali fe’llar (kirish/chiqish)
+form: get in / out, move in / out, check in / out, drop in, fill in / out, join in, eat out
+*ru in — внутрь, out — наружу: go in, come out, let somebody in, lock yourself out.
+*uz in — ichkariga, out — tashqariga: go in, come out, let somebody in, lock yourself out.
+*ru check in / check out (в гостинице, аэропорту); move in / move out (переезд).
+*uz check in / check out (mehmonxona, aeroportda); move in / move out (ko‘chib kelish/ketish).
+*ru drop in — заглянуть; join in — присоединиться; fill in a form — заполнить анкету; eat out — поесть вне дома.
+*uz drop in — kirib o‘tmoq; join in — qo‘shilmoq; fill in a form — anketa to‘ldirmoq; eat out — tashqarida ovqatlanmoq.
+e: We checked in at the hotel at 2 p.m.
+e: Please fill in this application form.
+e: Let's eat out tonight.
+?: We have to ___ of the hotel by 12. || check out | check in | go in
+?: Could you ___ this form, please? || fill in | fill up on | fill at
+?: My new neighbours ___ last week. || moved in | moved on | moved up
+?: The children were playing and I ___ . || joined in | joined out | joined up
+
+@ 139 | Phrasal verbs (3): out
+ru: Фразовые глаголы с out (исчезновение, раскрытие)
+uz: out bilan frazali fe’llar (yo‘qolish, oshkor bo‘lish)
+form: run out (of), find out, work out, point out, sort out, turn out, go out (fire / light)
+*ru find out — узнать; work out — понять/решить, а также тренироваться; figure out — разобраться.
+*uz find out — bilib olmoq; work out — tushunmoq/yechmoq, shuningdek mashq qilmoq; figure out — tushunib yetmoq.
+*ru run out (of) — закончиться: «We've run out of time.»
+*uz run out (of) — tugab qolmoq: «We've run out of time.»
+*ru point out — указать; sort out — уладить; turn out — оказаться: «It turned out that he was right.»
+*uz point out — ko‘rsatib bermoq; sort out — hal qilmoq; turn out — ma’lum bo‘lmoq: «It turned out that he was right.»
+*ru go out — погаснуть: «The lights went out.»
+*uz go out — o‘chib qolmoq: «The lights went out.»
+e: I need to find out what time the train leaves.
+e: Can you help me work out this problem?
+e: The weather turned out to be perfect.
+?: We've ___ of petrol. || run out | gone out | turned out
+?: How did you ___ about the party? || find out | point out | sort out
+?: It ___ that she was his sister. || turned out | worked out | ran out
+?: Don't worry — we'll ___ the problem. || sort out | find out | go out
+
+@ 140 | Phrasal verbs (4): on / off (1)
+ru: Фразовые глаголы с on и off (1)
+uz: on va off bilan frazali fe’llar (1)
+form: turn / switch on / off; put on / take off (clothes); go on (happen / continue); call off; set off
+*ru Электричество: turn/switch on/off. Одежда: put on (надеть), take off (снять), try on (примерить).
+*uz Elektr: turn/switch on/off. Kiyim: put on (kiymoq), take off (yechmoq), try on (o‘lchab ko‘rmoq).
+*ru take off — взлететь; set off — отправиться в путь; call off — отменить; put off — отложить.
+*uz take off — uchib ketmoq; set off — yo‘lga chiqmoq; call off — bekor qilmoq; put off — kechiktirmoq.
+*ru go on — происходить («What's going on?») и продолжать.
+*uz go on — sodir bo‘lmoq («What's going on?») va davom etmoq.
+e: Can I try on these shoes?
+e: The match was called off because of the rain.
+e: We set off early to avoid the traffic.
+?: It's cold. ___ your coat. || Put on | Take off | Try on
+?: The meeting has been ___ until next week. || put off | put on | set off
+?: What's ___ ? Why is everyone shouting? || going on | going off | putting on
+?: Please ___ your phones during the exam. || switch off | switch on up | take on
+
+@ 141 | Phrasal verbs (5): on / off (2)
+ru: Фразовые глаголы с on и off (2)
+uz: on va off bilan frazali fe’llar (2)
+form: carry on, keep on, get on (with), take on, hold on; go off, drop off, show off, tell off
+*ru carry on / keep on (doing) — продолжать: «Carry on working.»
+*uz carry on / keep on (doing) — davom ettirmoq: «Carry on working.»
+*ru get on (well) with somebody — ладить; hold on — подождать; take on — взять на работу/ответственность.
+*uz get on (well) with somebody — chiqishmoq; hold on — kutib turmoq; take on — ishga olmoq/mas’uliyat olmoq.
+*ru go off — сработать (будильник), испортиться (еда); drop off — высадить, задремать; show off — хвастаться; tell off — отругать.
+*uz go off — jiringlamoq (budilnik), buzilmoq (ovqat); drop off — tushirib qo‘ymoq, mudrab qolmoq; show off — maqtanmoq; tell off — koyimoq.
+e: I get on very well with my colleagues.
+e: My alarm went off at 6.
+e: Hold on a minute — I'll check.
+?: Do you ___ with your sister? || get on | get off | take on
+?: The milk has ___ . Don't drink it. || gone off | gone on | taken off
+?: He's always ___ about his new car. || showing off | telling off | carrying on
+?: ___ ! I'm coming. || Hold on | Hold off | Hold out on
+
+@ 142 | Phrasal verbs (6): up / down
+ru: Фразовые глаголы с up и down
+uz: up va down bilan frazali fe’llar
+form: pick up, put down, turn up / down, cut down (on), slow down, break down, let down, write down
+*ru up — вверх, down — вниз: pick up, stand up, sit down, put down.
+*uz up — yuqoriga, down — pastga: pick up, stand up, sit down, put down.
+*ru turn up/down — громче/тише; cut down (on) — сократить; slow down — замедлиться.
+*uz turn up/down — balandlatmoq/pasaytirmoq; cut down (on) — kamaytirmoq; slow down — sekinlashmoq.
+*ru break down — сломаться (машина); let somebody down — подвести; write down — записать; turn down — отклонить.
+*uz break down — buzilmoq (mashina); let somebody down — umidini puchga chiqarmoq; write down — yozib olmoq; turn down — rad etmoq.
+e: Could you turn the music down?
+e: I'm trying to cut down on sugar.
+e: Our car broke down on the motorway.
+?: She was offered the job but she ___ it ___ . || turned / down | turned / up | let / down
+?: ___ ! You're driving too fast. || Slow down | Slow up | Break down
+?: ___ my number so you don't forget it. || Write down | Write up on | Put up
+?: I trusted you and you ___ me ___ . || let / down | turned / down | cut / down
+
+@ 143 | Phrasal verbs (7): up (1)
+ru: Фразовые глаголы с up (1): приближение, начало
+uz: up bilan frazali fe’llar (1): yaqinlashish, boshlanish
+form: come up, set up, take up, give up, make up, end up, catch up (with), keep up (with)
+*ru take up — начать заниматься (хобби); give up — бросить; set up — основать.
+*uz take up — shug‘ullana boshlamoq (hobbi); give up — tashlamoq; set up — tashkil etmoq.
+*ru come up — возникнуть (проблема, вопрос); end up — в итоге оказаться; make up — выдумать / помириться.
+*uz come up — paydo bo‘lmoq (muammo, savol); end up — oxir-oqibat bo‘lib qolmoq; make up — o‘ylab topmoq / yarashmoq.
+*ru catch up (with) — догнать; keep up (with) — не отставать.
+*uz catch up (with) — yetib olmoq; keep up (with) — orqada qolmaslik.
+e: She took up yoga last year.
+e: They set up a small business.
+e: We got lost and ended up in a different town.
+?: I've decided to ___ smoking. || give up | take up | set up
+?: He ___ a story about why he was late. || made up | came up | ended up
+?: Walk slowly so I can ___ with you. || keep up | give up | make up
+?: An interesting question ___ in the meeting. || came up | took up | set up
+
+@ 144 | Phrasal verbs (8): up (2)
+ru: Фразовые глаголы с up (2): завершение, увеличение
+uz: up bilan frazali fe’llar (2): tugatish, oshirish
+form: bring up, grow up, look up, turn up, show up, pick up, clear up, use up, cheer up, back up
+*ru grow up — вырасти; bring up — воспитать / поднять тему.
+*uz grow up — ulg‘aymoq; bring up — tarbiyalamoq / mavzuni ko‘tarmoq.
+*ru look up — найти (в словаре, интернете); turn up / show up — появиться, прийти.
+*uz look up — (lug‘at, internetdan) topmoq; turn up / show up — kelmoq, paydo bo‘lmoq.
+*ru cheer up — подбодрить(ся); clear up — прояснеть, убрать; use up — израсходовать полностью; back up — поддержать, сделать копию.
+*uz cheer up — ko‘nglini ko‘tarmoq; clear up — ochilmoq, yig‘ishtirmoq; use up — butunlay sarflamoq; back up — qo‘llab-quvvatlamoq, nusxa olmoq.
+e: I grew up in a small village.
+e: If you don't know a word, look it up.
+e: Cheer up! It's not that bad.
+?: Where did you ___ ? — In Namangan. || grow up | bring up | look up
+?: Only five people ___ for the meeting. || turned up | looked up | cheered up
+?: Always ___ your files. || back up | cheer up | grow up
+?: You can ___ the meaning in a dictionary. || look up | look after | look out
+
+@ 145 | Phrasal verbs (9): away / back
+ru: Фразовые глаголы с away и back
+uz: away va back bilan frazali fe’llar
+form: go / run / throw / give / put away; come / call / pay / take / get back
+*ru away — прочь, в сторону: go away, run away, throw away (выбросить), give away (отдать бесплатно), put away (убрать на место).
+*uz away — uzoqqa, chetga: go away, run away, throw away (tashlab yubormoq), give away (tekinga bermoq), put away (joyiga qo‘ymoq).
+*ru back — назад, обратно: come back, call back (перезвонить), pay back (вернуть долг), take back (вернуть в магазин / забрать слова), get back (вернуться / получить обратно).
+*uz back — orqaga, qaytib: come back, call back (qayta qo‘ng‘iroq qilmoq), pay back (qarzni qaytarmoq), take back (do‘konga qaytarmoq / so‘zini qaytib olmoq), get back (qaytmoq / qaytarib olmoq).
+*ru look back (on) — вспоминать прошлое.
+*uz look back (on) — o‘tmishni eslamoq.
+e: Don't throw away that box — I need it.
+e: I'll call you back in five minutes.
+e: When are you going to pay me back?
+?: Please ___ your toys when you finish playing. || put away | give away | run away
+?: I lent him money and he never ___ me ___ . || paid / back | gave / away | took / back
+?: This shirt is too small. I'll ___ it ___ to the shop. || take / back | throw / away | call / back
+?: She ___ all her old clothes to charity. || gave away | put back | got back

@@ -10,7 +10,7 @@ const { featureSchemaMiddleware } = require('../lib/featureSchema');
 const router = wrapRouter(express.Router());
 router.use(featureSchemaMiddleware);
 
-const NAV_KEYS = ['dashboard', 'practice', 'speaking-writing', 'mock', 'study', 'courses', 'vocabulary', 'analytics', 'about'];
+const NAV_KEYS = ['dashboard', 'practice', 'speaking-writing', 'mock', 'study', 'courses', 'vocabulary', 'grammar', 'analytics', 'about'];
 const GROUPS = ['main', 'learning', 'more'];
 const ICONS = ['sparkles', 'book', 'mic', 'pen', 'headphones', 'trophy', 'users', 'calendar', 'video', 'message', 'target', 'layers'];
 const DEFAULT_NAV = { soon: ['vocabulary'], custom: [] };
