@@ -262,9 +262,9 @@ export default function AnalysisStudio({ kind = 'test' }) {
   useEffect(() => {
     if (!kitReady) return;
     const rows = review && showMarks ? review.rows : [];
-    const t = setTimeout(() => send({ cmd: 'results', rows }), review?.from === 'test' ? 1600 : 50);
+    const t = setTimeout(() => send({ cmd: 'results', rows, hideKey: kind === 'trainer' }), review?.from === 'test' ? 1600 : 50);
     return () => clearTimeout(t);
-  }, [kitReady, review, showMarks, send]);
+  }, [kitReady, review, showMarks, send, kind]);
 
   useEffect(() => {
     function onMsg(e) {
@@ -556,7 +556,7 @@ export default function AnalysisStudio({ kind = 'test' }) {
             </div>
             <div className="an-panel-body">
               {tab === 'answers' && review && (
-                <AnswerReview review={review} onlyWrong={onlyWrong} setOnlyWrong={setOnlyWrong}
+                <AnswerReview review={review} onlyWrong={onlyWrong} setOnlyWrong={setOnlyWrong} hideKey={kind === 'trainer'}
                   showMarks={showMarks} setShowMarks={setShowMarks}
                   onGoto={q => { send({ cmd: 'goto-q', q }); if (window.innerWidth <= 900) setPanelOpen(false); }} />
               )}

@@ -2,7 +2,7 @@ import { Check, X } from 'lucide-react';
 
 // The student's answers next to the right ones: from the finished test, or
 // from the last "Check" in the studio. Click a row to jump to the question.
-export default function AnswerReview({ review, onlyWrong, setOnlyWrong, showMarks, setShowMarks, onGoto }) {
+export default function AnswerReview({ review, onlyWrong, setOnlyWrong, showMarks, setShowMarks, onGoto, hideKey = false }) {
   const rows = review.rows;
   const right = rows.filter(r => r.correct).length;
   const parts = [];
@@ -33,7 +33,7 @@ export default function AnswerReview({ review, onlyWrong, setOnlyWrong, showMark
                   <span className="an-review-q">{r.q}</span>
                   <span className="an-review-a">
                     <span className={`given${given ? '' : ' none'}`}>{given ? fmt(r.answer) : 'No answer'}</span>
-                    {!r.correct && <span className="key">✓ {fmt(r.correctAnswer)}</span>}
+                    {!r.correct && !hideKey && <span className="key">✓ {fmt(r.correctAnswer)}</span>}
                   </span>
                   <span className="an-review-ic">{r.correct ? <Check size={14} strokeWidth={3} /> : <X size={14} strokeWidth={3} />}</span>
                 </button>

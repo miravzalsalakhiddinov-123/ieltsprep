@@ -515,7 +515,7 @@ export function analysisKit() {
   }
   doc.addEventListener('input', onAnswerEdit, true);
   doc.addEventListener('change', onAnswerEdit, true);
-  function showRes(rows) {
+  function showRes(rows, hideKey) {
     clearRes();
     resRows = rows || [];
     if (!resRows.length) return;
@@ -524,7 +524,7 @@ export function analysisKit() {
       var t = resTargets(r.q);
       if (!t) return;
       if (t.box) t.box.classList.add(r.correct ? 'an-res-ok' : 'an-res-bad');
-      if (!r.correct && t.after && t.after.parentNode) {
+      if (!r.correct && !hideKey && t.after && t.after.parentNode) {
         var k = doc.createElement('span');
         var given = r.answer != null && r.answer !== '';
         k.className = 'an-res-key' + (given ? '' : ' miss');
@@ -538,7 +538,7 @@ export function analysisKit() {
   window.addEventListener('message', function (ev) {
     var d = ev.data;
     if (!d || d.source !== 'ielts-analysis-parent') return;
-    if (d.cmd === 'results') { try { showRes(d.rows); } catch (x) {} return; }
+    if (d.cmd === 'results') { try { showRes(d.rows, d.hideKey); } catch (x) {} return; }
     if (d.cmd === 'goto-q') {
       var tq = resTargets(d.q);
       var node = tq && (tq.box || tq.after);
