@@ -472,9 +472,79 @@ export function analysisKit() {
     if (Object.keys(pending).length && Date.now() < retryUntil) setTimeout(tryPending, 300);
   }, true);
 
+  // ---- right / wrong marks on the test itself (from the checked answers) ----
+  var resRows = [];
+  function resStyle() {
+    if (doc.getElementById('an-res-style')) return;
+    var st = doc.createElement('style'); st.id = 'an-res-style';
+    st.textContent = '.an-res-ok{outline:2px solid #16a34a !important;outline-offset:1px;background-color:rgba(22,163,74,.08) !important;border-radius:4px}' +
+      '.an-res-bad{outline:2px solid #dc2626 !important;outline-offset:1px;background-color:rgba(220,38,38,.07) !important;border-radius:4px}' +
+      '.an-res-key{display:inline-flex;align-items:center;gap:3px;margin:0 4px;padding:1px 7px;border-radius:999px;font:700 12px/1.6 system-ui,sans-serif;background:#dcfce7;color:#166534;white-space:nowrap;vertical-align:middle}' +
+      '.an-res-key.miss{background:#fef3c7;color:#92400e}' +
+      '.an-res-q{display:inline-grid;place-items:center;min-width:18px;height:18px;margin-right:3px;border-radius:50%;font:800 10.5px/1 system-ui,sans-serif;color:#fff;vertical-align:middle}' +
+      '.an-res-q.ok{background:#16a34a}.an-res-q.bad{background:#dc2626}.an-flash{outline:3px solid #5651c9 !important;outline-offset:2px}';
+    (doc.head || doc.documentElement).appendChild(st);
+  }
+  function clearRes() {
+    Array.prototype.forEach.call(doc.querySelectorAll('.an-res-ok,.an-res-bad'), function (e) { e.classList.remove('an-res-ok', 'an-res-bad'); });
+    Array.prototype.forEach.call(doc.querySelectorAll('.an-res-key,.an-res-q'), function (e) { e.parentNode && e.parentNode.removeChild(e); });
+  }
+  // the element(s) that show the answer to question q
+  function resTargets(q) {
+    var el = doc.getElementById('q' + q);
+    if (el && !/^(radio|checkbox)$/i.test(el.type || '')) return { box: el, after: el };
+    var group = doc.querySelectorAll('input[name="q' + q + '"]');
+    if (group.length) {
+      var checked = Array.prototype.filter.call(group, function (i) { return i.checked; });
+      var pick = (checked[0] || group[0]);
+      var lab = pick.closest('label') || pick.parentElement;
+      var wrap = group[group.length - 1].closest('label') || group[group.length - 1].parentElement;
+      return { box: checked.length ? lab : null, after: wrap };
+    }
+    var sl = doc.getElementById('slot' + q) || dropZone(q, null);
+    if (sl) return { box: sl, after: sl };
+    var sel = doc.querySelector('select[name="q' + q + '"], select[data-q="' + q + '"]');
+    if (sel) return { box: sel, after: sel };
+    return null;
+  }
+  // once the student changes an answer, the old marks are out of date
+  function onAnswerEdit(e) {
+    if (!resRows.length || !e.isTrusted) return;
+    clearRes(); resRows = [];
+    post({ kind: 'results-cleared' });
+  }
+  doc.addEventListener('input', onAnswerEdit, true);
+  doc.addEventListener('change', onAnswerEdit, true);
+  function showRes(rows) {
+    clearRes();
+    resRows = rows || [];
+    if (!resRows.length) return;
+    resStyle();
+    resRows.forEach(function (r) {
+      var t = resTargets(r.q);
+      if (!t) return;
+      if (t.box) t.box.classList.add(r.correct ? 'an-res-ok' : 'an-res-bad');
+      if (!r.correct && t.after && t.after.parentNode) {
+        var k = doc.createElement('span');
+        var given = r.answer != null && r.answer !== '';
+        k.className = 'an-res-key' + (given ? '' : ' miss');
+        k.setAttribute('data-an-skip', '1');
+        k.textContent = (given ? '✓ ' : 'No answer · ✓ ') + (Array.isArray(r.correctAnswer) ? r.correctAnswer.join(' / ') : String(r.correctAnswer == null ? '' : r.correctAnswer).replace(/\|/g, ' / '));
+        t.after.parentNode.insertBefore(k, t.after.nextSibling);
+      }
+    });
+  }
+
   window.addEventListener('message', function (ev) {
     var d = ev.data;
     if (!d || d.source !== 'ielts-analysis-parent') return;
+    if (d.cmd === 'results') { try { showRes(d.rows); } catch (x) {} return; }
+    if (d.cmd === 'goto-q') {
+      var tq = resTargets(d.q);
+      var node = tq && (tq.box || tq.after);
+      if (node) { node.scrollIntoView({ block: 'center', behavior: 'smooth' }); node.classList.add('an-flash'); setTimeout(function () { node.classList.remove('an-flash'); }, 1400); }
+      return;
+    }
     if (d.cmd === 'render') render(d.marks);
     else if (d.cmd === 'clear-sel') { try { window.getSelection().removeAllRanges(); } catch (x) {} }
     else if (d.cmd === 'focus') {

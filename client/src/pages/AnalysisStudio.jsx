@@ -8,6 +8,7 @@ import { api } from '../api/client';
 import { useStudyTimer } from '../context/StudyTimerContext';
 import { readingListeningBridgeScript, isGoogleDriveUrl, extractDriveFileId } from './TestRunner';
 import AudioPlayer from '../components/AudioPlayer';
+import AnswerReview from '../components/AnswerReview';
 import { analysisKit } from '../utils/analysisKit';
 import { buildTaskHtml } from '../utils/trainerHtml';
 import { formatBand } from '../utils/band';
@@ -50,6 +51,9 @@ export default function AnalysisStudio({ kind = 'test' }) {
   const [markPop, setMarkPop] = useState(null);   // { id, rect }
   const [pendingPair, setPendingPair] = useState(null);
   const [tab, setTab] = useState('keywords');
+  const [review, setReview] = useState(null);       // { from: 'test' | 'check', rows: breakdown }
+  const [showMarks, setShowMarks] = useState(true);  // ✓ / ✗ shown on the test itself
+  const [onlyWrong, setOnlyWrong] = useState(false);
   const [panelOpen, setPanelOpen] = useState(() => window.innerWidth > 900);
   const [running, setRunning] = useState(true);
   const [seconds, setSeconds] = useState(0);
@@ -125,6 +129,7 @@ export default function AnalysisStudio({ kind = 'test' }) {
             if (att && String(att.test_id) === String(refId)) {
               const ans = {};
               (att?.detail_json?.breakdown || []).forEach(r => { if (r.answer != null && r.answer !== '') ans[r.q] = r.answer; });
+              if (att?.detail_json?.breakdown?.length && alive) { setReview({ from: 'test', rows: att.detail_json.breakdown }); setTab('answers'); }
               d = { ...d, answers: { ...ans, ...(d.answers || {}) } };
               if (att.score_total) {
                 d.attempt = { id: att.id, correct: att.score_raw, total: att.score_total, band: att.band_final ?? att.band_estimate ?? null };
@@ -253,6 +258,14 @@ export default function AnalysisStudio({ kind = 'test' }) {
 
   useEffect(() => { if (kitReady) renderMarks(); }, [kitReady, data?.marks, keywordsMeta, renderMarks]);
 
+  // ✓ / ✗ on the test: wait a moment so restored answers are on the page first
+  useEffect(() => {
+    if (!kitReady) return;
+    const rows = review && showMarks ? review.rows : [];
+    const t = setTimeout(() => send({ cmd: 'results', rows }), review?.from === 'test' ? 1600 : 50);
+    return () => clearTimeout(t);
+  }, [kitReady, review, showMarks, send]);
+
   useEffect(() => {
     function onMsg(e) {
       if (!iframeRef.current || e.source !== iframeRef.current.contentWindow) return;
@@ -287,6 +300,8 @@ export default function AnalysisStudio({ kind = 'test' }) {
           if (r) { delete snapWait.current[d.id]; r(d.blocks || []); }
         } else if (d.kind === 'rendered') {
           setMissing(d.missing || []);
+        } else if (d.kind === 'results-cleared') {
+          setShowMarks(false);
         }
       } else if (d.source === 'ielts-bridge') {
         if (d.kind === 'draft') {
@@ -299,6 +314,7 @@ export default function AnalysisStudio({ kind = 'test' }) {
         } else if (d.kind === 'result' && d.result) {
           const r = { correct: d.result.score_raw, total: d.result.score_total, band: d.result.band_estimate };
           update(x => ({ ...x, result: r }));
+          if (d.result.detail?.breakdown?.length) { setReview({ from: 'check', rows: d.result.detail.breakdown }); setShowMarks(true); }
           const miss = pendingRestore.current;
           setToast(miss.length
             ? `Checked: ${r.correct}/${r.total}. ${miss.length > 1 ? `${miss.length} answers` : '1 answer'} from your test (Q${miss.slice(0, 6).join(', Q')}${miss.length > 6 ? '…' : ''}) ${miss.length > 1 ? 'aren’t' : 'isn’t'} on the page yet — open that part, then check again.`
@@ -532,13 +548,18 @@ export default function AnalysisStudio({ kind = 'test' }) {
         {panelOpen && (
           <aside className="an-panel">
             <div className="seg-tabs an-tabs">
-              {[['keywords', 'Keywords'], ['translations', 'Translations'], ['distractors', 'Distractors'], ['notes', 'Notes']].map(([k, l]) => (
+              {[...(review ? [['answers', 'Answers']] : []), ['keywords', 'Keywords'], ['translations', 'Translations'], ['distractors', 'Distractors'], ['notes', 'Notes']].map(([k, l]) => (
                 <button key={k} className={`seg-tab${tab === k ? ' active' : ''}`} onClick={() => setTab(k)}>
                   {l}{counts[k] ? <em>{counts[k]}</em> : null}
                 </button>
               ))}
             </div>
             <div className="an-panel-body">
+              {tab === 'answers' && review && (
+                <AnswerReview review={review} onlyWrong={onlyWrong} setOnlyWrong={setOnlyWrong}
+                  showMarks={showMarks} setShowMarks={setShowMarks}
+                  onGoto={q => { send({ cmd: 'goto-q', q }); if (window.innerWidth <= 900) setPanelOpen(false); }} />
+              )}
               {tab === 'keywords' && (
                 <KeywordTable rows={data.keywords} meta={keywordsMeta} marks={data.marks} onEdit={editKeyword} onDelete={deleteKeyword} onAdd={addKeywordRow} onFocus={focusMark} />
               )}

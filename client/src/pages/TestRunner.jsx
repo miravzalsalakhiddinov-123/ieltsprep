@@ -1,7 +1,10 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useParams, useNavigate, useSearchParams } from 'react-router-dom';
 import { CheckCircle2, XCircle, Loader2, Timer, Maximize2, Minimize2, Headphones, BookOpen, PenLine, FileText, AlertTriangle, Sparkles, Lock } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { analysisKit } from '../utils/analysisKit';
+import AnswerReview from '../components/AnswerReview';
+import { ListChecks } from 'lucide-react';
 import { formatBand } from '../utils/band';
 import { api } from '../api/client';
 import { classifyKinds } from '../utils/questionTypes';
@@ -516,6 +519,13 @@ function TestRunnerInner({ reviewMode = false }) {
   const [metaErrCode, setMetaErrCode] = useState(null);
   const { isGuest } = useAuth();
   const [reviewAttempt, setReviewAttempt] = useState(null);
+  const [reviewPanel, setReviewPanel] = useState(() => typeof window === 'undefined' || window.innerWidth > 900);
+  const [reviewMarks, setReviewMarks] = useState(true);
+  const [reviewOnlyWrong, setReviewOnlyWrong] = useState(false);
+  const reviewRows = reviewAttempt?.detail_json?.breakdown || null;
+  const postKit = useCallback((msg) => {
+    try { iframeRef.current?.contentWindow?.postMessage({ source: 'ielts-analysis-parent', ...msg }, '*'); } catch { /* ignore */ }
+  }, []);
   const [result, setResult] = useState(null);
   const [savedAttemptId, setSavedAttemptId] = useState(null);
   const [iframeReady, setIframeReady] = useState(false);
@@ -811,13 +821,20 @@ function TestRunnerInner({ reviewMode = false }) {
         // detail_json comes back from the API already parsed (Postgres JSONB
         // is auto-parsed by the pg driver) — it's an object, not a string.
         // JSON.parse-ing it here used to throw and silently kill the replay.
-        const answersMap = {};
-        (reviewAttempt.detail_json || {}).breakdown?.forEach(row => {
-          answersMap[row.q] = row.answer;
-        });
-        const replay = win.document.createElement('script');
-        replay.textContent = reviewReplayScript(JSON.stringify(answersMap));
-        win.document.body.appendChild(replay);
+        // Put the student's own answers back with the Analysis Studio kit (it
+        // copes with selects, radios, drag-and-drop gaps…), then mark each one
+        // right or wrong on the page — the file's own checkAnswers() isn't run,
+        // because many files overwrite the gaps with the correct answers.
+        if ((reviewAttempt.detail_json || {}).breakdown?.length) {
+          const kit = win.document.createElement('script');
+          kit.textContent = `(${analysisKit.toString()})();`;
+          win.document.body.appendChild(kit);
+        } else {
+          const answersMap = {};
+          const replay = win.document.createElement('script');
+          replay.textContent = reviewReplayScript(JSON.stringify(answersMap));
+          win.document.body.appendChild(replay);
+        }
       } else if (!reviewMode && !redo && type !== 'writing') {
         // A fresh (not-yet-submitted) attempt: if this test has an unsaved
         // draft from an earlier session that got interrupted (reload, lost
@@ -835,6 +852,31 @@ function TestRunnerInner({ reviewMode = false }) {
       console.error('Could not inject bridge script', err);
     }
   }, [iframeReady, reviewMode, reviewAttempt, type, isNativeWriting]);
+
+  // Review: when the kit inside the test is ready, put the answers back and
+  // show ✓ / ✗ (a moment later, once the answers are on the page).
+  const [kitUp, setKitUp] = useState(false);
+  useEffect(() => {
+    if (!reviewMode || !reviewRows) return;
+    function onMsg(e) {
+      if (!iframeRef.current || e.source !== iframeRef.current.contentWindow) return;
+      const d = e.data || {};
+      if (d.source !== 'ielts-analysis') return;
+      if (d.kind === 'ready') {
+        const ans = {};
+        reviewRows.forEach(r => { if (r.answer != null && r.answer !== '') ans[r.q] = r.answer; });
+        postKit({ cmd: 'answers', answers: ans });
+        setKitUp(true);
+      } else if (d.kind === 'results-cleared') setReviewMarks(false);
+    }
+    window.addEventListener('message', onMsg);
+    return () => window.removeEventListener('message', onMsg);
+  }, [reviewMode, reviewRows, postKit]);
+  useEffect(() => {
+    if (!kitUp || !reviewRows) return;
+    const t = setTimeout(() => postKit({ cmd: 'results', rows: reviewMarks ? reviewRows : [] }), 1200);
+    return () => clearTimeout(t);
+  }, [kitUp, reviewRows, reviewMarks, postKit]);
 
   // ---- Countdown timer (reading, listening, and native writing) ----
   // Starts once the test content is actually ready to interact with, counts
@@ -1159,6 +1201,7 @@ function TestRunnerInner({ reviewMode = false }) {
   function exitToPractice() {
     document.fullscreenElement && document.exitFullscreen?.();
     if (mockId) clearQueue(mockId);
+    if (reviewMode && reviewAttempt?.mock_id) { navigate(`/mock/results/${reviewAttempt.mock_id}`); return; }
     navigate(mockId ? '/mock' : type === 'writing' ? '/speaking-writing?tab=writing&view=practice' : `/practice?skill=${type}`);
   }
 
@@ -1181,7 +1224,9 @@ function TestRunnerInner({ reviewMode = false }) {
     if (!reviewAttempt) {
       return <div className="main-content" style={{ maxWidth: 760, margin: '0 auto' }}><div className="card" style={{ color: 'var(--text-muted)' }}><Loader2 size={18} strokeWidth={2} className="spin" style={{ verticalAlign: -4, marginRight: 8 }} />Loading…</div></div>;
     }
-    if (reviewAttempt.mock_id) {
+    // Mock sections (and attempts without answer detail): if the test file
+    // can't be shown, fall back to the plain answer list.
+    if (reviewAttempt.mock_id && (!reviewAttempt.detail_json?.breakdown?.length || metaError)) {
       return <AnswerListReview attempt={reviewAttempt} type={type} onExit={exitToPractice} />;
     }
   }
@@ -1228,6 +1273,14 @@ function TestRunnerInner({ reviewMode = false }) {
         <div className="runner-title">{meta?.title || 'Loading test…'}{redo && <span className="redo-badge">Redo · not saved</span>}</div>
         <div className="runner-actions">
           {timeLeft != null && <div className={timerClass}><Timer size={14} strokeWidth={2.4} /> {formatTime(timeLeft)}</div>}
+          {reviewMode && reviewRows && (
+            <button className={`btn${reviewPanel ? '' : ' secondary'}`} onClick={() => setReviewPanel(v => !v)}>
+              <ListChecks size={14} strokeWidth={2.2} /> My answers · {reviewRows.filter(r => r.correct).length}/{reviewRows.length}
+            </button>
+          )}
+          {reviewMode && reviewRows && !reviewAttempt?.mock_id && (type === 'reading' || type === 'listening') && (
+            <button className="btn secondary" onClick={() => navigate(`/practice/${type}/${testId}/analyze?from=${attemptId}`)}>Analysis Studio</button>
+          )}
           <button className="btn secondary" onClick={toggleFullscreen}>
             {isFullscreen ? <><Minimize2 size={14} strokeWidth={2.2} /> Exit fullscreen</> : <><Maximize2 size={14} strokeWidth={2.2} /> Fullscreen</>}
           </button>
@@ -1267,14 +1320,34 @@ function TestRunnerInner({ reviewMode = false }) {
           onSubmit={submitWriting}
         />
       ) : (
-        meta && (
+        meta && (reviewMode && reviewRows ? (
+          <div className="review-split">
+            <iframe
+              ref={iframeRef}
+              title="test"
+              src={`/api/tests/${testId}/file`}
+              onLoad={handleIframeLoad}
+            />
+            {reviewPanel && (
+              <aside className="review-side">
+                <div className="review-side-head">
+                  <strong>My answers</strong>
+                  <button className="cadm-mini" onClick={() => setReviewPanel(false)} aria-label="Close"><XCircle size={15} /></button>
+                </div>
+                <AnswerReview review={{ from: 'test', rows: reviewRows }} onlyWrong={reviewOnlyWrong} setOnlyWrong={setReviewOnlyWrong}
+                  showMarks={reviewMarks} setShowMarks={setReviewMarks}
+                  onGoto={q => { postKit({ cmd: 'goto-q', q }); if (window.innerWidth <= 900) setReviewPanel(false); }} />
+              </aside>
+            )}
+          </div>
+        ) : (
           <iframe
             ref={iframeRef}
             title="test"
             src={`/api/tests/${testId}/file`}
             onLoad={handleIframeLoad}
           />
-        )
+        ))
       )}
 
       {leftNotice > 0 && practiceRL && !result && (
@@ -1325,7 +1398,11 @@ function TestRunnerInner({ reviewMode = false }) {
               </div>
             )}
             <div className="actions">
-              <button className="btn" onClick={goAnalyze} disabled={!savedAttemptId}>Analyze</button>
+              <button className="btn" onClick={goAnalyze} disabled={!savedAttemptId}>Review my answers</button>
+              {(type === 'reading' || type === 'listening') && (
+                <button className="btn secondary" disabled={!savedAttemptId}
+                  onClick={() => { const id = savedAttemptId; setResult(null); navigate(`/practice/${type}/${testId}/analyze?from=${id}`, { replace: true }); }}>Analysis Studio</button>
+              )}
               <button className="btn secondary" onClick={exitToPractice}>Exit</button>
             </div>
           </div>

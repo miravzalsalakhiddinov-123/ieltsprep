@@ -2,9 +2,10 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import {
   BookOpen, Headphones, ArrowLeft, Plus, Pencil, Trash2, Eye, X, PlayCircle, FileText, Upload, Wand2,
-  ChevronUp, ChevronDown, Save, Code2, Loader2
+  ChevronUp, ChevronDown, Save, Code2, Loader2, Check
 } from 'lucide-react';
 import { api } from '../../api/client';
+import { readTestInfo } from '../../utils/htmlTestInfo';
 import { YouTubeEmbed, youtubeId, renderExplanation } from '../Trainer';
 import { GROUP_KINDS, DEFAULT_INSTRUCTIONS, numberGroups, buildTaskHtml } from '../../utils/trainerHtml';
 
@@ -71,6 +72,8 @@ function TypeEditor({ typeId }) {
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const [previewTask, setPreviewTask] = useState(null);
+  const [bulk, setBulk] = useState([]);        // [{ file, title, number, audio, status, error }]
+  const [bulkBusy, setBulkBusy] = useState(false);
 
   const load = useCallback(() => {
     api.adminTrainerType(typeId).then(x => { setT(x); setExplanation(x.explanation || ''); setVideo(x.video_url || ''); setPublished(x.published); })
@@ -93,6 +96,38 @@ function TypeEditor({ typeId }) {
   }
   async function toggleTask(k) {
     await api.adminUpdateTrainerTask(k.id, { published: !k.published }); load();
+  }
+
+  // Several HTML task files at once: titles are read from the files and
+  // numbers continue after the existing tasks (Test 4, Test 5…).
+  async function pickBulk(list) {
+    const files = Array.from(list || []).filter(f => /\.html?$/i.test(f.name));
+    if (!files.length) return;
+    const start = (t.tasks.reduce((m, k) => Math.max(m, Number(k.number) || 0), 0)) + 1;
+    const rows = await Promise.all(files.map(async f => {
+      try { const info = await readTestInfo(f, t.skill); return { file: f, title: info.title, audio: info.audio || '', order: info.number, status: 'ready' }; }
+      catch { return { file: f, title: f.name.replace(/\.[^.]+$/, ''), audio: '', order: null, status: 'ready' }; }
+    }));
+    rows.sort((a, b) => (a.order ?? 1e9) - (b.order ?? 1e9) || a.file.name.localeCompare(b.file.name, undefined, { numeric: true }));
+    setBulk(rows.map((r, i) => ({ ...r, number: String(start + i) })));
+  }
+  const setRow = (i, patch) => setBulk(b => b.map((r, j) => j === i ? { ...r, ...patch } : r));
+  async function uploadBulk() {
+    setBulkBusy(true);
+    for (let i = 0; i < bulk.length; i++) {
+      const r = bulk[i];
+      if (r.status === 'done') continue;
+      setRow(i, { status: 'uploading', error: '' });
+      try {
+        const fd = new FormData();
+        fd.append('title', r.title.trim() || `Test ${r.number}`); fd.append('number', r.number); fd.append('mode', 'html');
+        fd.append('published', 'true'); fd.append('audio_url', r.audio || ''); fd.append('file', r.file);
+        await api.adminCreateTrainerTask(typeId, fd);
+        setRow(i, { status: 'done' });
+      } catch (e) { setRow(i, { status: 'error', error: e.message }); }
+    }
+    setBulkBusy(false);
+    load();
   }
 
   if (error && !t) return <div className="error-text">{error}</div>;
@@ -147,8 +182,37 @@ function TypeEditor({ typeId }) {
         <div className="card atr-tasks">
           <div className="atr-head-row">
             <strong>2 · Practice tasks</strong>
-            <Link className="btn sm" to={`/admin/trainer/${t.id}/task/new`}><Plus size={14} /> New task</Link>
+            <div className="row-actions">
+              <label className="btn secondary sm" title="Choose several HTML files to add them all at once">
+                <Upload size={14} /> Upload files
+                <input type="file" accept=".html,.htm" multiple hidden onChange={e => { pickBulk(e.target.files); e.target.value = ''; }} />
+              </label>
+              <Link className="btn sm" to={`/admin/trainer/${t.id}/task/new`}><Plus size={14} /> New task</Link>
+            </div>
           </div>
+          {bulk.length > 0 && (
+            <div className="bulk-list">
+              <div className="bulk-head"><strong>{bulk.length} file{bulk.length > 1 ? 's' : ''} to add</strong><span>{bulk.filter(r => r.status === 'done').length} added</span></div>
+              {bulk.map((r, i) => (
+                <div key={i} className={`bulk-row ${r.status}`}>
+                  <span className="bulk-n">{r.status === 'done' ? <Check size={13} strokeWidth={3} /> : r.status === 'uploading' ? <Loader2 size={13} className="spin" /> : r.status === 'error' ? <X size={13} strokeWidth={3} /> : i + 1}</span>
+                  <div className="bulk-main">
+                    <input className="input" value={r.title} onChange={e => setRow(i, { title: e.target.value })} disabled={r.status === 'done' || bulkBusy} />
+                    <small title={r.file.name}>{r.file.name}{r.error ? ` — ${r.error}` : ''}</small>
+                    {t.skill === 'listening' && <input className="input bulk-audio" value={r.audio} onChange={e => setRow(i, { audio: e.target.value })} placeholder="Audio link (optional)" disabled={r.status === 'done' || bulkBusy} />}
+                  </div>
+                  <input className="input bulk-part" style={{ width: 80 }} value={r.number} onChange={e => setRow(i, { number: e.target.value.replace(/\D/g, '') })} title="Task number (PDF name: Test N)" disabled={r.status === 'done' || bulkBusy} />
+                  {r.status !== 'done' && !bulkBusy && <button className="cadm-mini" onClick={() => setBulk(b => b.filter((_, j) => j !== i))} aria-label="Remove"><Trash2 size={13} /></button>}
+                </div>
+              ))}
+              <div className="row-actions">
+                {bulk.some(r => r.status !== 'done')
+                  ? <button className="btn sm" onClick={uploadBulk} disabled={bulkBusy}>{bulkBusy ? <Loader2 size={14} className="spin" /> : <Upload size={14} />} Add {bulk.filter(r => r.status !== 'done').length} task{bulk.filter(r => r.status !== 'done').length > 1 ? 's' : ''}</button>
+                  : null}
+                <button className="btn secondary sm" onClick={() => setBulk([])} disabled={bulkBusy}>{bulk.every(r => r.status === 'done') ? 'Done' : 'Cancel'}</button>
+              </div>
+            </div>
+          )}
           {!t.tasks.length && <p className="tr-muted">No tasks yet. Build one in the question studio or upload an HTML file.</p>}
           <div className="atr-task-list">
             {t.tasks.map(k => (

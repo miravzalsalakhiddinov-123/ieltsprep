@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { api } from '../../api/client';
 import { SectionIcon, SectionLabel } from '../../components/SectionIcon';
-import { AudioLines } from 'lucide-react';
+import { AudioLines, Check, Loader2, X, Trash2, Sparkles } from 'lucide-react';
+import { readTestInfo } from '../../utils/htmlTestInfo';
 import AdminDictations from './AdminDictations';
 
 const TYPE_META = {
@@ -19,6 +20,9 @@ export default function AdminTests() {
   const [mockId, setMockId] = useState('');
   const [duration, setDuration] = useState('');
   const [file, setFile] = useState(null);
+  const [titleTouched, setTitleTouched] = useState(false);
+  const [detected, setDetected] = useState(null);      // what was read from a single file
+  const [bulk, setBulk] = useState([]);                 // [{ file, title, part, audio, status, error }]
   const [readingVariant, setReadingVariant] = useState('academic');
   const [partScope, setPartScope] = useState('full');   // 'full' | 'part' — reading/listening only
   const [partNumber, setPartNumber] = useState(1);
@@ -39,17 +43,79 @@ export default function AdminTests() {
     api.listMocks().then(setMocks);
   }
   useEffect(refresh, []);
+  useEffect(() => { setBulk([]); setDetected(null); setFile(null); setTitleTouched(false); }, [type]);
 
   function resetForm(formEl) {
     setTitle(''); setAudioUrl(''); setFile(null); setMockId(''); setDuration(''); setReadingVariant('academic');
     setWritingTasks('both'); setTask1Prompt(''); setTask1Image(null); setTask2Prompt('');
     setPartScope('full'); setPartNumber(1);
+    setTitleTouched(false); setDetected(null); setBulk([]);
     formEl?.reset();
+  }
+
+  // Pick one or many HTML files. One file: fill in title / passage / audio
+  // from it. Several: list them so each can be checked, then upload all.
+  async function pickFiles(list) {
+    const files = Array.from(list || []).filter(f => /\.html?$/i.test(f.name));
+    setError('');
+    if (files.length <= 1) {
+      const f = files[0] || null;
+      setFile(f); setBulk([]); setDetected(null);
+      if (!f) return;
+      try {
+        const info = await readTestInfo(f, type);
+        setDetected(info);
+        if (!titleTouched || !title) setTitle(info.title);
+        if (info.part) { setPartNumber(info.part); if (partScope !== 'part' && /passage|part|section/i.test(f.name + info.title)) setPartScope('part'); }
+        if (type === 'listening' && info.audio && !audioUrl) setAudioUrl(info.audio);
+      } catch { /* keep manual entry */ }
+      return;
+    }
+    setFile(null);
+    const rows = await Promise.all(files.map(async f => {
+      try { const info = await readTestInfo(f, type); return { file: f, title: info.title, part: info.part || 1, audio: info.audio || '', number: info.number, status: 'ready' }; }
+      catch { return { file: f, title: f.name.replace(/\.[^.]+$/, ''), part: 1, audio: '', number: null, status: 'ready' }; }
+    }));
+    rows.sort((a, b) => (a.number ?? 1e9) - (b.number ?? 1e9) || a.file.name.localeCompare(b.file.name, undefined, { numeric: true }));
+    setBulk(rows);
+    if (rows.some(r => /passage|part|section/i.test(r.file.name + r.title))) setPartScope('part');
+  }
+  const setRow = (i, patch) => setBulk(b => b.map((r, j) => j === i ? { ...r, ...patch } : r));
+
+  async function uploadAll(formEl) {
+    const missing = bulk.findIndex(r => !r.title.trim());
+    if (missing >= 0) { setError(`File ${missing + 1} needs a title.`); return; }
+    setBusy(true); setError('');
+    let failed = 0;
+    for (let i = 0; i < bulk.length; i++) {
+      const r = bulk[i];
+      if (r.status === 'done') continue;
+      setRow(i, { status: 'uploading', error: '' });
+      try {
+        const fd = new FormData();
+        fd.append('type', type);
+        fd.append('title', r.title.trim());
+        fd.append('file', r.file);
+        if (type === 'listening' && (r.audio || audioUrl)) fd.append('audio_url', r.audio || audioUrl);
+        if (type === 'reading') fd.append('reading_variant', readingVariant);
+        fd.append('part_scope', partScope);
+        if (partScope === 'part') fd.append('part_number', String(r.part || 1));
+        if (duration) fd.append('duration_minutes', duration);
+        if (mockId) fd.append('mock_id', mockId);
+        await api.uploadTest(fd);
+        setRow(i, { status: 'done' });
+      } catch (err) { failed++; setRow(i, { status: 'error', error: err.message }); }
+    }
+    setBusy(false);
+    refresh();
+    if (!failed) { resetForm(formEl); }
+    else setError(`${failed} file${failed > 1 ? 's' : ''} could not be uploaded — fix and press Upload again (finished ones are skipped).`);
   }
 
   async function handleSubmit(e) {
     e.preventDefault();
     setError('');
+    if (bulk.length > 1 && type !== 'writing') { await uploadAll(e.target); return; }
     if (!title) { setError('Title is required'); return; }
 
     if (type === 'writing') {
@@ -203,7 +269,9 @@ export default function AdminTests() {
 
           <form onSubmit={handleSubmit}>
             <div className="field"><label>Title</label>
-              <input className="input" value={title} onChange={e => setTitle(e.target.value)} placeholder="e.g. Day 36 — Native Species" /></div>
+              <input className="input" value={title} onChange={e => { setTitle(e.target.value); setTitleTouched(true); }} placeholder={bulk.length > 1 ? 'Each file gets its own title below' : 'e.g. Day 36 — Native Species'} disabled={bulk.length > 1} />
+              {detected && !bulk.length && <div className="field-hint"><Sparkles size={11} style={{ verticalAlign: -1 }} /> Title{detected.part ? `, ${type === 'reading' ? 'passage' : 'part'} ${detected.part}` : ''}{detected.audio ? ' and audio link' : ''} read from the file — change anything that's wrong.</div>}
+            </div>
 
             {type === 'listening' && (
               <div className="field"><label>Audio URL (Google Drive link or direct file URL)</label>
@@ -230,7 +298,7 @@ export default function AdminTests() {
                     Single {type === 'reading' ? 'Passage' : 'Part'}
                   </button>
                 </div>
-                {partScope === 'part' && (
+                {partScope === 'part' && bulk.length <= 1 && (
                   <div className="segmented" style={{ marginTop: 8 }}>
                     {(type === 'reading' ? [1, 2, 3] : [1, 2, 3, 4]).map(n => (
                       <button type="button" key={n} className={partNumber === n ? 'active' : ''} onClick={() => setPartNumber(n)}>
@@ -246,8 +314,34 @@ export default function AdminTests() {
             )}
 
             {type !== 'writing' && (
-              <div className="field"><label>Test HTML file</label>
-                <input className="input" type="file" accept=".html" onChange={e => setFile(e.target.files[0])} /></div>
+              <div className="field"><label>Test HTML file(s)</label>
+                <input className="input" type="file" accept=".html,.htm" multiple onChange={e => pickFiles(e.target.files)} />
+                <div className="field-hint">Choose several files at once to add them all in one go — titles{partScope === 'part' ? ` and ${type === 'reading' ? 'passage' : 'part'} numbers` : ''} are read from each file.</div>
+              </div>
+            )}
+
+            {bulk.length > 1 && type !== 'writing' && (
+              <div className="bulk-list">
+                <div className="bulk-head"><strong>{bulk.length} files</strong><span>{bulk.filter(r => r.status === 'done').length} uploaded</span></div>
+                {bulk.map((r, i) => (
+                  <div key={i} className={`bulk-row ${r.status}`}>
+                    <span className="bulk-n">{r.status === 'done' ? <Check size={13} strokeWidth={3} /> : r.status === 'uploading' ? <Loader2 size={13} className="spin" /> : r.status === 'error' ? <X size={13} strokeWidth={3} /> : i + 1}</span>
+                    <div className="bulk-main">
+                      <input className="input" value={r.title} onChange={e => setRow(i, { title: e.target.value })} disabled={r.status === 'done' || busy} />
+                      <small title={r.file.name}>{r.file.name}{r.error ? ` — ${r.error}` : ''}</small>
+                      {type === 'listening' && (
+                        <input className="input bulk-audio" value={r.audio} onChange={e => setRow(i, { audio: e.target.value })} placeholder={audioUrl ? 'Uses the audio link above' : 'Audio link for this file'} disabled={r.status === 'done' || busy} />
+                      )}
+                    </div>
+                    {partScope === 'part' && (
+                      <select className="input bulk-part" value={r.part} onChange={e => setRow(i, { part: Number(e.target.value) })} disabled={r.status === 'done' || busy}>
+                        {(type === 'reading' ? [1, 2, 3] : [1, 2, 3, 4]).map(n => <option key={n} value={n}>{type === 'reading' ? `Passage ${n}` : `Part ${n}`}</option>)}
+                      </select>
+                    )}
+                    {r.status !== 'done' && !busy && <button type="button" className="cadm-mini" onClick={() => setBulk(b => b.filter((_, j) => j !== i))} aria-label="Remove"><Trash2 size={13} /></button>}
+                  </div>
+                ))}
+              </div>
             )}
 
             {type === 'writing' && (
@@ -296,7 +390,7 @@ export default function AdminTests() {
                 {mocks.map(m => <option key={m.id} value={m.id}>{m.title}</option>)}
               </select>
             </div>
-            <button className="btn" disabled={busy}>{busy ? 'Saving…' : type === 'writing' ? 'Create writing test' : 'Upload test'}</button>
+            <button className="btn" disabled={busy}>{busy ? (bulk.length > 1 ? `Uploading ${bulk.filter(r => r.status === 'done').length + 1} of ${bulk.length}…` : 'Saving…') : type === 'writing' ? 'Create writing test' : bulk.length > 1 ? `Upload all ${bulk.filter(r => r.status !== 'done').length} files` : 'Upload test'}</button>
           </form>
         </div>
 
