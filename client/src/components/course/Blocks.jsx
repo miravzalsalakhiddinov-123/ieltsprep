@@ -1,5 +1,6 @@
 import { Check, X, Minus } from 'lucide-react';
 import { renderInline } from '../../utils/richtext';
+import { VocabBlock, CueCard, ModelAnswer } from './RichBlocks';
 
 // Inline text from the course content: **bold**, *italic*, ***bold italic***.
 export function Inline({ text, k = '' }) {
@@ -15,7 +16,7 @@ export function assetUrl(courseId, src) {
 }
 
 // Renders one course content block with native components (no PDF anywhere).
-export function Block({ block: b, courseId, idx = 0, renderExercise }) {
+export function Block({ block: b, courseId, idx = 0, renderExercise, deckTitle }) {
   const k = `b${idx}`;
   switch (b.type) {
     case 'h3':
@@ -71,15 +72,21 @@ export function Block({ block: b, courseId, idx = 0, renderExercise }) {
       return <hr className="cb-divider" />;
     case 'exercise':
       return renderExercise ? renderExercise(b.ref, idx) : null;
+    case 'vocab':
+      return <VocabBlock block={b} deckTitle={deckTitle} />;
+    case 'cuecard':
+      return <CueCard block={b} />;
+    case 'model':
+      return <ModelAnswer block={b} />;
     default:
       return null;
   }
 }
 
-export default function Blocks({ blocks, courseId, renderExercise }) {
+export default function Blocks({ blocks, courseId, renderExercise, deckTitle }) {
   return (
     <>
-      {(blocks || []).map((b, i) => <Block key={i} block={b} idx={i} courseId={courseId} renderExercise={renderExercise} />)}
+      {(blocks || []).map((b, i) => <Block key={i} block={b} idx={i} courseId={courseId} renderExercise={renderExercise} deckTitle={deckTitle} />)}
     </>
   );
 }

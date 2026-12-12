@@ -1,0 +1,190 @@
+# MODULE: ЧАСТЬ II | People — люди (стратегия C.A.V.E.)
+
+## Стратегия C.A.V.E.
+p: Карточки про людей — самые частые в Part 2: друг, учитель, сосед, известный человек, родственник, человек, который вас вдохновляет. Для всех них работает одна стратегия — **C.A.V.E.** Она делит монолог на 4 равных блока по 30 секунд.
+th: Время | Буква | Что сказать | Вопросы-ориентиры
+tr: 0:00–0:30 | **C — Connection** | Кто этот человек и как вы связаны | Как зовут? Чем занимается? Как и когда познакомились? Как часто видитесь?
+tr: 0:30–1:00 | **A — Appearance** | Внешность и стиль | Как выглядит? Рост, лицо, волосы? Как одевается?
+tr: 1:00–1:30 | **V — Vibe & Character** | Характер и энергетика | Какие черты характера? Какая от него энергия? Как общается с людьми?
+tr: 1:30–2:00 | **E — Emotions & Impact** | Почему он важен для вас | Почему вы его цените? Чему учитесь? Как меняется ваше настроение рядом с ним?
+c: **Почему именно так?** Многие студенты говорят только о характере и заканчивают через 40 секунд. C.A.V.E. заставляет вас посмотреть на человека с четырёх сторон — и материала хватает ровно на 2 минуты.
+h: Вопросы на английском — их удобно держать в голове
+th: Буква | Questions
+tr: C | What is his/her name? What does he/she do? How and when did you meet? How often do you see each other?
+tr: A | What does he/she look like? What is his/her style like?
+tr: V | What is his/her character like? What do you feel around him/her?
+tr: E | Why do you value him/her? How does he/she influence you? How does your mood change around him/her?
+p: Даже если в карточке подсказки другие (например, «what this person does»), просто вставьте их ответ в подходящую букву. Подсказка «what he or she is like» — это буква **V**, «why this person is important to you» — буква **E**.
+
+## C — Connection: кто этот человек
+p: Первые 30 секунд — знакомство. Назовите человека, скажите, кем он вам приходится, чем занимается, как давно вы знакомы и как часто видитесь.
+vt: Лексика для Connection
+v: our paths crossed | наши пути пересеклись | Our paths crossed about fifteen years ago when we started school.
+v: hit it off | сразу поладить, найти общий язык | From the very first day, we instantly hit it off.
+v: like two peas in a pod | как две капли воды, неразлейвода | Today we are like two peas in a pod.
+v: lose touch (with) | потерять связь | Even though we are busy, we never lose touch.
+v: keep in touch | поддерживать связь | We keep in touch almost every day.
+v: know someone inside out | знать кого-то как свои пять пальцев | I can confidently say that I know him inside out.
+v: go back a long way | быть знакомыми очень давно | We go back a long way — in fact, we met in primary school.
+v: see eye to eye (on) | сходиться во взглядах | We see eye to eye on many things.
+h: Готовые фразы для начала
++: I'd like to talk about a person who plays a massive role in my life, namely my best friend, Botir.
++: We go back a long way; in fact, we met at primary school.
++: We see eye to eye on many things, which is why we keep in touch almost daily.
+o: Now, I am going to talk about… — простой и надёжный старт, если волнуетесь.
+c: **Совет:** назовите имя человека и одну конкретную деталь (место учёбы, работу, город). Конкретика сразу делает речь живой: «He studies at one of the most prestigious universities in China.»
+EX choice: Connection — проверьте себя
+q: «Мы знакомы очень давно» — это… | *We go back a long way. | We go a long way back home. | We are long friends. | We know since long.
+q: «Мы сразу поладили» — это… | We hit it on. | *We hit it off. | We hit together. | We got it off.
+q: Как сказать, что вы не теряете связь? | We never lose touch. | We never miss contact. | *Both «We never lose touch» and «We keep in touch» are correct | We never lose connection.
+q: «Like two peas in a pod» значит… | *очень похожи и всегда вместе | постоянно спорят | познакомились в саду | живут рядом
+q: Выберите естественное продолжение: «I can confidently say that I know him…» | *inside out. | outside in. | from inside. | all around.
+END
+
+## A — Appearance: как выглядит человек
+p: Вторые 30 секунд — внешность. Здесь многие ограничиваются фразой «He is tall and handsome». Чтобы получить высокий балл за лексику, описывайте внешность **по порядку**: общее впечатление → возраст → рост и телосложение → лицо и волосы → стиль одежды.
+vt: Лексика для Appearance
+v: visually, he/she is… | визуально он/она… | Visually, he is a very striking person.
+v: looks young for his/her age | выглядит молодо для своих лет | He is 24, but he looks young for his age.
+v: in his/her early/mid/late twenties | ему/ей чуть больше 20 / около 25 / под 30 | She is in her early thirties.
+v: well-built | крепкого телосложения | He is well-built and quite tall.
+v: clean-cut | опрятный, ухоженный | He always looks very clean-cut.
+v: dress up | наряжаться | He loves to dress up for special events.
+v: dress to the nines | одеваться с иголочки | She always dresses to the nines.
+v: prefer casual outfits | предпочитать повседневную одежду | He prefers casual outfits like jeans and trainers.
+v: catch people's eye | привлекать внимание, бросаться в глаза | His stylish look always catches people's eye.
+v: not a hair out of place | волосок к волоску, безупречно аккуратный | There is never a hair out of place.
+h: Грамматика: порядок прилагательных
+p: Когда вы ставите несколько прилагательных перед существительным, в английском есть строгий порядок: **мнение → размер → возраст → форма → цвет → происхождение → материал → существительное**.
++: She has **beautiful long dark** hair. (мнение → длина → цвет)
++: He wears a **stylish black leather** jacket. (мнение → цвет → материал)
+x: He wears a black stylish leather jacket.
+c: Не ставьте больше трёх прилагательных подряд — это звучит тяжело. Два-три — идеально.
+EX short: Appearance — расставьте прилагательные
+intro: Перепишите словосочетание, поставив прилагательные в правильном порядке.
+i: jacket (leather / stylish / black) || a stylish black leather jacket / stylish black leather jacket
+i: hair (dark / long / beautiful) || beautiful long dark hair
+i: eyes (brown / big / beautiful) || beautiful big brown eyes
+i: suit (Italian / elegant / grey) || an elegant grey Italian suit / elegant grey Italian suit
+END
+
+## V — Vibe & Character: характер и энергетика
+p: Третий блок — самое интересное: какой это человек внутри. Здесь главное правило Band 7+: **не просто называйте черту характера, а сразу подтверждайте её примером.**
+x: He is kind, friendly and clever.
++: He is incredibly generous — for instance, he once lent me money for my IELTS exam without even asking when I'd pay him back.
+vt: Лексика для Vibe & Character
+v: a people person | общительный человек, душа компании | He is a real people person.
+v: strike up a conversation | завязать разговор | He can strike up a conversation with anyone.
+v: light up the room | озарять комнату, приносить позитив | He literally lights up the room when he walks in.
+v: look on the bright side | смотреть на вещи позитивно | He always looks on the bright side of life.
+v: mix things up | вносить разнообразие | He loves to mix things up by planning fun weekend trips.
+v: wise beyond his/her years | мудр не по годам | He is wise beyond his years.
+v: down-to-earth | простой, приземлённый, без высокомерия | Despite his success, he is very down-to-earth.
+v: reliable | надёжный | He is the most reliable person I know.
+v: sharp-witted | остроумный, сообразительный | She is sharp-witted and always makes us laugh.
+v: radiate positivity | излучать позитив | She radiates positivity wherever she goes.
+h: Готовые фразы
++: What sets him apart is his incredible vibe.
++: Personality-wise, he is down-to-earth, reliable and sharp-witted.
++: She radiates calmness wherever she goes.
+EX choice: Vibe & Character — выберите подходящее
+q: He can talk to absolutely anyone — he is… | *a people person | a person people | a popular people | people's person
+q: «Мудр не по годам» — это… | wise for his years | *wise beyond his years | wise over his age | older than wise
+q: «Завязать разговор» — это… | *strike up a conversation | start off a talk | hit a conversation | make up a conversation
+q: Какой ответ звучит на Band 7+? | He is kind and nice. | He is very very kind. | *He is incredibly considerate — he always remembers my exams and texts me good luck. | He is kind, nice, good and friendly.
+q: «Она смотрит на вещи позитивно» — | She looks at the bright side. | *She looks on the bright side. | She sees the bright side up. | She looks bright.
+END
+
+## E — Emotions & Impact: почему он важен
+p: Последние 30 секунд — эмоциональный финал. Здесь вы объясняете, почему этот человек важен, чему вы у него учитесь и как он на вас влияет. Хороший финал оставляет у экзаменатора ощущение законченной истории.
+vt: Лексика для Emotions & Impact
+v: look up to someone | равняться на кого-то, уважать | He is the person I always look up to.
+v: lean on someone | опираться на кого-то, получать поддержку | He is the first person I can lean on.
+v: turn to someone | обращаться к кому-то за помощью | I always turn to her for advice.
+v: rub off on me | передаваться мне (о качестве) | His positive energy always rubs off on me.
+v: brighten up my day | поднимать настроение | A short call from her brightens up my day.
+v: life lessons | жизненные уроки | I take many valuable life lessons from him.
+v: hold a special place in my heart | занимать особое место в сердце | He will always hold a special place in my heart.
+v: a role model | пример для подражания | He acts as a role model for me.
+v: lift my mood | поднимать настроение | Spending time with him always lifts my mood.
+v: recharge my batteries | «заряжать батарейки», восстанавливать силы | Talking to her recharges my batteries.
+h: Готовые фразы
++: I deeply value our relationship because…
++: Spending time with him always lifts my mood and recharges my batteries.
++: He acts as a role model for me, teaching me how to stay calm under pressure.
+c: **Хитрость:** закончите монолог фразой, которая звучит как финал: «…and he will always hold a special place in my heart.» Если экзаменатор не остановил вас — переходите к WHEN/WHY.
+EX short: Emotions — вставьте пропущенное слово
+intro: Вставьте одно слово.
+i: He is the person I always look ___ to. || up
+i: Whenever I have a problem, I can ___ on him. || lean
+i: His positive energy always rubs ___ on me. || off
+i: A short chat with her brightens ___ my day. || up
+i: He will always hold a special ___ in my heart. || place
+i: He acts as a role ___ for me. || model
+END
+
+## Модельный ответ: Describe your best friend
+card: Describe your best friend. || You should say: || who this person is || how and when you met || what he or she is like || and explain why this person is important to you.
+mt: Модельный ответ — Band 8
+m: C — Connection | Today, I want to talk about my close friend, Botir. Our paths crossed about fifteen years ago when we started school, and from the very first day we instantly hit it off because we both love football and computer games. Now he studies at one of the most prestigious universities in China. Today we are like two peas in a pod, and even though we are sometimes busy, we never lose touch. I can confidently say that I know him inside out.
+m: A — Appearance | And because I know him so well, I always notice his style. Visually, Botir looks very young for his age. He is tall and always looks clean-cut because he prefers neat clothes. When we go to special events, he loves to dress up in elegant suits. He has a very bright smile, and his stylish look always catches people's eye in the street — there is never a hair out of place.
+m: V — Vibe & Character | But his appearance is not the only thing that attracts people; it is his fantastic character. Botir is a real people person who can strike up a conversation with anyone. He literally lights up the room when he walks in. He always looks on the bright side of life and loves to mix things up by planning fun weekend trips for us. At the same time, he is incredibly smart and wise beyond his years.
+m: E — Emotions | Because he is so wise, he is the person I always look up to as a role model. Whenever I have a difficult situation, Botir is the first person I can lean on and turn to for help. His positive energy always rubs off on me and instantly brightens up my day. I take many valuable life lessons from him, and he will always hold a special place in my heart.
+h: Что делает этот ответ сильным
+- Каждый блок начинается с фразы-мостика: «And because I know him so well…», «But his appearance is not the only thing…».
+- В каждом блоке 2–3 идиомы или фразовых глагола — но они звучат естественно, а не «вставлены».
+- Разная грамматика: present perfect, relative clauses («a people person **who** can…»), «even though», «because».
+- Конкретные детали: Китай, футбол, костюмы, поездки на выходных.
+
+## Было → стало: как поднять ответ с Band 6 до Band 7+
+p: Вот реальный ответ студента. Он правильный, но звучит как Band 6: короткие предложения, простые слова, мало связок.
+mt: Ответ студента — Band 6
+m: C | Now, I am going to talk about my best friend who is called Kamol. He is a student and he studies in the USA. He works part-time as an engineer. We met at primary school and studied in the same class for 11 years. I don't see him very often because he is in the USA now.
+m: A | He is very attractive. He has got short black hair, brown eyes and a round face. He wears glasses and always dresses well. He is well-built and quite tall. He is 24 years old but he looks younger.
+m: V | He is calm, clever and well-behaved. He is very positive and sociable. Everyone in our class liked him because he always helped others.
+m: E | He is my best friend because he always helps me and we have a lot of memories together. He teaches me not to give up. I like spending time with him.
+h: Что улучшаем
+th: Было (Band 6) | Стало (Band 7+)
+tr: We met at primary school. | We go back a long way — in fact, our paths crossed at primary school.
+tr: I don't see him very often. | Unfortunately, we rarely see each other now, but we never lose touch.
+tr: He is very attractive. | Visually, he is a very striking person.
+tr: He is 24 years old but he looks younger. | He is in his mid-twenties, but he looks young for his age.
+tr: He is calm, clever and well-behaved. | Personality-wise, he is incredibly calm and sharp-witted — I've never seen him lose his temper.
+tr: He always helps me. | He is the first person I turn to whenever I'm in trouble.
+tr: I like spending time with him. | Spending time with him always lifts my mood and recharges my batteries.
+c: Обратите внимание: идеи остались те же. Изменился только язык. Для Band 7+ не нужно придумывать сложную историю — нужно рассказывать простую историю богатым языком.
+EX short: Ваша очередь: улучшите предложения
+intro: Перепишите предложение так, чтобы оно звучало на Band 7+. Используйте лексику модуля. Ответ проверит учитель.
+ii: We met at university.
+ii: She is very friendly.
+ii: He is 30 but looks younger.
+ii: I like him because he helps me.
+END
+
+## Если закончили раньше: WHEN и WHY
+p: Вы прошли все четыре буквы, а прошло только 1 минута 40 секунд. Что делать? Не молчите и не говорите «That's all». Используйте приём **WHEN / WHY** — расширьте любую часть историей или объяснением.
+h: WHEN — маленькая история
+p: Расскажите об одном конкретном моменте: когда вы познакомились, когда человек вам помог, когда вы вместе что-то пережили.
++: Actually, I still remember the exact day we met. It was the first day of school, and I was standing alone in the yard when he came up to me and asked if I wanted to play football…
++: One moment that really stands out is when I failed my driving test. He was the first person who called me and said…
+h: WHY — объяснение
+p: Объясните глубже, почему этот человек важен или почему вы до сих пор так близки.
++: The main reason why we are still so close is that we have been through a lot together.
++: I think what makes our friendship special is that we never judge each other.
+c: **Полезная привычка:** во время подготовки отметьте одну короткую историю (WHEN) — например, «day we met». Она станет вашим «запасным парашютом».
+EX choice: WHEN или WHY?
+q: «I remember the day she helped me move into my first apartment…» | *WHEN | WHY
+q: «The main reason I admire him is that he never gives up.» | WHEN | *WHY
+q: «One moment that really stands out is our trip to Samarkand.» | *WHEN | WHY
+q: «What makes our friendship special is honesty.» | WHEN | *WHY
+END
+
+## Практика: карточки о людях
+p: Теперь ваша очередь. Для каждой карточки: нажмите **Start**, подготовьтесь 1 минуту (запишите C · A · V · E и ключевые слова), затем говорите 2 минуты. Включите запись, чтобы потом себя послушать.
+card: Describe a person who inspires you. || You should say: || who this person is || how you know him or her || what this person has done || and explain why this person inspires you.
+card: Describe a teacher who has influenced you. || You should say: || who this teacher was || what subject he or she taught || what was special about him or her || and explain how this teacher influenced you.
+card: Describe an interesting neighbour. || You should say: || who this person is || how long you have known him or her || what he or she is like || and explain why you find this person interesting.
+card: Describe a family member you spend a lot of time with. || You should say: || who this person is || what you usually do together || what he or she is like || and explain why you spend so much time with this person.
+card: Describe a person who doesn't like to change his or her opinion. || You should say: || who this person is || how you know him or her || what opinions he or she has || and explain how you feel about this person.
+card: Describe a famous person you would like to meet. || You should say: || who this person is || what he or she is famous for || what you would ask him or her || and explain why you would like to meet this person.
+c: **Самопроверка после записи:** говорили ли вы все 2 минуты? Были ли все четыре буквы? Сколько идиом из модуля вы использовали? Были ли длинные паузы?

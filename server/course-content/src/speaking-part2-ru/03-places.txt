@@ -1,0 +1,140 @@
+# MODULE: ЧАСТЬ III | Places — места (стратегия L.A.V.E.)
+
+## Стратегия L.A.V.E.
+p: Карточки о местах: парк, город, здание, кафе, ваш дом мечты, исторический памятник, место, где вы любите отдыхать. Стратегия **L.A.V.E.** делит ответ на 4 блока по 30 секунд — от «где это» до «почему это важно для меня».
+th: Время | Буква | Что сказать | Вопросы-ориентиры
+tr: 0:00–0:30 | **L — Location** | Название, где находится, как добраться | Как называется? Где находится? Как туда добраться? Как часто вы там бываете?
+tr: 0:30–1:00 | **A — Atmosphere** | Звуки, энергия, ощущение | Что там слышно? Какая атмосфера? Что чувствуют люди?
+tr: 1:00–1:30 | **V — Visuals** | Что видно глазами | Архитектура, природа, мебель, цвета — что вы видите?
+tr: 1:30–2:00 | **E — Emotions** | Почему это место важно | Какие воспоминания? Как это место влияет на ваше настроение?
+c: **Главная идея L.A.V.E.:** вы как будто ведёте экзаменатора в это место. Сначала говорите, куда идём (L), потом — что мы слышим и чувствуем, когда входим (A), потом — что видим вокруг (V), и в конце — что это место значит лично для вас (E).
+h: Примеры карточек о местах
+- Describe a historical building in your country.
+- Describe a modern building that you find interesting.
+- Describe your ideal house or apartment.
+- Describe a city you want to visit.
+- Describe a public garden or park.
+p: Даже если место вы ни разу не видели (город, который хотите посетить, дом мечты) — L.A.V.E. работает: просто говорите о том, каким вы его **представляете** («I imagine…», «I've seen pictures of…»).
+
+## L — Location: где это место
+p: Первые 30 секунд: назовите место, где оно находится и как туда добраться. Это самая лёгкая часть — но и здесь можно показать хорошую лексику.
+vt: Лексика для Location
+v: is called… | называется… | It is called the Botanical Garden.
+v: is situated in… | расположен в… | It is situated in the Yunusabad district.
+v: or more specifically… | или, точнее говоря… | It's in the city centre, or more specifically, in Yunusabad.
+v: is very conveniently located | очень удобно расположен | This place is very conveniently located.
+v: is located on the outskirts of… | находится на окраине… | It is located on the outskirts of town.
+v: off the beaten track | вдали от туристических маршрутов | It's a bit off the beaten track, so not many tourists know about it.
+v: within walking distance of… | в пешей доступности от… | It is within walking distance of my house.
+v: you can get there by… | туда можно добраться на… | You can get there by taxi or by bus.
+v: it takes about 10 minutes to reach from… | от … туда около 10 минут | It takes about ten minutes to reach from my apartment.
+v: is well-connected in terms of public transport | хорошее транспортное сообщение | It is well-connected in terms of public transport.
+h: Готовое начало
++: I'd like to talk about a beautiful public park called Green Valley. It is located on the outskirts of town, about a fifteen-minute drive from my house.
++: Now, I'm going to talk about a public garden in my city, and this is the Botanical Garden. It is situated in the city centre, or more specifically, in the Yunusabad district.
+EX choice: Location — проверьте себя
+q: «В пешей доступности от моего дома» — | *within walking distance of my house | in walking distance from my house | near by walk to my house | on foot distance
+q: «Вдали от туристических маршрутов» — | out of the tourist way | *off the beaten track | away from the track | off the tourist road
+q: «На окраине города» — | *on the outskirts of the city | in the outside of the city | at the edge city | on the borders of city
+q: Как точнее назвать район? «It's in the city centre, or more ___, in Yunusabad.» | exactly | *specifically | concretely | particular
+END
+
+## A — Atmosphere: что вы чувствуете
+p: Блок Atmosphere — то, что отличает Band 6 от Band 7+. Студенты уровня Band 6 сразу переходят к тому, что видно. Сильный студент сначала описывает **звуки и ощущения**: что вы слышите, когда входите, какая там энергия, что чувствуют люди.
+vt: Лексика для Atmosphere
+v: quiet / peaceful / tranquil / serene | тихий / спокойный / умиротворённый / безмятежный | The place is incredibly tranquil.
+v: as you walk in, you are welcomed by the sound of… | когда заходишь, тебя встречает звук… | As you walk in, you are welcomed by the sound of birds singing.
+v: the hustle and bustle | суета, шум большого города | It completely lacks the hustle and bustle of daily life.
+v: has a warm and welcoming vibe | тёплая, гостеприимная атмосфера | The café has a warm and welcoming vibe.
+v: gives off a cozy and relaxing atmosphere | создаёт уютную, расслабляющую атмосферу | The room gives off a cozy and relaxing atmosphere.
+v: the energy is absolutely infectious | энергия просто заразительна | On match days, the energy is absolutely infectious.
+v: buzzing (with) | гудящий, полный жизни | In the evening, the square is buzzing with people.
+v: a nice escape from city life | отличный способ отдохнуть от города | Visitors consider it a nice escape from city life.
+v: visitors usually feel… | посетители обычно чувствуют себя… | Visitors usually feel relaxed and happy there.
+h: Используйте контраст
+p: Атмосферу легко описать через сравнение: «Unlike the city centre, …», «Even though it's in the middle of the city, …».
++: Unlike the city centre, you don't hear any traffic or car horns. Instead, you just hear the birds singing and the wind in the trees.
++: Even though it is located in the city centre, you cannot hear cars at all.
+EX short: Atmosphere — вставьте пропущенное слово
+intro: Вставьте одно слово.
+i: It completely lacks the hustle and ___ of daily life. || bustle
+i: As you walk in, you are ___ by the sound of birds singing. || welcomed / greeted
+i: The café gives ___ a cozy and relaxing atmosphere. || off
+i: In the evening, the square is ___ with people. || buzzing
+i: ___ the city centre, you don't hear any traffic there. || unlike
+END
+
+## V — Visuals: что видно глазами
+p: Теперь — картинка. Описывайте не всё подряд, а как камера: от общего к деталям, от центра к краям. Хорошая схема: **общее впечатление → главная деталь → что вокруг → мелкие детали**.
+vt: Лексика для Visuals
+v: visually, the place is stunning | визуально место потрясающее | Visually, the place is absolutely stunning.
+v: breathtaking | захватывающий дух | The view from the top is breathtaking.
+v: impressive | впечатляющий | The building is really impressive.
+v: it is filled with… | оно наполнено… | It is filled with lush greenery and colourful flowerbeds.
+v: everywhere you look, you can see… | куда ни посмотришь, повсюду… | Everywhere you look, you can see ancient blue domes.
+v: all around the… | повсюду вокруг… | All around the lake there are wooden benches.
+v: scattered around… | разбросаны по всему… | Small cafés are scattered around the park.
+v: in the middle of… | посередине… | In the middle of the park, there is a small lake.
+v: lush greenery | пышная зелень | The garden is full of lush greenery.
+v: pristine | первозданно чистый | There is a pristine lake with a wooden bridge.
+h: Грамматика: there is / there are и инверсия
++: There are a lot of tall trees that block the sunlight.
++: In the middle of the park, there is a small, pristine lake.
++: **In the middle of the park stands** an old fountain. (инверсия места — звучит очень естественно и «по-книжному»)
+c: Инверсия места (Place + verb + subject) — простой способ показать экзаменатору сложную грамматику: «Next to the entrance stands a huge statue.»
+EX choice: Visuals — выберите лучший вариант
+q: Какое предложение звучит на Band 7+? | The park is beautiful and big. | *It is filled with lush greenery, massive old trees and colourful flowerbeds. | The park has trees and flowers. | There is many trees.
+q: «Небольшие кафе разбросаны по всему парку» — | *Small cafés are scattered around the park. | Small cafés are thrown in the park. | Small cafés are spread in the park around. | Small cafés scatter the park.
+q: Выберите правильную инверсию: | In the centre an old fountain stands there. | *In the centre of the square stands an old fountain. | In the centre stand there an old fountain. | Stands an old fountain in the centre.
+q: «Вид захватывает дух» — | The view takes breath. | *The view is breathtaking. | The view is breath-taken. | The view takes my breathing.
+END
+
+## E — Emotions: почему это место важно
+p: Последние 30 секунд — ваши чувства и воспоминания. Именно здесь удобно применить WHEN (воспоминание) и WHY (почему место важно).
+vt: Лексика для Emotions
+v: holds a special place in my heart | занимает особое место в моём сердце | This park holds a special place in my heart.
+v: I usually go there when I feel… | я обычно хожу туда, когда чувствую себя… | I usually go there when I feel tired or stressed.
+v: I have a lot of warm memories of… | у меня много тёплых воспоминаний о… | I have a lot of warm memories of this place.
+v: lift my mood | поднимать настроение | Spending an hour there always lifts my mood.
+v: I feel at peace whenever I go there | каждый раз там я чувствую умиротворение | I feel at peace whenever I go there.
+v: it reminds me of… | это напоминает мне о… | It reminds me of good times with my family.
+v: it brings back nostalgic memories of… | вызывает ностальгические воспоминания о… | It brings back nostalgic memories of my childhood.
+v: clear my mind | очистить голову, отвлечься | I go there to clear my mind.
+v: a sanctuary | убежище, тихая гавань | It is an essential sanctuary for anyone looking to escape their routine.
+h: Грамматика: used to
+p: «Used to + глагол» — привычки в прошлом, которых больше нет. Идеально для воспоминаний о месте.
++: When I was a kid, I **used to** ride my bike there every weekend.
++: My grandfather **used to** take me there after school.
+EX short: Emotions — вставьте пропущенное слово
+intro: Вставьте одно слово.
+i: This place holds a special place in my ___. || heart
+i: I feel at ___ whenever I go there. || peace
+i: When I was a child, I ___ to ride my bike there. || used
+i: It brings ___ nostalgic memories of my childhood. || back
+i: I go there to ___ my mind. || clear
+END
+
+## Модельный ответ: Describe a public garden or park
+card: Describe a public garden or park. || You should say: || where it is || what it looks like || what people do there || and explain why you like it.
+mt: Модельный ответ — Band 8
+m: L — Location & Setting | I'd like to talk about a beautiful public park called Green Valley. It is located on the outskirts of town, about a fifteen-minute drive from my house. It's a bit off the beaten track, so it's not well-known by tourists, but it is within walking distance of a local residential area, which makes it very convenient for the people who live nearby.
+m: A — Atmosphere & Vibe | The atmosphere there is incredibly peaceful and quiet. Unlike the city centre, you don't hear any traffic or car horns. Instead, you just hear the birds singing and the wind in the trees. It completely lacks the hustle and bustle of daily life, and the whole environment has a very tranquil and serene vibe that immediately makes you relax.
+m: V — Visuals & Features | Visually, the park is absolutely beautiful. It is filled with lush greenery, massive old trees and colourful flowerbeds that change with the seasons. In the middle of the park, there is a small, pristine lake with a wooden bridge. The park also has some modern features, like clean walking paths and a few wooden benches where people can sit and read.
+m: E — Emotions & Impact | This park holds a special place in my heart because I've been going there since I was a child. Nowadays, whenever I feel stressed with work or studies, I go there to clear my mind and recharge my batteries. Spending just an hour there always improves my mood, and I think it is an essential sanctuary for anyone looking to escape their daily routine.
+h: Второй пример: живая разговорная версия
+p: Этот ответ звучит менее «книжно», но очень естественно — так говорят носители. Обратите внимание на фразы-заполнители «I mean», «you know» — в небольшом количестве они помогают беглости.
+mt: Botanical Garden — разговорный вариант
+m: L | Now, I'm going to talk about a public garden in my city, and this is the Botanical Garden. It is located in the city centre, or more specifically, in the Yunusabad district. You can get there by any form of transport — by taxi or bus — and I usually go there on foot because it's very close to my apartment block.
+m: A | When you come to this place, you are usually welcomed by the sound of birds singing, and you can also hear the wind. What is interesting is that there is no sound of cars at all, even though it's in the city centre. The vibe is just different, and people usually feel relaxed and happy when they come here.
+m: V | Visually, the place is stunning. There are a lot of different types of plants and very tall trees, and it's quite dark there because those trees block off the sunlight. There are also a lot of benches around the garden where you can sit down and enjoy the scenery.
+m: E | This place holds an important place in my heart because this is where I usually go when I feel tired. When I was a kid, I used to ride a bike there because they have specially designated bike lanes. It really lifts my mood because it's so beautiful and, you know, isolated from the city.
+
+## Практика: карточки о местах
+p: Подготовка — 1 минута (L · A · V · E + ключевые слова), ответ — 2 минуты. Запишите себя и послушайте.
+card: Describe a historical building in your country. || You should say: || what it is || where it is || what it looks like || and explain why it is important.
+card: Describe a modern building that you find interesting. || You should say: || where it is || what it looks like || what it is used for || and explain why you find it interesting.
+card: Describe your ideal house or apartment. || You should say: || where it would be || what it would look like || what rooms it would have || and explain why it would be ideal for you.
+card: Describe a city you want to visit. || You should say: || which city it is || how you know about it || what you would do there || and explain why you want to visit it.
+card: Describe a café or restaurant you like to go to. || You should say: || where it is || what it looks like || what you usually order || and explain why you like it.
+card: Describe a quiet place where you like to spend time. || You should say: || where it is || how often you go there || what you do there || and explain why you like to spend time there.
+c: Для мест, где вы не были: «I've never been there, but I've seen so many pictures that I can almost imagine…» — и дальше говорите по L.A.V.E., как будто вы там.

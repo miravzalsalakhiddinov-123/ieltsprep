@@ -9,6 +9,7 @@ import { formatBand } from '../utils/band';
 import { api } from '../api/client';
 import { classifyKinds } from '../utils/questionTypes';
 import AudioPlayer from '../components/AudioPlayer';
+import { tagOriginalHighlights, captureHighlights, restoreHighlights } from '../utils/userHighlights';
 
 // ---- Bridge scripts injected into the same-origin iframe after it loads ----
 // These do NOT modify the uploaded test file; they monkey-patch the global
@@ -546,6 +547,7 @@ function TestRunnerInner({ reviewMode = false }) {
   const forceSubmitRef = useRef(null); // always points at the latest forceSubmit (avoids stale answers in event listeners)
   const pendingSubmitRef = useRef(null); // { payload, rForDisplay } — lets the Retry button resend the exact same submission
   const injectedRef = useRef(false);
+  const hlSnapRef = useRef([]); // last copy of the student's highlights (in case the file's submit wipes them)
   const submittedRef = useRef(false);
   const startedAt = useRef(new Date().toISOString());
 
@@ -698,7 +700,11 @@ function TestRunnerInner({ reviewMode = false }) {
         awaySinceRef.current = null;
       }
       const { t0, ...integ } = integrityRef.current;   // eslint-disable-line no-unused-vars
-      payload = { ...payload, detail: { ...(payload.detail || {}), integrity: {
+      // the text the student highlighted, so Review can show it again
+      let highlights = [];
+      try { const d = iframeRef.current?.contentDocument; if (d) highlights = captureHighlights(d); } catch (err) { console.warn('[highlights] capture failed', err); }
+      if (!highlights.length) highlights = hlSnapRef.current || [];
+      payload = { ...payload, detail: { ...(payload.detail || {}), ...(highlights.length ? { highlights } : {}), integrity: {
         ...integ,
         mode: practiceRL ? 'practice' : 'strict',
         auto_submitted: autoReasonRef.current || null
@@ -816,6 +822,7 @@ function TestRunnerInner({ reviewMode = false }) {
       const bandKind = type === 'listening' ? 'listening' : (meta?.reading_variant === 'general' ? 'general' : 'academic');
       script.textContent = type === 'writing' ? writingBridgeScript() : ((mockId && !reviewMode ? 'window.__ieltsMock = true;\n' : '') + readingListeningBridgeScript(bandKind));
       win.document.body.appendChild(script);
+      if (type !== 'writing') tagOriginalHighlights(win.document);
 
       if (reviewMode && reviewAttempt && type !== 'writing') {
         // detail_json comes back from the API already parsed (Postgres JSONB
@@ -852,6 +859,31 @@ function TestRunnerInner({ reviewMode = false }) {
       console.error('Could not inject bridge script', err);
     }
   }, [iframeReady, reviewMode, reviewAttempt, type, isNativeWriting]);
+
+  // While the test is open, keep a copy of the student's highlights every few
+  // seconds (some files clear the page when their own submit runs).
+  useEffect(() => {
+    if (reviewMode || redo || type === 'writing' || !iframeReady) return;
+    const id = setInterval(() => {
+      if (submittedRef.current) return;
+      try { const d = iframeRef.current?.contentDocument; if (d) hlSnapRef.current = captureHighlights(d); } catch { /* cross-origin or reloading */ }
+    }, 4000);
+    return () => clearInterval(id);
+  }, [reviewMode, redo, type, iframeReady]);
+
+  // Review: put the student's saved highlights back on the passage / transcript.
+  const savedHighlights = reviewAttempt?.detail_json?.highlights;
+  useEffect(() => {
+    if (!reviewMode || !iframeReady || !Array.isArray(savedHighlights) || !savedHighlights.length) return;
+    const t = setTimeout(() => {
+      try {
+        const d = iframeRef.current?.contentDocument;
+        const n = d ? restoreHighlights(d, savedHighlights) : 0;
+        if (n < savedHighlights.length) console.info(`[highlights] restored ${n} of ${savedHighlights.length}`);
+      } catch (err) { console.warn('[highlights] restore failed', err); }
+    }, 1800);
+    return () => clearTimeout(t);
+  }, [reviewMode, iframeReady, savedHighlights]);
 
   // Review: when the kit inside the test is ready, put the answers back and
   // show ✓ / ✗ (a moment later, once the answers are on the page).
@@ -1334,7 +1366,7 @@ function TestRunnerInner({ reviewMode = false }) {
                   <strong>My answers</strong>
                   <button className="cadm-mini" onClick={() => setReviewPanel(false)} aria-label="Close"><XCircle size={15} /></button>
                 </div>
-                <AnswerReview review={{ from: 'test', rows: reviewRows }} onlyWrong={reviewOnlyWrong} setOnlyWrong={setReviewOnlyWrong}
+                <AnswerReview partWord={type === 'reading' ? 'Passage' : 'Part'} review={{ from: 'test', rows: reviewRows }} onlyWrong={reviewOnlyWrong} setOnlyWrong={setReviewOnlyWrong}
                   showMarks={reviewMarks} setShowMarks={setReviewMarks}
                   onGoto={q => { postKit({ cmd: 'goto-q', q }); if (window.innerWidth <= 900) setReviewPanel(false); }} />
               </aside>

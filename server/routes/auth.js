@@ -2,7 +2,7 @@ const express = require('express');
 const bcrypt = require('bcryptjs');
 const crypto = require('crypto');
 const { query } = require('../db/db');
-const { requireAuth, requireRole, setAuthCookie, clearAuthCookie, readUser } = require('../middleware/auth');
+const { requireAuth, requireRole, setAuthCookie, clearAuthCookie, readUser, forgetUser } = require('../middleware/auth');
 const trial = require('../lib/trial');
 const { ensureFeatureSchema } = require('../lib/featureSchema');
 const wrapRouter = require('../lib/wrapRouter');
@@ -39,6 +39,25 @@ async function generateUsernameFromEmail(email) {
 // up. A light account is created so their tries, scores and examples are
 // saved — and kept when they register (the guest account is converted).
 const ipHash = req => crypto.createHash('sha256').update(String((req.headers['x-forwarded-for'] || req.ip || '').split(',')[0].trim()) + '|ielts').digest('hex').slice(0, 24);
+
+// ---- Brute-force protection (login / register / resend) ----
+// Failed attempts are counted per network (hashed IP) and per username over
+// 15 minutes. Stored in the DB so it works across serverless instances.
+const THROTTLE = { ip: 30, user: 10, windowMin: 15 };
+async function tooManyAttempts(action, ip, username) {
+  await ensureFeatureSchema();
+  const { rows } = await query(
+    `SELECT COUNT(*) FILTER (WHERE key = $2)::int AS by_ip, COUNT(*) FILTER (WHERE key = $3)::int AS by_user
+       FROM auth_attempts WHERE action = $1 AND key IN ($2, $3) AND created_at > now() - ($4 || ' minutes')::interval`,
+    [action, 'ip:' + ip, 'u:' + (username || ''), String(THROTTLE.windowMin)]);
+  return rows[0].by_ip >= THROTTLE.ip || (username && rows[0].by_user >= THROTTLE.user);
+}
+async function noteAttempt(action, ip, username) {
+  await query('INSERT INTO auth_attempts (action, key) VALUES ($1, $2)', [action, 'ip:' + ip]);
+  if (username) await query('INSERT INTO auth_attempts (action, key) VALUES ($1, $2)', [action, 'u:' + username]);
+  if (Math.random() < 0.02) query("DELETE FROM auth_attempts WHERE created_at < now() - interval '1 day'").catch(err => console.error('[auth_attempts cleanup]', err.message));
+}
+const TOO_MANY = 'Too many attempts. Please wait 15 minutes and try again.';
 let lastCleanup = 0;
 async function cleanupGuests() {
   if (Date.now() - lastCleanup < 6 * 3600 * 1000) return;
@@ -50,7 +69,7 @@ async function cleanupGuests() {
   if (!ids.length) return;
   await query('DELETE FROM attempts WHERE user_id = ANY($1)', [ids]).catch(() => {});
   await query('DELETE FROM messages WHERE from_user_id = ANY($1) OR to_user_id = ANY($1)', [ids]).catch(() => {});
-  for (const id of ids) await query('DELETE FROM users WHERE id = $1', [id]).catch(() => {});
+  for (const id of ids) { await query('DELETE FROM users WHERE id = $1', [id]).catch(err => console.error('[guest cleanup]', err.message)); forgetUser(id); }
 }
 router.post('/guest', async (req, res) => {
   await ensureFeatureSchema();
@@ -77,6 +96,9 @@ router.post('/guest', async (req, res) => {
 
 router.post('/register', async (req, res) => {
   const { name, username, password, email } = req.body || {};
+  const ip = ipHash(req);
+  if (await tooManyAttempts('register', ip, null)) return res.status(429).json({ error: TOO_MANY });
+  await noteAttempt('register', ip, null);
   if (!name || !name.trim() || !username || !username.trim() || !password || !email || !email.trim()) {
     return res.status(400).json({ error: 'Name, username, email and password are required' });
   }
@@ -154,7 +176,10 @@ router.get('/verify', async (req, res) => {
 router.post('/resend-verification', async (req, res) => {
   const { username } = req.body || {};
   if (!username) return res.status(400).json({ error: 'username required' });
-  const { rows } = await query('SELECT * FROM users WHERE username = $1', [username.trim().toLowerCase()]);
+  const ip = ipHash(req), uname = String(username).trim().toLowerCase();
+  if (await tooManyAttempts('resend', ip, uname)) return res.status(429).json({ error: TOO_MANY });
+  await noteAttempt('resend', ip, uname);
+  const { rows } = await query('SELECT * FROM users WHERE username = $1', [uname]);
   const user = rows[0];
   if (!user || !user.email) return res.json({ ok: true }); // don't leak account existence
   if (user.is_verified) return res.json({ ok: true });
@@ -168,17 +193,23 @@ router.post('/resend-verification', async (req, res) => {
 router.post('/login', async (req, res) => {
   const { username, password } = req.body || {};
   if (!username || !password) return res.status(400).json({ error: 'Username and password required' });
+  if (typeof username !== 'string' || typeof password !== 'string' || username.length > 200 || password.length > 200) {
+    return res.status(400).json({ error: 'Invalid username or password' });
+  }
+  const ip = ipHash(req), uname = username.trim().toLowerCase();
+  if (await tooManyAttempts('login', ip, uname)) return res.status(429).json({ error: TOO_MANY });
 
   const { rows } = await query('SELECT * FROM users WHERE username = $1', [username]);
   const user = rows[0];
-  if (!user) return res.status(401).json({ error: 'Invalid username or password' });
+  if (!user) { await noteAttempt('login', ip, uname); return res.status(401).json({ error: 'Invalid username or password' }); }
 
   if (!user.password_hash) {
     // Account was created via Google sign-in and never set a password.
     return res.status(401).json({ error: 'This account uses Google sign-in. Use the "Sign in with Google" button instead.', code: 'google_only' });
   }
-  const ok = bcrypt.compareSync(password, user.password_hash);
-  if (!ok) return res.status(401).json({ error: 'Invalid username or password' });
+  const ok = await bcrypt.compare(password, user.password_hash);
+  if (!ok) { await noteAttempt('login', ip, uname); return res.status(401).json({ error: 'Invalid username or password' }); }
+  query("DELETE FROM auth_attempts WHERE action = 'login' AND key = $1", ['u:' + uname]).catch(err => console.error('[auth_attempts]', err.message));
 
   if (!user.is_verified) {
     return res.status(403).json({ error: 'Please verify your email before logging in.', code: 'unverified' });
@@ -306,7 +337,8 @@ router.post('/students', requireAuth, requireRole('admin', 'assistant'), async (
 router.put('/students/:id/password', requireAuth, requireRole('admin', 'assistant'), async (req, res) => {
   const { password } = req.body || {};
   if (!password) return res.status(400).json({ error: 'password is required' });
-  const hash = bcrypt.hashSync(password, 10);
+  if (String(password).length < 6) return res.status(400).json({ error: 'Password must be at least 6 characters' });
+  const hash = bcrypt.hashSync(String(password), 10);
   await query("UPDATE users SET password_hash = $1 WHERE id = $2 AND role = 'student'", [hash, req.params.id]);
   res.json({ ok: true });
 });
@@ -319,6 +351,7 @@ router.delete('/students/:id', requireAuth, requireRole('admin'), async (req, re
       [req.params.id]
     );
     if (!rows[0]) return res.status(404).json({ error: 'Student not found' });
+    forgetUser(req.params.id);
     res.json({ ok: true });
   } catch (err) {
     res.status(500).json({ error: 'Could not delete student: ' + err.message });
@@ -335,7 +368,9 @@ function ensureAssistantRole() {
   if (!roleConstraintReady) {
     roleConstraintReady = (async () => {
       await query('ALTER TABLE users DROP CONSTRAINT IF EXISTS users_role_check');
-      await query("ALTER TABLE users ADD CONSTRAINT users_role_check CHECK (role IN ('admin','assistant','student'))");
+      // Must keep 'guest' (free trial) — dropping it broke guest sign-ups and
+      // failed outright whenever guest rows existed.
+      await query("ALTER TABLE users ADD CONSTRAINT users_role_check CHECK (role IN ('admin','assistant','student','guest'))");
     })().catch(err => { roleConstraintReady = null; throw err; });
   }
   return roleConstraintReady;
@@ -376,6 +411,7 @@ router.put('/assistants/:id/password', requireAuth, requireRole('admin'), async 
 router.delete('/assistants/:id', requireAuth, requireRole('admin'), async (req, res) => {
   const { rows } = await query("DELETE FROM users WHERE id = $1 AND role = 'assistant' RETURNING id", [req.params.id]);
   if (!rows[0]) return res.status(404).json({ error: 'Assistant not found' });
+  forgetUser(req.params.id);
   res.json({ ok: true });
 });
 

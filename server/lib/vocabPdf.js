@@ -1,15 +1,18 @@
-// lib/vocabPdf.js — one finished vocabulary test as a compact A4 PDF:
-// number · word · translation · the student's own example sentence.
+// lib/vocabPdf.js — a word list as a tidy A4 PDF: a summary header, the
+// words in a clear table (word · translation · own example) and a self-test
+// page (English only, translations to write in). Used for finished tests of
+// the vocabulary book and for students' own flashcard decks.
 const path = require('path');
 const PDFDocument = require('pdfkit');
 
 const FONT = path.join(__dirname, '..', 'assets', 'fonts', 'DejaVuSans.ttf');
 const BOLD = path.join(__dirname, '..', 'assets', 'fonts', 'DejaVuSans-Bold.ttf');
-const ACCENT = '#5651c9', MUTED = '#6b6b78', LINE = '#e3e3ea', TEXT = '#1c1b19';
+const ACCENT = '#5651c9', MUTED = '#6b6b78', LINE = '#e3e3ea', TEXT = '#1c1b19', SOFT = '#f3f2fb';
 
-function buildVocabPdf({ bookTitle, testN, student, langLabel, rows, completedAt }) {
+// rows: [{ n, en, tr, example }]
+function buildWordListPdf({ title, kicker, student, langLabel, rows, completedAt, selfTest = true, extra }) {
   return new Promise((resolve, reject) => {
-    const doc = new PDFDocument({ size: 'A4', bufferPages: true, margins: { top: 40, bottom: 40, left: 40, right: 40 }, info: { Title: `${bookTitle} — Test ${testN}`, Author: student } });
+    const doc = new PDFDocument({ size: 'A4', bufferPages: true, margins: { top: 40, bottom: 44, left: 40, right: 40 }, info: { Title: title, Author: student || 'IELTS Prep' } });
     doc.registerFont('body', FONT);
     doc.registerFont('bold', BOLD);
     const chunks = [];
@@ -19,49 +22,94 @@ function buildVocabPdf({ bookTitle, testN, student, langLabel, rows, completedAt
     const W = doc.page.width - 80;
     const X = 40;
 
-    doc.font('bold').fontSize(16).fillColor(TEXT).text(`${bookTitle} — Test ${testN}`, X, 40);
-    const meta = [student, `${rows.length} words`, langLabel, completedAt ? `finished ${new Date(completedAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}` : null].filter(Boolean).join('  ·  ');
-    doc.font('body').fontSize(9).fillColor(MUTED).text(meta, { width: W });
-    doc.moveTo(X, doc.y + 6).lineTo(X + W, doc.y + 6).lineWidth(1).strokeColor(ACCENT).stroke();
-    doc.y += 14;
+    // ---- header band ----
+    doc.rect(0, 0, doc.page.width, 84).fill(ACCENT);
+    doc.font('bold').fontSize(8).fillColor('#c7c5f3').text((kicker || 'VOCABULARY').toUpperCase(), X, 20, { characterSpacing: 1.2 });
+    doc.font('bold').fontSize(17).fillColor('#ffffff').text(title, X, 32, { width: W });
+    const meta = [student, completedAt ? `finished ${new Date(completedAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}` : new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })].filter(Boolean).join('  ·  ');
+    doc.font('body').fontSize(9).fillColor('#e0dffa').text(meta, X, doc.y + 2, { width: W });
 
-    const cols = [{ w: 24, key: 'n' }, { w: 160, key: 'word' }, { w: W - 24 - 160, key: 'example' }];
-    const pad = 4;
+    // ---- stat cards ----
+    const withEx = rows.filter(r => r.example).length;
+    const stats = [[String(rows.length), 'words'], [String(withEx), 'with my examples'], extra || [(langLabel || '—').replace(/\s*translations?$/i, ''), 'translations']];
+    const y0 = 100, cw = (W - 16) / 3;
+    stats.forEach(([v, l], i) => {
+      const x = X + i * (cw + 8);
+      doc.roundedRect(x, y0, cw, 40, 6).lineWidth(0.6).fillAndStroke('#ffffff', LINE);
+      doc.font('bold').fontSize(13).fillColor(TEXT).text(v, x, y0 + 7, { width: cw, align: 'center', lineBreak: false });
+      doc.font('body').fontSize(7.5).fillColor(MUTED).text(l, x, y0 + 25, { width: cw, align: 'center', lineBreak: false });
+    });
+    doc.y = y0 + 54;
+
+    // ---- the word table ----
+    const cols = [{ w: 26, h: '#' }, { w: 150, h: 'Word / phrase' }, { w: 140, h: 'Translation' }, { w: W - 26 - 150 - 140, h: 'My example' }];
+    const pad = 4.5;
     function header() {
       const y = doc.y;
-      doc.rect(X, y, W, 17).fill('#f1f0fb');
+      doc.rect(X, y, W, 18).fill(SOFT);
       doc.font('bold').fontSize(8).fillColor(ACCENT);
       let x = X;
-      ['#', 'Word · translation', 'My example'].forEach((h, i) => { doc.text(h, x + pad, y + 4.5, { width: cols[i].w - pad * 2, lineBreak: false }); x += cols[i].w; });
-      doc.y = y + 17;
+      cols.forEach(c => { doc.text(c.h, x + pad, y + 5, { width: c.w - pad * 2, lineBreak: false }); x += c.w; });
+      doc.y = y + 18;
     }
     header();
     rows.forEach((r, idx) => {
-      doc.font('bold').fontSize(9.2);
-      const hWord = doc.heightOfString(r.en, { width: cols[1].w - pad * 2 });
-      doc.font('body').fontSize(8.2);
-      const hTr = doc.heightOfString(r.tr, { width: cols[1].w - pad * 2 });
-      doc.font('body').fontSize(9.2);
-      const hEx = doc.heightOfString(r.example || '—', { width: cols[2].w - pad * 2 });
-      const h = Math.max(hWord + hTr + 2, hEx) + pad * 2;
-      if (doc.y + h > doc.page.height - 44) { doc.addPage(); doc.y = 40; header(); }
+      const cells = [String(r.n), r.en, r.tr, r.example || '—'];
+      const fonts = [['body', 8.3, MUTED], ['bold', 9.3, TEXT], ['body', 9, '#3f3f46'], ['body', 9, r.example ? TEXT : MUTED]];
+      const h = Math.max(...cells.map((c, i) => { doc.font(fonts[i][0]).fontSize(fonts[i][1]); return doc.heightOfString(c, { width: cols[i].w - pad * 2 }); })) + pad * 2;
+      if (doc.y + h > doc.page.height - 50) { doc.addPage(); doc.y = 40; header(); }
       const y = doc.y;
       if (idx % 2) doc.rect(X, y, W, h).fill('#fafafc');
-      doc.font('body').fontSize(8.5).fillColor(MUTED).text(String(r.n), X + pad, y + pad, { width: cols[0].w - pad * 2 });
-      doc.font('bold').fontSize(9.2).fillColor(TEXT).text(r.en, X + cols[0].w + pad, y + pad, { width: cols[1].w - pad * 2 });
-      doc.font('body').fontSize(8.2).fillColor(MUTED).text(r.tr, X + cols[0].w + pad, y + pad + hWord + 2, { width: cols[1].w - pad * 2 });
-      doc.font('body').fontSize(9.2).fillColor(TEXT).text(r.example || '—', X + cols[0].w + cols[1].w + pad, y + pad, { width: cols[2].w - pad * 2 });
+      let x = X;
+      cells.forEach((c, i) => {
+        doc.font(fonts[i][0]).fontSize(fonts[i][1]).fillColor(fonts[i][2]).text(c, x + pad, y + pad, { width: cols[i].w - pad * 2 });
+        x += cols[i].w;
+      });
       doc.moveTo(X, y + h).lineTo(X + W, y + h).lineWidth(0.5).strokeColor(LINE).stroke();
       doc.y = y + h;
     });
+
+    // ---- self-test page ----
+    if (selfTest && rows.length >= 3) {
+      doc.addPage();
+      doc.font('bold').fontSize(13).fillColor(ACCENT).text('Self-test', X, 40);
+      doc.font('body').fontSize(8.5).fillColor(MUTED).text('Write the translation next to each word without looking, then check with the table. Circle the ones you missed and revise them with flashcards.', X, doc.y + 2, { width: W });
+      doc.y += 10;
+      const colW = (W - 20) / 2;
+      const per = Math.ceil(rows.length / 2);
+      const lineH = 21;
+      let page0 = doc.y;
+      rows.forEach((r, i) => {
+        const col = i < per ? 0 : 1;
+        const k = col ? i - per : i;
+        let y = page0 + k * lineH;
+        const pageRows = Math.floor((doc.page.height - 56 - page0) / lineH);
+        if (k >= pageRows) return; // very long lists: the first page of the self-test is enough
+        const x = X + col * (colW + 20);
+        doc.font('body').fontSize(8).fillColor(MUTED).text(String(r.n), x, y + 4, { width: 22, lineBreak: false });
+        doc.font('bold').fontSize(9.2).fillColor(TEXT).text(r.en, x + 22, y + 3, { width: colW * 0.5 - 24, lineBreak: false, height: 12, ellipsis: true });
+        doc.moveTo(x + colW * 0.5, y + 15).lineTo(x + colW, y + 15).lineWidth(0.5).strokeColor('#c9c9d3').stroke();
+      });
+    }
+
+    // ---- footer ----
     const range = doc.bufferedPageRange();
     for (let i = range.start; i < range.start + range.count; i++) {
       doc.switchToPage(i);
       doc.page.margins.bottom = 0;   // the footer sits in the margin — don't start a new page
-      doc.font('body').fontSize(7.5).fillColor(MUTED).text(`${bookTitle} · Test ${testN} · ${student} · page ${i + 1}/${range.count}`, X, doc.page.height - 30, { width: W, align: 'center', lineBreak: false });
+      const y = doc.page.height - 30;
+      doc.moveTo(X, y - 6).lineTo(X + W, y - 6).lineWidth(0.4).strokeColor(LINE).stroke();
+      doc.font('body').fontSize(7.5).fillColor(MUTED)
+        .text(`${title}${student ? ` · ${student}` : ''}`, X, y, { width: W - 60, lineBreak: false, height: 10, ellipsis: true })
+        .text(`${i + 1} / ${range.count}`, X + W - 60, y, { width: 60, align: 'right', lineBreak: false });
     }
     doc.end();
   });
 }
 
-module.exports = { buildVocabPdf };
+// The vocabulary book: one finished test.
+function buildVocabPdf({ bookTitle, testN, student, langLabel, rows, completedAt }) {
+  return buildWordListPdf({ title: `${bookTitle} — Test ${testN}`, kicker: 'Vocabulary book', student, langLabel, rows, completedAt });
+}
+
+module.exports = { buildVocabPdf, buildWordListPdf };

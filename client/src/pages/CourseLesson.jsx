@@ -261,6 +261,7 @@ export default function CourseLesson({ base = '/courses' }) {
                 <Blocks
                   blocks={lesson.blocks}
                   courseId={cid}
+                  deckTitle={course?.title}
                   renderExercise={ref => {
                     const ex = exByKey[ref];
                     if (!ex) return null;

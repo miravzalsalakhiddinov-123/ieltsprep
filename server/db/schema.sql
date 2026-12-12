@@ -858,3 +858,55 @@ CREATE TABLE IF NOT EXISTS grammar_diagnostic (
 );
 CREATE INDEX IF NOT EXISTS idx_grammar_diag_user ON grammar_diagnostic(user_id, started_at DESC);
 ALTER TABLE grammar_diagnostic ENABLE ROW LEVEL SECURITY;
+
+-- Brute-force protection: recent login / register / resend attempts (hashed IP or username key).
+CREATE TABLE IF NOT EXISTS auth_attempts (
+  id BIGSERIAL PRIMARY KEY,
+  action TEXT NOT NULL,
+  key TEXT NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS idx_auth_attempts_key ON auth_attempts(action, key, created_at DESC);
+ALTER TABLE auth_attempts ENABLE ROW LEVEL SECURITY;
+
+-- Performance: indexes for the busiest attempt queries (history, review queue, mock results).
+CREATE INDEX IF NOT EXISTS idx_attempts_user_type_time ON attempts(user_id, test_type, finished_at DESC);
+CREATE INDEX IF NOT EXISTS idx_attempts_pending ON attempts(finished_at) WHERE status = 'pending_review';
+CREATE INDEX IF NOT EXISTS idx_attempts_mock ON attempts(mock_id) WHERE mock_id IS NOT NULL;
+CREATE INDEX IF NOT EXISTS idx_messages_from ON messages(from_user_id);
+
+-- Students' own flashcard decks (+ cards saved from course lessons) and vocab quiz results.
+CREATE TABLE IF NOT EXISTS vocab_decks (
+  id SERIAL PRIMARY KEY,
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  title TEXT NOT NULL,
+  color TEXT,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS idx_vocab_decks_user ON vocab_decks(user_id, updated_at DESC);
+ALTER TABLE vocab_decks ENABLE ROW LEVEL SECURITY;
+CREATE TABLE IF NOT EXISTS vocab_cards (
+  id SERIAL PRIMARY KEY,
+  deck_id INTEGER NOT NULL REFERENCES vocab_decks(id) ON DELETE CASCADE,
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  en TEXT NOT NULL,
+  tr TEXT NOT NULL,
+  example TEXT,
+  known BOOLEAN NOT NULL DEFAULT false,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS idx_vocab_cards_deck ON vocab_cards(deck_id, id);
+CREATE INDEX IF NOT EXISTS idx_vocab_cards_user_en ON vocab_cards(user_id, lower(en));
+ALTER TABLE vocab_cards ENABLE ROW LEVEL SECURITY;
+CREATE TABLE IF NOT EXISTS vocab_quiz_results (
+  id SERIAL PRIMARY KEY,
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  source TEXT NOT NULL,
+  score INTEGER NOT NULL,
+  total INTEGER NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS idx_vocab_quiz_user ON vocab_quiz_results(user_id, source, created_at DESC);
+ALTER TABLE vocab_quiz_results ENABLE ROW LEVEL SECURITY;

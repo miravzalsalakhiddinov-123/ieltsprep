@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import { NavLink, Outlet, useLocation, Navigate } from 'react-router-dom';
 import { Sun, Moon, LogOut, Menu, X, Timer, UserRound, Sparkles, LogIn } from 'lucide-react';
 import { GuestBanner } from '../context/TrialContext';
@@ -99,7 +99,7 @@ export default function StudentLayout() {
       </aside>
       <main className="main-content">
         <GuestBanner />
-        {isGuest && location.pathname === '/account' ? <Navigate to="/signup" replace /> : soonItem ? <ComingSoon item={soonItem} /> : <Outlet />}
+        {isGuest && location.pathname === '/account' ? <Navigate to="/signup" replace /> : soonItem ? <ComingSoon item={soonItem} /> : <Suspense fallback={<div aria-busy="true" style={{ padding: 40, textAlign: 'center', color: 'var(--muted, #888)' }}>Loading…</div>}><Outlet /></Suspense>}
       </main>
     </div>
   );

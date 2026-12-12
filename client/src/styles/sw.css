@@ -1235,3 +1235,8 @@ html.dark .vb-cell.done { color: var(--bg); }
 .bulk-row.error .bulk-main small { color: var(--bad); white-space: normal; }
 .bulk-part { width: 120px; flex-shrink: 0; }
 .bulk-audio { font-size: 12.5px; }
+
+.an-review-parts { display: flex; flex-wrap: wrap; gap: 6px; }
+.an-review-parts button { flex: 1; min-width: 80px; padding: 7px 8px; border-radius: 9px; border: 1px solid var(--border); background: var(--surface-alt); color: var(--text); font: 700 12.5px/1.2 inherit; cursor: pointer; }
+.an-review-parts button:hover { border-color: var(--accent); color: var(--accent); }
+.an-review-parts small { display: block; font-weight: 600; color: var(--text-muted); font-size: 11px; margin-top: 2px; }

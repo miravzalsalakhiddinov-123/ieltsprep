@@ -2,7 +2,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate, useParams, useSearchParams, Link } from 'react-router-dom';
 import {
   ArrowLeft, Languages, Link2, Ban, Highlighter, StickyNote, Download, Pause, Play, CheckCircle2, Loader2,
-  PanelRightClose, PanelRightOpen, Plus, Trash2, Headphones, BookOpen, ChevronLeft, ChevronRight, X, Microscope, Check, Info, Maximize2, Minimize2
+  PanelRightClose, PanelRightOpen, Plus, Trash2, Headphones, BookOpen, ChevronLeft, ChevronRight, X, Microscope, Check, Info, Maximize2, Minimize2,
+  ListChecks, NotebookPen, HelpCircle, Layers
 } from 'lucide-react';
 import { api } from '../api/client';
 import { useStudyTimer } from '../context/StudyTimerContext';
@@ -11,6 +12,7 @@ import AudioPlayer from '../components/AudioPlayer';
 import AnswerReview from '../components/AnswerReview';
 import { analysisKit } from '../utils/analysisKit';
 import { buildTaskHtml } from '../utils/trainerHtml';
+import { restoreHighlights } from '../utils/userHighlights';
 import { formatBand } from '../utils/band';
 
 const PAIR_COLORS = ['#5651c9', '#0891b2', '#16a34a', '#d97706', '#db2777', '#7c3aed', '#0d9488', '#dc2626'];
@@ -78,6 +80,7 @@ export default function AnalysisStudio({ kind = 'test' }) {
   }
 
   const iframeRef = useRef(null);
+  const savedHlRef = useRef(null); // highlights the student made while taking the test
   const frameWrapRef = useRef(null);
   const dataRef = useRef(null);
   const secondsRef = useRef(0);
@@ -129,6 +132,7 @@ export default function AnalysisStudio({ kind = 'test' }) {
             if (att && String(att.test_id) === String(refId)) {
               const ans = {};
               (att?.detail_json?.breakdown || []).forEach(r => { if (r.answer != null && r.answer !== '') ans[r.q] = r.answer; });
+              savedHlRef.current = att?.detail_json?.highlights || null;
               if (att?.detail_json?.breakdown?.length && alive) { setReview({ from: 'test', rows: att.detail_json.breakdown }); setTab('answers'); }
               d = { ...d, answers: { ...ans, ...(d.answers || {}) } };
               if (att.score_total) {
@@ -275,6 +279,10 @@ export default function AnalysisStudio({ kind = 'test' }) {
           setKitReady(true);
           const ans = dataRef.current?.answers;
           if (ans && Object.keys(ans).length) send({ cmd: 'answers', answers: ans });
+          const hl = savedHlRef.current;
+          if (hl && hl.length) setTimeout(() => {
+            try { const doc = iframeRef.current?.contentDocument; if (doc) restoreHighlights(doc, hl); } catch (err) { console.warn('[highlights] restore failed', err); }
+          }, 1500);
         } else if (d.kind === 'sel') {
           lastPopAt.current = Date.now();
           setMarkPop(null);
@@ -387,6 +395,29 @@ export default function AnalysisStudio({ kind = 'test' }) {
     });
     setMarkPop(null);
   }
+  function setReason(q, key) {
+    update(d => {
+      const reasons = { ...(d.reasons || {}) };
+      if (reasons[q] === key) delete reasons[q]; else reasons[q] = key;
+      return { ...d, reasons };
+    });
+  }
+  // translations → a flashcard deck named after this test
+  const [deckBusy, setDeckBusy] = useState(false);
+  async function translationsToCards() {
+    const list = (dataRef.current?.marks || []).filter(m => m.type === 'translation' && m.text && m.quote)
+      .map(m => ({ en: m.quote.slice(0, 200), tr: m.text.slice(0, 300) }));
+    const kws = (dataRef.current?.keywords || []).filter(k => k.translation && (k.passage || k.question))
+      .map(k => ({ en: (k.passage || k.question).split(' / ')[0].slice(0, 200), tr: k.translation.slice(0, 300), example: k.question && k.passage ? `${k.question} → ${k.passage}` : '' }));
+    const cards = [...list, ...kws];
+    if (!cards.length) { setToast('Add some translations first.'); return; }
+    setDeckBusy(true);
+    try {
+      const r = await api.saveWords(src.title.slice(0, 80), cards);
+      setToast(r.added.length ? `${r.added.length} word${r.added.length > 1 ? 's' : ''} added to your deck “${r.deck.title}” (Vocabulary → My flashcards).` : 'These words are already in your flashcards.');
+    } catch (e) { setToast(e.message); }
+    setDeckBusy(false);
+  }
   function editMark(id, text) { update(d => ({ ...d, marks: d.marks.map(m => m.id === id ? { ...m, text } : m) })); }
   function deleteKeyword(id) {
     update(d => ({ ...d, keywords: d.keywords.filter(k => k.id !== id), marks: d.marks.filter(m => m.pair !== id) }));
@@ -421,10 +452,13 @@ export default function AnalysisStudio({ kind = 'test' }) {
   async function downloadPdf() {
     setPdfBusy(true);
     const blocks = await snapshotText();
-    if (blocks && blocks.length) {
-      dataRef.current = { ...dataRef.current, doc: blocks };
-      setData(dataRef.current);
+    if (blocks && blocks.length) dataRef.current = { ...dataRef.current, doc: blocks };
+    if (review?.rows?.length) {
+      dataRef.current = { ...dataRef.current, review: review.rows.slice(0, 80).map(r => ({
+        q: r.q, part: r.part ?? null, answer: r.answer ?? '', correct: !!r.correct,
+        ...(kind === 'trainer' ? {} : { key: r.correctAnswer ?? '' }) })) };
     }
+    setData(dataRef.current);
     dirty.current = true;
     await flush();
     const a = document.createElement('a');
@@ -433,6 +467,23 @@ export default function AnalysisStudio({ kind = 'test' }) {
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => setPdfBusy(false), 1200);
   }
+
+  // keyboard shortcuts while the selection toolbar is open
+  useEffect(() => {
+    if (!sel || sel.tooLong || toolMode) return;
+    function onKey(e) {
+      if (e.ctrlKey || e.metaKey || e.altKey || /INPUT|TEXTAREA/.test(document.activeElement?.tagName || '')) return;
+      const k = e.key.toLowerCase();
+      if (k === 't') { e.preventDefault(); setToolMode('translation'); }
+      else if (k === 'k') { e.preventDefault(); pendingPair ? completePair() : startKeyword(); }
+      else if (k === 'd') { e.preventDefault(); setToolMode('distractor'); }
+      else if (k === 'h') { e.preventDefault(); addMark('highlight'); }
+      else if (k === 'n') { e.preventDefault(); setToolMode('note'); }
+      else if (k === 'escape') closeSel();
+    }
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  });
 
   // ---------- floating positions ----------
   function placeAt(rect) {
@@ -500,6 +551,7 @@ export default function AnalysisStudio({ kind = 'test' }) {
             {pdfBusy ? <Loader2 className="spin" size={15} /> : <Download size={15} />} <span>PDF</span>
           </button>
           <span className={`an-save ${saveState}`}>{saveState === 'saving' ? 'Saving…' : saveState === 'error' ? 'Not saved' : saveState === 'saved' ? 'Saved' : ''}</span>
+          <button className="an-icon" onClick={() => setShowTip(t => !t)} title="How to use the studio"><HelpCircle size={17} /></button>
           {document.fullscreenEnabled && (
             <button className="an-icon" onClick={toggleFull} title={isFull ? 'Exit full screen (Esc)' : 'Full screen'}>
               {isFull ? <Minimize2 size={17} /> : <Maximize2 size={17} />}
@@ -521,7 +573,11 @@ export default function AnalysisStudio({ kind = 'test' }) {
       {showTip && (
         <div className="an-tip">
           <Info size={15} />
-          <span>Select any words in the text or the questions to <b>translate</b> them, link a <b>keyword ↔ paraphrase</b>, mark a <b>distractor</b>, highlight or add a note. No time limit — the clock only measures your time.</span>
+          <span className="an-tip-steps">
+            <span><b>1</b> Check your answers in <b>Answers</b> and tag why each mistake happened.</span>
+            <span><b>2</b> Select words in the text or questions: <kbd>T</kbd> translate · <kbd>K</kbd> keyword ↔ paraphrase · <kbd>D</kbd> distractor · <kbd>H</kbd> highlight · <kbd>N</kbd> note.</span>
+            <span><b>3</b> Send your translations to <b>flashcards</b> and download the <b>PDF</b>. Everything saves automatically.</span>
+          </span>
           <button onClick={() => { setShowTip(false); try { localStorage.setItem(TIP_KEY, '1'); } catch { /* ignore */ } }}><X size={14} /></button>
         </div>
       )}
@@ -548,20 +604,26 @@ export default function AnalysisStudio({ kind = 'test' }) {
         {panelOpen && (
           <aside className="an-panel">
             <div className="seg-tabs an-tabs">
-              {[...(review ? [['answers', 'Answers']] : []), ['keywords', 'Keywords'], ['translations', 'Translations'], ['distractors', 'Distractors'], ['notes', 'Notes']].map(([k, l]) => (
-                <button key={k} className={`seg-tab${tab === k ? ' active' : ''}`} onClick={() => setTab(k)}>
-                  {l}{counts[k] ? <em>{counts[k]}</em> : null}
+              {[...(review ? [['answers', 'Answers', ListChecks]] : []), ['keywords', 'Keywords', Link2], ['translations', 'Words', Languages], ['distractors', 'Traps', Ban], ['notes', 'Notes', NotebookPen]].map(([k, l, I]) => (
+                <button key={k} className={`seg-tab${tab === k ? ' active' : ''}`} onClick={() => setTab(k)} title={{ translations: 'Translations', distractors: 'Distractors' }[k] || l}>
+                  <I size={13} /><span>{l}</span>{counts[k] ? <em>{counts[k]}</em> : null}
                 </button>
               ))}
             </div>
             <div className="an-panel-body">
               {tab === 'answers' && review && (
-                <AnswerReview review={review} onlyWrong={onlyWrong} setOnlyWrong={setOnlyWrong} hideKey={kind === 'trainer'}
+                <AnswerReview partWord={type === 'reading' ? 'Passage' : 'Part'} review={review} onlyWrong={onlyWrong} setOnlyWrong={setOnlyWrong} hideKey={kind === 'trainer'}
+                  reasons={data.reasons || {}} onReason={setReason} skill={src.skill}
                   showMarks={showMarks} setShowMarks={setShowMarks}
                   onGoto={q => { send({ cmd: 'goto-q', q }); if (window.innerWidth <= 900) setPanelOpen(false); }} />
               )}
               {tab === 'keywords' && (
                 <KeywordTable rows={data.keywords} meta={keywordsMeta} marks={data.marks} onEdit={editKeyword} onDelete={deleteKeyword} onAdd={addKeywordRow} onFocus={focusMark} />
+              )}
+              {tab === 'translations' && (counts.translations > 0 || data.keywords.some(k => k.translation)) && (
+                <button className="btn secondary sm an-to-cards" onClick={translationsToCards} disabled={deckBusy}>
+                  {deckBusy ? <Loader2 size={13} className="spin" /> : <Layers size={13} />} Add these words to my flashcards
+                </button>
               )}
               {tab === 'translations' && (
                 <MarkList marks={data.marks.filter(m => m.type === 'translation')} missing={missing} empty="Select a word or phrase and choose Translate — your translation appears above the words."
@@ -604,13 +666,13 @@ export default function AnalysisStudio({ kind = 'test' }) {
             </form>
           ) : (
             <>
-              <button onClick={() => setToolMode('translation')}><Languages size={15} /> Translate</button>
+              <button onClick={() => setToolMode('translation')} title="Translate (T)"><Languages size={15} /> Translate</button>
               {pendingPair
                 ? <button className="primary" onClick={completePair}><Link2 size={15} /> Link to K{data.keywords.findIndex(k => k.id === pendingPair.id) + 1}</button>
-                : <button onClick={startKeyword}><Link2 size={15} /> Keyword</button>}
-              <button onClick={() => setToolMode('distractor')}><Ban size={15} /> Distractor</button>
-              <button onClick={() => addMark('highlight')} title="Highlight"><Highlighter size={15} /></button>
-              <button onClick={() => setToolMode('note')} title="Note"><StickyNote size={15} /></button>
+                : <button onClick={startKeyword} title="Keyword ↔ paraphrase (K)"><Link2 size={15} /> Keyword</button>}
+              <button onClick={() => setToolMode('distractor')} title="Distractor (D)"><Ban size={15} /> Distractor</button>
+              <button onClick={() => addMark('highlight')} title="Highlight (H)"><Highlighter size={15} /></button>
+              <button onClick={() => setToolMode('note')} title="Note (N)"><StickyNote size={15} /></button>
             </>
           )}
         </div>

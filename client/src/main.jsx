@@ -10,6 +10,7 @@ import './styles/course.css';
 import './styles/sw.css';
 import './styles/trial.css';
 import './styles/grammar.css';
+import './styles/learn.css';
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>

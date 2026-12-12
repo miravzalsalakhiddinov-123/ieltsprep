@@ -1,0 +1,106 @@
+# MODULE: ЧАСТЬ VI | Язык, который поднимает балл
+
+## Порядок слов: S + F + V + O + M + P + T
+p: Ошибки в порядке слов — одна из самых частых причин, по которым студенты теряют баллы за грамматику. В русском языке порядок слов свободный, в английском — нет. Запомните формулу:
+c: **S + FREQUENCY + V + (ADJECTIVE) + O + (DEGREE) + MANNER + PLACE + TIME**
+th: Элемент | Вопрос | Примеры
+tr: S — Subject | Кто? | I, my friend, the teachers
+tr: F — Frequency | Как часто? | always, usually, often, sometimes, rarely, never
+tr: V — Verb | Что делает? | run, cook, speak, win
+tr: A — Adjective | Какой? | delicious, expensive, beautiful
+tr: O — Object | Кого? Что? | me, flowers, dinner
+tr: D — Degree | Насколько? | quite, a bit, slightly, a lot, very much
+tr: M — Manner | Как? | quickly, carefully, by bus, alone, on her own
+tr: P — Place | Где? | at home, in the park, there
+tr: T — Time | Когда? | at night, last week, five years ago, once in a blue moon
++: My mom **often** cooks **delicious food** **on her own** **in the kitchen** **at night**.
++: I **usually** give **beautiful flowers** **quite unexpectedly** **at home** **in the evening**.
+x: My mom cooks often in the kitchen delicious food at night.
+h: Правило «место перед временем»
+p: Самое важное, что нужно запомнить: **Place → Time**. Сначала где, потом когда.
++: I met him **at school** **fifteen years ago**.
+x: I met him fifteen years ago at school. — допустимо, но звучит менее естественно.
+h: Эмфаза: вынос в начало
+p: Любой элемент можно вынести в начало предложения, чтобы сделать на нём акцент. Это приём для разнообразия речи:
++: **At night**, my mom cooks delicious food on her own in the kitchen.
++: **On her own**, my mom cooks delicious food in the kitchen at night.
+EX short: Расставьте слова в правильном порядке
+intro: Составьте предложение из слов. Начните с подлежащего (если в задании не сказано иначе). Точку в конце можно не ставить.
+i: promote / school uniforms / can / equality / among students / effectively || school uniforms can effectively promote equality among students / school uniforms can promote equality among students effectively
+i: wear / students / should / school uniforms / proudly / every day || students should proudly wear school uniforms every day / students should wear school uniforms proudly every day
+i: believe / many educators / uniforms / significantly / discipline / improve || many educators believe uniforms significantly improve discipline / many educators believe that uniforms significantly improve discipline
+i: reduce / school uniforms / can / considerably / social pressure / among teenagers || school uniforms can considerably reduce social pressure among teenagers / school uniforms can reduce social pressure among teenagers considerably
+i: unfairly / opponents / claim / school uniforms / limit / individual expression || opponents claim school uniforms unfairly limit individual expression / opponents claim that school uniforms unfairly limit individual expression
+i: should / schools / introduce / gradually / flexible / uniform policies || schools should gradually introduce flexible uniform policies / schools should introduce flexible uniform policies gradually
+END
+
+## Грамматика на Band 7+: 8 конструкций для Part 2
+p: Чтобы получить 7+ за Grammatical Range, нужно не просто не делать ошибок, а показать **разнообразие** структур. Вот 8 конструкций, которые легко вставить в любой ответ Part 2. Цель — 3–4 из них в каждом монологе.
+th: Конструкция | Где удобно в Part 2 | Пример
+tr: **used to** | воспоминания (Places, People) | I used to ride my bike there every weekend.
+tr: **Conditionals (if-clauses)** | Future в P.P.F., Emotions | If I were to lose it, I would be devastated.
+tr: **Inversion** | эмфаза, описание | Never have I met such a generous person. / In the middle stands a fountain.
+tr: **Relative clauses** (who / which / where) | любая часть | He is a person who can talk to anyone. / It's a place where I feel calm.
+tr: **Modal verbs** | советы, предположения | It must have cost a fortune. / You should definitely visit it.
+tr: **Present Perfect (Continuous)** | связь прошлого и настоящего | I have known him for fifteen years. / I've been going there since I was a child.
+tr: **Future Perfect** | планы | By the time I'm thirty, I will have visited it at least once.
+tr: **Passive voice** | места, предметы, события | The building was designed by a famous architect.
+c: **Не гонитесь за количеством.** Одна правильная инверсия лучше трёх с ошибками. Выберите 4 конструкции, в которых вы уверены, и тренируйте их на каждой карточке.
+EX choice: Какая это конструкция?
+q: «I've been going there since I was a child.» | *Present Perfect Continuous | Past Perfect | Future Perfect | Passive voice
+q: «Never have I seen such a beautiful place.» | Conditional | *Inversion | Relative clause | Used to
+q: «It's a place where I always feel calm.» | Passive voice | Inversion | *Relative clause | Modal verb
+q: «The mosque was built in the 15th century.» | *Passive voice | Present Perfect | Used to | Conditional
+q: «It must have cost a fortune.» | Conditional | *Modal verb (deduction about the past) | Future Perfect | Inversion
+q: «By the time I graduate, I will have saved enough money.» | Present Perfect | Past Perfect | *Future Perfect | Passive voice
+END
+EX short: Перефразируйте, используя конструкцию
+intro: Перепишите предложение с указанной конструкцией. Ответ проверит учитель.
+ii: I have never met such a kind person. (inversion: Never…)
+ii: When I was a child, I went there every Sunday. (used to)
+ii: I will probably be very upset if I lose it. (If I were to…)
+ii: A famous architect designed the building. (passive voice)
+END
+
+## Связки: because или because of?
+p: Связки (cohesive devices) — это «клей» вашей речи. Они влияют на критерий Fluency & Coherence. Начнём с самой частой ошибки русскоязычных студентов.
+th: Связка | После неё идёт | Пример
+tr: **because** | целое предложение (подлежащее + глагол) | I go there **because it is quiet**.
+tr: **because of** | существительное / фраза без глагола | I go there **because of the silence**.
+tr: **due to / owing to** | существительное (более формально) | The trip was cancelled **due to bad weather**.
++: We hit it off because we both love football.
++: We hit it off because of our shared love of football.
+x: We hit it off because of we both love football.
+h: Связки для Part 2
+th: Задача | Связки
+tr: Добавить мысль | on top of that, what is more, apart from that, not only… but also…
+tr: Противопоставить | however, even though, despite / in spite of + noun, whereas
+tr: Объяснить причину | because, since, as, the main reason why… is that…
+tr: Показать результат | so, that's why, as a result
+tr: Перейти к новой части | when it comes to…, as for…, now, speaking of…
+tr: Подчеркнуть главное | what I love most is…, the thing that stands out is…
+EX choice: because или because of?
+q: I love this park ___ it is so peaceful. | *because | because of
+q: The flight was delayed ___ the fog. | because | *because of
+q: We became friends ___ our love of football. | because | *because of
+q: I always go there ___ I want to relax. | *because | because of
+q: She is my role model ___ her hard work. | because | *because of
+q: The streets were empty ___ it was raining heavily. | *because | because of
+END
+
+## Беглость и произношение: как говорить без пауз
+p: Fluency — это не скорость. Это умение говорить **без долгих пауз и без постоянного самоисправления**. Носители тоже делают паузы — но они заполняют их естественными фразами.
+h: Фразы, чтобы выиграть время
++: Well, let me think…
++: How can I put it…
++: That's an interesting question, actually…
++: What I mean is…
++: I'd say that…
+x: Ээээ… ммм… (длинная пауза)
+c: Используйте эти фразы 2–3 раза за монолог, не больше. Если вставлять «you know» в каждое предложение, это наоборот снижает балл.
+h: Говорите «чанками»
+p: Произносите выученные фразы целиком, как одно длинное слово: **«hit-it-off»**, **«a-people-person»**, **«day-in-day-out»**. Это делает речь плавной и улучшает интонацию.
+h: Не исправляйте мелкие ошибки
+p: Если вы сказали «he go» вместо «he goes», не останавливайтесь и не начинайте предложение заново — просто продолжайте. Постоянное самоисправление вредит беглости больше, чем одна маленькая ошибка.
+h: Ударение в важных словах
+p: Выделяйте голосом слова, которые несут смысл: «It was **absolutely** stunning», «I was **completely** overjoyed». Это делает речь живой и помогает с критерием Pronunciation.

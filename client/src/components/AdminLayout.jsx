@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import {
   Users, ClipboardList, GraduationCap, BookMarked, FileCheck2,
@@ -120,7 +120,7 @@ export default function AdminLayout() {
         </div>
       </aside>
       <main className="main-content">
-        <Outlet />
+        <Suspense fallback={<div aria-busy="true" style={{ padding: 40, textAlign: 'center', color: 'var(--muted, #888)' }}>Loading…</div>}><Outlet /></Suspense>
       </main>
     </div>
   );

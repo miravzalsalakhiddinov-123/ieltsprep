@@ -1,0 +1,109 @@
+# MODULE: ЧАСТЬ I | Введение в Speaking Part 2
+
+## Как устроен Speaking и где в нём Part 2
+p: Экзамен IELTS Speaking — это живой разговор с экзаменатором, который длится 11–14 минут. Он состоит из трёх частей, и у каждой своя задача.
+th: Часть | Что происходит | Длина ответа
+tr: Part 1 | 10–12 простых вопросов о вас: учёба, работа, хобби, родной город | Короткие ответы, 2–3 предложения
+tr: **Part 2** | **Одна карточка с темой: вы говорите один, без перерыва** | **До 2 минут**
+tr: Part 3 | Обсуждение: более сложные, абстрактные вопросы по теме Part 2 | Развёрнутые ответы
+p: Part 2 называют **Long Turn** — «длинный ход». Это единственная часть экзамена, где вы говорите долго и без помощи экзаменатора. Именно здесь лучше всего видно, умеете ли вы строить связную речь.
+h: Как проходит Part 2 — шаг за шагом
+- Экзаменатор даёт вам карточку (cue card), лист бумаги и карандаш.
+- У вас есть **1 минута на подготовку**. Можно делать заметки.
+- Затем вы говорите **от 1 до 2 минут**. Экзаменатор не перебивает.
+- Ровно на 2 минутах экзаменатор вас остановит — даже посреди предложения. Это нормально и не снижает балл.
+- Иногда после монолога он задаёт 1–2 коротких вопроса (round-off questions), например: «Do you still keep in touch with this person?» — ответьте одним-двумя предложениями.
+c: **Цель курса:** вы научитесь говорить все 2 минуты спокойно, по плану, с лексикой и грамматикой уровня Band 7+ — по любой карточке.
+h: Пример карточки
+card: Describe your best friend. || You should say: || who this person is || how and when you met || what he or she is like || and explain why this person is important to you.
+p: Обратите внимание: карточка всегда начинается со слова **Describe…** и даёт 3–4 подсказки. Подсказки помогают, но не обязывают: вы можете отвечать в своём порядке. Главное — говорить именно о теме карточки.
+
+## Как оценивают ваш ответ
+p: Экзаменатор оценивает вас по четырём критериям. Каждый критерий — это 25% балла за Speaking.
+th: Критерий | Что проверяют | Как выглядит Band 7+
+tr: Fluency & Coherence (FC) | Беглость и логичность | Говорите без долгих пауз, мысли идут по порядку, используете связки
+tr: Lexical Resource (LR) | Словарный запас | Используете идиомы, коллокации и фразовые глаголы к месту, перефразируете
+tr: Grammatical Range & Accuracy (GRA) | Разнообразие и точность грамматики | Сложные предложения, разные времена, условные предложения — и мало ошибок
+tr: Pronunciation (P) | Произношение | Вас легко понять, правильные ударения и интонация
+h: Что из этого следует для Part 2
+- **FC:** нужна структура. Если вы знаете, о чём говорить в каждые 30–40 секунд, пауз не будет.
+- **LR:** нужны готовые «блоки» лексики для каждого типа карточек. Их мы выучим в каждом модуле.
+- **GRA:** нужно заранее знать 4–5 грамматических конструкций, которые легко вставить в любой ответ.
+- **P:** нужно говорить фразами-чанками, а не отдельными словами.
+c: **Важно:** экзаменатор оценивает ваш английский, а не правдивость истории. Вы можете придумывать людей, места и события. Если у вас нет лучшего друга — придумайте его. Если вы никогда не были на свадьбе — расскажите о свадьбе, которую видели в кино, как будто вы там были.
++: Говорить на тему карточки, даже если история выдуманная.
+x: Сказать «I don't have a best friend» и замолчать.
+x: Говорить заученный текст о другой теме — экзаменатор это сразу замечает.
+
+## Четыре категории карточек
+p: Карточек Part 2 сотни, но все они делятся всего на **четыре категории**. Для каждой категории у нас будет своя стратегия — и тогда любая карточка перестаёт быть неожиданной.
+th: Категория | Пример карточки | Наша стратегия
+tr: **People** — люди | Describe a person who inspires you | **C.A.V.E.** — Connection, Appearance, Vibe, Emotions
+tr: **Places** — места | Describe a park you like to visit | **L.A.V.E.** — Location, Atmosphere, Visuals, Emotions
+tr: **Objects** — предметы | Describe a gift you received | **P.P.F.** — Past, Present, Future
+tr: **Events** — события | Describe a time you forgot something important | **L.A.V.E.** для событий — Location & Context, Atmosphere, Visuals & Actions, Emotions
+h: Как быстро определить категорию
+- **a person / someone / a friend / a teacher / a neighbour** → People
+- **a place / a city / a building / a room / a park / a shop** → Places
+- **something / a thing / an item / a gift / a device / a book / a photo** → Objects
+- **a time when / an occasion / an event / a party / a trip / a day** → Events
+c: Если карточка подходит под две категории — выберите ту, по которой вам легче говорить. Например, «Describe a trip you enjoyed» — это событие (Events), но можно рассказать и как о месте (Places), если вам больше нечего сказать о самой поездке.
+EX choice: Определите категорию карточки
+intro: Выберите категорию для каждой карточки. Не думайте долго — на экзамене у вас будет всего несколько секунд.
+q: Describe a teacher who influenced you. | *People | Places | Objects | Events
+q: Describe a historical building in your country. | People | *Places | Objects | Events
+q: Describe a piece of technology you use every day. | People | Places | *Objects | Events
+q: Describe a time when you received good news. | People | Places | Objects | *Events
+q: Describe a family member you spend a lot of time with. | *People | Places | Objects | Events
+q: Describe a city you would like to visit. | People | *Places | Objects | Events
+q: Describe a toy you played with as a child. | People | Places | *Objects | Events
+q: Describe a wedding you have attended. | People | Places | Objects | *Events
+q: Describe a café or restaurant you often go to. | People | *Places | Objects | Events
+q: Describe a book that you enjoyed reading. | People | Places | *Objects | Events
+END
+
+## Минута подготовки: как писать заметки
+p: Одна минута — это очень мало. Главная ошибка — пытаться написать готовые предложения. За минуту вы успеете написать 2–3 предложения, а потом будете читать их с листа. Это звучит неестественно и снижает балл за беглость.
+c: **Правило:** пишем только ключевые слова, по 2–4 слова на каждую букву стратегии.
+h: Как это выглядит на практике
+p: Карточка: *Describe your best friend.* Стратегия C.A.V.E. Заметки за минуту:
+th: Буква | Заметки
+tr: C — Connection | Botir · school 15 yrs ago · football · hit it off
+tr: A — Appearance | tall · clean-cut · suits · bright smile
+tr: V — Vibe | people person · lights up room · trips
+tr: E — Emotions | role model · lean on · special place
+p: Всего 16–18 слов. Но этого достаточно, чтобы говорить 2 минуты: каждая строчка — это 30 секунд речи.
+h: Порядок действий за 60 секунд
+- **0–5 сек.** Прочитайте карточку и определите категорию.
+- **5–10 сек.** Выберите, о ком/о чём говорить. Берите первое, что пришло в голову — не тратьте время на поиск «идеального» варианта.
+- **10–50 сек.** Напишите буквы стратегии в столбик и 2–4 ключевых слова рядом с каждой.
+- **50–60 сек.** Подчеркните 2–3 «сильные» фразы, которые точно хотите сказать (идиома, условное предложение).
++: Ключевые слова: «school 15 yrs ago · football · hit it off»
+x: Полные предложения: «I met my friend Botir fifteen years ago at school because…»
+EX order: Расставьте шаги подготовки по порядку
+intro: Расставьте действия в правильном порядке.
+l: Прочитать карточку и определить категорию
+l: Быстро выбрать человека, место, предмет или событие
+l: Записать буквы стратегии в столбик
+l: Добавить 2–4 ключевых слова к каждой букве
+l: Подчеркнуть 2–3 сильные фразы, которые обязательно скажете
+END
+
+## Сколько говорить и как держать время
+p: Две минуты — это примерно **220–260 слов** в спокойном темпе. Наши стратегии делят это время на равные части:
+th: Стратегия | Части | Время на каждую часть
+tr: C.A.V.E. (People) | 4 | 30 секунд
+tr: L.A.V.E. (Places, Events) | 4 | 30 секунд
+tr: P.P.F. (Objects) | 3 | 40 секунд
+p: 30 секунд — это 3–4 предложения. Если вы сказали 3–4 хороших предложения по букве «C», переходите к букве «A». Так вы никогда не застрянете на одной части и не закончите слишком рано.
+h: Что делать, если вы закончили раньше
+p: Если вы прошли все буквы, а экзаменатор молчит — значит, время ещё есть. Используйте приём **WHEN / WHY**:
+- **WHEN** — расскажите, когда именно что-то произошло: «Actually, I remember the exact moment when…»
+- **WHY** — объясните, почему это так: «The main reason why I value this so much is that…»
+c: Никогда не говорите «That's all» или «I finished». Пока экзаменатор не остановил вас — продолжайте.
+h: Переходы между частями
+p: Чтобы части звучали как одна история, а не как список, используйте фразы-мостики:
++: And because I know him so well, I always notice his style…
++: But his appearance is not the only thing that attracts people…
++: Apart from the location, what I love most is the atmosphere…
++: Now, when it comes to why this place matters to me…

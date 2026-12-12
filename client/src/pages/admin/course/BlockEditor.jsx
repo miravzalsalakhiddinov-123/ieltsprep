@@ -5,7 +5,8 @@ import { assetUrl } from '../../../components/course/Blocks';
 
 export const BLOCK_LABELS = {
   p: 'Paragraph', h3: 'Heading', label: 'Label', list: 'Bullet list', callout: 'Highlight box', examples: 'Examples',
-  table: 'Table', image: 'Image', lines: 'Answer lines', divider: 'Divider', exercise: 'Exercise'
+  table: 'Table', image: 'Image', lines: 'Answer lines', divider: 'Divider', exercise: 'Exercise',
+  vocab: 'Word list', cuecard: 'Cue card', model: 'Model answer'
 };
 
 export function newBlock(type) {
@@ -17,6 +18,9 @@ export function newBlock(type) {
     case 'image': return { type, src: '', w: 0, h: 0 };
     case 'lines': return { type, count: 3 };
     case 'divider': return { type };
+    case 'vocab': return { type, title: '', items: [{ en: '', tr: '' }] };
+    case 'cuecard': return { type, topic: 'Describe …', points: ['You should say:', ''] };
+    case 'model': return { type, title: '', parts: [{ label: '', text: '' }] };
     default: return { type, text: '' };
   }
 }
@@ -130,6 +134,37 @@ function BlockBody({ b, set, courseId, exercises, onEditExercise }) {
         </div>
       ) : <div className="hint">Exercise “{b.ref}” not found.</div>;
     }
+    case 'vocab': {
+      const v = (b.items || []).map(it => [it.en, it.tr, it.ex].filter((x, k) => k < 2 || x).join(' | ')).join('\n');
+      return (
+        <>
+          <input className="input" placeholder="Title (optional)" value={b.title || ''} onChange={e => set({ ...b, title: e.target.value })} />
+          <textarea className="input" rows={autoRows(v, 4)} value={v} style={{ fontSize: 13 }}
+            onChange={e => set({ ...b, items: e.target.value.split('\n').map(r => { const [en = '', tr = '', ex = ''] = r.split('|').map(c => c.trim()); return ex ? { en, tr, ex } : { en, tr }; }) })} />
+          <span className="hint">One word per line: english | translation | example (optional). Students can add these words to their flashcards.</span>
+        </>
+      );
+    }
+    case 'cuecard': {
+      const v = (b.points || []).join('\n');
+      return (
+        <>
+          <input className="input" placeholder="Describe …" value={b.topic || ''} onChange={e => set({ ...b, topic: e.target.value })} />
+          <textarea className="input" rows={autoRows(v, 4)} value={v} onChange={e => set({ ...b, points: e.target.value.split('\n') })} />
+          <span className="hint">One prompt per line (start with “You should say:”). Students get a 1-minute prep and 2-minute talk timer.</span>
+        </>
+      );
+    }
+    case 'model': {
+      const v = (b.parts || []).map(p => (p.label ? `${p.label} | ${p.text}` : p.text)).join('\n');
+      return (
+        <>
+          <input className="input" placeholder="Title (optional)" value={b.title || ''} onChange={e => set({ ...b, title: e.target.value })} />
+          <textarea className="input" rows={autoRows(v, 5)} value={v} onChange={e => set({ ...b, parts: e.target.value.split('\n').map(r => { const i = r.indexOf('|'); return i > -1 && i < 40 ? { label: r.slice(0, i).trim(), text: r.slice(i + 1).trim() } : { label: '', text: r.trim() }; }) })} />
+          <span className="hint">One part per line: label | text (e.g. “C — Connection | Today, I want to talk about…”).</span>
+        </>
+      );
+    }
     default:
       return null;
   }
@@ -137,7 +172,7 @@ function BlockBody({ b, set, courseId, exercises, onEditExercise }) {
 
 // Edits an array of content blocks. `allow` limits the block types offered.
 export default function BlockEditor({ blocks, onChange, courseId, exercises, onEditExercise, onDeleteExercise, allow, compact }) {
-  const types = allow || ['p', 'h3', 'label', 'list', 'callout', 'examples', 'table', 'image', 'lines', 'divider'];
+  const types = allow || ['p', 'h3', 'label', 'list', 'callout', 'examples', 'table', 'image', 'lines', 'divider', 'vocab', 'cuecard', 'model'];
   const [insertAt, setInsertAt] = useState(null);
   const set = (i, nb) => { const next = [...blocks]; next[i] = nb; onChange(next); };
   const move = (i, d) => { const next = [...blocks]; [next[i], next[i + d]] = [next[i + d], next[i]]; onChange(next); };

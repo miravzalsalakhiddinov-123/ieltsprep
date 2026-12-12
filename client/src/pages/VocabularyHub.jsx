@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { BookOpen, Layers, Puzzle, Sprout, Rocket, Target, Type, Building2, Globe2, Briefcase, Languages, BookMarked } from 'lucide-react';
 import { api } from '../api/client';
 import { VocabBookCard } from './VocabBook';
+import { MyDecksSection } from './MyVocab';
 
 const ICONS = [BookOpen, Layers, Puzzle, Sprout, Rocket, Target, Type, Building2, Globe2, Briefcase];
 const ACCENTS = ['#7c3aed', '#0ea5c8', '#e0a30a', '#e0403a', '#16a34a', '#db2777'];
@@ -14,51 +15,44 @@ export default function VocabularyHub() {
   useEffect(() => { api.listVocabCategories().then(setCategories); }, []);
 
   return (
-    <div>
-      <div className="lessons-hero">
-        <span className="lessons-hero-eyebrow"><Languages size={12} strokeWidth={2.4} /> Vocab Trainer</span>
-        <div className="welcome-title">Vocabulary</div>
-        <div className="welcome-sub">Work through the book word by word, or pick a category below.</div>
-      </div>
-
-      <VocabBookCard />
-
-      {categories === null && <div className="vocab-hub-grid">{[0, 1, 2, 3].map(i => <div className="practice-card-skeleton" key={i} style={{ height: 130 }} />)}</div>}
-
-      {categories && categories.length === 0 && false && (
-        <div className="card">
-          <div className="empty-state">
-            <div className="empty-state-icon"><BookMarked size={22} strokeWidth={2} /></div>
-            <div className="empty-state-title">No categories yet</div>
-            <div className="empty-state-sub">Ask your teacher to add some vocabulary categories to get started.</div>
-          </div>
+    <div className="vh">
+      <div className="vh-head">
+        <div>
+          <span className="lessons-hero-eyebrow"><Languages size={12} strokeWidth={2.4} /> Vocab Trainer</span>
+          <h1 className="vh-title">Vocabulary</h1>
         </div>
-      )}
-
-      <div className="vocab-hub-grid">
-        {categories && categories.map((c, i) => {
-          const accent = ACCENTS[i % ACCENTS.length];
-          const empty = c.set_count === 0;
-          return (
-            <div
-              className={`vocab-hub-card${empty ? ' empty' : ''}`}
-              key={c.id}
-              style={{ '--card-accent': accent }}
-              onClick={() => !empty && navigate(`/vocabulary/${c.id}`)}
-            >
-              <div className="vocab-hub-card-bar" />
-              <div className="vocab-hub-card-body">
-                <div className="vocab-hub-card-icon">{(() => { const I = ICONS[i % ICONS.length]; return <I size={16} strokeWidth={2.2} />; })()}</div>
-                <div className="vocab-hub-card-title">{c.name}</div>
-                {c.description && <div className="vocab-hub-card-desc">{c.description}</div>}
-                {empty
-                  ? <span className="vocab-hub-card-badge soon">Coming soon</span>
-                  : <span className="vocab-hub-card-badge">{c.set_count} set{c.set_count === 1 ? '' : 's'}</span>}
-              </div>
-            </div>
-          );
-        })}
+        <span className="vh-sub">The book, your own flashcards and topic word sets — all with flashcards and tests.</span>
       </div>
+
+      <section className="vh-section">
+        <div className="vh-section-head"><h2><BookOpen size={17} /> The book</h2></div>
+        <VocabBookCard />
+      </section>
+
+      <MyDecksSection />
+
+      {categories && categories.some(c => c.set_count > 0) && (
+        <section className="vh-section">
+          <div className="vh-section-head"><h2><BookMarked size={17} /> Word sets by topic</h2></div>
+          <div className="vocab-hub-grid compact">
+            {categories.filter(c => c.set_count > 0).map((c, i) => {
+              const accent = ACCENTS[i % ACCENTS.length];
+              const I = ICONS[i % ICONS.length];
+              return (
+                <button className="vh-topic" key={c.id} style={{ '--card-accent': accent }} onClick={() => navigate(`/vocabulary/${c.id}`)}>
+                  <span className="vh-topic-icon"><I size={15} strokeWidth={2.2} /></span>
+                  <span className="vh-topic-main">
+                    <b>{c.name}</b>
+                    {c.description && <small>{c.description}</small>}
+                  </span>
+                  <span className="vh-topic-count">{c.set_count} set{c.set_count === 1 ? '' : 's'}</span>
+                </button>
+              );
+            })}
+          </div>
+        </section>
+      )}
+      {categories === null && <div className="practice-card-skeleton" style={{ height: 80 }} />}
     </div>
   );
 }

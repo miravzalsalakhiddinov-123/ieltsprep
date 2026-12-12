@@ -8,7 +8,8 @@ const { pool } = require('../db/db');
 const { blocksText, exerciseText, estimateMinutes } = require('./courseContent');
 
 const CONTENT_DIR = path.join(__dirname, '..', 'course-content');
-const BUNDLED = ['ielts-task1-ru', 'ielts-task1-uz'];
+// ielts-task2-ru is ready in course-content/ but not added to the site yet — add it here when it should go live.
+const BUNDLED = ['ielts-task1-ru', 'ielts-task1-uz', 'speaking-part2-ru'];
 
 async function importCourse(slug) {
   const file = path.join(CONTENT_DIR, slug, 'course.json');

@@ -1,0 +1,57 @@
+# MODULE: ЧАСТЬ VII | Финальная практика
+
+## Шпаргалка: все стратегии на одной странице
+th: Категория | Стратегия | Части | Время
+tr: People | C.A.V.E. | Connection · Appearance · Vibe · Emotions | 4 × 30 сек
+tr: Places | L.A.V.E. | Location · Atmosphere · Visuals · Emotions | 4 × 30 сек
+tr: Objects | P.P.F. | Past · Present · Future | 3 × 40 сек
+tr: Events | L.A.V.E. | Location & Context · Atmosphere · Visuals & Actions · Emotions | 4 × 30 сек
+h: Чек-лист перед экзаменом
+- Я определяю категорию карточки за 5 секунд.
+- В заметках пишу только буквы стратегии и ключевые слова.
+- В каждой части 3–4 предложения.
+- Использую фразы-мостики между частями.
+- В монологе есть минимум 4 идиомы или фразовых глагола из курса.
+- Есть 3–4 разные грамматические конструкции (used to, if, inversion, relative clause…).
+- Если закончил раньше — WHEN / WHY.
+- Не говорю «That's all», пока экзаменатор меня не остановит.
+EX choice: Финальный тест: стратегии и язык
+q: Сколько секунд на каждую часть в стратегии P.P.F.? | 30 | *40 | 60 | 20
+q: Что делать, если вы закончили через 1:30? | Сказать «That's all» | Молчать и ждать | *Добавить историю (WHEN) или объяснение (WHY) | Начать заново
+q: Что писать в заметках за минуту подготовки? | Полные предложения | *Буквы стратегии и 2–4 ключевых слова к каждой | Ничего | Только идиомы
+q: «Describe a time you were late» — это категория… | People | Places | Objects | *Events
+q: Какая часть L.A.V.E. отличает Band 7+ у мест? | Location | *Atmosphere — звуки и ощущения | Visuals | Ни одна
+q: «Our paths crossed at university» относится к букве… | *C — Connection | A — Appearance | V — Vibe | E — Emotions
+q: Выберите правильный вариант: | *I go there because of the silence. | I go there because of it is silent. | I go there because the silence. | I go there due it is silent.
+q: Что лучше всего звучит в части Future (P.P.F.)? | I like it. | *If I were to lose it, I would be devastated. | It is good. | I have it.
+END
+
+## Самооценка: послушайте свою запись
+p: Запишите один полный ответ (кнопка записи под карточкой), послушайте его и оцените себя по четырём критериям. Так делает экзаменатор.
+th: Критерий | Вопросы к себе
+tr: Fluency & Coherence | Говорил(а) ли я все 2 минуты? Были ли длинные паузы? Были ли части по стратегии и мостики между ними?
+tr: Lexical Resource | Сколько идиом и коллокаций из курса я использовал(а)? Повторял(а) ли я одни и те же слова?
+tr: Grammatical Range & Accuracy | Какие конструкции я использовал(а)? Были ли ошибки во временах?
+tr: Pronunciation | Понятно ли меня? Говорил(а) ли я чанками? Выделял(а) ли важные слова?
+c: Запишите одну и ту же карточку дважды с разницей в день. Во второй раз ответ почти всегда звучит на полбалла выше — потому что вы уже знаете, что сказать, и думаете о языке.
+EX short: Отправьте учителю план и разбор своего ответа
+intro: Выберите любую карточку из курса. Напишите свои заметки (как за минуту подготовки) и коротко — что получилось и что нет после записи. Учитель проверит и даст обратную связь.
+ii: Карточка, которую вы выбрали:
+ii: Ваши заметки (буквы стратегии + ключевые слова):
+ii: Самооценка: что получилось хорошо и что нужно улучшить?
+END
+
+## Банк карточек: смешанная тренировка
+p: На экзамене вы не знаете, какая категория выпадет. Здесь карточки перемешаны — как на настоящем тесте. Для каждой сначала определите категорию и стратегию, потом готовьтесь 1 минуту и говорите 2.
+card: Describe a person who helped you in a difficult situation. || You should say: || who this person is || what the situation was || how he or she helped you || and explain how you felt about it.
+card: Describe a shop you often go to. || You should say: || where it is || what it sells || how often you go there || and explain why you like it.
+card: Describe a photograph that you like. || You should say: || what is in the photo || when and where it was taken || who took it || and explain why you like it.
+card: Describe a time when you helped someone. || You should say: || who you helped || what the situation was || how you helped || and explain how you felt about it.
+card: Describe a successful businessperson you know or have heard about. || You should say: || who this person is || what business he or she runs || how he or she became successful || and explain what you think about this person.
+card: Describe a place in your country that tourists like to visit. || You should say: || where it is || what tourists do there || what it looks like || and explain why it is popular.
+card: Describe a book you have read recently. || You should say: || what it is about || why you read it || what you learned from it || and explain whether you would recommend it.
+card: Describe an achievement you are proud of. || You should say: || what the achievement was || when it happened || how you achieved it || and explain why you are proud of it.
+card: Describe a child you know. || You should say: || who the child is || how you know him or her || what he or she is like || and explain how you feel about this child.
+card: Describe a room in your home where you spend a lot of time. || You should say: || which room it is || what it looks like || what you do there || and explain why you spend so much time there.
+card: Describe a piece of clothing you like to wear. || You should say: || what it is || where you got it || when you wear it || and explain why you like it.
+card: Describe a celebration you enjoyed in your family. || You should say: || what the celebration was || who was there || what you did || and explain why you enjoyed it.

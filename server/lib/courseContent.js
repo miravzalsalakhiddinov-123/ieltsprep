@@ -9,6 +9,9 @@ function blockText(b) {
     case 'callout': return (b.paras || []).join(' ');
     case 'examples': return (b.items || []).map(i => i.text).join(' ');
     case 'table': return (b.rows || []).map(r => r.join(' ')).join(' ');
+    case 'vocab': return [b.title, ...(b.items || []).map(i => [i.en, i.tr, i.ex].filter(Boolean).join(' '))].filter(Boolean).join(' ');
+    case 'cuecard': return [b.topic, ...(b.points || [])].join(' ');
+    case 'model': return [b.title, ...(b.parts || []).map(p => `${p.label || ''} ${p.text || ''}`)].filter(Boolean).join(' ');
     default: return '';
   }
 }

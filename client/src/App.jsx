@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
 import ProtectedRoute from './components/ProtectedRoute';
 import { useAuth } from './context/AuthContext';
@@ -5,63 +6,77 @@ import StudentLayout from './components/StudentLayout';
 import AdminLayout from './components/AdminLayout';
 
 import Login from './pages/Login';
-import Signup from './pages/Signup';
-import VerifyEmail from './pages/VerifyEmail';
-import About from './pages/About';
-import Dashboard from './pages/Dashboard';
-import Analytics from './pages/Analytics';
-import Practice from './pages/Practice';
-import LessonView from './pages/LessonView';
-import VocabularyHub from './pages/VocabularyHub';
-import VocabularySets from './pages/VocabularySets';
-import VocabularyStudy from './pages/VocabularyStudy';
-import MockCenter from './pages/MockCenter';
-import MockResults from './pages/MockResults';
-import TestRunner from './pages/TestRunner';
 
-import AdminStudents from './pages/admin/AdminStudents';
-import AdminTests from './pages/admin/AdminTests';
-import AdminLessons from './pages/admin/AdminLessons';
-import AdminVocabulary from './pages/admin/AdminVocabulary';
-import AdminMocks from './pages/admin/AdminMocks';
-import AdminResults from './pages/admin/AdminResults';
-import AdminGrading from './pages/admin/AdminGrading';
-import AdminMessages from './pages/admin/AdminMessages';
-import AdminMotivation from './pages/admin/AdminMotivation';
-import AdminSheets from './pages/admin/AdminSheets';
-import PublicResults from './pages/PublicResults';
-import DictationRunner from './pages/DictationRunner';
-import SpeakingWriting from './pages/SpeakingWriting';
-import StudyTimer from './pages/StudyTimer';
-import AdminStudio from './pages/admin/AdminStudio';
-import AdminSpeaking from './pages/admin/AdminSpeaking';
-import AdminStudy from './pages/admin/AdminStudy';
-import AnalysisStudio from './pages/AnalysisStudio';
-import AdminMockAccess from './pages/admin/AdminMockAccess';
-import VocabBook, { VocabBookTest, VocabBookCards } from './pages/VocabBook';
-import Grammar, { GrammarUnit } from './pages/Grammar';
-import GrammarDiagnostic, { GrammarDiagnosticResult } from './pages/GrammarDiagnostic';
-import AdminVocabBook from './pages/admin/AdminVocabBook';
-import SpeakingSimulation from './pages/SpeakingSimulation';
-import AdminSpeakingSim from './pages/admin/AdminSpeakingSim';
-import Trainer, { TrainerType } from './pages/Trainer';
-import Planner from './pages/Planner';
-import AdminTrainer, { AdminTrainerTask } from './pages/admin/AdminTrainer';
-import AdminChallenges from './pages/admin/AdminChallenges';
 import { StudyTimerProvider } from './context/StudyTimerContext';
 import { TrialProvider } from './context/TrialContext';
-import AdminTrial from './pages/admin/AdminTrial';
-import Account from './pages/Account';
-import Courses from './pages/Courses';
-import CourseHome from './pages/CourseHome';
-import CourseLesson from './pages/CourseLesson';
-import AdminCourses from './pages/admin/AdminCourses';
-import AdminCourse from './pages/admin/AdminCourse';
-import AdminSpeakingTopics from './pages/admin/AdminSpeakingTopics';
-import MemoryReading from './pages/MemoryReading';
-import AdminMemoryTexts from './pages/admin/AdminMemoryTexts';
-import AdminSidebar from './pages/admin/AdminSidebar';
 import ComingSoon from './pages/ComingSoon';
+
+
+// Pages load on demand (code splitting) so the first visit downloads far less.
+const Signup = lazy(() => import('./pages/Signup'));
+const VerifyEmail = lazy(() => import('./pages/VerifyEmail'));
+const About = lazy(() => import('./pages/About'));
+const Dashboard = lazy(() => import('./pages/Dashboard'));
+const Analytics = lazy(() => import('./pages/Analytics'));
+const Practice = lazy(() => import('./pages/Practice'));
+const LessonView = lazy(() => import('./pages/LessonView'));
+const VocabularyHub = lazy(() => import('./pages/VocabularyHub'));
+const VocabularySets = lazy(() => import('./pages/VocabularySets'));
+const VocabularyStudy = lazy(() => import('./pages/VocabularyStudy'));
+const DeckPage = lazy(() => import('./pages/MyVocab'));
+const MockCenter = lazy(() => import('./pages/MockCenter'));
+const MockResults = lazy(() => import('./pages/MockResults'));
+const TestRunner = lazy(() => import('./pages/TestRunner'));
+const AdminStudents = lazy(() => import('./pages/admin/AdminStudents'));
+const AdminTests = lazy(() => import('./pages/admin/AdminTests'));
+const AdminLessons = lazy(() => import('./pages/admin/AdminLessons'));
+const AdminVocabulary = lazy(() => import('./pages/admin/AdminVocabulary'));
+const AdminMocks = lazy(() => import('./pages/admin/AdminMocks'));
+const AdminResults = lazy(() => import('./pages/admin/AdminResults'));
+const AdminGrading = lazy(() => import('./pages/admin/AdminGrading'));
+const AdminMessages = lazy(() => import('./pages/admin/AdminMessages'));
+const AdminMotivation = lazy(() => import('./pages/admin/AdminMotivation'));
+const AdminSheets = lazy(() => import('./pages/admin/AdminSheets'));
+const PublicResults = lazy(() => import('./pages/PublicResults'));
+const DictationRunner = lazy(() => import('./pages/DictationRunner'));
+const SpeakingWriting = lazy(() => import('./pages/SpeakingWriting'));
+const StudyTimer = lazy(() => import('./pages/StudyTimer'));
+const AdminStudio = lazy(() => import('./pages/admin/AdminStudio'));
+const AdminSpeaking = lazy(() => import('./pages/admin/AdminSpeaking'));
+const AdminStudy = lazy(() => import('./pages/admin/AdminStudy'));
+const AnalysisStudio = lazy(() => import('./pages/AnalysisStudio'));
+const AdminMockAccess = lazy(() => import('./pages/admin/AdminMockAccess'));
+const VocabBook = lazy(() => import('./pages/VocabBook'));
+const VocabBookTest = lazy(() => import('./pages/VocabBook').then(m => ({ default: m.VocabBookTest })));
+const VocabBookCards = lazy(() => import('./pages/VocabBook').then(m => ({ default: m.VocabBookCards })));
+const Grammar = lazy(() => import('./pages/Grammar'));
+const GrammarUnit = lazy(() => import('./pages/Grammar').then(m => ({ default: m.GrammarUnit })));
+const GrammarDiagnostic = lazy(() => import('./pages/GrammarDiagnostic'));
+const GrammarDiagnosticResult = lazy(() => import('./pages/GrammarDiagnostic').then(m => ({ default: m.GrammarDiagnosticResult })));
+const AdminVocabBook = lazy(() => import('./pages/admin/AdminVocabBook'));
+const SpeakingSimulation = lazy(() => import('./pages/SpeakingSimulation'));
+const AdminSpeakingSim = lazy(() => import('./pages/admin/AdminSpeakingSim'));
+const Trainer = lazy(() => import('./pages/Trainer'));
+const TrainerType = lazy(() => import('./pages/Trainer').then(m => ({ default: m.TrainerType })));
+const Planner = lazy(() => import('./pages/Planner'));
+const AdminTrainer = lazy(() => import('./pages/admin/AdminTrainer'));
+const AdminTrainerTask = lazy(() => import('./pages/admin/AdminTrainer').then(m => ({ default: m.AdminTrainerTask })));
+const AdminChallenges = lazy(() => import('./pages/admin/AdminChallenges'));
+const AdminTrial = lazy(() => import('./pages/admin/AdminTrial'));
+const Account = lazy(() => import('./pages/Account'));
+const Courses = lazy(() => import('./pages/Courses'));
+const CourseHome = lazy(() => import('./pages/CourseHome'));
+const CourseLesson = lazy(() => import('./pages/CourseLesson'));
+const AdminCourses = lazy(() => import('./pages/admin/AdminCourses'));
+const AdminCourse = lazy(() => import('./pages/admin/AdminCourse'));
+const AdminSpeakingTopics = lazy(() => import('./pages/admin/AdminSpeakingTopics'));
+const MemoryReading = lazy(() => import('./pages/MemoryReading'));
+const AdminMemoryTexts = lazy(() => import('./pages/admin/AdminMemoryTexts'));
+const AdminSidebar = lazy(() => import('./pages/admin/AdminSidebar'));
+
+export function PageFallback() {
+  return <div className="page-loading" aria-busy="true" style={{ padding: 40, textAlign: 'center', color: 'var(--muted, #888)' }}>Loading…</div>;
+}
 
 // 'full' (default, single combined deploy) | 'admin' | 'student' — set via the
 // VITE_APP_MODE build-time env var when deploying admin and student panels as
@@ -81,6 +96,7 @@ export default function App() {
   return (
     <TrialProvider>
     <StudyTimerProvider>
+    <Suspense fallback={<PageFallback />}>
     <Routes>
       <Route path="/login" element={<Login />} />
 
@@ -138,6 +154,7 @@ export default function App() {
           <Route path="vocabulary/book" element={<VocabBook />} />
           <Route path="vocabulary/book/:n" element={<VocabBookTest />} />
           <Route path="vocabulary/book/:n/cards" element={<VocabBookCards />} />
+          <Route path="vocabulary/my/:id" element={<DeckPage />} />
           <Route path="grammar" element={<Grammar />} />
           <Route path="grammar/diagnostic" element={<GrammarDiagnostic />} />
           <Route path="grammar/diagnostic/:did" element={<GrammarDiagnosticResult />} />
@@ -190,6 +207,7 @@ export default function App() {
 
       <Route path="*" element={<Navigate to={MODE === 'admin' ? '/admin' : '/'} replace />} />
     </Routes>
+    </Suspense>
     </StudyTimerProvider>
     </TrialProvider>
   );

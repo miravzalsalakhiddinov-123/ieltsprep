@@ -100,7 +100,7 @@ router.get('/:kind/:refId/pdf', requireAuth, async (req, res) => {
     query('SELECT data FROM analysis_notes WHERE user_id = $1 AND kind = $2 AND ref_id = $3', [req.user.userId, p.kind, p.refId]),
     query('SELECT name FROM users WHERE id = $1', [req.user.userId])
   ]);
-  const pdf = await buildAnalysisPdf({ title: src.title, subtitle: src.subtitle, student: me[0]?.name, data: notes[0]?.data || {} });
+  const pdf = await buildAnalysisPdf({ title: src.title, subtitle: src.subtitle, student: me[0]?.name, data: notes[0]?.data || {}, hideKey: p.kind === 'trainer' });
   const name = `${src.filename}.pdf`.replace(/[\\/:*?"<>|]+/g, '-');
   res.set('Content-Type', 'application/pdf');
   res.set('Content-Disposition', `attachment; filename="${name.replace(/[^\x20-\x7e]/g, '_')}"; filename*=UTF-8''${encodeURIComponent(name)}`);

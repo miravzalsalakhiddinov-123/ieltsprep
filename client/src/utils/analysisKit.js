@@ -540,6 +540,18 @@ export function analysisKit() {
     if (!d || d.source !== 'ielts-analysis-parent') return;
     if (d.cmd === 'results') { try { showRes(d.rows, d.hideKey); } catch (x) {} return; }
     if (d.cmd === 'goto-q') {
+      // let the test switch to the right passage / part first, using its own
+      // navigation when it has one (goToQ / switchPart / showPart …)
+      try {
+        if (typeof window.goToQ === 'function') window.goToQ(d.q);
+        else if (typeof window.goToQuestion === 'function') window.goToQuestion(d.q);
+        else {
+          var pq = window.PART_QS || window.partQs || null, partN = null;
+          if (pq) Object.keys(pq).forEach(function (k) { if ((pq[k] || []).indexOf(Number(d.q)) >= 0) partN = Number(k); });
+          var sw = window.switchPart || window.showPart || window.goToPart || window.setPart;
+          if (partN != null && typeof sw === 'function') sw(partN);
+        }
+      } catch (x) {}
       var tq = resTargets(d.q);
       var node = tq && (tq.box || tq.after);
       if (node) { node.scrollIntoView({ block: 'center', behavior: 'smooth' }); node.classList.add('an-flash'); setTimeout(function () { node.classList.remove('an-flash'); }, 1400); }

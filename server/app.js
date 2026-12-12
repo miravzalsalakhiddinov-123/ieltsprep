@@ -2,6 +2,7 @@ require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
 const cookieParser = require('cookie-parser');
+const { corsOptionsDelegate, originGuard, securityHeaders } = require('./middleware/security');
 
 const authRoutes = require('./routes/auth');
 const testsRoutes = require('./routes/tests');
@@ -20,6 +21,7 @@ const plannerRoutes = require('./routes/planner');
 const speakingSimRoutes = require('./routes/speakingSim');
 const mockAccessRoutes = require('./routes/mockAccess');
 const vocabBookRoutes = require('./routes/vocabBook');
+const myVocabRoutes = require('./routes/myVocab');
 const grammarRoutes = require('./routes/grammar');
 const trialRoutes = require('./routes/trial');
 const settingsRoutes = require('./routes/settings');
@@ -29,39 +31,18 @@ const speakingPracticeRoutes = require('./routes/speakingPractice');
 const studyRoutes = require('./routes/study');
 const coursesRoutes = require('./routes/courses');
 
-// CLIENT_ORIGIN only matters for local dev (Vite on :5173) and for the rare case
-// someone splits client/server into two Vercel projects again. In the normal
-// single-project deploy (see /vercel.json at repo root) client and API are
-// served from the same domain, so the browser never makes a cross-origin
-// request here.
-//
-// Previously this hardcoded a single allowed origin (defaulting to
-// localhost:5173), so any deploy where the client ended up on a different
-// domain than expected — e.g. a split client/server deploy, or a Vercel
-// preview URL — got silently blocked by CORS and login failed with an
-// opaque network error. This now reflects whatever origin the request
-// actually came from (still safe: `credentials: true` means the browser
-// only ever sends the auth cookie back to this exact API, and a comma
-// separated CLIENT_ORIGIN can still be set to lock it down to specific
-// domains if desired).
-const CLIENT_ORIGINS = (process.env.CLIENT_ORIGIN || '')
-  .split(',').map(s => s.trim()).filter(Boolean);
+// CLIENT_ORIGIN (comma separated) adds extra trusted client domains, e.g. a split
+// client/server deploy. The production domain and the deploy's own host are
+// always trusted. See middleware/security.js.
 
 const app = express();
 
 app.set('trust proxy', 1); // required on Vercel so secure:true cookies are set correctly
-app.use(cors({
-  origin(origin, callback) {
-    // No Origin header (same-origin requests, curl, server-to-server) — allow.
-    if (!origin) return callback(null, true);
-    // If CLIENT_ORIGIN(S) is explicitly set, enforce the allowlist.
-    if (CLIENT_ORIGINS.length) return callback(null, CLIENT_ORIGINS.includes(origin));
-    // Otherwise reflect the request's own origin so this works regardless of
-    // which domain the client is deployed to.
-    return callback(null, true);
-  },
-  credentials: true
-}));
+app.use(securityHeaders);
+// Only trusted origins (ieltsready.uz, CLIENT_ORIGIN, APP_URL, the deploy's own
+// domain, localhost in dev) get CORS access — see middleware/security.js.
+app.use(cors(corsOptionsDelegate));
+app.use('/api', originGuard);
 app.use(express.json({ limit: '2mb' }));
 app.use(cookieParser());
 
@@ -82,6 +63,7 @@ app.use('/api/planner', plannerRoutes);
 app.use('/api/speaking-sim', speakingSimRoutes);
 app.use('/api/mock-access', mockAccessRoutes);
 app.use('/api/vocab-book', vocabBookRoutes);
+app.use('/api/my-vocab', myVocabRoutes);
 app.use('/api/grammar', grammarRoutes);
 app.use('/api/trial', trialRoutes);
 app.use('/api/settings', settingsRoutes);

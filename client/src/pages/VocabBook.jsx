@@ -1,7 +1,9 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import Flashcards from '../components/vocab/Flashcards';
+import VocabQuiz from '../components/vocab/VocabQuiz';
 import {
-  BookMarked, Lock, Check, ArrowLeft, ArrowRight, Download, Volume2, Pencil, Languages, PenLine, Eye, Trophy, Loader2, X, Sparkles, Layers, Shuffle, RotateCcw, ThumbsUp
+  BookMarked, Lock, Check, ArrowLeft, ArrowRight, Download, Volume2, Pencil, Languages, PenLine, Eye, Trophy, Loader2, X, Sparkles, Layers
 } from 'lucide-react';
 import { api } from '../api/client';
 import { useTrial } from '../context/TrialContext';
@@ -141,8 +143,8 @@ export default function VocabBook() {
       {Object.keys(d.written).length > 0 && (
         <div className="card vb-cards-strip">
           <div className="vb-checklist-head">
-            <h3><Layers size={17} /> Flashcards</h3>
-            <span className="vb-legend">Only the words you’ve written examples for</span>
+            <h3><Layers size={17} /> Flashcards & tests</h3>
+            <span className="vb-legend">Made from the words you’ve written examples for</span>
           </div>
           <div className="vb-cards-list">
             {Object.keys(d.written).map(Number).sort((a, c) => (done.has(a) - done.has(c)) || a - c).map(n => (
@@ -246,11 +248,13 @@ export function VocabBookTest() {
         {t.written > 0 && !t.finished && (
           <div className="row-actions">
             <button className="btn secondary" onClick={() => navigate(`/vocabulary/book/${t.n}/cards`)}><Layers size={15} /> Flashcards ({t.written})</button>
+            {t.written >= 2 && <button className="btn secondary" onClick={() => navigate(`/vocabulary/book/${t.n}/cards?tab=test`)}><PenLine size={15} /> Test</button>}
           </div>
         )}
         {t.finished && (
           <div className="row-actions">
             <button className="btn secondary" onClick={() => navigate(`/vocabulary/book/${t.n}/cards`)}><Layers size={15} /> Flashcards</button>
+            <button className="btn secondary" onClick={() => navigate(`/vocabulary/book/${t.n}/cards?tab=test`)}><PenLine size={15} /> Test</button>
             <a className="btn secondary" href={api.vocabBookPdfUrl(t.n)}><Download size={15} /> Download PDF</a>
             {t.next_test && <button className="btn" onClick={() => navigate(`/vocabulary/book/${t.next_test}`)}>Test {t.next_test} <ArrowRight size={15} /></button>}
           </div>
@@ -337,68 +341,18 @@ export function VocabBookTest() {
   );
 }
 
-// /vocabulary/book/:n/cards — flashcards for one test, made only of the words
-// the student has already written an example for.
+// /vocabulary/book/:n/cards — flashcards and a test for one test of the book,
+// made only of the words the student has already written an example for.
 export function VocabBookCards() {
   const { n } = useParams();
   const navigate = useNavigate();
+  const [sp, setSp] = useSearchParams();
+  const tab = sp.get('tab') === 'test' ? 'test' : 'cards';
   const [d, setD] = useState(null);
   const [error, setError] = useState('');
-  const [deck, setDeck] = useState([]);
-  const [i, setI] = useState(0);
-  const [flip, setFlip] = useState(false);
-  const [side, setSide] = useState('en');           // which side faces up first: en | tr
-  const [known, setKnown] = useState(() => new Set());
-  const [learning, setLearning] = useState(() => new Set());
-  const [drag, setDrag] = useState(null);           // { x0, dx } while swiping the card
-  const [fly, setFly] = useState(null);             // 'left' | 'right' card leaving animation
-  const [round, setRound] = useState(1);
-  const [finished, setFinished] = useState(false);
 
-  useEffect(() => {
-    api.vocabBookCards(n).then(r => { setD(r); setDeck(r.cards); }).catch(e => setError(e.message));
-  }, [n]);
-
-  const card = deck[i];
-  const go = useCallback((dir) => {
-    setFlip(false);
-    setI(x => {
-      const nx = x + dir;
-      if (nx >= deck.length) { setFinished(true); return x; }
-      return Math.max(0, nx);
-    });
-  }, [deck.length]);
-  const mark = useCallback((ok) => {
-    if (!card || fly) return;
-    setKnown(k => { const s2 = new Set(k); ok ? s2.add(card.n) : s2.delete(card.n); return s2; });
-    setLearning(k => { const s2 = new Set(k); ok ? s2.delete(card.n) : s2.add(card.n); return s2; });
-    setFly(ok ? 'right' : 'left');
-    setTimeout(() => { setFly(null); go(1); }, 260);
-  }, [card, go, fly]);
-
-  useEffect(() => {
-    function onKey(e) {
-      if (finished || !card || /INPUT|TEXTAREA/.test(document.activeElement?.tagName || '')) return;
-      if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); setFlip(f => !f); }
-      else if (e.key === 'ArrowRight') go(1);
-      else if (e.key === 'ArrowLeft') go(-1);
-      else if (e.key === '1') mark(false);
-      else if (e.key === '2') mark(true);
-    }
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [card, finished, go, mark]);
-
-  function restart(onlyMissed) {
-    const base = onlyMissed ? d.cards.filter(c => !known.has(c.n)) : d.cards;
-    setDeck(base.length ? base : d.cards); setI(0); setFlip(false); setFinished(false); setRound(r => r + 1);
-    if (!onlyMissed) { setKnown(new Set()); setLearning(new Set()); }
-  }
-  function shuffle() {
-    const a = [...deck];
-    for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; }
-    setDeck(a); setI(0); setFlip(false); setFinished(false);
-  }
+  useEffect(() => { api.vocabBookCards(n).then(setD).catch(e => setError(e.message)); }, [n]);
+  const cards = useMemo(() => (d?.cards || []).map(c => ({ id: c.n, en: c.en, tr: c.tr, example: c.example })), [d]);
 
   const back = <Link to={`/vocabulary/book/${n}`} className="tr-back icon-text"><ArrowLeft size={15} /> Test {n}</Link>;
   if (error) return <div className="vb-page">{back}<div className="card empty-state"><div className="empty-state-icon"><Lock size={22} /></div><div className="empty-state-title">{error}</div></div></div>;
@@ -415,106 +369,27 @@ export function VocabBookCards() {
       </div>
     );
   }
-  const missed = d.cards.filter(c => !known.has(c.n)).length;
-  const say = (e) => { e.stopPropagation(); speak(card.en); };
-  const enFace = (big) => (
-    <>
-      <b className={`vbf-word${big ? '' : ' sm'}`}>{card?.en}</b>
-      {canSpeak && <span role="button" tabIndex={0} className="vbf-say" onClick={say} title="Listen"><Volume2 size={17} /></span>}
-    </>
-  );
-  // swipe: right = I know it, left = still learning
-  const onDown = e => { if (e.pointerType === 'mouse') return; setDrag({ x0: e.clientX, dx: 0 }); };
-  const onMove = e => { if (drag) setDrag(g => ({ ...g, dx: e.clientX - g.x0 })); };
-  const onUp = () => {
-    if (!drag) return;
-    const dx = drag.dx; setDrag(null);
-    if (dx > 90) mark(true); else if (dx < -90) mark(false);
-  };
-  const dx = drag?.dx || 0;
-  const cardStyle = fly ? undefined : dx ? { transform: `translateX(${dx}px) rotate(${dx / 18}deg)`, transition: 'none' } : undefined;
-  const left = deck.length - i;
-
   return (
-    <div className="vb-page vbf">
+    <div className="vb-page fk-page">
       {back}
-      <div className="vbf-head">
+      <div className="fk-page-head">
         <div>
-          <span className="vbf-kicker"><Layers size={14} /> Flashcards</span>
+          <span className="vbf-kicker"><Layers size={13} /> Vocabulary = Success</span>
           <h1>Test {n}</h1>
-          <span className="vb-test-sub">{d.cards.length} word{d.cards.length > 1 ? 's' : ''} you’ve written examples for{!d.finished ? ` · ${d.total - d.written} more to write` : ''}</span>
+          <span className="vb-test-sub">{d.cards.length} word{d.cards.length > 1 ? 's' : ''} with your examples{!d.finished ? ` · ${d.total - d.written} more to write` : ''}</span>
         </div>
-        <div className="row-actions">
-          <div className="seg-tabs small">
-            <button className={`seg-tab${side === 'en' ? ' active' : ''}`} onClick={() => { setSide('en'); setFlip(false); }}>English first</button>
-            <button className={`seg-tab${side === 'tr' ? ' active' : ''}`} onClick={() => { setSide('tr'); setFlip(false); }}>{LANG_NAME[d.lang]} first</button>
-          </div>
-          <button className="btn secondary sm" onClick={shuffle}><Shuffle size={14} /> Shuffle</button>
+        <div className="seg-tabs small">
+          <button className={`seg-tab${tab === 'cards' ? ' active' : ''}`} onClick={() => setSp({}, { replace: true })}><Layers size={13} /> Flashcards</button>
+          <button className={`seg-tab${tab === 'test' ? ' active' : ''}`} onClick={() => setSp({ tab: 'test' }, { replace: true })} disabled={d.cards.length < 2}><PenLine size={13} /> Test</button>
         </div>
       </div>
-
-      <div className="vbf-stats">
-        <span className="vbf-stat know"><ThumbsUp size={14} /> <b>{known.size}</b> know</span>
-        <span className="vbf-stat learn"><RotateCcw size={14} /> <b>{learning.size}</b> learning</span>
-        <span className="vbf-stat left"><Layers size={14} /> <b>{finished ? 0 : left}</b> left</span>
-        <span className="vbf-round">Round {round}</span>
-      </div>
-
-      {finished ? (
-        <div className="card vbf-done">
-          <div className="vbf-done-ring">
-            <svg viewBox="0 0 120 120" width="120" height="120">
-              <circle cx="60" cy="60" r="52" fill="none" stroke="var(--surface-alt)" strokeWidth="10" />
-              <circle cx="60" cy="60" r="52" fill="none" stroke="var(--ok)" strokeWidth="10" strokeLinecap="round"
-                strokeDasharray={`${(2 * Math.PI * 52 * (d.cards.length - missed)) / d.cards.length} 999`} transform="rotate(-90 60 60)" />
-            </svg>
-            <span><b>{d.cards.length - missed}</b>/{d.cards.length}</span>
-          </div>
-          <h3>{missed === 0 ? 'Perfect round — you know them all!' : `Round ${round} done!`}</h3>
-          <p>{missed === 0 ? 'Write examples for more words to grow this deck.' : `${missed} word${missed > 1 ? 's' : ''} still to learn. Go again with just those?`}</p>
-          <div className="row-actions" style={{ justifyContent: 'center' }}>
-            {missed > 0 && missed < d.cards.length && <button className="btn" onClick={() => restart(true)}><RotateCcw size={15} /> Practise the {missed} I missed</button>}
-            <button className={`btn${missed > 0 && missed < d.cards.length ? ' secondary' : ''}`} onClick={() => restart(false)}><RotateCcw size={15} /> Start again</button>
-            {!d.finished && <button className="btn secondary" onClick={() => navigate(`/vocabulary/book/${n}`)}><PenLine size={15} /> Write more examples</button>}
-          </div>
-        </div>
-      ) : (
-        <>
-          <div className="vbf-progress"><span style={{ width: `${((i + (flip ? 0.5 : 0)) / deck.length) * 100}%` }} /></div>
-          <div className="vbf-stage">
-            {left > 2 && <span className="vbf-ghost g2" />}
-            {left > 1 && <span className="vbf-ghost g1" />}
-            <div key={`${round}-${i}`} className={`vbf-card${flip ? ' flipped' : ''}${fly ? ` fly-${fly}` : ''}`} style={cardStyle}
-              role="button" tabIndex={0} aria-label="Flip card"
-              onClick={() => { if (!dx) setFlip(f => !f); }}
-              onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={() => setDrag(null)}>
-              {dx > 40 && <span className="vbf-stamp know">I know it</span>}
-              {dx < -40 && <span className="vbf-stamp learn">Still learning</span>}
-              <span className="vbf-inner">
-                <span className="vbf-face front">
-                  <span className="vbf-top"><span className="vbf-pill">{side === 'en' ? 'English' : LANG_NAME[d.lang]}</span><span className="vbf-num">#{card?.n}</span></span>
-                  <span className="vbf-center">{side === 'en' ? enFace(true) : <b className="vbf-word tr">{card?.tr}</b>}</span>
-                  <small className="vbf-tap">Tap to flip · Space</small>
-                </span>
-                <span className="vbf-face back">
-                  <span className="vbf-top"><span className="vbf-pill alt">{side === 'en' ? LANG_NAME[d.lang] : 'English'}</span><span className="vbf-num">#{card?.n}</span></span>
-                  <span className="vbf-center">
-                    {side === 'en' ? <><span className="vbf-en-small">{card?.en}</span><b className="vbf-word tr">{card?.tr}</b></> : enFace(false)}
-                    <span className="vbf-ex"><em>Your example</em>“{card?.example}”</span>
-                  </span>
-                </span>
-              </span>
-            </div>
-          </div>
-          <div className="vbf-actions">
-            <button className="vbf-nav" onClick={() => go(-1)} disabled={i === 0} aria-label="Previous"><ArrowLeft size={18} /></button>
-            <button className="vbf-btn learn" onClick={() => mark(false)}><RotateCcw size={17} /><span>Still learning</span><kbd>1</kbd></button>
-            <button className="vbf-btn know" onClick={() => mark(true)}><ThumbsUp size={17} /><span>I know it</span><kbd>2</kbd></button>
-            <button className="vbf-nav" onClick={() => go(1)} aria-label="Next"><ArrowRight size={18} /></button>
-          </div>
-          <p className="vbf-hint">Keyboard: Space flip · 1 still learning · 2 know it · ← → move. On a phone, swipe the card.</p>
-        </>
-      )}
+      {tab === 'cards'
+        ? <Flashcards cards={cards} trLabel={LANG_NAME[d.lang]} exampleLabel="Your example"
+            extraActions={<>
+              {d.cards.length >= 2 && <button className="btn sm secondary" onClick={() => setSp({ tab: 'test' }, { replace: true })}><PenLine size={14} /> Take the test</button>}
+              {!d.finished && <button className="btn sm secondary" onClick={() => navigate(`/vocabulary/book/${n}`)}><PenLine size={14} /> Write more examples</button>}
+            </>} />
+        : <VocabQuiz cards={cards} trLabel={LANG_NAME[d.lang]} onFinish={(sc, t) => api.vocabQuizResult(`book:${n}`, sc, t).catch(() => {})} />}
     </div>
   );
 }

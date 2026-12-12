@@ -1,0 +1,127 @@
+# MODULE: ЧАСТЬ IV | Objects — предметы (стратегия P.P.F.)
+
+## Стратегия P.P.F.: Past — Present — Future
+p: Карточки о предметах: подарок, гаджет, книга, фотография, игрушка из детства, мебель, вещь, которую вы хотите купить, транспорт, произведение искусства. Здесь мы используем другую стратегию — **P.P.F.** Мы рассказываем «биографию» предмета: как он появился в вашей жизни, какую роль играет сейчас и что будет с ним дальше.
+p: 2 минуты = 120 секунд. Делим на 3 части — **по 40 секунд**.
+th: Время | Фаза | Цель | Главный вопрос
+tr: 0:00–0:40 | **Past** — «история появления» | Контекст: как вещь вошла в вашу жизнь | Как эта вещь вошла в вашу жизнь?
+tr: 0:40–1:20 | **Present** — «повседневная жизнь» | Как выглядит и как вы ей пользуетесь | Как эта вещь помогает вам в повседневной жизни?
+tr: 1:20–2:00 | **Future** — «ценность и судьба» | Почему она незаменима и что с ней будет | Насколько она важна для вас и какие у вас планы, связанные с ней?
+c: **Почему для предметов именно время, а не C.A.V.E.?** О предмете трудно говорить 2 минуты «что он такое». А вот рассказать историю во времени — легко: у каждого предмета есть прошлое, настоящее и будущее. И заодно вы естественно покажете три группы времён: прошедшие, настоящие и будущие/условные.
+h: Примеры карточек
+- Talk about a form of transport you use.
+- Talk about a gift you received on your birthday.
+- Describe a statue or a piece of art you have seen.
+- Talk about a piece of furniture in your house.
+- Describe a toy you played with when you were a child.
+- Talk about something you want to buy.
+- Describe an electronic device that makes your life easier.
+p: Для «something you want to buy» прошлое — это когда вы впервые увидели вещь и захотели её, настоящее — почему она вам нужна сейчас и как выглядит, будущее — когда вы её купите и как будете использовать.
+
+## Past: история появления
+p: Первые 40 секунд — предыстория. Где вы взяли эту вещь? Это был подарок или вы на неё копили? По какому поводу? Что вы почувствовали, когда впервые её получили?
+vt: Лексика для Past
+v: means the world to me | значит для меня целый мир | It is a birthday gift that means the world to me.
+v: to be perfectly honest | если быть абсолютно честным | To be perfectly honest, I wasn't expecting it at all.
+v: costs a pretty penny | стоит кругленькую сумму | It is a premium gadget that costs a pretty penny.
+v: save up for something | копить на что-то | I had been saving up for it for almost a year.
+v: splash out on something | раскошелиться на что-то | I decided to splash out on a good laptop.
+v: a milestone birthday | юбилейный, «важный» день рождения | My parents gave it to me for my milestone 20th birthday.
+v: overjoyed | вне себя от радости | When I unboxed it, I was completely overjoyed.
+v: secretly eyeing | тайком присматриваться к | I had been secretly eyeing this exact model online for months.
+v: come across | случайно наткнуться | I came across it in a small antique shop.
+v: hand down / pass on | передавать (по наследству) | It was handed down to me by my grandfather.
+h: Грамматика: Past Perfect Continuous
+p: Чтобы показать, что вы хотели вещь задолго до того, как получили её, используйте **had been + -ing**:
++: I **had been secretly eyeing** this exact model for months.
++: I **had been saving up** for it for almost a year before I finally bought it.
+EX short: Past — вставьте пропущенное слово
+intro: Вставьте одно слово.
+i: It is a premium gadget that costs a pretty ___. || penny
+i: I had been secretly ___ this exact model online for months. || eyeing / eying
+i: I had been saving ___ for it for almost a year. || up
+i: When I unboxed it, I was completely ___. || overjoyed
+i: It was handed ___ to me by my grandfather. || down
+END
+
+## Present: как выглядит и как вы ей пользуетесь
+p: Следующие 40 секунд — сегодняшний день. Сначала внешний вид (размер, цвет, материал, состояние), потом — как и когда вы ей пользуетесь и почему она полезна.
+vt: Лексика для Present
+v: in terms of its physical appearance | что касается внешнего вида | In terms of its physical appearance, it is quite elegant and compact.
+v: sleek | гладкий, изящный, современный | It is a sleek smartwatch with a matte black strap.
+v: compact / bulky | компактный / громоздкий | It's compact enough to fit in my pocket.
+v: made of… | сделан из… | The strap is made of soft silicone.
+v: is in mint condition / has seen better days | в идеальном состоянии / видал лучшие времена | It is still in mint condition. / My old desk has seen better days.
+v: occupies pride of place | занимает почётное место | It occupies pride of place on my bookshelf.
+v: day in, day out | изо дня в день | I wear it day in, day out.
+v: on the go | на ходу | I check notifications on the go.
+v: comes in handy | пригождается | It comes in handy when I travel.
+v: user-friendly | удобный в использовании | The app is incredibly user-friendly.
+v: has a wealth of features | имеет массу функций | It has a wealth of useful features.
+h: Описание внешнего вида — схема
+th: Что описать | Примеры
+tr: Size and shape | compact, bulky, round, rectangular, slim
+tr: Colour and finish | matte black, glossy white, faded blue
+tr: Material | made of leather / wood / metal / soft silicone
+tr: Condition | brand new, in mint condition, a bit worn out, has seen better days
+EX choice: Present — выберите правильный вариант
+q: «Изо дня в день» — | day to day in | *day in, day out | every in day | day after out
+q: «Это пригождается, когда я путешествую» — | It comes handy for travel. | *It comes in handy when I travel. | It is in hand when I travel. | It handles when I travel.
+q: «Занимает почётное место на полке» — | *occupies pride of place on my shelf | takes proud place on my shelf | holds honour on my shelf | is pride on my shelf
+q: Что звучит лучше всего на Band 7+? | It is black and small. | *In terms of its physical appearance, it is sleek and compact, with a matte black finish. | It is a black small thing. | It looks good and nice.
+END
+
+## Future: ценность и судьба предмета
+p: Последние 40 секунд — почему эта вещь незаменима и что вы будете с ней делать в будущем. Что вы почувствуете, если потеряете её? Будете ли вы её хранить всегда? Передадите детям?
+vt: Лексика для Future
+v: when it comes to… | когда дело доходит до… | When it comes to why this item is so special, …
+v: a thoughtful gesture | заботливый жест | It was an incredibly thoughtful gesture on their part.
+v: sentimental value | сентиментальная ценность | It has huge sentimental value for me.
+v: irreplaceable | незаменимый | It is simply irreplaceable.
+v: hits the market | появляется на рынке | Even if a newer model hits the market, I won't replace it.
+v: bring myself to do something | заставить себя что-то сделать | I could never bring myself to throw it away.
+v: down in the dumps | расстроенный, «как в воду опущенный» | I would be down in the dumps for weeks if I lost it.
+v: pass it down to my children | передать детям | One day, I'd like to pass it down to my children.
+v: keep it as a keepsake | хранить как память | I'll keep it as a keepsake forever.
+h: Грамматика: «If I were to…» — условие высокого уровня
+p: Обычное второе условное: «If I lost it, I would be upset.» Более формальный и «продвинутый» вариант — **If I were to + глагол**:
++: **If I were to lose** it, I **would be** completely down in the dumps for weeks.
++: **Were I to lose** it, I would be heartbroken. (инверсия — ещё выше уровнем)
+c: Достаточно одного такого предложения за весь монолог — экзаменатор его обязательно заметит.
+EX short: Future — вставьте пропущенное слово
+intro: Вставьте одно слово.
+i: If I were ___ lose it, I would be heartbroken. || to
+i: I could never bring ___ to throw it away. || myself
+i: Even if a newer model ___ the market, I won't replace it. || hits
+i: I would be down in the ___ for weeks. || dumps
+i: It has huge ___ value for me. || sentimental
+END
+
+## Модельный ответ: a gift you received on your birthday
+card: Talk about a gift you received on your birthday. || You should say: || what the gift was || who gave it to you || how you felt when you received it || and explain why it is important to you.
+mt: Модельный ответ — Band 8
+m: Past | I would like to talk about a birthday gift that means the world to me. It is a sleek smartwatch that my parents gave me for my milestone 20th birthday last year. To be perfectly honest, I wasn't expecting it at all because it is a premium gadget that costs a pretty penny. On the morning of my birthday, my parents handed me a small, beautifully wrapped box during breakfast. When I unboxed it, I was completely overjoyed because I had been secretly eyeing this exact model online for months to track my workouts.
+m: Present | In terms of its physical appearance, it is quite elegant and compact. It features a matte black strap made of soft silicone and a sharp digital screen that lights up when I lift my wrist. These days, this watch occupies pride of place on my left wrist because I wear it day in, day out. It has a wealth of useful features, but I mostly use it to count my steps, monitor my sleep quality and check notifications on the go without constantly pulling out my phone during classes or meetings.
+m: Future | When it comes to why this item is so special, it reminds me of my parents' constant support for my health. It was an incredibly thoughtful gesture on their part. Looking ahead, even if a newer and more advanced model hits the market, I don't think I could ever bring myself to replace it. If I were to lose it, I would be completely down in the dumps for weeks because of the irreplaceable sentimental value it carries.
+h: Разбор
+- Past: past simple + past perfect continuous («had been secretly eyeing»).
+- Present: present simple для привычек, точное описание внешнего вида по схеме размер → материал → экран.
+- Future: «even if», «I don't think I could ever…», «If I were to…» — три разные конструкции будущего и условия.
+EX order: Соберите ответ: расставьте предложения по порядку
+intro: Перед вами предложения из ответа «Describe a toy you played with as a child». Расставьте их в порядке Past → Present → Future.
+l: I'd like to talk about a wooden train set that my grandfather made for me when I was five.
+l: I remember I was overjoyed because I had been begging my parents for a train for months.
+l: Nowadays, it occupies pride of place on a shelf in my bedroom, although the paint has faded a little.
+l: I don't play with it any more, of course, but I sometimes take it down when I feel nostalgic.
+l: If I were to lose it, I would be heartbroken, because it is the only thing I have that my grandfather made.
+l: One day, I'd like to pass it down to my own children.
+END
+
+## Практика: карточки о предметах
+p: Подготовка — 1 минута: напишите P · P · F и по 3–4 ключевых слова к каждой части. Ответ — 2 минуты, по 40 секунд на часть.
+card: Describe an electronic device that makes your life easier. || You should say: || what it is || when you got it || how you use it || and explain how it makes your life easier.
+card: Talk about a form of transport you use. || You should say: || what it is || how often you use it || where you go with it || and explain why you use this form of transport.
+card: Describe a statue or a piece of art you have seen. || You should say: || what it is || where you saw it || what it looks like || and explain how you felt about it.
+card: Talk about a piece of furniture in your house. || You should say: || what it is || where it came from || what it looks like || and explain why it is important to you.
+card: Describe a toy you played with when you were a child. || You should say: || what it was || who gave it to you || how you played with it || and explain why you remember it.
+card: Talk about something you want to buy. || You should say: || what it is || how you know about it || how much it costs || and explain why you want to buy it.

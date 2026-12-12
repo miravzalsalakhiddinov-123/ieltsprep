@@ -1,0 +1,110 @@
+# MODULE: ЧАСТЬ V | Events — события (L.A.V.E. для событий)
+
+## L.A.V.E. для событий
+p: Карточки о событиях — самые «сюжетные»: праздник, свадьба, спортивное событие, момент, когда вы получили хорошую новость, ошиблись, опоздали, долго ждали. Главная проблема здесь — **хаотичная речь**: студент начинает рассказывать историю, путается в деталях и заканчивает через минуту.
+p: Решение — та же знакомая стратегия L.A.V.E., но с буквами, адаптированными под события:
+th: Время | Буква | Что делать | Вопросы-ориентиры
+tr: 0:00–0:30 | **L — Location & Context** | Что это было, когда, где, с кем | Как называлось событие? Когда и где оно происходило? С кем вы были?
+tr: 0:30–1:00 | **A — Atmosphere & Vibe** | Фоновая энергия, звуки, музыка, настроение людей | Какие звуки можно было услышать? Какая была атмосфера? Что чувствовали люди?
+tr: 1:00–1:30 | **V — Visuals & Actions** | Что вы видели и что происходило шаг за шагом | Что вы видели? Что происходило по порядку? Какие были детали?
+tr: 1:30–2:00 | **E — Emotions & Impact** | Что вы чувствовали и почему это важно | Почему вы цените это воспоминание? Как это событие повлияло на вас?
+c: **Главное отличие от Places:** в буквe V у событий есть **действия**. Вы не просто описываете картинку, а рассказываете, что происходило: сначала… потом… в конце…
+h: Карточки для этого модуля
+- Describe a party that you attended and enjoyed.
+- Describe a traditional wedding ceremony you have been to.
+- Describe a festival that is important in your country.
+- Describe a time when you received good news.
+- Describe a time when you had to wait for something or someone for a long time.
+- Describe a sports event you watched or participated in.
+- Describe a time when you made a mistake.
+- Describe a time when you missed an important appointment or flight.
+- Describe a time when your plans were disrupted by bad weather.
+- Describe an important transition or change that happened in your life.
+p: Карточки «Describe a time when…» (ошибка, опоздание, плохая погода) — тоже события. Для них L.A.V.E. работает так же: L — когда и где это было, A — какая была обстановка, V — что именно произошло, E — что вы почувствовали и чему научились.
+
+## Грамматика событий: narrative tenses
+p: Рассказ о событии — лучшее место, чтобы показать четыре прошедших времени. Это сразу поднимает балл за грамматику.
+th: Время | Зачем в рассказе | Пример
+tr: Past Simple | Главные действия по порядку | We arrived at seven and **went** straight to the hall.
+tr: Past Continuous | Фон: что происходило вокруг | Music **was playing**, and people **were dancing** everywhere.
+tr: Past Perfect | Что случилось **раньше** другого действия в прошлом | By the time we arrived, the ceremony **had** already **started**.
+tr: Past Perfect Continuous | Долгое действие до момента в прошлом | We **had been waiting** for over three hours when the flight was finally cancelled.
+h: Связки последовательности
++: First of all, … / To begin with, …
++: Shortly after that, … / A few minutes later, …
++: Just as we were about to leave, …
++: Eventually, … / In the end, …
+c: **Совет:** в буквe A используйте Past Continuous (фон), в буквe V — Past Simple с связками (действия), а Past Perfect вставьте хотя бы один раз — «by the time…».
+EX choice: Выберите правильное время
+q: When we arrived, the music ___ and everyone was dancing. | *was playing | played | had played | plays
+q: By the time we got to the airport, the plane ___. | took off | was taking off | *had already taken off | has taken off
+q: We ___ for three hours when the bus finally came. | waited | were waiting | *had been waiting | have waited
+q: The bride arrived, and everyone ___ up to greet her. | *stood | was standing | had stood | stands
+q: Just as we were about to leave, it ___ to rain. | *started | was starting | had been starting | starts
+END
+
+## Лексика для событий
+vt: Location & Context — что, когда, где
+v: a special occasion | особый случай, событие | It was a very special occasion for our family.
+v: the big day | «тот самый день» (свадьба и т.п.) | On the big day, everyone woke up at dawn.
+v: take place | проходить, происходить | The wedding took place in a huge restaurant in Tashkent.
+v: be invited to… | быть приглашённым на… | I was invited to my cousin's wedding last summer.
+v: it took me by surprise | это застало меня врасплох | The news took me completely by surprise.
+vt: Atmosphere & Vibe — настроение и звуки
+v: festive | праздничный | The whole street had a festive atmosphere.
+v: lively / buzzing | оживлённый, полный энергии | The hall was lively and buzzing with excitement.
+v: packed | битком набитый | The stadium was absolutely packed.
+v: deafening | оглушительный | When our team scored, the noise was deafening.
+v: the excitement was in the air | волнение витало в воздухе | You could feel the excitement in the air.
+vt: Visuals & Actions — что происходило
+v: beautifully decorated | красиво украшенный | The hall was beautifully decorated with flowers and lights.
+v: dressed up in… | нарядившись в… | Everyone was dressed up in traditional clothes.
+v: the highlight of the evening | главный момент вечера | The highlight of the evening was the first dance.
+v: things went wrong | всё пошло не так | Just as we were leaving, things went wrong.
+vt: Emotions & Impact — чувства и выводы
+v: over the moon | на седьмом небе | I was over the moon when I heard the news.
+v: a once-in-a-lifetime experience | событие, которое бывает раз в жизни | It was a once-in-a-lifetime experience.
+v: I'll never forget… | я никогда не забуду… | I'll never forget the moment the results came out.
+v: a valuable lesson | ценный урок | It taught me a valuable lesson about planning ahead.
+v: in hindsight | оглядываясь назад | In hindsight, I should have checked the weather.
+v: a blessing in disguise | нет худа без добра | Missing that flight turned out to be a blessing in disguise.
+EX short: Лексика событий — вставьте пропущенное слово
+intro: Вставьте одно слово.
+i: I was over the ___ when I heard the news. || moon
+i: The wedding took ___ in a huge restaurant. || place
+i: It was a once-in-a-___ experience. || lifetime
+i: The highlight of the ___ was the first dance. || evening / night
+i: In ___, I should have checked the weather. || hindsight
+i: Missing that flight turned out to be a blessing in ___. || disguise
+END
+
+## Модельный ответ: Describe a party you attended and enjoyed
+card: Describe a party that you attended and enjoyed. || You should say: || whose party it was || where it took place || what happened at the party || and explain why you enjoyed it.
+mt: Модельный ответ — Band 8
+m: L — Location & Context | I'd like to talk about my cousin's graduation party, which took place last June in a small restaurant by the river in Tashkent. It was a really special occasion for our family, because she was the first person in our family to graduate from a university abroad. I was invited along with about forty relatives and friends, and to be honest, I wasn't expecting much, but it turned out to be one of the best evenings of the year.
+m: A — Atmosphere & Vibe | The moment we walked in, you could feel the excitement in the air. Live music was playing, children were running around, and the whole place was buzzing with laughter and conversation. It had a really warm and festive vibe, and everyone seemed genuinely happy for her, which made the atmosphere even more special.
+m: V — Visuals & Actions | The terrace was beautifully decorated with fairy lights and white flowers, and everyone was dressed up for the occasion. First of all, we had a delicious traditional dinner. Shortly after that, my uncle gave a speech that made half of the guests cry. The highlight of the evening, though, was when my cousin's friends surprised her with a video message from her professors abroad — by the time it finished, she had already burst into tears.
+m: E — Emotions & Impact | I enjoyed it so much because it reminded me how important it is to celebrate achievements together. I was over the moon for her, and honestly, it motivated me to work harder on my own studies. I'll never forget the look on her face during that video, and I think it was one of those nights that brings a family closer together.
+h: Что делает ответ сильным
+- Разные прошедшие времена: took place (Past Simple), was playing (Past Continuous), by the time it finished, she had already burst into tears (Past Perfect).
+- Связки последовательности: first of all → shortly after that → the highlight… was when…
+- Эмоциональный финал с выводом, а не просто «it was good».
+
+## Модельный ответ: a time you missed a flight
+p: «Describe a time when…» — особенно неприятные события (ошибка, опоздание, плохая погода) многих пугают. Но структура та же — и даже проще: в конце вы говорите, **чему научились**.
+card: Describe a time when you missed an important appointment or flight. || You should say: || what it was || why you missed it || what happened next || and explain how you felt about it.
+mt: Модельный ответ — Band 8
+m: L — Location & Context | I'd like to talk about a time when I missed a flight to Istanbul about two years ago. I was travelling with my older brother to attend a business conference, and we had booked an early morning flight from Tashkent International Airport.
+m: A — Atmosphere | The night before, everything felt calm and organised. But on the morning of the flight, the city was covered in thick fog, and the roads were packed with traffic. The atmosphere in the taxi was incredibly tense — my brother kept checking his watch, and neither of us said a word.
+m: V — Visuals & Actions | By the time we finally got to the airport, check-in had already closed. We ran to the desk, but the staff told us there was nothing they could do. We had been planning this trip for months, so it was a real shock. Eventually, we managed to book a later flight, but we had to pay a pretty penny for the new tickets.
+m: E — Emotions & Impact | At the time, I was completely down in the dumps. But in hindsight, it taught me a valuable lesson: I now always leave for the airport at least three hours early. And funnily enough, it turned out to be a blessing in disguise, because on the later flight I met a person who later offered me my first job.
+
+## Практика: карточки о событиях
+p: Подготовка — 1 минута: L · A · V · E + ключевые слова. Отметьте одно предложение в Past Perfect. Ответ — 2 минуты.
+card: Describe a traditional wedding ceremony you have been to. || You should say: || whose wedding it was || where it took place || what happened during the ceremony || and explain how you felt about it.
+card: Describe a festival that is important in your country. || You should say: || what the festival is || when it takes place || what people do during it || and explain why it is important.
+card: Describe a time when you received good news. || You should say: || what the news was || how you received it || who you shared it with || and explain how you felt.
+card: Describe a time when you had to wait for something or someone for a long time. || You should say: || what or who you were waiting for || where you were || what you did while waiting || and explain how you felt about it.
+card: Describe a sports event you watched or participated in. || You should say: || what the event was || where and when it took place || what happened || and explain why you remember it.
+card: Describe a time when your plans were disrupted by bad weather. || You should say: || what your plans were || what the weather was like || what you did instead || and explain how you felt about it.
+card: Describe an important change that happened in your life. || You should say: || what the change was || when it happened || how it affected you || and explain why it was important.

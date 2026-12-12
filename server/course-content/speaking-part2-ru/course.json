@@ -1,0 +1,5015 @@
+{
+ "slug": "speaking-part2-ru",
+ "title": "SPEAKING PART 2 — Long Turn",
+ "subtitle": "IELTS Speaking · People · Places · Objects · Events",
+ "author": "Miravzal Salakhiddinov",
+ "language": "ru",
+ "description": "Курс по IELTS Speaking Part 2 на русском языке: четыре стратегии для четырёх типов карточек (C.A.V.E., L.A.V.E., P.P.F.), лексика и готовые фразы для Band 7+, модельные ответы, грамматика, которая поднимает балл, и тренажёр карточек с таймером и записью голоса.",
+ "modules": [
+  {
+   "label": "ЧАСТЬ I",
+   "title": "Введение в Speaking Part 2",
+   "lessons": [
+    {
+     "key": "m1-l0",
+     "title": "Как устроен Speaking и где в нём Part 2",
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Экзамен IELTS Speaking — это живой разговор с экзаменатором, который длится 11–14 минут. Он состоит из трёх частей, и у каждой своя задача."
+      },
+      {
+       "type": "table",
+       "rows": [
+        [
+         "Часть",
+         "Что происходит",
+         "Длина ответа"
+        ],
+        [
+         "Part 1",
+         "10–12 простых вопросов о вас: учёба, работа, хобби, родной город",
+         "Короткие ответы, 2–3 предложения"
+        ],
+        [
+         "**Part 2**",
+         "**Одна карточка с темой: вы говорите один, без перерыва**",
+         "**До 2 минут**"
+        ],
+        [
+         "Part 3",
+         "Обсуждение: более сложные, абстрактные вопросы по теме Part 2",
+         "Развёрнутые ответы"
+        ]
+       ],
+       "header": true
+      },
+      {
+       "type": "p",
+       "text": "Part 2 называют **Long Turn** — «длинный ход». Это единственная часть экзамена, где вы говорите долго и без помощи экзаменатора. Именно здесь лучше всего видно, умеете ли вы строить связную речь."
+      },
+      {
+       "type": "h3",
+       "text": "Как проходит Part 2 — шаг за шагом"
+      },
+      {
+       "type": "list",
+       "items": [
+        "Экзаменатор даёт вам карточку (cue card), лист бумаги и карандаш.",
+        "У вас есть **1 минута на подготовку**. Можно делать заметки.",
+        "Затем вы говорите **от 1 до 2 минут**. Экзаменатор не перебивает.",
+        "Ровно на 2 минутах экзаменатор вас остановит — даже посреди предложения. Это нормально и не снижает балл.",
+        "Иногда после монолога он задаёт 1–2 коротких вопроса (round-off questions), например: «Do you still keep in touch with this person?» — ответьте одним-двумя предложениями."
+       ]
+      },
+      {
+       "type": "callout",
+       "paras": [
+        "**Цель курса:** вы научитесь говорить все 2 минуты спокойно, по плану, с лексикой и грамматикой уровня Band 7+ — по любой карточке."
+       ]
+      },
+      {
+       "type": "h3",
+       "text": "Пример карточки"
+      },
+      {
+       "type": "cuecard",
+       "topic": "Describe your best friend.",
+       "points": [
+        "You should say:",
+        "who this person is",
+        "how and when you met",
+        "what he or she is like",
+        "and explain why this person is important to you."
+       ]
+      },
+      {
+       "type": "p",
+       "text": "Обратите внимание: карточка всегда начинается со слова **Describe…** и даёт 3–4 подсказки. Подсказки помогают, но не обязывают: вы можете отвечать в своём порядке. Главное — говорить именно о теме карточки."
+      }
+     ]
+    },
+    {
+     "key": "m1-l1",
+     "title": "Как оценивают ваш ответ",
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Экзаменатор оценивает вас по четырём критериям. Каждый критерий — это 25% балла за Speaking."
+      },
+      {
+       "type": "table",
+       "rows": [
+        [
+         "Критерий",
+         "Что проверяют",
+         "Как выглядит Band 7+"
+        ],
+        [
+         "Fluency & Coherence (FC)",
+         "Беглость и логичность",
+         "Говорите без долгих пауз, мысли идут по порядку, используете связки"
+        ],
+        [
+         "Lexical Resource (LR)",
+         "Словарный запас",
+         "Используете идиомы, коллокации и фразовые глаголы к месту, перефразируете"
+        ],
+        [
+         "Grammatical Range & Accuracy (GRA)",
+         "Разнообразие и точность грамматики",
+         "Сложные предложения, разные времена, условные предложения — и мало ошибок"
+        ],
+        [
+         "Pronunciation (P)",
+         "Произношение",
+         "Вас легко понять, правильные ударения и интонация"
+        ]
+       ],
+       "header": true
+      },
+      {
+       "type": "h3",
+       "text": "Что из этого следует для Part 2"
+      },
+      {
+       "type": "list",
+       "items": [
+        "**FC:** нужна структура. Если вы знаете, о чём говорить в каждые 30–40 секунд, пауз не будет.",
+        "**LR:** нужны готовые «блоки» лексики для каждого типа карточек. Их мы выучим в каждом модуле.",
+        "**GRA:** нужно заранее знать 4–5 грамматических конструкций, которые легко вставить в любой ответ.",
+        "**P:** нужно говорить фразами-чанками, а не отдельными словами."
+       ]
+      },
+      {
+       "type": "callout",
+       "paras": [
+        "**Важно:** экзаменатор оценивает ваш английский, а не правдивость истории. Вы можете придумывать людей, места и события. Если у вас нет лучшего друга — придумайте его. Если вы никогда не были на свадьбе — расскажите о свадьбе, которую видели в кино, как будто вы там были."
+       ]
+      },
+      {
+       "type": "examples",
+       "items": [
+        {
+         "kind": "good",
+         "text": "Говорить на тему карточки, даже если история выдуманная."
+        },
+        {
+         "kind": "bad",
+         "text": "Сказать «I don't have a best friend» и замолчать."
+        },
+        {
+         "kind": "bad",
+         "text": "Говорить заученный текст о другой теме — экзаменатор это сразу замечает."
+        }
+       ],
+       "boxed": true
+      }
+     ]
+    },
+    {
+     "key": "m1-l2",
+     "title": "Четыре категории карточек",
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Карточек Part 2 сотни, но все они делятся всего на **четыре категории**. Для каждой категории у нас будет своя стратегия — и тогда любая карточка перестаёт быть неожиданной."
+      },
+      {
+       "type": "table",
+       "rows": [
+        [
+         "Категория",
+         "Пример карточки",
+         "Наша стратегия"
+        ],
+        [
+         "**People** — люди",
+         "Describe a person who inspires you",
+         "**C.A.V.E.** — Connection, Appearance, Vibe, Emotions"
+        ],
+        [
+         "**Places** — места",
+         "Describe a park you like to visit",
+         "**L.A.V.E.** — Location, Atmosphere, Visuals, Emotions"
+        ],
+        [
+         "**Objects** — предметы",
+         "Describe a gift you received",
+         "**P.P.F.** — Past, Present, Future"
+        ],
+        [
+         "**Events** — события",
+         "Describe a time you forgot something important",
+         "**L.A.V.E.** для событий — Location & Context, Atmosphere, Visuals & Actions, Emotions"
+        ]
+       ],
+       "header": true
+      },
+      {
+       "type": "h3",
+       "text": "Как быстро определить категорию"
+      },
+      {
+       "type": "list",
+       "items": [
+        "**a person / someone / a friend / a teacher / a neighbour** → People",
+        "**a place / a city / a building / a room / a park / a shop** → Places",
+        "**something / a thing / an item / a gift / a device / a book / a photo** → Objects",
+        "**a time when / an occasion / an event / a party / a trip / a day** → Events"
+       ]
+      },
+      {
+       "type": "callout",
+       "paras": [
+        "Если карточка подходит под две категории — выберите ту, по которой вам легче говорить. Например, «Describe a trip you enjoyed» — это событие (Events), но можно рассказать и как о месте (Places), если вам больше нечего сказать о самой поездке."
+       ]
+      },
+      {
+       "type": "exercise",
+       "ref": "m1-l2-e0"
+      }
+     ]
+    },
+    {
+     "key": "m1-l3",
+     "title": "Минута подготовки: как писать заметки",
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Одна минута — это очень мало. Главная ошибка — пытаться написать готовые предложения. За минуту вы успеете написать 2–3 предложения, а потом будете читать их с листа. Это звучит неестественно и снижает балл за беглость."
+      },
+      {
+       "type": "callout",
+       "paras": [
+        "**Правило:** пишем только ключевые слова, по 2–4 слова на каждую букву стратегии."
+       ]
+      },
+      {
+       "type": "h3",
+       "text": "Как это выглядит на практике"
+      },
+      {
+       "type": "p",
+       "text": "Карточка: *Describe your best friend.* Стратегия C.A.V.E. Заметки за минуту:"
+      },
+      {
+       "type": "table",
+       "rows": [
+        [
+         "Буква",
+         "Заметки"
+        ],
+        [
+         "C — Connection",
+         "Botir · school 15 yrs ago · football · hit it off"
+        ],
+        [
+         "A — Appearance",
+         "tall · clean-cut · suits · bright smile"
+        ],
+        [
+         "V — Vibe",
+         "people person · lights up room · trips"
+        ],
+        [
+         "E — Emotions",
+         "role model · lean on · special place"
+        ]
+       ],
+       "header": true
+      },
+      {
+       "type": "p",
+       "text": "Всего 16–18 слов. Но этого достаточно, чтобы говорить 2 минуты: каждая строчка — это 30 секунд речи."
+      },
+      {
+       "type": "h3",
+       "text": "Порядок действий за 60 секунд"
+      },
+      {
+       "type": "list",
+       "items": [
+        "**0–5 сек.** Прочитайте карточку и определите категорию.",
+        "**5–10 сек.** Выберите, о ком/о чём говорить. Берите первое, что пришло в голову — не тратьте время на поиск «идеального» варианта.",
+        "**10–50 сек.** Напишите буквы стратегии в столбик и 2–4 ключевых слова рядом с каждой.",
+        "**50–60 сек.** Подчеркните 2–3 «сильные» фразы, которые точно хотите сказать (идиома, условное предложение)."
+       ]
+      },
+      {
+       "type": "examples",
+       "items": [
+        {
+         "kind": "good",
+         "text": "Ключевые слова: «school 15 yrs ago · football · hit it off»"
+        },
+        {
+         "kind": "bad",
+         "text": "Полные предложения: «I met my friend Botir fifteen years ago at school because…»"
+        }
+       ],
+       "boxed": true
+      },
+      {
+       "type": "exercise",
+       "ref": "m1-l3-e0"
+      }
+     ]
+    },
+    {
+     "key": "m1-l4",
+     "title": "Сколько говорить и как держать время",
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Две минуты — это примерно **220–260 слов** в спокойном темпе. Наши стратегии делят это время на равные части:"
+      },
+      {
+       "type": "table",
+       "rows": [
+        [
+         "Стратегия",
+         "Части",
+         "Время на каждую часть"
+        ],
+        [
+         "C.A.V.E. (People)",
+         "4",
+         "30 секунд"
+        ],
+        [
+         "L.A.V.E. (Places, Events)",
+         "4",
+         "30 секунд"
+        ],
+        [
+         "P.P.F. (Objects)",
+         "3",
+         "40 секунд"
+        ]
+       ],
+       "header": true
+      },
+      {
+       "type": "p",
+       "text": "30 секунд — это 3–4 предложения. Если вы сказали 3–4 хороших предложения по букве «C», переходите к букве «A». Так вы никогда не застрянете на одной части и не закончите слишком рано."
+      },
+      {
+       "type": "h3",
+       "text": "Что делать, если вы закончили раньше"
+      },
+      {
+       "type": "p",
+       "text": "Если вы прошли все буквы, а экзаменатор молчит — значит, время ещё есть. Используйте приём **WHEN / WHY**:"
+      },
+      {
+       "type": "list",
+       "items": [
+        "**WHEN** — расскажите, когда именно что-то произошло: «Actually, I remember the exact moment when…»",
+        "**WHY** — объясните, почему это так: «The main reason why I value this so much is that…»"
+       ]
+      },
+      {
+       "type": "callout",
+       "paras": [
+        "Никогда не говорите «That's all» или «I finished». Пока экзаменатор не остановил вас — продолжайте."
+       ]
+      },
+      {
+       "type": "h3",
+       "text": "Переходы между частями"
+      },
+      {
+       "type": "p",
+       "text": "Чтобы части звучали как одна история, а не как список, используйте фразы-мостики:"
+      },
+      {
+       "type": "examples",
+       "items": [
+        {
+         "kind": "good",
+         "text": "And because I know him so well, I always notice his style…"
+        },
+        {
+         "kind": "good",
+         "text": "But his appearance is not the only thing that attracts people…"
+        },
+        {
+         "kind": "good",
+         "text": "Apart from the location, what I love most is the atmosphere…"
+        },
+        {
+         "kind": "good",
+         "text": "Now, when it comes to why this place matters to me…"
+        }
+       ],
+       "boxed": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ЧАСТЬ II",
+   "title": "People — люди (стратегия C.A.V.E.)",
+   "lessons": [
+    {
+     "key": "m2-l0",
+     "title": "Стратегия C.A.V.E.",
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Карточки про людей — самые частые в Part 2: друг, учитель, сосед, известный человек, родственник, человек, который вас вдохновляет. Для всех них работает одна стратегия — **C.A.V.E.** Она делит монолог на 4 равных блока по 30 секунд."
+      },
+      {
+       "type": "table",
+       "rows": [
+        [
+         "Время",
+         "Буква",
+         "Что сказать",
+         "Вопросы-ориентиры"
+        ],
+        [
+         "0:00–0:30",
+         "**C — Connection**",
+         "Кто этот человек и как вы связаны",
+         "Как зовут? Чем занимается? Как и когда познакомились? Как часто видитесь?"
+        ],
+        [
+         "0:30–1:00",
+         "**A — Appearance**",
+         "Внешность и стиль",
+         "Как выглядит? Рост, лицо, волосы? Как одевается?"
+        ],
+        [
+         "1:00–1:30",
+         "**V — Vibe & Character**",
+         "Характер и энергетика",
+         "Какие черты характера? Какая от него энергия? Как общается с людьми?"
+        ],
+        [
+         "1:30–2:00",
+         "**E — Emotions & Impact**",
+         "Почему он важен для вас",
+         "Почему вы его цените? Чему учитесь? Как меняется ваше настроение рядом с ним?"
+        ]
+       ],
+       "header": true
+      },
+      {
+       "type": "callout",
+       "paras": [
+        "**Почему именно так?** Многие студенты говорят только о характере и заканчивают через 40 секунд. C.A.V.E. заставляет вас посмотреть на человека с четырёх сторон — и материала хватает ровно на 2 минуты."
+       ]
+      },
+      {
+       "type": "h3",
+       "text": "Вопросы на английском — их удобно держать в голове"
+      },
+      {
+       "type": "table",
+       "rows": [
+        [
+         "Буква",
+         "Questions"
+        ],
+        [
+         "C",
+         "What is his/her name? What does he/she do? How and when did you meet? How often do you see each other?"
+        ],
+        [
+         "A",
+         "What does he/she look like? What is his/her style like?"
+        ],
+        [
+         "V",
+         "What is his/her character like? What do you feel around him/her?"
+        ],
+        [
+         "E",
+         "Why do you value him/her? How does he/she influence you? How does your mood change around him/her?"
+        ]
+       ],
+       "header": true
+      },
+      {
+       "type": "p",
+       "text": "Даже если в карточке подсказки другие (например, «what this person does»), просто вставьте их ответ в подходящую букву. Подсказка «what he or she is like» — это буква **V**, «why this person is important to you» — буква **E**."
+      }
+     ]
+    },
+    {
+     "key": "m2-l1",
+     "title": "C — Connection: кто этот человек",
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Первые 30 секунд — знакомство. Назовите человека, скажите, кем он вам приходится, чем занимается, как давно вы знакомы и как часто видитесь."
+      },
+      {
+       "type": "vocab",
+       "items": [
+        {
+         "en": "our paths crossed",
+         "tr": "наши пути пересеклись",
+         "ex": "Our paths crossed about fifteen years ago when we started school."
+        },
+        {
+         "en": "hit it off",
+         "tr": "сразу поладить, найти общий язык",
+         "ex": "From the very first day, we instantly hit it off."
+        },
+        {
+         "en": "like two peas in a pod",
+         "tr": "как две капли воды, неразлейвода",
+         "ex": "Today we are like two peas in a pod."
+        },
+        {
+         "en": "lose touch (with)",
+         "tr": "потерять связь",
+         "ex": "Even though we are busy, we never lose touch."
+        },
+        {
+         "en": "keep in touch",
+         "tr": "поддерживать связь",
+         "ex": "We keep in touch almost every day."
+        },
+        {
+         "en": "know someone inside out",
+         "tr": "знать кого-то как свои пять пальцев",
+         "ex": "I can confidently say that I know him inside out."
+        },
+        {
+         "en": "go back a long way",
+         "tr": "быть знакомыми очень давно",
+         "ex": "We go back a long way — in fact, we met in primary school."
+        },
+        {
+         "en": "see eye to eye (on)",
+         "tr": "сходиться во взглядах",
+         "ex": "We see eye to eye on many things."
+        }
+       ],
+       "title": "Лексика для Connection"
+      },
+      {
+       "type": "h3",
+       "text": "Готовые фразы для начала"
+      },
+      {
+       "type": "examples",
+       "items": [
+        {
+         "kind": "good",
+         "text": "I'd like to talk about a person who plays a massive role in my life, namely my best friend, Botir."
+        },
+        {
+         "kind": "good",
+         "text": "We go back a long way; in fact, we met at primary school."
+        },
+        {
+         "kind": "good",
+         "text": "We see eye to eye on many things, which is why we keep in touch almost daily."
+        },
+        {
+         "kind": "muted",
+         "text": "Now, I am going to talk about… — простой и надёжный старт, если волнуетесь."
+        }
+       ],
+       "boxed": true
+      },
+      {
+       "type": "callout",
+       "paras": [
+        "**Совет:** назовите имя человека и одну конкретную деталь (место учёбы, работу, город). Конкретика сразу делает речь живой: «He studies at one of the most prestigious universities in China.»"
+       ]
+      },
+      {
+       "type": "exercise",
+       "ref": "m2-l1-e0"
+      }
+     ]
+    },
+    {
+     "key": "m2-l2",
+     "title": "A — Appearance: как выглядит человек",
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Вторые 30 секунд — внешность. Здесь многие ограничиваются фразой «He is tall and handsome». Чтобы получить высокий балл за лексику, описывайте внешность **по порядку**: общее впечатление → возраст → рост и телосложение → лицо и волосы → стиль одежды."
+      },
+      {
+       "type": "vocab",
+       "items": [
+        {
+         "en": "visually, he/she is…",
+         "tr": "визуально он/она…",
+         "ex": "Visually, he is a very striking person."
+        },
+        {
+         "en": "looks young for his/her age",
+         "tr": "выглядит молодо для своих лет",
+         "ex": "He is 24, but he looks young for his age."
+        },
+        {
+         "en": "in his/her early/mid/late twenties",
+         "tr": "ему/ей чуть больше 20 / около 25 / под 30",
+         "ex": "She is in her early thirties."
+        },
+        {
+         "en": "well-built",
+         "tr": "крепкого телосложения",
+         "ex": "He is well-built and quite tall."
+        },
+        {
+         "en": "clean-cut",
+         "tr": "опрятный, ухоженный",
+         "ex": "He always looks very clean-cut."
+        },
+        {
+         "en": "dress up",
+         "tr": "наряжаться",
+         "ex": "He loves to dress up for special events."
+        },
+        {
+         "en": "dress to the nines",
+         "tr": "одеваться с иголочки",
+         "ex": "She always dresses to the nines."
+        },
+        {
+         "en": "prefer casual outfits",
+         "tr": "предпочитать повседневную одежду",
+         "ex": "He prefers casual outfits like jeans and trainers."
+        },
+        {
+         "en": "catch people's eye",
+         "tr": "привлекать внимание, бросаться в глаза",
+         "ex": "His stylish look always catches people's eye."
+        },
+        {
+         "en": "not a hair out of place",
+         "tr": "волосок к волоску, безупречно аккуратный",
+         "ex": "There is never a hair out of place."
+        }
+       ],
+       "title": "Лексика для Appearance"
+      },
+      {
+       "type": "h3",
+       "text": "Грамматика: порядок прилагательных"
+      },
+      {
+       "type": "p",
+       "text": "Когда вы ставите несколько прилагательных перед существительным, в английском есть строгий порядок: **мнение → размер → возраст → форма → цвет → происхождение → материал → существительное**."
+      },
+      {
+       "type": "examples",
+       "items": [
+        {
+         "kind": "good",
+         "text": "She has **beautiful long dark** hair. (мнение → длина → цвет)"
+        },
+        {
+         "kind": "good",
+         "text": "He wears a **stylish black leather** jacket. (мнение → цвет → материал)"
+        },
+        {
+         "kind": "bad",
+         "text": "He wears a black stylish leather jacket."
+        }
+       ],
+       "boxed": true
+      },
+      {
+       "type": "callout",
+       "paras": [
+        "Не ставьте больше трёх прилагательных подряд — это звучит тяжело. Два-три — идеально."
+       ]
+      },
+      {
+       "type": "exercise",
+       "ref": "m2-l2-e0"
+      }
+     ]
+    },
+    {
+     "key": "m2-l3",
+     "title": "V — Vibe & Character: характер и энергетика",
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Третий блок — самое интересное: какой это человек внутри. Здесь главное правило Band 7+: **не просто называйте черту характера, а сразу подтверждайте её примером.**"
+      },
+      {
+       "type": "examples",
+       "items": [
+        {
+         "kind": "bad",
+         "text": "He is kind, friendly and clever."
+        },
+        {
+         "kind": "good",
+         "text": "He is incredibly generous — for instance, he once lent me money for my IELTS exam without even asking when I'd pay him back."
+        }
+       ],
+       "boxed": true
+      },
+      {
+       "type": "vocab",
+       "items": [
+        {
+         "en": "a people person",
+         "tr": "общительный человек, душа компании",
+         "ex": "He is a real people person."
+        },
+        {
+         "en": "strike up a conversation",
+         "tr": "завязать разговор",
+         "ex": "He can strike up a conversation with anyone."
+        },
+        {
+         "en": "light up the room",
+         "tr": "озарять комнату, приносить позитив",
+         "ex": "He literally lights up the room when he walks in."
+        },
+        {
+         "en": "look on the bright side",
+         "tr": "смотреть на вещи позитивно",
+         "ex": "He always looks on the bright side of life."
+        },
+        {
+         "en": "mix things up",
+         "tr": "вносить разнообразие",
+         "ex": "He loves to mix things up by planning fun weekend trips."
+        },
+        {
+         "en": "wise beyond his/her years",
+         "tr": "мудр не по годам",
+         "ex": "He is wise beyond his years."
+        },
+        {
+         "en": "down-to-earth",
+         "tr": "простой, приземлённый, без высокомерия",
+         "ex": "Despite his success, he is very down-to-earth."
+        },
+        {
+         "en": "reliable",
+         "tr": "надёжный",
+         "ex": "He is the most reliable person I know."
+        },
+        {
+         "en": "sharp-witted",
+         "tr": "остроумный, сообразительный",
+         "ex": "She is sharp-witted and always makes us laugh."
+        },
+        {
+         "en": "radiate positivity",
+         "tr": "излучать позитив",
+         "ex": "She radiates positivity wherever she goes."
+        }
+       ],
+       "title": "Лексика для Vibe & Character"
+      },
+      {
+       "type": "h3",
+       "text": "Готовые фразы"
+      },
+      {
+       "type": "examples",
+       "items": [
+        {
+         "kind": "good",
+         "text": "What sets him apart is his incredible vibe."
+        },
+        {
+         "kind": "good",
+         "text": "Personality-wise, he is down-to-earth, reliable and sharp-witted."
+        },
+        {
+         "kind": "good",
+         "text": "She radiates calmness wherever she goes."
+        }
+       ],
+       "boxed": true
+      },
+      {
+       "type": "exercise",
+       "ref": "m2-l3-e0"
+      }
+     ]
+    },
+    {
+     "key": "m2-l4",
+     "title": "E — Emotions & Impact: почему он важен",
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Последние 30 секунд — эмоциональный финал. Здесь вы объясняете, почему этот человек важен, чему вы у него учитесь и как он на вас влияет. Хороший финал оставляет у экзаменатора ощущение законченной истории."
+      },
+      {
+       "type": "vocab",
+       "items": [
+        {
+         "en": "look up to someone",
+         "tr": "равняться на кого-то, уважать",
+         "ex": "He is the person I always look up to."
+        },
+        {
+         "en": "lean on someone",
+         "tr": "опираться на кого-то, получать поддержку",
+         "ex": "He is the first person I can lean on."
+        },
+        {
+         "en": "turn to someone",
+         "tr": "обращаться к кому-то за помощью",
+         "ex": "I always turn to her for advice."
+        },
+        {
+         "en": "rub off on me",
+         "tr": "передаваться мне (о качестве)",
+         "ex": "His positive energy always rubs off on me."
+        },
+        {
+         "en": "brighten up my day",
+         "tr": "поднимать настроение",
+         "ex": "A short call from her brightens up my day."
+        },
+        {
+         "en": "life lessons",
+         "tr": "жизненные уроки",
+         "ex": "I take many valuable life lessons from him."
+        },
+        {
+         "en": "hold a special place in my heart",
+         "tr": "занимать особое место в сердце",
+         "ex": "He will always hold a special place in my heart."
+        },
+        {
+         "en": "a role model",
+         "tr": "пример для подражания",
+         "ex": "He acts as a role model for me."
+        },
+        {
+         "en": "lift my mood",
+         "tr": "поднимать настроение",
+         "ex": "Spending time with him always lifts my mood."
+        },
+        {
+         "en": "recharge my batteries",
+         "tr": "«заряжать батарейки», восстанавливать силы",
+         "ex": "Talking to her recharges my batteries."
+        }
+       ],
+       "title": "Лексика для Emotions & Impact"
+      },
+      {
+       "type": "h3",
+       "text": "Готовые фразы"
+      },
+      {
+       "type": "examples",
+       "items": [
+        {
+         "kind": "good",
+         "text": "I deeply value our relationship because…"
+        },
+        {
+         "kind": "good",
+         "text": "Spending time with him always lifts my mood and recharges my batteries."
+        },
+        {
+         "kind": "good",
+         "text": "He acts as a role model for me, teaching me how to stay calm under pressure."
+        }
+       ],
+       "boxed": true
+      },
+      {
+       "type": "callout",
+       "paras": [
+        "**Хитрость:** закончите монолог фразой, которая звучит как финал: «…and he will always hold a special place in my heart.» Если экзаменатор не остановил вас — переходите к WHEN/WHY."
+       ]
+      },
+      {
+       "type": "exercise",
+       "ref": "m2-l4-e0"
+      }
+     ]
+    },
+    {
+     "key": "m2-l5",
+     "title": "Модельный ответ: Describe your best friend",
+     "blocks": [
+      {
+       "type": "cuecard",
+       "topic": "Describe your best friend.",
+       "points": [
+        "You should say:",
+        "who this person is",
+        "how and when you met",
+        "what he or she is like",
+        "and explain why this person is important to you."
+       ]
+      },
+      {
+       "type": "model",
+       "parts": [
+        {
+         "label": "C — Connection",
+         "text": "Today, I want to talk about my close friend, Botir. Our paths crossed about fifteen years ago when we started school, and from the very first day we instantly hit it off because we both love football and computer games. Now he studies at one of the most prestigious universities in China. Today we are like two peas in a pod, and even though we are sometimes busy, we never lose touch. I can confidently say that I know him inside out."
+        },
+        {
+         "label": "A — Appearance",
+         "text": "And because I know him so well, I always notice his style. Visually, Botir looks very young for his age. He is tall and always looks clean-cut because he prefers neat clothes. When we go to special events, he loves to dress up in elegant suits. He has a very bright smile, and his stylish look always catches people's eye in the street — there is never a hair out of place."
+        },
+        {
+         "label": "V — Vibe & Character",
+         "text": "But his appearance is not the only thing that attracts people; it is his fantastic character. Botir is a real people person who can strike up a conversation with anyone. He literally lights up the room when he walks in. He always looks on the bright side of life and loves to mix things up by planning fun weekend trips for us. At the same time, he is incredibly smart and wise beyond his years."
+        },
+        {
+         "label": "E — Emotions",
+         "text": "Because he is so wise, he is the person I always look up to as a role model. Whenever I have a difficult situation, Botir is the first person I can lean on and turn to for help. His positive energy always rubs off on me and instantly brightens up my day. I take many valuable life lessons from him, and he will always hold a special place in my heart."
+        }
+       ],
+       "title": "Модельный ответ — Band 8"
+      },
+      {
+       "type": "h3",
+       "text": "Что делает этот ответ сильным"
+      },
+      {
+       "type": "list",
+       "items": [
+        "Каждый блок начинается с фразы-мостика: «And because I know him so well…», «But his appearance is not the only thing…».",
+        "В каждом блоке 2–3 идиомы или фразовых глагола — но они звучат естественно, а не «вставлены».",
+        "Разная грамматика: present perfect, relative clauses («a people person **who** can…»), «even though», «because».",
+        "Конкретные детали: Китай, футбол, костюмы, поездки на выходных."
+       ]
+      }
+     ]
+    },
+    {
+     "key": "m2-l6",
+     "title": "Было → стало: как поднять ответ с Band 6 до Band 7+",
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Вот реальный ответ студента. Он правильный, но звучит как Band 6: короткие предложения, простые слова, мало связок."
+      },
+      {
+       "type": "model",
+       "parts": [
+        {
+         "label": "C",
+         "text": "Now, I am going to talk about my best friend who is called Kamol. He is a student and he studies in the USA. He works part-time as an engineer. We met at primary school and studied in the same class for 11 years. I don't see him very often because he is in the USA now."
+        },
+        {
+         "label": "A",
+         "text": "He is very attractive. He has got short black hair, brown eyes and a round face. He wears glasses and always dresses well. He is well-built and quite tall. He is 24 years old but he looks younger."
+        },
+        {
+         "label": "V",
+         "text": "He is calm, clever and well-behaved. He is very positive and sociable. Everyone in our class liked him because he always helped others."
+        },
+        {
+         "label": "E",
+         "text": "He is my best friend because he always helps me and we have a lot of memories together. He teaches me not to give up. I like spending time with him."
+        }
+       ],
+       "title": "Ответ студента — Band 6"
+      },
+      {
+       "type": "h3",
+       "text": "Что улучшаем"
+      },
+      {
+       "type": "table",
+       "rows": [
+        [
+         "Было (Band 6)",
+         "Стало (Band 7+)"
+        ],
+        [
+         "We met at primary school.",
+         "We go back a long way — in fact, our paths crossed at primary school."
+        ],
+        [
+         "I don't see him very often.",
+         "Unfortunately, we rarely see each other now, but we never lose touch."
+        ],
+        [
+         "He is very attractive.",
+         "Visually, he is a very striking person."
+        ],
+        [
+         "He is 24 years old but he looks younger.",
+         "He is in his mid-twenties, but he looks young for his age."
+        ],
+        [
+         "He is calm, clever and well-behaved.",
+         "Personality-wise, he is incredibly calm and sharp-witted — I've never seen him lose his temper."
+        ],
+        [
+         "He always helps me.",
+         "He is the first person I turn to whenever I'm in trouble."
+        ],
+        [
+         "I like spending time with him.",
+         "Spending time with him always lifts my mood and recharges my batteries."
+        ]
+       ],
+       "header": true
+      },
+      {
+       "type": "callout",
+       "paras": [
+        "Обратите внимание: идеи остались те же. Изменился только язык. Для Band 7+ не нужно придумывать сложную историю — нужно рассказывать простую историю богатым языком."
+       ]
+      },
+      {
+       "type": "exercise",
+       "ref": "m2-l6-e0"
+      }
+     ]
+    },
+    {
+     "key": "m2-l7",
+     "title": "Если закончили раньше: WHEN и WHY",
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Вы прошли все четыре буквы, а прошло только 1 минута 40 секунд. Что делать? Не молчите и не говорите «That's all». Используйте приём **WHEN / WHY** — расширьте любую часть историей или объяснением."
+      },
+      {
+       "type": "h3",
+       "text": "WHEN — маленькая история"
+      },
+      {
+       "type": "p",
+       "text": "Расскажите об одном конкретном моменте: когда вы познакомились, когда человек вам помог, когда вы вместе что-то пережили."
+      },
+      {
+       "type": "examples",
+       "items": [
+        {
+         "kind": "good",
+         "text": "Actually, I still remember the exact day we met. It was the first day of school, and I was standing alone in the yard when he came up to me and asked if I wanted to play football…"
+        },
+        {
+         "kind": "good",
+         "text": "One moment that really stands out is when I failed my driving test. He was the first person who called me and said…"
+        }
+       ],
+       "boxed": true
+      },
+      {
+       "type": "h3",
+       "text": "WHY — объяснение"
+      },
+      {
+       "type": "p",
+       "text": "Объясните глубже, почему этот человек важен или почему вы до сих пор так близки."
+      },
+      {
+       "type": "examples",
+       "items": [
+        {
+         "kind": "good",
+         "text": "The main reason why we are still so close is that we have been through a lot together."
+        },
+        {
+         "kind": "good",
+         "text": "I think what makes our friendship special is that we never judge each other."
+        }
+       ],
+       "boxed": true
+      },
+      {
+       "type": "callout",
+       "paras": [
+        "**Полезная привычка:** во время подготовки отметьте одну короткую историю (WHEN) — например, «day we met». Она станет вашим «запасным парашютом»."
+       ]
+      },
+      {
+       "type": "exercise",
+       "ref": "m2-l7-e0"
+      }
+     ]
+    },
+    {
+     "key": "m2-l8",
+     "title": "Практика: карточки о людях",
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Теперь ваша очередь. Для каждой карточки: нажмите **Start**, подготовьтесь 1 минуту (запишите C · A · V · E и ключевые слова), затем говорите 2 минуты. Включите запись, чтобы потом себя послушать."
+      },
+      {
+       "type": "cuecard",
+       "topic": "Describe a person who inspires you.",
+       "points": [
+        "You should say:",
+        "who this person is",
+        "how you know him or her",
+        "what this person has done",
+        "and explain why this person inspires you."
+       ]
+      },
+      {
+       "type": "cuecard",
+       "topic": "Describe a teacher who has influenced you.",
+       "points": [
+        "You should say:",
+        "who this teacher was",
+        "what subject he or she taught",
+        "what was special about him or her",
+        "and explain how this teacher influenced you."
+       ]
+      },
+      {
+       "type": "cuecard",
+       "topic": "Describe an interesting neighbour.",
+       "points": [
+        "You should say:",
+        "who this person is",
+        "how long you have known him or her",
+        "what he or she is like",
+        "and explain why you find this person interesting."
+       ]
+      },
+      {
+       "type": "cuecard",
+       "topic": "Describe a family member you spend a lot of time with.",
+       "points": [
+        "You should say:",
+        "who this person is",
+        "what you usually do together",
+        "what he or she is like",
+        "and explain why you spend so much time with this person."
+       ]
+      },
+      {
+       "type": "cuecard",
+       "topic": "Describe a person who doesn't like to change his or her opinion.",
+       "points": [
+        "You should say:",
+        "who this person is",
+        "how you know him or her",
+        "what opinions he or she has",
+        "and explain how you feel about this person."
+       ]
+      },
+      {
+       "type": "cuecard",
+       "topic": "Describe a famous person you would like to meet.",
+       "points": [
+        "You should say:",
+        "who this person is",
+        "what he or she is famous for",
+        "what you would ask him or her",
+        "and explain why you would like to meet this person."
+       ]
+      },
+      {
+       "type": "callout",
+       "paras": [
+        "**Самопроверка после записи:** говорили ли вы все 2 минуты? Были ли все четыре буквы? Сколько идиом из модуля вы использовали? Были ли длинные паузы?"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ЧАСТЬ III",
+   "title": "Places — места (стратегия L.A.V.E.)",
+   "lessons": [
+    {
+     "key": "m3-l0",
+     "title": "Стратегия L.A.V.E.",
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Карточки о местах: парк, город, здание, кафе, ваш дом мечты, исторический памятник, место, где вы любите отдыхать. Стратегия **L.A.V.E.** делит ответ на 4 блока по 30 секунд — от «где это» до «почему это важно для меня»."
+      },
+      {
+       "type": "table",
+       "rows": [
+        [
+         "Время",
+         "Буква",
+         "Что сказать",
+         "Вопросы-ориентиры"
+        ],
+        [
+         "0:00–0:30",
+         "**L — Location**",
+         "Название, где находится, как добраться",
+         "Как называется? Где находится? Как туда добраться? Как часто вы там бываете?"
+        ],
+        [
+         "0:30–1:00",
+         "**A — Atmosphere**",
+         "Звуки, энергия, ощущение",
+         "Что там слышно? Какая атмосфера? Что чувствуют люди?"
+        ],
+        [
+         "1:00–1:30",
+         "**V — Visuals**",
+         "Что видно глазами",
+         "Архитектура, природа, мебель, цвета — что вы видите?"
+        ],
+        [
+         "1:30–2:00",
+         "**E — Emotions**",
+         "Почему это место важно",
+         "Какие воспоминания? Как это место влияет на ваше настроение?"
+        ]
+       ],
+       "header": true
+      },
+      {
+       "type": "callout",
+       "paras": [
+        "**Главная идея L.A.V.E.:** вы как будто ведёте экзаменатора в это место. Сначала говорите, куда идём (L), потом — что мы слышим и чувствуем, когда входим (A), потом — что видим вокруг (V), и в конце — что это место значит лично для вас (E)."
+       ]
+      },
+      {
+       "type": "h3",
+       "text": "Примеры карточек о местах"
+      },
+      {
+       "type": "list",
+       "items": [
+        "Describe a historical building in your country.",
+        "Describe a modern building that you find interesting.",
+        "Describe your ideal house or apartment.",
+        "Describe a city you want to visit.",
+        "Describe a public garden or park."
+       ]
+      },
+      {
+       "type": "p",
+       "text": "Даже если место вы ни разу не видели (город, который хотите посетить, дом мечты) — L.A.V.E. работает: просто говорите о том, каким вы его **представляете** («I imagine…», «I've seen pictures of…»)."
+      }
+     ]
+    },
+    {
+     "key": "m3-l1",
+     "title": "L — Location: где это место",
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Первые 30 секунд: назовите место, где оно находится и как туда добраться. Это самая лёгкая часть — но и здесь можно показать хорошую лексику."
+      },
+      {
+       "type": "vocab",
+       "items": [
+        {
+         "en": "is called…",
+         "tr": "называется…",
+         "ex": "It is called the Botanical Garden."
+        },
+        {
+         "en": "is situated in…",
+         "tr": "расположен в…",
+         "ex": "It is situated in the Yunusabad district."
+        },
+        {
+         "en": "or more specifically…",
+         "tr": "или, точнее говоря…",
+         "ex": "It's in the city centre, or more specifically, in Yunusabad."
+        },
+        {
+         "en": "is very conveniently located",
+         "tr": "очень удобно расположен",
+         "ex": "This place is very conveniently located."
+        },
+        {
+         "en": "is located on the outskirts of…",
+         "tr": "находится на окраине…",
+         "ex": "It is located on the outskirts of town."
+        },
+        {
+         "en": "off the beaten track",
+         "tr": "вдали от туристических маршрутов",
+         "ex": "It's a bit off the beaten track, so not many tourists know about it."
+        },
+        {
+         "en": "within walking distance of…",
+         "tr": "в пешей доступности от…",
+         "ex": "It is within walking distance of my house."
+        },
+        {
+         "en": "you can get there by…",
+         "tr": "туда можно добраться на…",
+         "ex": "You can get there by taxi or by bus."
+        },
+        {
+         "en": "it takes about 10 minutes to reach from…",
+         "tr": "от … туда около 10 минут",
+         "ex": "It takes about ten minutes to reach from my apartment."
+        },
+        {
+         "en": "is well-connected in terms of public transport",
+         "tr": "хорошее транспортное сообщение",
+         "ex": "It is well-connected in terms of public transport."
+        }
+       ],
+       "title": "Лексика для Location"
+      },
+      {
+       "type": "h3",
+       "text": "Готовое начало"
+      },
+      {
+       "type": "examples",
+       "items": [
+        {
+         "kind": "good",
+         "text": "I'd like to talk about a beautiful public park called Green Valley. It is located on the outskirts of town, about a fifteen-minute drive from my house."
+        },
+        {
+         "kind": "good",
+         "text": "Now, I'm going to talk about a public garden in my city, and this is the Botanical Garden. It is situated in the city centre, or more specifically, in the Yunusabad district."
+        }
+       ],
+       "boxed": true
+      },
+      {
+       "type": "exercise",
+       "ref": "m3-l1-e0"
+      }
+     ]
+    },
+    {
+     "key": "m3-l2",
+     "title": "A — Atmosphere: что вы чувствуете",
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Блок Atmosphere — то, что отличает Band 6 от Band 7+. Студенты уровня Band 6 сразу переходят к тому, что видно. Сильный студент сначала описывает **звуки и ощущения**: что вы слышите, когда входите, какая там энергия, что чувствуют люди."
+      },
+      {
+       "type": "vocab",
+       "items": [
+        {
+         "en": "quiet / peaceful / tranquil / serene",
+         "tr": "тихий / спокойный / умиротворённый / безмятежный",
+         "ex": "The place is incredibly tranquil."
+        },
+        {
+         "en": "as you walk in, you are welcomed by the sound of…",
+         "tr": "когда заходишь, тебя встречает звук…",
+         "ex": "As you walk in, you are welcomed by the sound of birds singing."
+        },
+        {
+         "en": "the hustle and bustle",
+         "tr": "суета, шум большого города",
+         "ex": "It completely lacks the hustle and bustle of daily life."
+        },
+        {
+         "en": "has a warm and welcoming vibe",
+         "tr": "тёплая, гостеприимная атмосфера",
+         "ex": "The café has a warm and welcoming vibe."
+        },
+        {
+         "en": "gives off a cozy and relaxing atmosphere",
+         "tr": "создаёт уютную, расслабляющую атмосферу",
+         "ex": "The room gives off a cozy and relaxing atmosphere."
+        },
+        {
+         "en": "the energy is absolutely infectious",
+         "tr": "энергия просто заразительна",
+         "ex": "On match days, the energy is absolutely infectious."
+        },
+        {
+         "en": "buzzing (with)",
+         "tr": "гудящий, полный жизни",
+         "ex": "In the evening, the square is buzzing with people."
+        },
+        {
+         "en": "a nice escape from city life",
+         "tr": "отличный способ отдохнуть от города",
+         "ex": "Visitors consider it a nice escape from city life."
+        },
+        {
+         "en": "visitors usually feel…",
+         "tr": "посетители обычно чувствуют себя…",
+         "ex": "Visitors usually feel relaxed and happy there."
+        }
+       ],
+       "title": "Лексика для Atmosphere"
+      },
+      {
+       "type": "h3",
+       "text": "Используйте контраст"
+      },
+      {
+       "type": "p",
+       "text": "Атмосферу легко описать через сравнение: «Unlike the city centre, …», «Even though it's in the middle of the city, …»."
+      },
+      {
+       "type": "examples",
+       "items": [
+        {
+         "kind": "good",
+         "text": "Unlike the city centre, you don't hear any traffic or car horns. Instead, you just hear the birds singing and the wind in the trees."
+        },
+        {
+         "kind": "good",
+         "text": "Even though it is located in the city centre, you cannot hear cars at all."
+        }
+       ],
+       "boxed": true
+      },
+      {
+       "type": "exercise",
+       "ref": "m3-l2-e0"
+      }
+     ]
+    },
+    {
+     "key": "m3-l3",
+     "title": "V — Visuals: что видно глазами",
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Теперь — картинка. Описывайте не всё подряд, а как камера: от общего к деталям, от центра к краям. Хорошая схема: **общее впечатление → главная деталь → что вокруг → мелкие детали**."
+      },
+      {
+       "type": "vocab",
+       "items": [
+        {
+         "en": "visually, the place is stunning",
+         "tr": "визуально место потрясающее",
+         "ex": "Visually, the place is absolutely stunning."
+        },
+        {
+         "en": "breathtaking",
+         "tr": "захватывающий дух",
+         "ex": "The view from the top is breathtaking."
+        },
+        {
+         "en": "impressive",
+         "tr": "впечатляющий",
+         "ex": "The building is really impressive."
+        },
+        {
+         "en": "it is filled with…",
+         "tr": "оно наполнено…",
+         "ex": "It is filled with lush greenery and colourful flowerbeds."
+        },
+        {
+         "en": "everywhere you look, you can see…",
+         "tr": "куда ни посмотришь, повсюду…",
+         "ex": "Everywhere you look, you can see ancient blue domes."
+        },
+        {
+         "en": "all around the…",
+         "tr": "повсюду вокруг…",
+         "ex": "All around the lake there are wooden benches."
+        },
+        {
+         "en": "scattered around…",
+         "tr": "разбросаны по всему…",
+         "ex": "Small cafés are scattered around the park."
+        },
+        {
+         "en": "in the middle of…",
+         "tr": "посередине…",
+         "ex": "In the middle of the park, there is a small lake."
+        },
+        {
+         "en": "lush greenery",
+         "tr": "пышная зелень",
+         "ex": "The garden is full of lush greenery."
+        },
+        {
+         "en": "pristine",
+         "tr": "первозданно чистый",
+         "ex": "There is a pristine lake with a wooden bridge."
+        }
+       ],
+       "title": "Лексика для Visuals"
+      },
+      {
+       "type": "h3",
+       "text": "Грамматика: there is / there are и инверсия"
+      },
+      {
+       "type": "examples",
+       "items": [
+        {
+         "kind": "good",
+         "text": "There are a lot of tall trees that block the sunlight."
+        },
+        {
+         "kind": "good",
+         "text": "In the middle of the park, there is a small, pristine lake."
+        },
+        {
+         "kind": "good",
+         "text": "**In the middle of the park stands** an old fountain. (инверсия места — звучит очень естественно и «по-книжному»)"
+        }
+       ],
+       "boxed": true
+      },
+      {
+       "type": "callout",
+       "paras": [
+        "Инверсия места (Place + verb + subject) — простой способ показать экзаменатору сложную грамматику: «Next to the entrance stands a huge statue.»"
+       ]
+      },
+      {
+       "type": "exercise",
+       "ref": "m3-l3-e0"
+      }
+     ]
+    },
+    {
+     "key": "m3-l4",
+     "title": "E — Emotions: почему это место важно",
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Последние 30 секунд — ваши чувства и воспоминания. Именно здесь удобно применить WHEN (воспоминание) и WHY (почему место важно)."
+      },
+      {
+       "type": "vocab",
+       "items": [
+        {
+         "en": "holds a special place in my heart",
+         "tr": "занимает особое место в моём сердце",
+         "ex": "This park holds a special place in my heart."
+        },
+        {
+         "en": "I usually go there when I feel…",
+         "tr": "я обычно хожу туда, когда чувствую себя…",
+         "ex": "I usually go there when I feel tired or stressed."
+        },
+        {
+         "en": "I have a lot of warm memories of…",
+         "tr": "у меня много тёплых воспоминаний о…",
+         "ex": "I have a lot of warm memories of this place."
+        },
+        {
+         "en": "lift my mood",
+         "tr": "поднимать настроение",
+         "ex": "Spending an hour there always lifts my mood."
+        },
+        {
+         "en": "I feel at peace whenever I go there",
+         "tr": "каждый раз там я чувствую умиротворение",
+         "ex": "I feel at peace whenever I go there."
+        },
+        {
+         "en": "it reminds me of…",
+         "tr": "это напоминает мне о…",
+         "ex": "It reminds me of good times with my family."
+        },
+        {
+         "en": "it brings back nostalgic memories of…",
+         "tr": "вызывает ностальгические воспоминания о…",
+         "ex": "It brings back nostalgic memories of my childhood."
+        },
+        {
+         "en": "clear my mind",
+         "tr": "очистить голову, отвлечься",
+         "ex": "I go there to clear my mind."
+        },
+        {
+         "en": "a sanctuary",
+         "tr": "убежище, тихая гавань",
+         "ex": "It is an essential sanctuary for anyone looking to escape their routine."
+        }
+       ],
+       "title": "Лексика для Emotions"
+      },
+      {
+       "type": "h3",
+       "text": "Грамматика: used to"
+      },
+      {
+       "type": "p",
+       "text": "«Used to + глагол» — привычки в прошлом, которых больше нет. Идеально для воспоминаний о месте."
+      },
+      {
+       "type": "examples",
+       "items": [
+        {
+         "kind": "good",
+         "text": "When I was a kid, I **used to** ride my bike there every weekend."
+        },
+        {
+         "kind": "good",
+         "text": "My grandfather **used to** take me there after school."
+        }
+       ],
+       "boxed": true
+      },
+      {
+       "type": "exercise",
+       "ref": "m3-l4-e0"
+      }
+     ]
+    },
+    {
+     "key": "m3-l5",
+     "title": "Модельный ответ: Describe a public garden or park",
+     "blocks": [
+      {
+       "type": "cuecard",
+       "topic": "Describe a public garden or park.",
+       "points": [
+        "You should say:",
+        "where it is",
+        "what it looks like",
+        "what people do there",
+        "and explain why you like it."
+       ]
+      },
+      {
+       "type": "model",
+       "parts": [
+        {
+         "label": "L — Location & Setting",
+         "text": "I'd like to talk about a beautiful public park called Green Valley. It is located on the outskirts of town, about a fifteen-minute drive from my house. It's a bit off the beaten track, so it's not well-known by tourists, but it is within walking distance of a local residential area, which makes it very convenient for the people who live nearby."
+        },
+        {
+         "label": "A — Atmosphere & Vibe",
+         "text": "The atmosphere there is incredibly peaceful and quiet. Unlike the city centre, you don't hear any traffic or car horns. Instead, you just hear the birds singing and the wind in the trees. It completely lacks the hustle and bustle of daily life, and the whole environment has a very tranquil and serene vibe that immediately makes you relax."
+        },
+        {
+         "label": "V — Visuals & Features",
+         "text": "Visually, the park is absolutely beautiful. It is filled with lush greenery, massive old trees and colourful flowerbeds that change with the seasons. In the middle of the park, there is a small, pristine lake with a wooden bridge. The park also has some modern features, like clean walking paths and a few wooden benches where people can sit and read."
+        },
+        {
+         "label": "E — Emotions & Impact",
+         "text": "This park holds a special place in my heart because I've been going there since I was a child. Nowadays, whenever I feel stressed with work or studies, I go there to clear my mind and recharge my batteries. Spending just an hour there always improves my mood, and I think it is an essential sanctuary for anyone looking to escape their daily routine."
+        }
+       ],
+       "title": "Модельный ответ — Band 8"
+      },
+      {
+       "type": "h3",
+       "text": "Второй пример: живая разговорная версия"
+      },
+      {
+       "type": "p",
+       "text": "Этот ответ звучит менее «книжно», но очень естественно — так говорят носители. Обратите внимание на фразы-заполнители «I mean», «you know» — в небольшом количестве они помогают беглости."
+      },
+      {
+       "type": "model",
+       "parts": [
+        {
+         "label": "L",
+         "text": "Now, I'm going to talk about a public garden in my city, and this is the Botanical Garden. It is located in the city centre, or more specifically, in the Yunusabad district. You can get there by any form of transport — by taxi or bus — and I usually go there on foot because it's very close to my apartment block."
+        },
+        {
+         "label": "A",
+         "text": "When you come to this place, you are usually welcomed by the sound of birds singing, and you can also hear the wind. What is interesting is that there is no sound of cars at all, even though it's in the city centre. The vibe is just different, and people usually feel relaxed and happy when they come here."
+        },
+        {
+         "label": "V",
+         "text": "Visually, the place is stunning. There are a lot of different types of plants and very tall trees, and it's quite dark there because those trees block off the sunlight. There are also a lot of benches around the garden where you can sit down and enjoy the scenery."
+        },
+        {
+         "label": "E",
+         "text": "This place holds an important place in my heart because this is where I usually go when I feel tired. When I was a kid, I used to ride a bike there because they have specially designated bike lanes. It really lifts my mood because it's so beautiful and, you know, isolated from the city."
+        }
+       ],
+       "title": "Botanical Garden — разговорный вариант"
+      }
+     ]
+    },
+    {
+     "key": "m3-l6",
+     "title": "Практика: карточки о местах",
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Подготовка — 1 минута (L · A · V · E + ключевые слова), ответ — 2 минуты. Запишите себя и послушайте."
+      },
+      {
+       "type": "cuecard",
+       "topic": "Describe a historical building in your country.",
+       "points": [
+        "You should say:",
+        "what it is",
+        "where it is",
+        "what it looks like",
+        "and explain why it is important."
+       ]
+      },
+      {
+       "type": "cuecard",
+       "topic": "Describe a modern building that you find interesting.",
+       "points": [
+        "You should say:",
+        "where it is",
+        "what it looks like",
+        "what it is used for",
+        "and explain why you find it interesting."
+       ]
+      },
+      {
+       "type": "cuecard",
+       "topic": "Describe your ideal house or apartment.",
+       "points": [
+        "You should say:",
+        "where it would be",
+        "what it would look like",
+        "what rooms it would have",
+        "and explain why it would be ideal for you."
+       ]
+      },
+      {
+       "type": "cuecard",
+       "topic": "Describe a city you want to visit.",
+       "points": [
+        "You should say:",
+        "which city it is",
+        "how you know about it",
+        "what you would do there",
+        "and explain why you want to visit it."
+       ]
+      },
+      {
+       "type": "cuecard",
+       "topic": "Describe a café or restaurant you like to go to.",
+       "points": [
+        "You should say:",
+        "where it is",
+        "what it looks like",
+        "what you usually order",
+        "and explain why you like it."
+       ]
+      },
+      {
+       "type": "cuecard",
+       "topic": "Describe a quiet place where you like to spend time.",
+       "points": [
+        "You should say:",
+        "where it is",
+        "how often you go there",
+        "what you do there",
+        "and explain why you like to spend time there."
+       ]
+      },
+      {
+       "type": "callout",
+       "paras": [
+        "Для мест, где вы не были: «I've never been there, but I've seen so many pictures that I can almost imagine…» — и дальше говорите по L.A.V.E., как будто вы там."
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ЧАСТЬ IV",
+   "title": "Objects — предметы (стратегия P.P.F.)",
+   "lessons": [
+    {
+     "key": "m4-l0",
+     "title": "Стратегия P.P.F.: Past — Present — Future",
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Карточки о предметах: подарок, гаджет, книга, фотография, игрушка из детства, мебель, вещь, которую вы хотите купить, транспорт, произведение искусства. Здесь мы используем другую стратегию — **P.P.F.** Мы рассказываем «биографию» предмета: как он появился в вашей жизни, какую роль играет сейчас и что будет с ним дальше."
+      },
+      {
+       "type": "p",
+       "text": "2 минуты = 120 секунд. Делим на 3 части — **по 40 секунд**."
+      },
+      {
+       "type": "table",
+       "rows": [
+        [
+         "Время",
+         "Фаза",
+         "Цель",
+         "Главный вопрос"
+        ],
+        [
+         "0:00–0:40",
+         "**Past** — «история появления»",
+         "Контекст: как вещь вошла в вашу жизнь",
+         "Как эта вещь вошла в вашу жизнь?"
+        ],
+        [
+         "0:40–1:20",
+         "**Present** — «повседневная жизнь»",
+         "Как выглядит и как вы ей пользуетесь",
+         "Как эта вещь помогает вам в повседневной жизни?"
+        ],
+        [
+         "1:20–2:00",
+         "**Future** — «ценность и судьба»",
+         "Почему она незаменима и что с ней будет",
+         "Насколько она важна для вас и какие у вас планы, связанные с ней?"
+        ]
+       ],
+       "header": true
+      },
+      {
+       "type": "callout",
+       "paras": [
+        "**Почему для предметов именно время, а не C.A.V.E.?** О предмете трудно говорить 2 минуты «что он такое». А вот рассказать историю во времени — легко: у каждого предмета есть прошлое, настоящее и будущее. И заодно вы естественно покажете три группы времён: прошедшие, настоящие и будущие/условные."
+       ]
+      },
+      {
+       "type": "h3",
+       "text": "Примеры карточек"
+      },
+      {
+       "type": "list",
+       "items": [
+        "Talk about a form of transport you use.",
+        "Talk about a gift you received on your birthday.",
+        "Describe a statue or a piece of art you have seen.",
+        "Talk about a piece of furniture in your house.",
+        "Describe a toy you played with when you were a child.",
+        "Talk about something you want to buy.",
+        "Describe an electronic device that makes your life easier."
+       ]
+      },
+      {
+       "type": "p",
+       "text": "Для «something you want to buy» прошлое — это когда вы впервые увидели вещь и захотели её, настоящее — почему она вам нужна сейчас и как выглядит, будущее — когда вы её купите и как будете использовать."
+      }
+     ]
+    },
+    {
+     "key": "m4-l1",
+     "title": "Past: история появления",
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Первые 40 секунд — предыстория. Где вы взяли эту вещь? Это был подарок или вы на неё копили? По какому поводу? Что вы почувствовали, когда впервые её получили?"
+      },
+      {
+       "type": "vocab",
+       "items": [
+        {
+         "en": "means the world to me",
+         "tr": "значит для меня целый мир",
+         "ex": "It is a birthday gift that means the world to me."
+        },
+        {
+         "en": "to be perfectly honest",
+         "tr": "если быть абсолютно честным",
+         "ex": "To be perfectly honest, I wasn't expecting it at all."
+        },
+        {
+         "en": "costs a pretty penny",
+         "tr": "стоит кругленькую сумму",
+         "ex": "It is a premium gadget that costs a pretty penny."
+        },
+        {
+         "en": "save up for something",
+         "tr": "копить на что-то",
+         "ex": "I had been saving up for it for almost a year."
+        },
+        {
+         "en": "splash out on something",
+         "tr": "раскошелиться на что-то",
+         "ex": "I decided to splash out on a good laptop."
+        },
+        {
+         "en": "a milestone birthday",
+         "tr": "юбилейный, «важный» день рождения",
+         "ex": "My parents gave it to me for my milestone 20th birthday."
+        },
+        {
+         "en": "overjoyed",
+         "tr": "вне себя от радости",
+         "ex": "When I unboxed it, I was completely overjoyed."
+        },
+        {
+         "en": "secretly eyeing",
+         "tr": "тайком присматриваться к",
+         "ex": "I had been secretly eyeing this exact model online for months."
+        },
+        {
+         "en": "come across",
+         "tr": "случайно наткнуться",
+         "ex": "I came across it in a small antique shop."
+        },
+        {
+         "en": "hand down / pass on",
+         "tr": "передавать (по наследству)",
+         "ex": "It was handed down to me by my grandfather."
+        }
+       ],
+       "title": "Лексика для Past"
+      },
+      {
+       "type": "h3",
+       "text": "Грамматика: Past Perfect Continuous"
+      },
+      {
+       "type": "p",
+       "text": "Чтобы показать, что вы хотели вещь задолго до того, как получили её, используйте **had been + -ing**:"
+      },
+      {
+       "type": "examples",
+       "items": [
+        {
+         "kind": "good",
+         "text": "I **had been secretly eyeing** this exact model for months."
+        },
+        {
+         "kind": "good",
+         "text": "I **had been saving up** for it for almost a year before I finally bought it."
+        }
+       ],
+       "boxed": true
+      },
+      {
+       "type": "exercise",
+       "ref": "m4-l1-e0"
+      }
+     ]
+    },
+    {
+     "key": "m4-l2",
+     "title": "Present: как выглядит и как вы ей пользуетесь",
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Следующие 40 секунд — сегодняшний день. Сначала внешний вид (размер, цвет, материал, состояние), потом — как и когда вы ей пользуетесь и почему она полезна."
+      },
+      {
+       "type": "vocab",
+       "items": [
+        {
+         "en": "in terms of its physical appearance",
+         "tr": "что касается внешнего вида",
+         "ex": "In terms of its physical appearance, it is quite elegant and compact."
+        },
+        {
+         "en": "sleek",
+         "tr": "гладкий, изящный, современный",
+         "ex": "It is a sleek smartwatch with a matte black strap."
+        },
+        {
+         "en": "compact / bulky",
+         "tr": "компактный / громоздкий",
+         "ex": "It's compact enough to fit in my pocket."
+        },
+        {
+         "en": "made of…",
+         "tr": "сделан из…",
+         "ex": "The strap is made of soft silicone."
+        },
+        {
+         "en": "is in mint condition / has seen better days",
+         "tr": "в идеальном состоянии / видал лучшие времена",
+         "ex": "It is still in mint condition. / My old desk has seen better days."
+        },
+        {
+         "en": "occupies pride of place",
+         "tr": "занимает почётное место",
+         "ex": "It occupies pride of place on my bookshelf."
+        },
+        {
+         "en": "day in, day out",
+         "tr": "изо дня в день",
+         "ex": "I wear it day in, day out."
+        },
+        {
+         "en": "on the go",
+         "tr": "на ходу",
+         "ex": "I check notifications on the go."
+        },
+        {
+         "en": "comes in handy",
+         "tr": "пригождается",
+         "ex": "It comes in handy when I travel."
+        },
+        {
+         "en": "user-friendly",
+         "tr": "удобный в использовании",
+         "ex": "The app is incredibly user-friendly."
+        },
+        {
+         "en": "has a wealth of features",
+         "tr": "имеет массу функций",
+         "ex": "It has a wealth of useful features."
+        }
+       ],
+       "title": "Лексика для Present"
+      },
+      {
+       "type": "h3",
+       "text": "Описание внешнего вида — схема"
+      },
+      {
+       "type": "table",
+       "rows": [
+        [
+         "Что описать",
+         "Примеры"
+        ],
+        [
+         "Size and shape",
+         "compact, bulky, round, rectangular, slim"
+        ],
+        [
+         "Colour and finish",
+         "matte black, glossy white, faded blue"
+        ],
+        [
+         "Material",
+         "made of leather / wood / metal / soft silicone"
+        ],
+        [
+         "Condition",
+         "brand new, in mint condition, a bit worn out, has seen better days"
+        ]
+       ],
+       "header": true
+      },
+      {
+       "type": "exercise",
+       "ref": "m4-l2-e0"
+      }
+     ]
+    },
+    {
+     "key": "m4-l3",
+     "title": "Future: ценность и судьба предмета",
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Последние 40 секунд — почему эта вещь незаменима и что вы будете с ней делать в будущем. Что вы почувствуете, если потеряете её? Будете ли вы её хранить всегда? Передадите детям?"
+      },
+      {
+       "type": "vocab",
+       "items": [
+        {
+         "en": "when it comes to…",
+         "tr": "когда дело доходит до…",
+         "ex": "When it comes to why this item is so special, …"
+        },
+        {
+         "en": "a thoughtful gesture",
+         "tr": "заботливый жест",
+         "ex": "It was an incredibly thoughtful gesture on their part."
+        },
+        {
+         "en": "sentimental value",
+         "tr": "сентиментальная ценность",
+         "ex": "It has huge sentimental value for me."
+        },
+        {
+         "en": "irreplaceable",
+         "tr": "незаменимый",
+         "ex": "It is simply irreplaceable."
+        },
+        {
+         "en": "hits the market",
+         "tr": "появляется на рынке",
+         "ex": "Even if a newer model hits the market, I won't replace it."
+        },
+        {
+         "en": "bring myself to do something",
+         "tr": "заставить себя что-то сделать",
+         "ex": "I could never bring myself to throw it away."
+        },
+        {
+         "en": "down in the dumps",
+         "tr": "расстроенный, «как в воду опущенный»",
+         "ex": "I would be down in the dumps for weeks if I lost it."
+        },
+        {
+         "en": "pass it down to my children",
+         "tr": "передать детям",
+         "ex": "One day, I'd like to pass it down to my children."
+        },
+        {
+         "en": "keep it as a keepsake",
+         "tr": "хранить как память",
+         "ex": "I'll keep it as a keepsake forever."
+        }
+       ],
+       "title": "Лексика для Future"
+      },
+      {
+       "type": "h3",
+       "text": "Грамматика: «If I were to…» — условие высокого уровня"
+      },
+      {
+       "type": "p",
+       "text": "Обычное второе условное: «If I lost it, I would be upset.» Более формальный и «продвинутый» вариант — **If I were to + глагол**:"
+      },
+      {
+       "type": "examples",
+       "items": [
+        {
+         "kind": "good",
+         "text": "**If I were to lose** it, I **would be** completely down in the dumps for weeks."
+        },
+        {
+         "kind": "good",
+         "text": "**Were I to lose** it, I would be heartbroken. (инверсия — ещё выше уровнем)"
+        }
+       ],
+       "boxed": true
+      },
+      {
+       "type": "callout",
+       "paras": [
+        "Достаточно одного такого предложения за весь монолог — экзаменатор его обязательно заметит."
+       ]
+      },
+      {
+       "type": "exercise",
+       "ref": "m4-l3-e0"
+      }
+     ]
+    },
+    {
+     "key": "m4-l4",
+     "title": "Модельный ответ: a gift you received on your birthday",
+     "blocks": [
+      {
+       "type": "cuecard",
+       "topic": "Talk about a gift you received on your birthday.",
+       "points": [
+        "You should say:",
+        "what the gift was",
+        "who gave it to you",
+        "how you felt when you received it",
+        "and explain why it is important to you."
+       ]
+      },
+      {
+       "type": "model",
+       "parts": [
+        {
+         "label": "Past",
+         "text": "I would like to talk about a birthday gift that means the world to me. It is a sleek smartwatch that my parents gave me for my milestone 20th birthday last year. To be perfectly honest, I wasn't expecting it at all because it is a premium gadget that costs a pretty penny. On the morning of my birthday, my parents handed me a small, beautifully wrapped box during breakfast. When I unboxed it, I was completely overjoyed because I had been secretly eyeing this exact model online for months to track my workouts."
+        },
+        {
+         "label": "Present",
+         "text": "In terms of its physical appearance, it is quite elegant and compact. It features a matte black strap made of soft silicone and a sharp digital screen that lights up when I lift my wrist. These days, this watch occupies pride of place on my left wrist because I wear it day in, day out. It has a wealth of useful features, but I mostly use it to count my steps, monitor my sleep quality and check notifications on the go without constantly pulling out my phone during classes or meetings."
+        },
+        {
+         "label": "Future",
+         "text": "When it comes to why this item is so special, it reminds me of my parents' constant support for my health. It was an incredibly thoughtful gesture on their part. Looking ahead, even if a newer and more advanced model hits the market, I don't think I could ever bring myself to replace it. If I were to lose it, I would be completely down in the dumps for weeks because of the irreplaceable sentimental value it carries."
+        }
+       ],
+       "title": "Модельный ответ — Band 8"
+      },
+      {
+       "type": "h3",
+       "text": "Разбор"
+      },
+      {
+       "type": "list",
+       "items": [
+        "Past: past simple + past perfect continuous («had been secretly eyeing»).",
+        "Present: present simple для привычек, точное описание внешнего вида по схеме размер → материал → экран.",
+        "Future: «even if», «I don't think I could ever…», «If I were to…» — три разные конструкции будущего и условия."
+       ]
+      },
+      {
+       "type": "exercise",
+       "ref": "m4-l4-e0"
+      }
+     ]
+    },
+    {
+     "key": "m4-l5",
+     "title": "Практика: карточки о предметах",
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Подготовка — 1 минута: напишите P · P · F и по 3–4 ключевых слова к каждой части. Ответ — 2 минуты, по 40 секунд на часть."
+      },
+      {
+       "type": "cuecard",
+       "topic": "Describe an electronic device that makes your life easier.",
+       "points": [
+        "You should say:",
+        "what it is",
+        "when you got it",
+        "how you use it",
+        "and explain how it makes your life easier."
+       ]
+      },
+      {
+       "type": "cuecard",
+       "topic": "Talk about a form of transport you use.",
+       "points": [
+        "You should say:",
+        "what it is",
+        "how often you use it",
+        "where you go with it",
+        "and explain why you use this form of transport."
+       ]
+      },
+      {
+       "type": "cuecard",
+       "topic": "Describe a statue or a piece of art you have seen.",
+       "points": [
+        "You should say:",
+        "what it is",
+        "where you saw it",
+        "what it looks like",
+        "and explain how you felt about it."
+       ]
+      },
+      {
+       "type": "cuecard",
+       "topic": "Talk about a piece of furniture in your house.",
+       "points": [
+        "You should say:",
+        "what it is",
+        "where it came from",
+        "what it looks like",
+        "and explain why it is important to you."
+       ]
+      },
+      {
+       "type": "cuecard",
+       "topic": "Describe a toy you played with when you were a child.",
+       "points": [
+        "You should say:",
+        "what it was",
+        "who gave it to you",
+        "how you played with it",
+        "and explain why you remember it."
+       ]
+      },
+      {
+       "type": "cuecard",
+       "topic": "Talk about something you want to buy.",
+       "points": [
+        "You should say:",
+        "what it is",
+        "how you know about it",
+        "how much it costs",
+        "and explain why you want to buy it."
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ЧАСТЬ V",
+   "title": "Events — события (L.A.V.E. для событий)",
+   "lessons": [
+    {
+     "key": "m5-l0",
+     "title": "L.A.V.E. для событий",
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Карточки о событиях — самые «сюжетные»: праздник, свадьба, спортивное событие, момент, когда вы получили хорошую новость, ошиблись, опоздали, долго ждали. Главная проблема здесь — **хаотичная речь**: студент начинает рассказывать историю, путается в деталях и заканчивает через минуту."
+      },
+      {
+       "type": "p",
+       "text": "Решение — та же знакомая стратегия L.A.V.E., но с буквами, адаптированными под события:"
+      },
+      {
+       "type": "table",
+       "rows": [
+        [
+         "Время",
+         "Буква",
+         "Что делать",
+         "Вопросы-ориентиры"
+        ],
+        [
+         "0:00–0:30",
+         "**L — Location & Context**",
+         "Что это было, когда, где, с кем",
+         "Как называлось событие? Когда и где оно происходило? С кем вы были?"
+        ],
+        [
+         "0:30–1:00",
+         "**A — Atmosphere & Vibe**",
+         "Фоновая энергия, звуки, музыка, настроение людей",
+         "Какие звуки можно было услышать? Какая была атмосфера? Что чувствовали люди?"
+        ],
+        [
+         "1:00–1:30",
+         "**V — Visuals & Actions**",
+         "Что вы видели и что происходило шаг за шагом",
+         "Что вы видели? Что происходило по порядку? Какие были детали?"
+        ],
+        [
+         "1:30–2:00",
+         "**E — Emotions & Impact**",
+         "Что вы чувствовали и почему это важно",
+         "Почему вы цените это воспоминание? Как это событие повлияло на вас?"
+        ]
+       ],
+       "header": true
+      },
+      {
+       "type": "callout",
+       "paras": [
+        "**Главное отличие от Places:** в буквe V у событий есть **действия**. Вы не просто описываете картинку, а рассказываете, что происходило: сначала… потом… в конце…"
+       ]
+      },
+      {
+       "type": "h3",
+       "text": "Карточки для этого модуля"
+      },
+      {
+       "type": "list",
+       "items": [
+        "Describe a party that you attended and enjoyed.",
+        "Describe a traditional wedding ceremony you have been to.",
+        "Describe a festival that is important in your country.",
+        "Describe a time when you received good news.",
+        "Describe a time when you had to wait for something or someone for a long time.",
+        "Describe a sports event you watched or participated in.",
+        "Describe a time when you made a mistake.",
+        "Describe a time when you missed an important appointment or flight.",
+        "Describe a time when your plans were disrupted by bad weather.",
+        "Describe an important transition or change that happened in your life."
+       ]
+      },
+      {
+       "type": "p",
+       "text": "Карточки «Describe a time when…» (ошибка, опоздание, плохая погода) — тоже события. Для них L.A.V.E. работает так же: L — когда и где это было, A — какая была обстановка, V — что именно произошло, E — что вы почувствовали и чему научились."
+      }
+     ]
+    },
+    {
+     "key": "m5-l1",
+     "title": "Грамматика событий: narrative tenses",
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Рассказ о событии — лучшее место, чтобы показать четыре прошедших времени. Это сразу поднимает балл за грамматику."
+      },
+      {
+       "type": "table",
+       "rows": [
+        [
+         "Время",
+         "Зачем в рассказе",
+         "Пример"
+        ],
+        [
+         "Past Simple",
+         "Главные действия по порядку",
+         "We arrived at seven and **went** straight to the hall."
+        ],
+        [
+         "Past Continuous",
+         "Фон: что происходило вокруг",
+         "Music **was playing**, and people **were dancing** everywhere."
+        ],
+        [
+         "Past Perfect",
+         "Что случилось **раньше** другого действия в прошлом",
+         "By the time we arrived, the ceremony **had** already **started**."
+        ],
+        [
+         "Past Perfect Continuous",
+         "Долгое действие до момента в прошлом",
+         "We **had been waiting** for over three hours when the flight was finally cancelled."
+        ]
+       ],
+       "header": true
+      },
+      {
+       "type": "h3",
+       "text": "Связки последовательности"
+      },
+      {
+       "type": "examples",
+       "items": [
+        {
+         "kind": "good",
+         "text": "First of all, … / To begin with, …"
+        },
+        {
+         "kind": "good",
+         "text": "Shortly after that, … / A few minutes later, …"
+        },
+        {
+         "kind": "good",
+         "text": "Just as we were about to leave, …"
+        },
+        {
+         "kind": "good",
+         "text": "Eventually, … / In the end, …"
+        }
+       ],
+       "boxed": true
+      },
+      {
+       "type": "callout",
+       "paras": [
+        "**Совет:** в буквe A используйте Past Continuous (фон), в буквe V — Past Simple с связками (действия), а Past Perfect вставьте хотя бы один раз — «by the time…»."
+       ]
+      },
+      {
+       "type": "exercise",
+       "ref": "m5-l1-e0"
+      }
+     ]
+    },
+    {
+     "key": "m5-l2",
+     "title": "Лексика для событий",
+     "blocks": [
+      {
+       "type": "vocab",
+       "items": [
+        {
+         "en": "a special occasion",
+         "tr": "особый случай, событие",
+         "ex": "It was a very special occasion for our family."
+        },
+        {
+         "en": "the big day",
+         "tr": "«тот самый день» (свадьба и т.п.)",
+         "ex": "On the big day, everyone woke up at dawn."
+        },
+        {
+         "en": "take place",
+         "tr": "проходить, происходить",
+         "ex": "The wedding took place in a huge restaurant in Tashkent."
+        },
+        {
+         "en": "be invited to…",
+         "tr": "быть приглашённым на…",
+         "ex": "I was invited to my cousin's wedding last summer."
+        },
+        {
+         "en": "it took me by surprise",
+         "tr": "это застало меня врасплох",
+         "ex": "The news took me completely by surprise."
+        },
+        {
+         "en": "festive",
+         "tr": "праздничный",
+         "ex": "The whole street had a festive atmosphere."
+        },
+        {
+         "en": "lively / buzzing",
+         "tr": "оживлённый, полный энергии",
+         "ex": "The hall was lively and buzzing with excitement."
+        },
+        {
+         "en": "packed",
+         "tr": "битком набитый",
+         "ex": "The stadium was absolutely packed."
+        },
+        {
+         "en": "deafening",
+         "tr": "оглушительный",
+         "ex": "When our team scored, the noise was deafening."
+        },
+        {
+         "en": "the excitement was in the air",
+         "tr": "волнение витало в воздухе",
+         "ex": "You could feel the excitement in the air."
+        },
+        {
+         "en": "beautifully decorated",
+         "tr": "красиво украшенный",
+         "ex": "The hall was beautifully decorated with flowers and lights."
+        },
+        {
+         "en": "dressed up in…",
+         "tr": "нарядившись в…",
+         "ex": "Everyone was dressed up in traditional clothes."
+        },
+        {
+         "en": "the highlight of the evening",
+         "tr": "главный момент вечера",
+         "ex": "The highlight of the evening was the first dance."
+        },
+        {
+         "en": "things went wrong",
+         "tr": "всё пошло не так",
+         "ex": "Just as we were leaving, things went wrong."
+        },
+        {
+         "en": "over the moon",
+         "tr": "на седьмом небе",
+         "ex": "I was over the moon when I heard the news."
+        },
+        {
+         "en": "a once-in-a-lifetime experience",
+         "tr": "событие, которое бывает раз в жизни",
+         "ex": "It was a once-in-a-lifetime experience."
+        },
+        {
+         "en": "I'll never forget…",
+         "tr": "я никогда не забуду…",
+         "ex": "I'll never forget the moment the results came out."
+        },
+        {
+         "en": "a valuable lesson",
+         "tr": "ценный урок",
+         "ex": "It taught me a valuable lesson about planning ahead."
+        },
+        {
+         "en": "in hindsight",
+         "tr": "оглядываясь назад",
+         "ex": "In hindsight, I should have checked the weather."
+        },
+        {
+         "en": "a blessing in disguise",
+         "tr": "нет худа без добра",
+         "ex": "Missing that flight turned out to be a blessing in disguise."
+        }
+       ],
+       "title": "Location & Context — что, когда, где"
+      },
+      {
+       "type": "exercise",
+       "ref": "m5-l2-e0"
+      }
+     ]
+    },
+    {
+     "key": "m5-l3",
+     "title": "Модельный ответ: Describe a party you attended and enjoyed",
+     "blocks": [
+      {
+       "type": "cuecard",
+       "topic": "Describe a party that you attended and enjoyed.",
+       "points": [
+        "You should say:",
+        "whose party it was",
+        "where it took place",
+        "what happened at the party",
+        "and explain why you enjoyed it."
+       ]
+      },
+      {
+       "type": "model",
+       "parts": [
+        {
+         "label": "L — Location & Context",
+         "text": "I'd like to talk about my cousin's graduation party, which took place last June in a small restaurant by the river in Tashkent. It was a really special occasion for our family, because she was the first person in our family to graduate from a university abroad. I was invited along with about forty relatives and friends, and to be honest, I wasn't expecting much, but it turned out to be one of the best evenings of the year."
+        },
+        {
+         "label": "A — Atmosphere & Vibe",
+         "text": "The moment we walked in, you could feel the excitement in the air. Live music was playing, children were running around, and the whole place was buzzing with laughter and conversation. It had a really warm and festive vibe, and everyone seemed genuinely happy for her, which made the atmosphere even more special."
+        },
+        {
+         "label": "V — Visuals & Actions",
+         "text": "The terrace was beautifully decorated with fairy lights and white flowers, and everyone was dressed up for the occasion. First of all, we had a delicious traditional dinner. Shortly after that, my uncle gave a speech that made half of the guests cry. The highlight of the evening, though, was when my cousin's friends surprised her with a video message from her professors abroad — by the time it finished, she had already burst into tears."
+        },
+        {
+         "label": "E — Emotions & Impact",
+         "text": "I enjoyed it so much because it reminded me how important it is to celebrate achievements together. I was over the moon for her, and honestly, it motivated me to work harder on my own studies. I'll never forget the look on her face during that video, and I think it was one of those nights that brings a family closer together."
+        }
+       ],
+       "title": "Модельный ответ — Band 8"
+      },
+      {
+       "type": "h3",
+       "text": "Что делает ответ сильным"
+      },
+      {
+       "type": "list",
+       "items": [
+        "Разные прошедшие времена: took place (Past Simple), was playing (Past Continuous), by the time it finished, she had already burst into tears (Past Perfect).",
+        "Связки последовательности: first of all → shortly after that → the highlight… was when…",
+        "Эмоциональный финал с выводом, а не просто «it was good»."
+       ]
+      }
+     ]
+    },
+    {
+     "key": "m5-l4",
+     "title": "Модельный ответ: a time you missed a flight",
+     "blocks": [
+      {
+       "type": "p",
+       "text": "«Describe a time when…» — особенно неприятные события (ошибка, опоздание, плохая погода) многих пугают. Но структура та же — и даже проще: в конце вы говорите, **чему научились**."
+      },
+      {
+       "type": "cuecard",
+       "topic": "Describe a time when you missed an important appointment or flight.",
+       "points": [
+        "You should say:",
+        "what it was",
+        "why you missed it",
+        "what happened next",
+        "and explain how you felt about it."
+       ]
+      },
+      {
+       "type": "model",
+       "parts": [
+        {
+         "label": "L — Location & Context",
+         "text": "I'd like to talk about a time when I missed a flight to Istanbul about two years ago. I was travelling with my older brother to attend a business conference, and we had booked an early morning flight from Tashkent International Airport."
+        },
+        {
+         "label": "A — Atmosphere",
+         "text": "The night before, everything felt calm and organised. But on the morning of the flight, the city was covered in thick fog, and the roads were packed with traffic. The atmosphere in the taxi was incredibly tense — my brother kept checking his watch, and neither of us said a word."
+        },
+        {
+         "label": "V — Visuals & Actions",
+         "text": "By the time we finally got to the airport, check-in had already closed. We ran to the desk, but the staff told us there was nothing they could do. We had been planning this trip for months, so it was a real shock. Eventually, we managed to book a later flight, but we had to pay a pretty penny for the new tickets."
+        },
+        {
+         "label": "E — Emotions & Impact",
+         "text": "At the time, I was completely down in the dumps. But in hindsight, it taught me a valuable lesson: I now always leave for the airport at least three hours early. And funnily enough, it turned out to be a blessing in disguise, because on the later flight I met a person who later offered me my first job."
+        }
+       ],
+       "title": "Модельный ответ — Band 8"
+      }
+     ]
+    },
+    {
+     "key": "m5-l5",
+     "title": "Практика: карточки о событиях",
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Подготовка — 1 минута: L · A · V · E + ключевые слова. Отметьте одно предложение в Past Perfect. Ответ — 2 минуты."
+      },
+      {
+       "type": "cuecard",
+       "topic": "Describe a traditional wedding ceremony you have been to.",
+       "points": [
+        "You should say:",
+        "whose wedding it was",
+        "where it took place",
+        "what happened during the ceremony",
+        "and explain how you felt about it."
+       ]
+      },
+      {
+       "type": "cuecard",
+       "topic": "Describe a festival that is important in your country.",
+       "points": [
+        "You should say:",
+        "what the festival is",
+        "when it takes place",
+        "what people do during it",
+        "and explain why it is important."
+       ]
+      },
+      {
+       "type": "cuecard",
+       "topic": "Describe a time when you received good news.",
+       "points": [
+        "You should say:",
+        "what the news was",
+        "how you received it",
+        "who you shared it with",
+        "and explain how you felt."
+       ]
+      },
+      {
+       "type": "cuecard",
+       "topic": "Describe a time when you had to wait for something or someone for a long time.",
+       "points": [
+        "You should say:",
+        "what or who you were waiting for",
+        "where you were",
+        "what you did while waiting",
+        "and explain how you felt about it."
+       ]
+      },
+      {
+       "type": "cuecard",
+       "topic": "Describe a sports event you watched or participated in.",
+       "points": [
+        "You should say:",
+        "what the event was",
+        "where and when it took place",
+        "what happened",
+        "and explain why you remember it."
+       ]
+      },
+      {
+       "type": "cuecard",
+       "topic": "Describe a time when your plans were disrupted by bad weather.",
+       "points": [
+        "You should say:",
+        "what your plans were",
+        "what the weather was like",
+        "what you did instead",
+        "and explain how you felt about it."
+       ]
+      },
+      {
+       "type": "cuecard",
+       "topic": "Describe an important change that happened in your life.",
+       "points": [
+        "You should say:",
+        "what the change was",
+        "when it happened",
+        "how it affected you",
+        "and explain why it was important."
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ЧАСТЬ VI",
+   "title": "Язык, который поднимает балл",
+   "lessons": [
+    {
+     "key": "m6-l0",
+     "title": "Порядок слов: S + F + V + O + M + P + T",
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Ошибки в порядке слов — одна из самых частых причин, по которым студенты теряют баллы за грамматику. В русском языке порядок слов свободный, в английском — нет. Запомните формулу:"
+      },
+      {
+       "type": "callout",
+       "paras": [
+        "**S + FREQUENCY + V + (ADJECTIVE) + O + (DEGREE) + MANNER + PLACE + TIME**"
+       ]
+      },
+      {
+       "type": "table",
+       "rows": [
+        [
+         "Элемент",
+         "Вопрос",
+         "Примеры"
+        ],
+        [
+         "S — Subject",
+         "Кто?",
+         "I, my friend, the teachers"
+        ],
+        [
+         "F — Frequency",
+         "Как часто?",
+         "always, usually, often, sometimes, rarely, never"
+        ],
+        [
+         "V — Verb",
+         "Что делает?",
+         "run, cook, speak, win"
+        ],
+        [
+         "A — Adjective",
+         "Какой?",
+         "delicious, expensive, beautiful"
+        ],
+        [
+         "O — Object",
+         "Кого? Что?",
+         "me, flowers, dinner"
+        ],
+        [
+         "D — Degree",
+         "Насколько?",
+         "quite, a bit, slightly, a lot, very much"
+        ],
+        [
+         "M — Manner",
+         "Как?",
+         "quickly, carefully, by bus, alone, on her own"
+        ],
+        [
+         "P — Place",
+         "Где?",
+         "at home, in the park, there"
+        ],
+        [
+         "T — Time",
+         "Когда?",
+         "at night, last week, five years ago, once in a blue moon"
+        ]
+       ],
+       "header": true
+      },
+      {
+       "type": "examples",
+       "items": [
+        {
+         "kind": "good",
+         "text": "My mom **often** cooks **delicious food** **on her own** **in the kitchen** **at night**."
+        },
+        {
+         "kind": "good",
+         "text": "I **usually** give **beautiful flowers** **quite unexpectedly** **at home** **in the evening**."
+        },
+        {
+         "kind": "bad",
+         "text": "My mom cooks often in the kitchen delicious food at night."
+        }
+       ],
+       "boxed": true
+      },
+      {
+       "type": "h3",
+       "text": "Правило «место перед временем»"
+      },
+      {
+       "type": "p",
+       "text": "Самое важное, что нужно запомнить: **Place → Time**. Сначала где, потом когда."
+      },
+      {
+       "type": "examples",
+       "items": [
+        {
+         "kind": "good",
+         "text": "I met him **at school** **fifteen years ago**."
+        },
+        {
+         "kind": "bad",
+         "text": "I met him fifteen years ago at school. — допустимо, но звучит менее естественно."
+        }
+       ],
+       "boxed": true
+      },
+      {
+       "type": "h3",
+       "text": "Эмфаза: вынос в начало"
+      },
+      {
+       "type": "p",
+       "text": "Любой элемент можно вынести в начало предложения, чтобы сделать на нём акцент. Это приём для разнообразия речи:"
+      },
+      {
+       "type": "examples",
+       "items": [
+        {
+         "kind": "good",
+         "text": "**At night**, my mom cooks delicious food on her own in the kitchen."
+        },
+        {
+         "kind": "good",
+         "text": "**On her own**, my mom cooks delicious food in the kitchen at night."
+        }
+       ],
+       "boxed": true
+      },
+      {
+       "type": "exercise",
+       "ref": "m6-l0-e0"
+      }
+     ]
+    },
+    {
+     "key": "m6-l1",
+     "title": "Грамматика на Band 7+: 8 конструкций для Part 2",
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Чтобы получить 7+ за Grammatical Range, нужно не просто не делать ошибок, а показать **разнообразие** структур. Вот 8 конструкций, которые легко вставить в любой ответ Part 2. Цель — 3–4 из них в каждом монологе."
+      },
+      {
+       "type": "table",
+       "rows": [
+        [
+         "Конструкция",
+         "Где удобно в Part 2",
+         "Пример"
+        ],
+        [
+         "**used to**",
+         "воспоминания (Places, People)",
+         "I used to ride my bike there every weekend."
+        ],
+        [
+         "**Conditionals (if-clauses)**",
+         "Future в P.P.F., Emotions",
+         "If I were to lose it, I would be devastated."
+        ],
+        [
+         "**Inversion**",
+         "эмфаза, описание",
+         "Never have I met such a generous person. / In the middle stands a fountain."
+        ],
+        [
+         "**Relative clauses** (who / which / where)",
+         "любая часть",
+         "He is a person who can talk to anyone. / It's a place where I feel calm."
+        ],
+        [
+         "**Modal verbs**",
+         "советы, предположения",
+         "It must have cost a fortune. / You should definitely visit it."
+        ],
+        [
+         "**Present Perfect (Continuous)**",
+         "связь прошлого и настоящего",
+         "I have known him for fifteen years. / I've been going there since I was a child."
+        ],
+        [
+         "**Future Perfect**",
+         "планы",
+         "By the time I'm thirty, I will have visited it at least once."
+        ],
+        [
+         "**Passive voice**",
+         "места, предметы, события",
+         "The building was designed by a famous architect."
+        ]
+       ],
+       "header": true
+      },
+      {
+       "type": "callout",
+       "paras": [
+        "**Не гонитесь за количеством.** Одна правильная инверсия лучше трёх с ошибками. Выберите 4 конструкции, в которых вы уверены, и тренируйте их на каждой карточке."
+       ]
+      },
+      {
+       "type": "exercise",
+       "ref": "m6-l1-e0"
+      },
+      {
+       "type": "exercise",
+       "ref": "m6-l1-e1"
+      }
+     ]
+    },
+    {
+     "key": "m6-l2",
+     "title": "Связки: because или because of?",
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Связки (cohesive devices) — это «клей» вашей речи. Они влияют на критерий Fluency & Coherence. Начнём с самой частой ошибки русскоязычных студентов."
+      },
+      {
+       "type": "table",
+       "rows": [
+        [
+         "Связка",
+         "После неё идёт",
+         "Пример"
+        ],
+        [
+         "**because**",
+         "целое предложение (подлежащее + глагол)",
+         "I go there **because it is quiet**."
+        ],
+        [
+         "**because of**",
+         "существительное / фраза без глагола",
+         "I go there **because of the silence**."
+        ],
+        [
+         "**due to / owing to**",
+         "существительное (более формально)",
+         "The trip was cancelled **due to bad weather**."
+        ]
+       ],
+       "header": true
+      },
+      {
+       "type": "examples",
+       "items": [
+        {
+         "kind": "good",
+         "text": "We hit it off because we both love football."
+        },
+        {
+         "kind": "good",
+         "text": "We hit it off because of our shared love of football."
+        },
+        {
+         "kind": "bad",
+         "text": "We hit it off because of we both love football."
+        }
+       ],
+       "boxed": true
+      },
+      {
+       "type": "h3",
+       "text": "Связки для Part 2"
+      },
+      {
+       "type": "table",
+       "rows": [
+        [
+         "Задача",
+         "Связки"
+        ],
+        [
+         "Добавить мысль",
+         "on top of that, what is more, apart from that, not only… but also…"
+        ],
+        [
+         "Противопоставить",
+         "however, even though, despite / in spite of + noun, whereas"
+        ],
+        [
+         "Объяснить причину",
+         "because, since, as, the main reason why… is that…"
+        ],
+        [
+         "Показать результат",
+         "so, that's why, as a result"
+        ],
+        [
+         "Перейти к новой части",
+         "when it comes to…, as for…, now, speaking of…"
+        ],
+        [
+         "Подчеркнуть главное",
+         "what I love most is…, the thing that stands out is…"
+        ]
+       ],
+       "header": true
+      },
+      {
+       "type": "exercise",
+       "ref": "m6-l2-e0"
+      }
+     ]
+    },
+    {
+     "key": "m6-l3",
+     "title": "Беглость и произношение: как говорить без пауз",
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Fluency — это не скорость. Это умение говорить **без долгих пауз и без постоянного самоисправления**. Носители тоже делают паузы — но они заполняют их естественными фразами."
+      },
+      {
+       "type": "h3",
+       "text": "Фразы, чтобы выиграть время"
+      },
+      {
+       "type": "examples",
+       "items": [
+        {
+         "kind": "good",
+         "text": "Well, let me think…"
+        },
+        {
+         "kind": "good",
+         "text": "How can I put it…"
+        },
+        {
+         "kind": "good",
+         "text": "That's an interesting question, actually…"
+        },
+        {
+         "kind": "good",
+         "text": "What I mean is…"
+        },
+        {
+         "kind": "good",
+         "text": "I'd say that…"
+        },
+        {
+         "kind": "bad",
+         "text": "Ээээ… ммм… (длинная пауза)"
+        }
+       ],
+       "boxed": true
+      },
+      {
+       "type": "callout",
+       "paras": [
+        "Используйте эти фразы 2–3 раза за монолог, не больше. Если вставлять «you know» в каждое предложение, это наоборот снижает балл."
+       ]
+      },
+      {
+       "type": "h3",
+       "text": "Говорите «чанками»"
+      },
+      {
+       "type": "p",
+       "text": "Произносите выученные фразы целиком, как одно длинное слово: **«hit-it-off»**, **«a-people-person»**, **«day-in-day-out»**. Это делает речь плавной и улучшает интонацию."
+      },
+      {
+       "type": "h3",
+       "text": "Не исправляйте мелкие ошибки"
+      },
+      {
+       "type": "p",
+       "text": "Если вы сказали «he go» вместо «he goes», не останавливайтесь и не начинайте предложение заново — просто продолжайте. Постоянное самоисправление вредит беглости больше, чем одна маленькая ошибка."
+      },
+      {
+       "type": "h3",
+       "text": "Ударение в важных словах"
+      },
+      {
+       "type": "p",
+       "text": "Выделяйте голосом слова, которые несут смысл: «It was **absolutely** stunning», «I was **completely** overjoyed». Это делает речь живой и помогает с критерием Pronunciation."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ЧАСТЬ VII",
+   "title": "Финальная практика",
+   "lessons": [
+    {
+     "key": "m7-l0",
+     "title": "Шпаргалка: все стратегии на одной странице",
+     "blocks": [
+      {
+       "type": "table",
+       "rows": [
+        [
+         "Категория",
+         "Стратегия",
+         "Части",
+         "Время"
+        ],
+        [
+         "People",
+         "C.A.V.E.",
+         "Connection · Appearance · Vibe · Emotions",
+         "4 × 30 сек"
+        ],
+        [
+         "Places",
+         "L.A.V.E.",
+         "Location · Atmosphere · Visuals · Emotions",
+         "4 × 30 сек"
+        ],
+        [
+         "Objects",
+         "P.P.F.",
+         "Past · Present · Future",
+         "3 × 40 сек"
+        ],
+        [
+         "Events",
+         "L.A.V.E.",
+         "Location & Context · Atmosphere · Visuals & Actions · Emotions",
+         "4 × 30 сек"
+        ]
+       ],
+       "header": true
+      },
+      {
+       "type": "h3",
+       "text": "Чек-лист перед экзаменом"
+      },
+      {
+       "type": "list",
+       "items": [
+        "Я определяю категорию карточки за 5 секунд.",
+        "В заметках пишу только буквы стратегии и ключевые слова.",
+        "В каждой части 3–4 предложения.",
+        "Использую фразы-мостики между частями.",
+        "В монологе есть минимум 4 идиомы или фразовых глагола из курса.",
+        "Есть 3–4 разные грамматические конструкции (used to, if, inversion, relative clause…).",
+        "Если закончил раньше — WHEN / WHY.",
+        "Не говорю «That's all», пока экзаменатор меня не остановит."
+       ]
+      },
+      {
+       "type": "exercise",
+       "ref": "m7-l0-e0"
+      }
+     ]
+    },
+    {
+     "key": "m7-l1",
+     "title": "Самооценка: послушайте свою запись",
+     "blocks": [
+      {
+       "type": "p",
+       "text": "Запишите один полный ответ (кнопка записи под карточкой), послушайте его и оцените себя по четырём критериям. Так делает экзаменатор."
+      },
+      {
+       "type": "table",
+       "rows": [
+        [
+         "Критерий",
+         "Вопросы к себе"
+        ],
+        [
+         "Fluency & Coherence",
+         "Говорил(а) ли я все 2 минуты? Были ли длинные паузы? Были ли части по стратегии и мостики между ними?"
+        ],
+        [
+         "Lexical Resource",
+         "Сколько идиом и коллокаций из курса я использовал(а)? Повторял(а) ли я одни и те же слова?"
+        ],
+        [
+         "Grammatical Range & Accuracy",
+         "Какие конструкции я использовал(а)? Были ли ошибки во временах?"
+        ],
+        [
+         "Pronunciation",
+         "Понятно ли меня? Говорил(а) ли я чанками? Выделял(а) ли важные слова?"
+        ]
+       ],
+       "header": true
+      },
+      {
+       "type": "callout",
+       "paras": [
+        "Запишите одну и ту же карточку дважды с разницей в день. Во второй раз ответ почти всегда звучит на полбалла выше — потому что вы уже знаете, что сказать, и думаете о языке."
+       ]
+      },
+      {
+       "type": "exercise",
+       "ref": "m7-l1-e0"
+      }
+     ]
+    },
+    {
+     "key": "m7-l2",
+     "title": "Банк карточек: смешанная тренировка",
+     "blocks": [
+      {
+       "type": "p",
+       "text": "На экзамене вы не знаете, какая категория выпадет. Здесь карточки перемешаны — как на настоящем тесте. Для каждой сначала определите категорию и стратегию, потом готовьтесь 1 минуту и говорите 2."
+      },
+      {
+       "type": "cuecard",
+       "topic": "Describe a person who helped you in a difficult situation.",
+       "points": [
+        "You should say:",
+        "who this person is",
+        "what the situation was",
+        "how he or she helped you",
+        "and explain how you felt about it."
+       ]
+      },
+      {
+       "type": "cuecard",
+       "topic": "Describe a shop you often go to.",
+       "points": [
+        "You should say:",
+        "where it is",
+        "what it sells",
+        "how often you go there",
+        "and explain why you like it."
+       ]
+      },
+      {
+       "type": "cuecard",
+       "topic": "Describe a photograph that you like.",
+       "points": [
+        "You should say:",
+        "what is in the photo",
+        "when and where it was taken",
+        "who took it",
+        "and explain why you like it."
+       ]
+      },
+      {
+       "type": "cuecard",
+       "topic": "Describe a time when you helped someone.",
+       "points": [
+        "You should say:",
+        "who you helped",
+        "what the situation was",
+        "how you helped",
+        "and explain how you felt about it."
+       ]
+      },
+      {
+       "type": "cuecard",
+       "topic": "Describe a successful businessperson you know or have heard about.",
+       "points": [
+        "You should say:",
+        "who this person is",
+        "what business he or she runs",
+        "how he or she became successful",
+        "and explain what you think about this person."
+       ]
+      },
+      {
+       "type": "cuecard",
+       "topic": "Describe a place in your country that tourists like to visit.",
+       "points": [
+        "You should say:",
+        "where it is",
+        "what tourists do there",
+        "what it looks like",
+        "and explain why it is popular."
+       ]
+      },
+      {
+       "type": "cuecard",
+       "topic": "Describe a book you have read recently.",
+       "points": [
+        "You should say:",
+        "what it is about",
+        "why you read it",
+        "what you learned from it",
+        "and explain whether you would recommend it."
+       ]
+      },
+      {
+       "type": "cuecard",
+       "topic": "Describe an achievement you are proud of.",
+       "points": [
+        "You should say:",
+        "what the achievement was",
+        "when it happened",
+        "how you achieved it",
+        "and explain why you are proud of it."
+       ]
+      },
+      {
+       "type": "cuecard",
+       "topic": "Describe a child you know.",
+       "points": [
+        "You should say:",
+        "who the child is",
+        "how you know him or her",
+        "what he or she is like",
+        "and explain how you feel about this child."
+       ]
+      },
+      {
+       "type": "cuecard",
+       "topic": "Describe a room in your home where you spend a lot of time.",
+       "points": [
+        "You should say:",
+        "which room it is",
+        "what it looks like",
+        "what you do there",
+        "and explain why you spend so much time there."
+       ]
+      },
+      {
+       "type": "cuecard",
+       "topic": "Describe a piece of clothing you like to wear.",
+       "points": [
+        "You should say:",
+        "what it is",
+        "where you got it",
+        "when you wear it",
+        "and explain why you like it."
+       ]
+      },
+      {
+       "type": "cuecard",
+       "topic": "Describe a celebration you enjoyed in your family.",
+       "points": [
+        "You should say:",
+        "what the celebration was",
+        "who was there",
+        "what you did",
+        "and explain why you enjoyed it."
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "exercises": [
+  {
+   "key": "m1-l2-e0",
+   "type": "choice",
+   "title": "Определите категорию карточки",
+   "intro": [
+    {
+     "type": "p",
+     "text": "Выберите категорию для каждой карточки. Не думайте долго — на экзамене у вас будет всего несколько секунд."
+    }
+   ],
+   "after": [],
+   "questions": [
+    {
+     "prompt": "Describe a teacher who influenced you.",
+     "options": [
+      "Events",
+      "Places",
+      "People",
+      "Objects"
+     ],
+     "correct": 2
+    },
+    {
+     "prompt": "Describe a historical building in your country.",
+     "options": [
+      "Places",
+      "Objects",
+      "Events",
+      "People"
+     ],
+     "correct": 0
+    },
+    {
+     "prompt": "Describe a piece of technology you use every day.",
+     "options": [
+      "Places",
+      "People",
+      "Events",
+      "Objects"
+     ],
+     "correct": 3
+    },
+    {
+     "prompt": "Describe a time when you received good news.",
+     "options": [
+      "Events",
+      "Objects",
+      "People",
+      "Places"
+     ],
+     "correct": 0
+    },
+    {
+     "prompt": "Describe a family member you spend a lot of time with.",
+     "options": [
+      "Objects",
+      "People",
+      "Places",
+      "Events"
+     ],
+     "correct": 1
+    },
+    {
+     "prompt": "Describe a city you would like to visit.",
+     "options": [
+      "Objects",
+      "Events",
+      "People",
+      "Places"
+     ],
+     "correct": 3
+    },
+    {
+     "prompt": "Describe a toy you played with as a child.",
+     "options": [
+      "Places",
+      "Events",
+      "Objects",
+      "People"
+     ],
+     "correct": 2
+    },
+    {
+     "prompt": "Describe a wedding you have attended.",
+     "options": [
+      "Events",
+      "People",
+      "Objects",
+      "Places"
+     ],
+     "correct": 0
+    },
+    {
+     "prompt": "Describe a café or restaurant you often go to.",
+     "options": [
+      "Places",
+      "Objects",
+      "People",
+      "Events"
+     ],
+     "correct": 0
+    },
+    {
+     "prompt": "Describe a book that you enjoyed reading.",
+     "options": [
+      "Places",
+      "Events",
+      "Objects",
+      "People"
+     ],
+     "correct": 2
+    }
+   ]
+  },
+  {
+   "key": "m1-l3-e0",
+   "type": "order",
+   "title": "Расставьте шаги подготовки по порядку",
+   "intro": [
+    {
+     "type": "p",
+     "text": "Расставьте действия в правильном порядке."
+    }
+   ],
+   "after": [],
+   "options": [
+    "Быстро выбрать человека, место, предмет или событие",
+    "Подчеркнуть 2–3 сильные фразы, которые обязательно скажете",
+    "Прочитать карточку и определить категорию",
+    "Добавить 2–4 ключевых слова к каждой букве",
+    "Записать буквы стратегии в столбик"
+   ],
+   "answer_key": [
+    2,
+    0,
+    4,
+    3,
+    1
+   ]
+  },
+  {
+   "key": "m2-l1-e0",
+   "type": "choice",
+   "title": "Connection — проверьте себя",
+   "after": [],
+   "questions": [
+    {
+     "prompt": "«Мы знакомы очень давно» — это…",
+     "options": [
+      "We go a long way back home.",
+      "We go back a long way.",
+      "We know since long.",
+      "We are long friends."
+     ],
+     "correct": 1
+    },
+    {
+     "prompt": "«Мы сразу поладили» — это…",
+     "options": [
+      "We hit it off.",
+      "We got it off.",
+      "We hit together.",
+      "We hit it on."
+     ],
+     "correct": 0
+    },
+    {
+     "prompt": "Как сказать, что вы не теряете связь?",
+     "options": [
+      "We never miss contact.",
+      "We never lose connection.",
+      "We never lose touch.",
+      "Both «We never lose touch» and «We keep in touch» are correct"
+     ],
+     "correct": 3
+    },
+    {
+     "prompt": "«Like two peas in a pod» значит…",
+     "options": [
+      "постоянно спорят",
+      "живут рядом",
+      "познакомились в саду",
+      "очень похожи и всегда вместе"
+     ],
+     "correct": 3
+    },
+    {
+     "prompt": "Выберите естественное продолжение: «I can confidently say that I know him…»",
+     "options": [
+      "inside out.",
+      "outside in.",
+      "from inside.",
+      "all around."
+     ],
+     "correct": 0
+    }
+   ]
+  },
+  {
+   "key": "m2-l2-e0",
+   "type": "short",
+   "title": "Appearance — расставьте прилагательные",
+   "intro": [
+    {
+     "type": "p",
+     "text": "Перепишите словосочетание, поставив прилагательные в правильном порядке."
+    }
+   ],
+   "after": [],
+   "items": [
+    {
+     "prompt": [
+      {
+       "type": "p",
+       "text": "jacket (leather / stylish / black)"
+      }
+     ],
+     "inputs": 1,
+     "rows": 1,
+     "answers": [
+      [
+       "a stylish black leather jacket",
+       "stylish black leather jacket"
+      ]
+     ]
+    },
+    {
+     "prompt": [
+      {
+       "type": "p",
+       "text": "hair (dark / long / beautiful)"
+      }
+     ],
+     "inputs": 1,
+     "rows": 1,
+     "answers": [
+      [
+       "beautiful long dark hair"
+      ]
+     ]
+    },
+    {
+     "prompt": [
+      {
+       "type": "p",
+       "text": "eyes (brown / big / beautiful)"
+      }
+     ],
+     "inputs": 1,
+     "rows": 1,
+     "answers": [
+      [
+       "beautiful big brown eyes"
+      ]
+     ]
+    },
+    {
+     "prompt": [
+      {
+       "type": "p",
+       "text": "suit (Italian / elegant / grey)"
+      }
+     ],
+     "inputs": 1,
+     "rows": 1,
+     "answers": [
+      [
+       "an elegant grey Italian suit",
+       "elegant grey Italian suit"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "key": "m2-l3-e0",
+   "type": "choice",
+   "title": "Vibe & Character — выберите подходящее",
+   "after": [],
+   "questions": [
+    {
+     "prompt": "He can talk to absolutely anyone — he is…",
+     "options": [
+      "a people person",
+      "people's person",
+      "a person people",
+      "a popular people"
+     ],
+     "correct": 0
+    },
+    {
+     "prompt": "«Мудр не по годам» — это…",
+     "options": [
+      "older than wise",
+      "wise for his years",
+      "wise beyond his years",
+      "wise over his age"
+     ],
+     "correct": 2
+    },
+    {
+     "prompt": "«Завязать разговор» — это…",
+     "options": [
+      "make up a conversation",
+      "strike up a conversation",
+      "hit a conversation",
+      "start off a talk"
+     ],
+     "correct": 1
+    },
+    {
+     "prompt": "Какой ответ звучит на Band 7+?",
+     "options": [
+      "He is kind, nice, good and friendly.",
+      "He is very very kind.",
+      "He is incredibly considerate — he always remembers my exams and texts me good luck.",
+      "He is kind and nice."
+     ],
+     "correct": 2
+    },
+    {
+     "prompt": "«Она смотрит на вещи позитивно» —",
+     "options": [
+      "She looks at the bright side.",
+      "She sees the bright side up.",
+      "She looks on the bright side.",
+      "She looks bright."
+     ],
+     "correct": 2
+    }
+   ]
+  },
+  {
+   "key": "m2-l4-e0",
+   "type": "short",
+   "title": "Emotions — вставьте пропущенное слово",
+   "intro": [
+    {
+     "type": "p",
+     "text": "Вставьте одно слово."
+    }
+   ],
+   "after": [],
+   "items": [
+    {
+     "prompt": [
+      {
+       "type": "p",
+       "text": "He is the person I always look ___ to."
+      }
+     ],
+     "inputs": 1,
+     "rows": 1,
+     "answers": [
+      [
+       "up"
+      ]
+     ]
+    },
+    {
+     "prompt": [
+      {
+       "type": "p",
+       "text": "Whenever I have a problem, I can ___ on him."
+      }
+     ],
+     "inputs": 1,
+     "rows": 1,
+     "answers": [
+      [
+       "lean"
+      ]
+     ]
+    },
+    {
+     "prompt": [
+      {
+       "type": "p",
+       "text": "His positive energy always rubs ___ on me."
+      }
+     ],
+     "inputs": 1,
+     "rows": 1,
+     "answers": [
+      [
+       "off"
+      ]
+     ]
+    },
+    {
+     "prompt": [
+      {
+       "type": "p",
+       "text": "A short chat with her brightens ___ my day."
+      }
+     ],
+     "inputs": 1,
+     "rows": 1,
+     "answers": [
+      [
+       "up"
+      ]
+     ]
+    },
+    {
+     "prompt": [
+      {
+       "type": "p",
+       "text": "He will always hold a special ___ in my heart."
+      }
+     ],
+     "inputs": 1,
+     "rows": 1,
+     "answers": [
+      [
+       "place"
+      ]
+     ]
+    },
+    {
+     "prompt": [
+      {
+       "type": "p",
+       "text": "He acts as a role ___ for me."
+      }
+     ],
+     "inputs": 1,
+     "rows": 1,
+     "answers": [
+      [
+       "model"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "key": "m2-l6-e0",
+   "type": "short",
+   "title": "Ваша очередь: улучшите предложения",
+   "intro": [
+    {
+     "type": "p",
+     "text": "Перепишите предложение так, чтобы оно звучало на Band 7+. Используйте лексику модуля. Ответ проверит учитель."
+    }
+   ],
+   "after": [],
+   "items": [
+    {
+     "prompt": [
+      {
+       "type": "p",
+       "text": "We met at university."
+      }
+     ],
+     "inputs": 1,
+     "rows": 3
+    },
+    {
+     "prompt": [
+      {
+       "type": "p",
+       "text": "She is very friendly."
+      }
+     ],
+     "inputs": 1,
+     "rows": 3
+    },
+    {
+     "prompt": [
+      {
+       "type": "p",
+       "text": "He is 30 but looks younger."
+      }
+     ],
+     "inputs": 1,
+     "rows": 3
+    },
+    {
+     "prompt": [
+      {
+       "type": "p",
+       "text": "I like him because he helps me."
+      }
+     ],
+     "inputs": 1,
+     "rows": 3
+    }
+   ]
+  },
+  {
+   "key": "m2-l7-e0",
+   "type": "choice",
+   "title": "WHEN или WHY?",
+   "after": [],
+   "questions": [
+    {
+     "prompt": "«I remember the day she helped me move into my first apartment…»",
+     "options": [
+      "WHEN",
+      "WHY"
+     ],
+     "correct": 0
+    },
+    {
+     "prompt": "«The main reason I admire him is that he never gives up.»",
+     "options": [
+      "WHY",
+      "WHEN"
+     ],
+     "correct": 0
+    },
+    {
+     "prompt": "«One moment that really stands out is our trip to Samarkand.»",
+     "options": [
+      "WHY",
+      "WHEN"
+     ],
+     "correct": 1
+    },
+    {
+     "prompt": "«What makes our friendship special is honesty.»",
+     "options": [
+      "WHEN",
+      "WHY"
+     ],
+     "correct": 1
+    }
+   ]
+  },
+  {
+   "key": "m3-l1-e0",
+   "type": "choice",
+   "title": "Location — проверьте себя",
+   "after": [],
+   "questions": [
+    {
+     "prompt": "«В пешей доступности от моего дома» —",
+     "options": [
+      "near by walk to my house",
+      "within walking distance of my house",
+      "on foot distance",
+      "in walking distance from my house"
+     ],
+     "correct": 1
+    },
+    {
+     "prompt": "«Вдали от туристических маршрутов» —",
+     "options": [
+      "away from the track",
+      "out of the tourist way",
+      "off the beaten track",
+      "off the tourist road"
+     ],
+     "correct": 2
+    },
+    {
+     "prompt": "«На окраине города» —",
+     "options": [
+      "on the borders of city",
+      "in the outside of the city",
+      "at the edge city",
+      "on the outskirts of the city"
+     ],
+     "correct": 3
+    },
+    {
+     "prompt": "Как точнее назвать район? «It's in the city centre, or more ___, in Yunusabad.»",
+     "options": [
+      "exactly",
+      "specifically",
+      "particular",
+      "concretely"
+     ],
+     "correct": 1
+    }
+   ]
+  },
+  {
+   "key": "m3-l2-e0",
+   "type": "short",
+   "title": "Atmosphere — вставьте пропущенное слово",
+   "intro": [
+    {
+     "type": "p",
+     "text": "Вставьте одно слово."
+    }
+   ],
+   "after": [],
+   "items": [
+    {
+     "prompt": [
+      {
+       "type": "p",
+       "text": "It completely lacks the hustle and ___ of daily life."
+      }
+     ],
+     "inputs": 1,
+     "rows": 1,
+     "answers": [
+      [
+       "bustle"
+      ]
+     ]
+    },
+    {
+     "prompt": [
+      {
+       "type": "p",
+       "text": "As you walk in, you are ___ by the sound of birds singing."
+      }
+     ],
+     "inputs": 1,
+     "rows": 1,
+     "answers": [
+      [
+       "welcomed",
+       "greeted"
+      ]
+     ]
+    },
+    {
+     "prompt": [
+      {
+       "type": "p",
+       "text": "The café gives ___ a cozy and relaxing atmosphere."
+      }
+     ],
+     "inputs": 1,
+     "rows": 1,
+     "answers": [
+      [
+       "off"
+      ]
+     ]
+    },
+    {
+     "prompt": [
+      {
+       "type": "p",
+       "text": "In the evening, the square is ___ with people."
+      }
+     ],
+     "inputs": 1,
+     "rows": 1,
+     "answers": [
+      [
+       "buzzing"
+      ]
+     ]
+    },
+    {
+     "prompt": [
+      {
+       "type": "p",
+       "text": "___ the city centre, you don't hear any traffic there."
+      }
+     ],
+     "inputs": 1,
+     "rows": 1,
+     "answers": [
+      [
+       "unlike"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "key": "m3-l3-e0",
+   "type": "choice",
+   "title": "Visuals — выберите лучший вариант",
+   "after": [],
+   "questions": [
+    {
+     "prompt": "Какое предложение звучит на Band 7+?",
+     "options": [
+      "The park is beautiful and big.",
+      "It is filled with lush greenery, massive old trees and colourful flowerbeds.",
+      "The park has trees and flowers.",
+      "There is many trees."
+     ],
+     "correct": 1
+    },
+    {
+     "prompt": "«Небольшие кафе разбросаны по всему парку» —",
+     "options": [
+      "Small cafés are spread in the park around.",
+      "Small cafés are thrown in the park.",
+      "Small cafés scatter the park.",
+      "Small cafés are scattered around the park."
+     ],
+     "correct": 3
+    },
+    {
+     "prompt": "Выберите правильную инверсию:",
+     "options": [
+      "In the centre of the square stands an old fountain.",
+      "In the centre an old fountain stands there.",
+      "In the centre stand there an old fountain.",
+      "Stands an old fountain in the centre."
+     ],
+     "correct": 0
+    },
+    {
+     "prompt": "«Вид захватывает дух» —",
+     "options": [
+      "The view takes my breathing.",
+      "The view is breathtaking.",
+      "The view is breath-taken.",
+      "The view takes breath."
+     ],
+     "correct": 1
+    }
+   ]
+  },
+  {
+   "key": "m3-l4-e0",
+   "type": "short",
+   "title": "Emotions — вставьте пропущенное слово",
+   "intro": [
+    {
+     "type": "p",
+     "text": "Вставьте одно слово."
+    }
+   ],
+   "after": [],
+   "items": [
+    {
+     "prompt": [
+      {
+       "type": "p",
+       "text": "This place holds a special place in my ___."
+      }
+     ],
+     "inputs": 1,
+     "rows": 1,
+     "answers": [
+      [
+       "heart"
+      ]
+     ]
+    },
+    {
+     "prompt": [
+      {
+       "type": "p",
+       "text": "I feel at ___ whenever I go there."
+      }
+     ],
+     "inputs": 1,
+     "rows": 1,
+     "answers": [
+      [
+       "peace"
+      ]
+     ]
+    },
+    {
+     "prompt": [
+      {
+       "type": "p",
+       "text": "When I was a child, I ___ to ride my bike there."
+      }
+     ],
+     "inputs": 1,
+     "rows": 1,
+     "answers": [
+      [
+       "used"
+      ]
+     ]
+    },
+    {
+     "prompt": [
+      {
+       "type": "p",
+       "text": "It brings ___ nostalgic memories of my childhood."
+      }
+     ],
+     "inputs": 1,
+     "rows": 1,
+     "answers": [
+      [
+       "back"
+      ]
+     ]
+    },
+    {
+     "prompt": [
+      {
+       "type": "p",
+       "text": "I go there to ___ my mind."
+      }
+     ],
+     "inputs": 1,
+     "rows": 1,
+     "answers": [
+      [
+       "clear"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "key": "m4-l1-e0",
+   "type": "short",
+   "title": "Past — вставьте пропущенное слово",
+   "intro": [
+    {
+     "type": "p",
+     "text": "Вставьте одно слово."
+    }
+   ],
+   "after": [],
+   "items": [
+    {
+     "prompt": [
+      {
+       "type": "p",
+       "text": "It is a premium gadget that costs a pretty ___."
+      }
+     ],
+     "inputs": 1,
+     "rows": 1,
+     "answers": [
+      [
+       "penny"
+      ]
+     ]
+    },
+    {
+     "prompt": [
+      {
+       "type": "p",
+       "text": "I had been secretly ___ this exact model online for months."
+      }
+     ],
+     "inputs": 1,
+     "rows": 1,
+     "answers": [
+      [
+       "eyeing",
+       "eying"
+      ]
+     ]
+    },
+    {
+     "prompt": [
+      {
+       "type": "p",
+       "text": "I had been saving ___ for it for almost a year."
+      }
+     ],
+     "inputs": 1,
+     "rows": 1,
+     "answers": [
+      [
+       "up"
+      ]
+     ]
+    },
+    {
+     "prompt": [
+      {
+       "type": "p",
+       "text": "When I unboxed it, I was completely ___."
+      }
+     ],
+     "inputs": 1,
+     "rows": 1,
+     "answers": [
+      [
+       "overjoyed"
+      ]
+     ]
+    },
+    {
+     "prompt": [
+      {
+       "type": "p",
+       "text": "It was handed ___ to me by my grandfather."
+      }
+     ],
+     "inputs": 1,
+     "rows": 1,
+     "answers": [
+      [
+       "down"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "key": "m4-l2-e0",
+   "type": "choice",
+   "title": "Present — выберите правильный вариант",
+   "after": [],
+   "questions": [
+    {
+     "prompt": "«Изо дня в день» —",
+     "options": [
+      "day to day in",
+      "every in day",
+      "day in, day out",
+      "day after out"
+     ],
+     "correct": 2
+    },
+    {
+     "prompt": "«Это пригождается, когда я путешествую» —",
+     "options": [
+      "It handles when I travel.",
+      "It comes in handy when I travel.",
+      "It comes handy for travel.",
+      "It is in hand when I travel."
+     ],
+     "correct": 1
+    },
+    {
+     "prompt": "«Занимает почётное место на полке» —",
+     "options": [
+      "takes proud place on my shelf",
+      "is pride on my shelf",
+      "occupies pride of place on my shelf",
+      "holds honour on my shelf"
+     ],
+     "correct": 2
+    },
+    {
+     "prompt": "Что звучит лучше всего на Band 7+?",
+     "options": [
+      "In terms of its physical appearance, it is sleek and compact, with a matte black finish.",
+      "It is a black small thing.",
+      "It is black and small.",
+      "It looks good and nice."
+     ],
+     "correct": 0
+    }
+   ]
+  },
+  {
+   "key": "m4-l3-e0",
+   "type": "short",
+   "title": "Future — вставьте пропущенное слово",
+   "intro": [
+    {
+     "type": "p",
+     "text": "Вставьте одно слово."
+    }
+   ],
+   "after": [],
+   "items": [
+    {
+     "prompt": [
+      {
+       "type": "p",
+       "text": "If I were ___ lose it, I would be heartbroken."
+      }
+     ],
+     "inputs": 1,
+     "rows": 1,
+     "answers": [
+      [
+       "to"
+      ]
+     ]
+    },
+    {
+     "prompt": [
+      {
+       "type": "p",
+       "text": "I could never bring ___ to throw it away."
+      }
+     ],
+     "inputs": 1,
+     "rows": 1,
+     "answers": [
+      [
+       "myself"
+      ]
+     ]
+    },
+    {
+     "prompt": [
+      {
+       "type": "p",
+       "text": "Even if a newer model ___ the market, I won't replace it."
+      }
+     ],
+     "inputs": 1,
+     "rows": 1,
+     "answers": [
+      [
+       "hits"
+      ]
+     ]
+    },
+    {
+     "prompt": [
+      {
+       "type": "p",
+       "text": "I would be down in the ___ for weeks."
+      }
+     ],
+     "inputs": 1,
+     "rows": 1,
+     "answers": [
+      [
+       "dumps"
+      ]
+     ]
+    },
+    {
+     "prompt": [
+      {
+       "type": "p",
+       "text": "It has huge ___ value for me."
+      }
+     ],
+     "inputs": 1,
+     "rows": 1,
+     "answers": [
+      [
+       "sentimental"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "key": "m4-l4-e0",
+   "type": "order",
+   "title": "Соберите ответ: расставьте предложения по порядку",
+   "intro": [
+    {
+     "type": "p",
+     "text": "Перед вами предложения из ответа «Describe a toy you played with as a child». Расставьте их в порядке Past → Present → Future."
+    }
+   ],
+   "after": [],
+   "options": [
+    "I'd like to talk about a wooden train set that my grandfather made for me when I was five.",
+    "One day, I'd like to pass it down to my own children.",
+    "I don't play with it any more, of course, but I sometimes take it down when I feel nostalgic.",
+    "If I were to lose it, I would be heartbroken, because it is the only thing I have that my grandfather made.",
+    "I remember I was overjoyed because I had been begging my parents for a train for months.",
+    "Nowadays, it occupies pride of place on a shelf in my bedroom, although the paint has faded a little."
+   ],
+   "answer_key": [
+    0,
+    4,
+    5,
+    2,
+    3,
+    1
+   ]
+  },
+  {
+   "key": "m5-l1-e0",
+   "type": "choice",
+   "title": "Выберите правильное время",
+   "after": [],
+   "questions": [
+    {
+     "prompt": "When we arrived, the music ___ and everyone was dancing.",
+     "options": [
+      "played",
+      "had played",
+      "was playing",
+      "plays"
+     ],
+     "correct": 2
+    },
+    {
+     "prompt": "By the time we got to the airport, the plane ___.",
+     "options": [
+      "took off",
+      "had already taken off",
+      "was taking off",
+      "has taken off"
+     ],
+     "correct": 1
+    },
+    {
+     "prompt": "We ___ for three hours when the bus finally came.",
+     "options": [
+      "waited",
+      "had been waiting",
+      "have waited",
+      "were waiting"
+     ],
+     "correct": 1
+    },
+    {
+     "prompt": "The bride arrived, and everyone ___ up to greet her.",
+     "options": [
+      "stood",
+      "had stood",
+      "was standing",
+      "stands"
+     ],
+     "correct": 0
+    },
+    {
+     "prompt": "Just as we were about to leave, it ___ to rain.",
+     "options": [
+      "starts",
+      "had been starting",
+      "started",
+      "was starting"
+     ],
+     "correct": 2
+    }
+   ]
+  },
+  {
+   "key": "m5-l2-e0",
+   "type": "short",
+   "title": "Лексика событий — вставьте пропущенное слово",
+   "intro": [
+    {
+     "type": "p",
+     "text": "Вставьте одно слово."
+    }
+   ],
+   "after": [],
+   "items": [
+    {
+     "prompt": [
+      {
+       "type": "p",
+       "text": "I was over the ___ when I heard the news."
+      }
+     ],
+     "inputs": 1,
+     "rows": 1,
+     "answers": [
+      [
+       "moon"
+      ]
+     ]
+    },
+    {
+     "prompt": [
+      {
+       "type": "p",
+       "text": "The wedding took ___ in a huge restaurant."
+      }
+     ],
+     "inputs": 1,
+     "rows": 1,
+     "answers": [
+      [
+       "place"
+      ]
+     ]
+    },
+    {
+     "prompt": [
+      {
+       "type": "p",
+       "text": "It was a once-in-a-___ experience."
+      }
+     ],
+     "inputs": 1,
+     "rows": 1,
+     "answers": [
+      [
+       "lifetime"
+      ]
+     ]
+    },
+    {
+     "prompt": [
+      {
+       "type": "p",
+       "text": "The highlight of the ___ was the first dance."
+      }
+     ],
+     "inputs": 1,
+     "rows": 1,
+     "answers": [
+      [
+       "evening",
+       "night"
+      ]
+     ]
+    },
+    {
+     "prompt": [
+      {
+       "type": "p",
+       "text": "In ___, I should have checked the weather."
+      }
+     ],
+     "inputs": 1,
+     "rows": 1,
+     "answers": [
+      [
+       "hindsight"
+      ]
+     ]
+    },
+    {
+     "prompt": [
+      {
+       "type": "p",
+       "text": "Missing that flight turned out to be a blessing in ___."
+      }
+     ],
+     "inputs": 1,
+     "rows": 1,
+     "answers": [
+      [
+       "disguise"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "key": "m6-l0-e0",
+   "type": "short",
+   "title": "Расставьте слова в правильном порядке",
+   "intro": [
+    {
+     "type": "p",
+     "text": "Составьте предложение из слов. Начните с подлежащего (если в задании не сказано иначе). Точку в конце можно не ставить."
+    }
+   ],
+   "after": [],
+   "items": [
+    {
+     "prompt": [
+      {
+       "type": "p",
+       "text": "promote / school uniforms / can / equality / among students / effectively"
+      }
+     ],
+     "inputs": 1,
+     "rows": 1,
+     "answers": [
+      [
+       "school uniforms can effectively promote equality among students",
+       "school uniforms can promote equality among students effectively"
+      ]
+     ]
+    },
+    {
+     "prompt": [
+      {
+       "type": "p",
+       "text": "wear / students / should / school uniforms / proudly / every day"
+      }
+     ],
+     "inputs": 1,
+     "rows": 1,
+     "answers": [
+      [
+       "students should proudly wear school uniforms every day",
+       "students should wear school uniforms proudly every day"
+      ]
+     ]
+    },
+    {
+     "prompt": [
+      {
+       "type": "p",
+       "text": "believe / many educators / uniforms / significantly / discipline / improve"
+      }
+     ],
+     "inputs": 1,
+     "rows": 1,
+     "answers": [
+      [
+       "many educators believe uniforms significantly improve discipline",
+       "many educators believe that uniforms significantly improve discipline"
+      ]
+     ]
+    },
+    {
+     "prompt": [
+      {
+       "type": "p",
+       "text": "reduce / school uniforms / can / considerably / social pressure / among teenagers"
+      }
+     ],
+     "inputs": 1,
+     "rows": 1,
+     "answers": [
+      [
+       "school uniforms can considerably reduce social pressure among teenagers",
+       "school uniforms can reduce social pressure among teenagers considerably"
+      ]
+     ]
+    },
+    {
+     "prompt": [
+      {
+       "type": "p",
+       "text": "unfairly / opponents / claim / school uniforms / limit / individual expression"
+      }
+     ],
+     "inputs": 1,
+     "rows": 1,
+     "answers": [
+      [
+       "opponents claim school uniforms unfairly limit individual expression",
+       "opponents claim that school uniforms unfairly limit individual expression"
+      ]
+     ]
+    },
+    {
+     "prompt": [
+      {
+       "type": "p",
+       "text": "should / schools / introduce / gradually / flexible / uniform policies"
+      }
+     ],
+     "inputs": 1,
+     "rows": 1,
+     "answers": [
+      [
+       "schools should gradually introduce flexible uniform policies",
+       "schools should introduce flexible uniform policies gradually"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "key": "m6-l1-e0",
+   "type": "choice",
+   "title": "Какая это конструкция?",
+   "after": [],
+   "questions": [
+    {
+     "prompt": "«I've been going there since I was a child.»",
+     "options": [
+      "Passive voice",
+      "Future Perfect",
+      "Present Perfect Continuous",
+      "Past Perfect"
+     ],
+     "correct": 2
+    },
+    {
+     "prompt": "«Never have I seen such a beautiful place.»",
+     "options": [
+      "Relative clause",
+      "Used to",
+      "Conditional",
+      "Inversion"
+     ],
+     "correct": 3
+    },
+    {
+     "prompt": "«It's a place where I always feel calm.»",
+     "options": [
+      "Passive voice",
+      "Relative clause",
+      "Modal verb",
+      "Inversion"
+     ],
+     "correct": 1
+    },
+    {
+     "prompt": "«The mosque was built in the 15th century.»",
+     "options": [
+      "Used to",
+      "Present Perfect",
+      "Conditional",
+      "Passive voice"
+     ],
+     "correct": 3
+    },
+    {
+     "prompt": "«It must have cost a fortune.»",
+     "options": [
+      "Conditional",
+      "Modal verb (deduction about the past)",
+      "Inversion",
+      "Future Perfect"
+     ],
+     "correct": 1
+    },
+    {
+     "prompt": "«By the time I graduate, I will have saved enough money.»",
+     "options": [
+      "Passive voice",
+      "Present Perfect",
+      "Future Perfect",
+      "Past Perfect"
+     ],
+     "correct": 2
+    }
+   ]
+  },
+  {
+   "key": "m6-l1-e1",
+   "type": "short",
+   "title": "Перефразируйте, используя конструкцию",
+   "intro": [
+    {
+     "type": "p",
+     "text": "Перепишите предложение с указанной конструкцией. Ответ проверит учитель."
+    }
+   ],
+   "after": [],
+   "items": [
+    {
+     "prompt": [
+      {
+       "type": "p",
+       "text": "I have never met such a kind person. (inversion: Never…)"
+      }
+     ],
+     "inputs": 1,
+     "rows": 3
+    },
+    {
+     "prompt": [
+      {
+       "type": "p",
+       "text": "When I was a child, I went there every Sunday. (used to)"
+      }
+     ],
+     "inputs": 1,
+     "rows": 3
+    },
+    {
+     "prompt": [
+      {
+       "type": "p",
+       "text": "I will probably be very upset if I lose it. (If I were to…)"
+      }
+     ],
+     "inputs": 1,
+     "rows": 3
+    },
+    {
+     "prompt": [
+      {
+       "type": "p",
+       "text": "A famous architect designed the building. (passive voice)"
+      }
+     ],
+     "inputs": 1,
+     "rows": 3
+    }
+   ]
+  },
+  {
+   "key": "m6-l2-e0",
+   "type": "choice",
+   "title": "because или because of?",
+   "after": [],
+   "questions": [
+    {
+     "prompt": "I love this park ___ it is so peaceful.",
+     "options": [
+      "because",
+      "because of"
+     ],
+     "correct": 0
+    },
+    {
+     "prompt": "The flight was delayed ___ the fog.",
+     "options": [
+      "because",
+      "because of"
+     ],
+     "correct": 1
+    },
+    {
+     "prompt": "We became friends ___ our love of football.",
+     "options": [
+      "because",
+      "because of"
+     ],
+     "correct": 1
+    },
+    {
+     "prompt": "I always go there ___ I want to relax.",
+     "options": [
+      "because",
+      "because of"
+     ],
+     "correct": 0
+    },
+    {
+     "prompt": "She is my role model ___ her hard work.",
+     "options": [
+      "because",
+      "because of"
+     ],
+     "correct": 1
+    },
+    {
+     "prompt": "The streets were empty ___ it was raining heavily.",
+     "options": [
+      "because of",
+      "because"
+     ],
+     "correct": 1
+    }
+   ]
+  },
+  {
+   "key": "m7-l0-e0",
+   "type": "choice",
+   "title": "Финальный тест: стратегии и язык",
+   "after": [],
+   "questions": [
+    {
+     "prompt": "Сколько секунд на каждую часть в стратегии P.P.F.?",
+     "options": [
+      "30",
+      "40",
+      "60",
+      "20"
+     ],
+     "correct": 1
+    },
+    {
+     "prompt": "Что делать, если вы закончили через 1:30?",
+     "options": [
+      "Молчать и ждать",
+      "Добавить историю (WHEN) или объяснение (WHY)",
+      "Начать заново",
+      "Сказать «That's all»"
+     ],
+     "correct": 1
+    },
+    {
+     "prompt": "Что писать в заметках за минуту подготовки?",
+     "options": [
+      "Ничего",
+      "Полные предложения",
+      "Только идиомы",
+      "Буквы стратегии и 2–4 ключевых слова к каждой"
+     ],
+     "correct": 3
+    },
+    {
+     "prompt": "«Describe a time you were late» — это категория…",
+     "options": [
+      "Objects",
+      "Events",
+      "Places",
+      "People"
+     ],
+     "correct": 1
+    },
+    {
+     "prompt": "Какая часть L.A.V.E. отличает Band 7+ у мест?",
+     "options": [
+      "Atmosphere — звуки и ощущения",
+      "Visuals",
+      "Ни одна",
+      "Location"
+     ],
+     "correct": 0
+    },
+    {
+     "prompt": "«Our paths crossed at university» относится к букве…",
+     "options": [
+      "V — Vibe",
+      "E — Emotions",
+      "A — Appearance",
+      "C — Connection"
+     ],
+     "correct": 3
+    },
+    {
+     "prompt": "Выберите правильный вариант:",
+     "options": [
+      "I go there because the silence.",
+      "I go there because of it is silent.",
+      "I go there due it is silent.",
+      "I go there because of the silence."
+     ],
+     "correct": 3
+    },
+    {
+     "prompt": "Что лучше всего звучит в части Future (P.P.F.)?",
+     "options": [
+      "I like it.",
+      "I have it.",
+      "It is good.",
+      "If I were to lose it, I would be devastated."
+     ],
+     "correct": 3
+    }
+   ]
+  },
+  {
+   "key": "m7-l1-e0",
+   "type": "short",
+   "title": "Отправьте учителю план и разбор своего ответа",
+   "intro": [
+    {
+     "type": "p",
+     "text": "Выберите любую карточку из курса. Напишите свои заметки (как за минуту подготовки) и коротко — что получилось и что нет после записи. Учитель проверит и даст обратную связь."
+    }
+   ],
+   "after": [],
+   "items": [
+    {
+     "prompt": [
+      {
+       "type": "p",
+       "text": "Карточка, которую вы выбрали:"
+      }
+     ],
+     "inputs": 1,
+     "rows": 3
+    },
+    {
+     "prompt": [
+      {
+       "type": "p",
+       "text": "Ваши заметки (буквы стратегии + ключевые слова):"
+      }
+     ],
+     "inputs": 1,
+     "rows": 3
+    },
+    {
+     "prompt": [
+      {
+       "type": "p",
+       "text": "Самооценка: что получилось хорошо и что нужно улучшить?"
+      }
+     ],
+     "inputs": 1,
+     "rows": 3
+    }
+   ]
+  }
+ ]
+}
