@@ -34,14 +34,15 @@ router.get('/:id(\\d+)', (req, res) => {
   res.json({ ...list[i], prev: list[i - 1]?.id || null, next: list[i + 1]?.id || null, index: i + 1, total: list.length });
 });
 
-// GET /api/task1-models/img/:file — the chart picture
+// GET /api/task1-models/img/:file — the chart picture. All charts are packed in
+// one file (charts.bin) so the repo stays small; reports.json has each offset.
+let BIN = null;
 router.get('/img/:file', (req, res) => {
-  const f = req.params.file;
-  if (!/^m\d{3}\.webp$/.test(f)) return res.status(400).end();
-  const p = path.join(DIR, f);
-  if (!fs.existsSync(p)) return res.status(404).end();
+  const r = data().reports.find(x => x.img === req.params.file);
+  if (!r) return res.status(404).end();
+  BIN = BIN || fs.readFileSync(path.join(DIR, 'charts.bin'));
   res.set('Cache-Control', 'private, max-age=604800');
-  res.type('image/webp').sendFile(p);
+  res.type('image/webp').send(BIN.subarray(r.off, r.off + r.len));
 });
 
 module.exports = router;

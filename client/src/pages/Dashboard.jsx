@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { AreaChart, Area, YAxis, Tooltip, ResponsiveContainer } from 'recharts';
-import { Bell, Flame, Target, CheckCircle2, BookOpen, ArrowUpRight, Timer } from 'lucide-react';
+import { Bell, Flame, Target, CheckCircle2, BookOpen, ArrowUpRight, Timer, Layers, BarChart3, SpellCheck2, GraduationCap } from 'lucide-react';
 import { fmtDuration } from '../context/StudyTimerContext';
 import { useAuth } from '../context/AuthContext';
 import { api } from '../api/client';
@@ -11,6 +11,43 @@ import { roundBand, displayBand, formatBand } from '../utils/band';
 const SECTION_COLORS = { reading: '#5651c9', listening: '#2e9aa6', writing: '#b97a1f' };
 const SECTIONS = ['reading', 'listening', 'writing', 'speaking'];
 const LISTENING_LINE = '#2fbf88';
+
+const localDay = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+
+// This week (Mon–Sun) with a dot for every day with a finished test, plus the current streak.
+function WeekStrip({ days }) {
+  const today = new Date();
+  const monday = new Date(today); monday.setDate(today.getDate() - ((today.getDay() + 6) % 7));
+  const week = Array.from({ length: 7 }, (_, k) => { const d = new Date(monday); d.setDate(monday.getDate() + k); return d; });
+  let streak = 0;
+  const d = new Date(today);
+  if (!days.has(localDay(d))) d.setDate(d.getDate() - 1);          // today not done yet — count up to yesterday
+  while (days.has(localDay(d))) { streak++; d.setDate(d.getDate() - 1); }
+  const done = week.filter(x => days.has(localDay(x))).length;
+  return (
+    <div className="card week-card">
+      <div className="week-head">
+        <div>
+          <h3>This week</h3>
+          <div className="card-sub">{done ? `${done} day${done > 1 ? 's' : ''} with practice` : 'Finish a test today to start your streak'}</div>
+        </div>
+        <div className={`streak-pill${streak ? ' on' : ''}`}><Flame size={15} /> {streak} day{streak === 1 ? '' : 's'}</div>
+      </div>
+      <div className="week-days">
+        {week.map((x, k) => {
+          const isToday = localDay(x) === localDay(today);
+          const on = days.has(localDay(x));
+          return (
+            <div key={k} className={`week-day${on ? ' on' : ''}${isToday ? ' today' : ''}${x > today ? ' future' : ''}`}>
+              <span className="wd-name">{x.toLocaleDateString('en-GB', { weekday: 'short' }).slice(0, 2)}</span>
+              <span className="wd-dot">{on ? <CheckCircle2 size={14} strokeWidth={2.6} /> : x.getDate()}</span>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
 
 export default function Dashboard() {
   const { user } = useAuth();
@@ -24,6 +61,8 @@ export default function Dashboard() {
   const [notifOpen, setNotifOpen] = useState(false);
   const [studyWeek, setStudyWeek] = useState(null);
   const notifRef = useRef(null);
+  const [days, setDays] = useState(null);   // ISO dates (YYYY-MM-DD) the student practised on
+  const [deckCount, setDeckCount] = useState(null);
 
   useEffect(() => {
     api.progress().then(setProgress);
@@ -33,6 +72,8 @@ export default function Dashboard() {
     api.unreadCount().then(r => setUnreadCount(r?.count ?? 0));
     api.studySummary().then(sm => setStudyWeek(sm?.totals?.this_week ?? 0)).catch(() => {});
     loadTrend();
+    api.myAttempts().then(rows => setDays(new Set((rows || []).map(a => a.finished_at && localDay(new Date(a.finished_at))).filter(Boolean)))).catch(() => setDays(new Set()));
+    api.myDecks().then(d => setDeckCount((d || []).length)).catch(() => {});
   }, []);
 
   useEffect(() => {
@@ -232,6 +273,25 @@ export default function Dashboard() {
           <div className={`motivation-square-text motivation-square-text-lg${motivation === undefined ? ' loading' : ''}`}>
             {motivation === undefined ? '\u00a0' : motivation?.message || 'Keep going — every practice test brings you closer to your target band.'}
           </div>
+        </div>
+      </div>
+
+      {/* ---- This week + quick start ---- */}
+      <div className="dash-extra-row">
+        {days ? <WeekStrip days={days} /> : <div className="card week-card" />}
+        <div className="quick-grid">
+          {[
+            { to: '/vocabulary', icon: Layers, label: 'My flashcards', sub: deckCount == null ? 'Words you are learning' : deckCount ? `${deckCount} deck${deckCount > 1 ? 's' : ''}` : 'Make your first deck', color: '#7c3aed' },
+            { to: '/speaking-writing?tab=writing&view=models', icon: BarChart3, label: 'Task 1 models', sub: '92 model reports', color: '#2563eb' },
+            { to: '/grammar', icon: SpellCheck2, label: 'Grammar', sub: 'Rules + diagnostic test', color: '#0d9488' },
+            { to: '/courses', icon: GraduationCap, label: 'Courses', sub: 'Step-by-step lessons', color: '#d97706' }
+          ].map(t => (
+            <button key={t.to} className="quick-tile" style={{ '--qt': t.color }} onClick={() => navigate(t.to)}>
+              <span className="quick-ic"><t.icon size={17} /></span>
+              <span className="quick-main"><b>{t.label}</b><small>{t.sub}</small></span>
+              <ArrowUpRight size={15} className="quick-arrow" />
+            </button>
+          ))}
         </div>
       </div>
 

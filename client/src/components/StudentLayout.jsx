@@ -1,6 +1,6 @@
 import { Suspense, useEffect, useState } from 'react';
 import { NavLink, Outlet, useLocation, Navigate } from 'react-router-dom';
-import { Sun, Moon, LogOut, Menu, X, Timer, UserRound, Sparkles, LogIn } from 'lucide-react';
+import { Sun, Moon, LogOut, Menu, X, Timer, UserRound, Sparkles, LogIn, Search } from 'lucide-react';
 import { GuestBanner } from '../context/TrialContext';
 import { useStudyTimer, fmtClock, MODES } from '../context/StudyTimerContext';
 import { useAuth } from '../context/AuthContext';
@@ -8,6 +8,7 @@ import { useTheme } from '../context/ThemeContext';
 import { useSidebarHidden, SidebarHideButton, SidebarRail } from './SidebarToggle';
 import { buildNav, useNavSettings } from './navConfig';
 import ComingSoon from '../pages/ComingSoon';
+import CommandPalette, { useCommandPalette } from './CommandPalette';
 
 // Small "timer running" pill, shown while a study block is in progress.
 function TimerPill({ mobile }) {
@@ -28,7 +29,9 @@ function TimerPill({ mobile }) {
 }
 
 export default function StudentLayout() {
-  const { logout, isGuest } = useAuth();
+  const { logout, isGuest, user } = useAuth();
+  const [cmdOpen, setCmdOpen] = useCommandPalette();
+  const initials = (user?.name || '?').trim().split(/\s+/).map(w => w[0]).slice(0, 2).join('').toUpperCase();
   const { dark, toggle } = useTheme();
   const location = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -67,6 +70,9 @@ export default function StudentLayout() {
             <X size={20} strokeWidth={2.2} />
           </button>
         </div>
+        <button className="sb-search" onClick={() => setCmdOpen(true)}>
+          <Search size={15} /> <span>Search</span> <kbd>Ctrl K</kbd>
+        </button>
         <nav className="sidebar-nav">
           {nav.map(group => (
             <div className="nav-group" key={group.label}>
@@ -82,9 +88,14 @@ export default function StudentLayout() {
         </nav>
         <div className="bottom-actions">
           <TimerPill />
-          {isGuest
-            ? <NavLink to="/signup" className="btn"><Sparkles size={15} strokeWidth={2} /> Create free account</NavLink>
-            : <NavLink to="/account" className="btn secondary"><UserRound size={15} strokeWidth={2} /> Account</NavLink>}
+          <NavLink to={isGuest ? '/signup' : '/account'} className="sb-profile">
+            <span className="sb-avatar">{isGuest ? <Sparkles size={15} /> : initials}</span>
+            <span className="sb-profile-main">
+              <b>{isGuest ? 'Guest' : user?.name}</b>
+              <small>{isGuest ? 'Free trial' : 'Student'}</small>
+            </span>
+          </NavLink>
+          {isGuest && <NavLink to="/signup" className="btn"><Sparkles size={15} strokeWidth={2} /> Create free account</NavLink>}
           <button className="btn secondary" onClick={toggle}>
             {dark ? <Sun size={15} strokeWidth={2} /> : <Moon size={15} strokeWidth={2} />} {dark ? 'Light mode' : 'Dark mode'}
           </button>
@@ -97,6 +108,7 @@ export default function StudentLayout() {
           )}
         </div>
       </aside>
+      <CommandPalette open={cmdOpen} onClose={() => setCmdOpen(false)} nav={nav} />
       <main className="main-content">
         <GuestBanner />
         {isGuest && location.pathname === '/account' ? <Navigate to="/signup" replace /> : soonItem ? <ComingSoon item={soonItem} /> : <Suspense fallback={<div aria-busy="true" style={{ padding: 40, textAlign: 'center', color: 'var(--muted, #888)' }}>Loading…</div>}><Outlet /></Suspense>}
