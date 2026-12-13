@@ -1,5 +1,7 @@
 require('dotenv').config();
 const express = require('express');
+const path = require('path');
+const fs = require('fs');
 const cors = require('cors');
 const cookieParser = require('cookie-parser');
 const { corsOptionsDelegate, originGuard, securityHeaders } = require('./middleware/security');
@@ -76,6 +78,46 @@ app.use('/api/study', studyRoutes);
 app.use('/api/courses', coursesRoutes);
 
 app.get('/api/health', (req, res) => res.json({ ok: true }));
+
+// Search engines: the student site may be indexed (public pages only); the admin
+// site and every logged-in page stay out of Google.
+const SITE_URL = 'https://ieltsready.uz';
+function isAdminHost(req) { return /^admin\./i.test(req.hostname || '') || process.env.FRONTEND_MODE === 'admin'; }
+app.get('/robots.txt', (req, res) => {
+  res.type('text/plain').setHeader('Cache-Control', 'public, max-age=3600');
+  if (isAdminHost(req)) return res.send('User-agent: *\nDisallow: /\n');
+  res.send([
+    'User-agent: *',
+    'Allow: /$', 'Allow: /login', 'Allow: /signup',
+    'Disallow: /api/', 'Disallow: /results/', 'Disallow: /practice/', 'Disallow: /dashboard',
+    'Disallow: /account', 'Disallow: /verify-email', 'Disallow: /admin',
+    '', `Sitemap: ${SITE_URL}/sitemap.xml`, ''
+  ].join('\n'));
+});
+app.get('/sitemap.xml', (req, res) => {
+  if (isAdminHost(req)) return res.status(404).end();
+  const urls = ['/', '/signup', '/login'];
+  res.type('application/xml').setHeader('Cache-Control', 'public, max-age=3600');
+  res.send('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+    urls.map((u, i) => `  <url><loc>${SITE_URL}${u}</loc><priority>${i ? '0.6' : '1.0'}</priority></url>`).join('\n') +
+    '\n</urlset>\n');
+});
+
+// Self-hosted (not Vercel): serve the built website from client/dist too, so one
+// Node process serves both the site and the API. On Vercel the site is served
+// as static files before requests reach this app, so this changes nothing there.
+const CLIENT_DIST = process.env.CLIENT_DIST || path.join(__dirname, '..', 'client', 'dist');
+if (!process.env.VERCEL && fs.existsSync(path.join(CLIENT_DIST, 'index.html'))) {
+  app.use(express.static(CLIENT_DIST, { index: false, maxAge: '1h', setHeaders: (res, file) => {
+    if (/[\\/]assets[\\/]/.test(file)) res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+  } }));
+  // any non-API page → the single-page app
+  app.get(/^\/(?!api\/|assets\/).*/, (req, res) => {
+    res.setHeader('Cache-Control', 'no-cache');
+    if (isAdminHost(req)) res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+    res.sendFile(path.join(CLIENT_DIST, 'index.html'));
+  });
+}
 
 // Global error handler — every route is now wrapped (see lib/wrapRouter.js)
 // so thrown/rejected errors end up here instead of crashing the function
