@@ -239,7 +239,7 @@ export default function Dashboard() {
         <div className="card listening-card">
           <h3 style={{ marginBottom: 2 }}>Listening</h3>
           <div className="card-sub" style={{ margin: '0 0 8px' }}>Band trend</div>
-          <div style={{ height: 140 }}>
+          <div style={{ height: 100 }}>
             <ResponsiveContainer>
               <AreaChart data={trend} margin={{ top: 6, right: 6, left: -18, bottom: 0 }}>
                 <defs>
