@@ -3,11 +3,12 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 import {
   PenLine, Mic, ArrowLeft, CalendarClock, CalendarPlus, Hourglass, CheckCircle2, XCircle, Clock, Inbox,
-  MessageSquareText, Volume2, ChevronDown, FileText, Plus, Loader2, Ban, ArrowRight, Dumbbell, BookOpenCheck, Users, AudioLines
+  MessageSquareText, Volume2, ChevronDown, FileText, Plus, Loader2, Ban, ArrowRight, Dumbbell, BookOpenCheck, Users, AudioLines, BarChart3
 } from 'lucide-react';
 import { SimulationList } from './SpeakingSimulation';
 import SpeakingPractice from '../components/speaking/SpeakingPractice';
 import SamplesList from '../components/speaking/SamplesList';
+import { Task1ModelList } from './Task1Models';
 import { TestList } from './Practice';
 import SkillPicker from '../components/SkillPicker';
 import { api } from '../api/client';
@@ -399,7 +400,8 @@ function MockInterviews({ requests, feedback, load }) {
 const WRITING_VIEWS = [
   { key: 'practice', label: 'Practice', Icon: Dumbbell },
   { key: 'feedback', label: 'Essay feedback', Icon: MessageSquareText },
-  { key: 'samples', label: 'Samples', Icon: BookOpenCheck }
+  { key: 'samples', label: 'Samples', Icon: BookOpenCheck },
+  { key: 'models', label: 'Task 1 models', Icon: BarChart3 }
 ];
 const SPEAKING_VIEWS = [
   { key: 'practice', label: 'Practice', Icon: Dumbbell },
@@ -411,7 +413,8 @@ const VIEW_SUB = {
   writing: {
     practice: 'Task 1 and Task 2 tests — your teacher corrects every essay.',
     feedback: 'Your essays with corrections, criterion scores and teacher comments.',
-    samples: 'Model answers to study before you write.'
+    samples: 'Model answers to study before you write.',
+    models: 'Full Task 1 reports written by your teachers — study the chart, try it yourself, then compare.'
   },
   speaking: {
     practice: 'Random Part 1, 2 and 3 topics with an exam-style timer. Recording is optional and stays on your device.',
@@ -497,6 +500,7 @@ export default function SpeakingWriting() {
       {tab === 'speaking' && view === 'simulation' && <SimulationList />}
       {tab === 'speaking' && view === 'mock' && <MockInterviews key={feedback ? 'loaded' : 'loading'} requests={requests} feedback={feedback} load={loadSpeaking} />}
       {view === 'samples' && <SamplesList key={tab} skill={tab} />}
+      {tab === 'writing' && view === 'models' && <Task1ModelList />}
     </div>
   );
 }

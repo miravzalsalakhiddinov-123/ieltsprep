@@ -183,7 +183,7 @@ export default function DeckPage() {
         ) : (
           <h1>{d.title} <button className="cadm-mini" onClick={() => setRenaming(d.title)} title="Rename"><Pencil size={13} /></button></h1>
         )}
-        <span className="md-head-meta">{cards.length} cards · {known} known</span>
+        <span className="md-head-meta">{cards.length} card{cards.length === 1 ? "" : "s"} · {known} known</span>
         <span className="md-colors">
           {Object.entries(DECK_COLORS).map(([k, v]) => (
             <button key={k} className={d.color === k ? 'on' : ''} style={{ background: v }} title={k} onClick={async () => { await api.updateDeck(id, { color: k }); load(); }} />

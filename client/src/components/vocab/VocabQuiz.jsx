@@ -22,17 +22,19 @@ function gapOf(card) {
 function makeQuestions(cards, mode, count) {
   const pool = shuffle(cards).slice(0, count);
   const canMcq = cards.length >= 4;
+  const choose = mode === 'choose' && canMcq;
   return pool.map((c, idx) => {
     let kinds;
-    if (mode === 'meaning') kinds = canMcq ? ['mcq-tr', 'mcq-en'] : ['type'];
-    else if (mode === 'spelling') kinds = ['type'];
-    else kinds = canMcq ? ['mcq-tr', 'mcq-en', 'type', 'gap'] : ['type', 'gap'];
+    if (choose) kinds = ['mcq-tr', 'mcq-en', 'gap-mcq'];       // pick from options
+    else if (mode === 'write' || !canMcq) kinds = ['type', 'gap']; // write the word
+    else kinds = ['mcq-tr', 'type', 'mcq-en', 'gap'];             // mixed
     let kind = kinds[idx % kinds.length];
     const gap = gapOf(c);
-    if (kind === 'gap' && !gap) kind = canMcq ? 'mcq-tr' : 'type';
+    if ((kind === 'gap' || kind === 'gap-mcq') && !gap) kind = kind === 'gap' ? 'type' : 'mcq-en';
     const others = shuffle(cards.filter(o => o.id !== c.id && norm(o.en) !== norm(c.en)));
     if (kind === 'mcq-tr') return { kind, card: c, options: shuffle([c.tr, ...others.slice(0, 3).map(o => o.tr)]), answer: c.tr };
     if (kind === 'mcq-en') return { kind, card: c, options: shuffle([c.en, ...others.slice(0, 3).map(o => o.en)]), answer: c.en };
+    if (kind === 'gap-mcq') return { kind, card: c, gap, options: shuffle([gap.answer, ...others.slice(0, 3).map(o => o.en)]), answer: gap.answer };
     if (kind === 'gap') return { kind, card: c, gap, answer: gap.answer, alt: c.en };
     return { kind: 'type', card: c, answer: c.en };
   });
@@ -41,7 +43,7 @@ function makeQuestions(cards, mode, count) {
 // A short vocabulary test made from a set of cards (meaning, spelling, gap in your own example).
 // onFinish(score, total) runs once when the last question is answered.
 export default function VocabQuiz({ cards, trLabel = 'Translation', onFinish }) {
-  const [mode, setMode] = useState('mixed');
+  const [mode, setMode] = useState(cards.length >= 4 ? 'choose' : 'write');
   const [count, setCount] = useState(() => Math.min(10, cards.length));
   const [qs, setQs] = useState(null);
   const [i, setI] = useState(0);
@@ -85,20 +87,21 @@ export default function VocabQuiz({ cards, trLabel = 'Translation', onFinish }) 
     return (
       <div className="vq-setup card">
         <h3>Test yourself</h3>
-        <p>Questions are made from these {cards.length} words: choose the meaning, spell the word, and fill the gap in your own example.</p>
+        <p>Questions are made from these {cards.length} words. Choose the right option, or write the word yourself — the gaps come from your own examples.</p>
         <div className="vq-opts">
-          <label>Questions
+          <div className="vq-opt-row"><span>Questions</span>
             <div className="seg-tabs small">
               {counts.map(n => <button key={n} className={`seg-tab${count === n ? ' active' : ''}`} onClick={() => setCount(n)}>{n === cards.length && n > 30 ? `All ${n}` : n}</button>)}
             </div>
-          </label>
-          <label>Type
+          </div>
+          <div className="vq-opt-row"><span>Answer by</span>
             <div className="seg-tabs small">
-              {[['mixed', 'Mixed'], ['meaning', 'Meaning'], ['spelling', 'Spelling']].map(([k, l]) => (
-                <button key={k} className={`seg-tab${mode === k ? ' active' : ''}`} onClick={() => setMode(k)}>{l}</button>
+              {[['choose', 'Choose from options'], ['write', 'Write the word'], ['mixed', 'Mixed']].map(([k, l]) => (
+                <button key={k} className={`seg-tab${mode === k ? ' active' : ''}`} onClick={() => setMode(k)} disabled={k !== 'write' && cards.length < 4}
+                  title={k !== 'write' && cards.length < 4 ? 'Needs at least 4 words' : undefined}>{l}</button>
               ))}
             </div>
-          </label>
+          </div>
         </div>
         <button className="btn" onClick={start} disabled={!cards.length}>Start the test <ArrowRight size={15} /></button>
       </div>
@@ -148,13 +151,13 @@ export default function VocabQuiz({ cards, trLabel = 'Translation', onFinish }) 
       {q.kind === 'mcq-tr' && <div className="vq-prompt"><small>What does it mean?</small><b>{q.card.en}</b>{canSpeak && <button className="fk-say inline" onClick={() => speak(q.card.en)}><Volume2 size={14} /></button>}</div>}
       {q.kind === 'mcq-en' && <div className="vq-prompt"><small>Which word means</small><b>{q.card.tr}</b></div>}
       {q.kind === 'type' && <div className="vq-prompt"><small>Write the English word or phrase</small><b>{q.card.tr}</b></div>}
-      {q.kind === 'gap' && (
-        <div className="vq-prompt gap"><small>Fill the gap in your example · <em>{q.card.tr}</em></small>
+      {(q.kind === 'gap' || q.kind === 'gap-mcq') && (
+        <div className="vq-prompt gap"><small>{q.kind === 'gap-mcq' ? 'Choose the word for the gap' : 'Write the missing word'} · <em>{q.card.tr}</em></small>
           <p>{q.gap.before}<span className="vq-blank">{picked !== null ? q.gap.answer : '_____'}</span>{q.gap.after}</p>
         </div>
       )}
 
-      {(q.kind === 'mcq-tr' || q.kind === 'mcq-en') && (
+      {(q.kind === 'mcq-tr' || q.kind === 'mcq-en' || q.kind === 'gap-mcq') && (
         <div className="vq-options">
           {q.options.map((o, k) => {
             const cls = picked === null ? '' : o === q.answer ? ' ok' : o === picked ? ' bad' : ' dim';
@@ -173,7 +176,7 @@ export default function VocabQuiz({ cards, trLabel = 'Translation', onFinish }) 
       {picked !== null && (
         <div className={`vq-feedback ${isOk ? 'ok' : 'bad'}`}>
           {isOk ? <><Check size={15} /> Correct!</> : <><X size={15} /> The answer is <b>{q.kind === 'mcq-tr' ? q.card.tr : q.answer}</b></>}
-          <button className="btn sm" onClick={nextQ} autoFocus={q.kind.startsWith('mcq')}>{i + 1 < qs.length ? <>Next <ArrowRight size={14} /></> : 'See result'}</button>
+          <button className="btn sm" onClick={nextQ} autoFocus={!!q.options}>{i + 1 < qs.length ? <>Next <ArrowRight size={14} /></> : 'See result'}</button>
         </div>
       )}
     </div>

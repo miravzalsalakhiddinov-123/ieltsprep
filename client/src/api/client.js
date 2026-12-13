@@ -202,6 +202,8 @@ export const api = {
   updateCard: (id, data) => request(`/my-vocab/cards/${id}`, { method: 'PUT', body: JSON.stringify(data) }),
   deleteCard: (id) => request(`/my-vocab/cards/${id}`, { method: 'DELETE' }),
   saveDeckRound: (id, known, learning) => request(`/my-vocab/decks/${id}/known`, { method: 'PUT', body: JSON.stringify({ known, learning }) }),
+  task1Models: () => request('/task1-models'),
+  task1Model: (id) => request(`/task1-models/${id}`),
   deckPdfUrl: (id) => `/api/my-vocab/decks/${id}/pdf`,
   saveWords: (deck_title, cards) => request('/my-vocab/save', { method: 'POST', body: JSON.stringify({ deck_title, cards }) }),
   savedWords: (words) => request(`/my-vocab/saved?words=${encodeURIComponent(words.join('|'))}`),

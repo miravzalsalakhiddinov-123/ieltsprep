@@ -69,27 +69,38 @@ function buildWordListPdf({ title, kicker, student, langLabel, rows, completedAt
       doc.y = y + h;
     });
 
-    // ---- self-test page ----
+    // ---- self-test: every word, in a shuffled order, over as many pages as needed ----
     if (selfTest && rows.length >= 3) {
-      doc.addPage();
-      doc.font('bold').fontSize(13).fillColor(ACCENT).text('Self-test', X, 40);
-      doc.font('body').fontSize(8.5).fillColor(MUTED).text('Write the translation next to each word without looking, then check with the table. Circle the ones you missed and revise them with flashcards.', X, doc.y + 2, { width: W });
-      doc.y += 10;
+      const mixed = [...rows];
+      for (let k = mixed.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [mixed[k], mixed[j]] = [mixed[j], mixed[k]]; }
       const colW = (W - 20) / 2;
-      const per = Math.ceil(rows.length / 2);
       const lineH = 21;
-      let page0 = doc.y;
-      rows.forEach((r, i) => {
-        const col = i < per ? 0 : 1;
-        const k = col ? i - per : i;
-        let y = page0 + k * lineH;
-        const pageRows = Math.floor((doc.page.height - 56 - page0) / lineH);
-        if (k >= pageRows) return; // very long lists: the first page of the self-test is enough
-        const x = X + col * (colW + 20);
-        doc.font('body').fontSize(8).fillColor(MUTED).text(String(r.n), x, y + 4, { width: 22, lineBreak: false });
-        doc.font('bold').fontSize(9.2).fillColor(TEXT).text(r.en, x + 22, y + 3, { width: colW * 0.5 - 24, lineBreak: false, height: 12, ellipsis: true });
-        doc.moveTo(x + colW * 0.5, y + 15).lineTo(x + colW, y + 15).lineWidth(0.5).strokeColor('#c9c9d3').stroke();
-      });
+      const startPage = () => {
+        doc.addPage();
+        doc.font('bold').fontSize(13).fillColor(ACCENT).text('Self-test', X, 40);
+        doc.font('body').fontSize(8.5).fillColor(MUTED).text('The words are mixed up. Write the translation next to each one without looking, then check with the table (the grey number is the word’s number there). Circle the ones you missed and revise them with flashcards.', X, doc.y + 2, { width: W });
+        return doc.y + 10;
+      };
+      let top = startPage();
+      let perCol = Math.floor((doc.page.height - 56 - top) / lineH);
+      let k = 0;
+      while (k < mixed.length) {
+        for (let col = 0; col < 2 && k < mixed.length; col++) {
+          for (let row = 0; row < perCol && k < mixed.length; row++, k++) {
+            const r = mixed[k];
+            const x = X + col * (colW + 20);
+            const y = top + row * lineH;
+            doc.font('body').fontSize(7.5).fillColor('#a1a1aa').text(String(r.n), x, y + 4.5, { width: 22, lineBreak: false });
+            const ww = colW * 0.6 - 26;
+            doc.font('bold');
+            let fs = 9.2;                                   // shrink long phrases to fit instead of cutting them
+            while (fs > 6.8 && doc.fontSize(fs).widthOfString(r.en) > ww) fs -= 0.4;
+            doc.fontSize(fs).fillColor(TEXT).text(r.en, x + 22, y + 3 + (9.2 - fs) / 2, { width: ww, lineBreak: false, height: 12, ellipsis: true });
+            doc.moveTo(x + colW * 0.6, y + 15).lineTo(x + colW, y + 15).lineWidth(0.5).strokeColor('#c9c9d3').stroke();
+          }
+        }
+        if (k < mixed.length) { top = startPage(); perCol = Math.floor((doc.page.height - 56 - top) / lineH); }
+      }
     }
 
     // ---- footer ----

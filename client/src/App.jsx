@@ -24,6 +24,7 @@ const VocabularyHub = lazy(() => import('./pages/VocabularyHub'));
 const VocabularySets = lazy(() => import('./pages/VocabularySets'));
 const VocabularyStudy = lazy(() => import('./pages/VocabularyStudy'));
 const DeckPage = lazy(() => import('./pages/MyVocab'));
+const Task1ModelPage = lazy(() => import('./pages/Task1Models'));
 const MockCenter = lazy(() => import('./pages/MockCenter'));
 const MockResults = lazy(() => import('./pages/MockResults'));
 const TestRunner = lazy(() => import('./pages/TestRunner'));
@@ -133,6 +134,7 @@ export default function App() {
           <Route path="analytics" element={<Analytics />} />
           <Route path="speaking-writing" element={<SpeakingWriting />} />
           <Route path="speaking-writing/samples/:id" element={<LessonView />} />
+          <Route path="writing/task1-models/:id" element={<Task1ModelPage />} />
           <Route path="memory-reading/:id" element={<MemoryReading />} />
           <Route path="soon/:key" element={<ComingSoon />} />
           <Route path="study" element={<StudyTimer />} />
